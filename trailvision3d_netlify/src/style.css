@@ -27,3 +27,5 @@
 .poi-note{font-size:11px;opacity:.7;width:100%}
 
 .route-controls{margin:12px 0;padding:10px;border:1px solid #ffffff25;border-radius:10px;display:flex;flex-direction:column;gap:7px}.route-controls input[type=file]{max-width:100%;font-size:12px;color:#e8f4f5}.route-controls input[type=file]::file-selector-button{background:#21454d;color:#fff;border:0;border-radius:6px;padding:6px;cursor:pointer}
+
+.terrain-controls{display:flex;flex-direction:column;gap:7px;border-top:1px solid #ffffff25;padding-top:12px;margin-top:10px}.terrain-controls>label:first-child{font-weight:700;color:#d9f3e9}.terrain-controls .poi-toggle{cursor:pointer}.terrain-controls input{accent-color:#45d9a4}

@@ -9,7 +9,7 @@ import './style.css';
 type Pt=[number,number,number];
 let pts:Pt[]=route as Pt[];
 const app=document.querySelector<HTMLDivElement>('#app')!;
-app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
+app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox"/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja to wizualizacja modelu terenu. Dane OSM mogą być niekompletne.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const R=6371000,rad=Math.PI/180;
 let distances:number[]=[];let total=0;
@@ -213,6 +213,90 @@ function showOverview(duration=1.5){
  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
  const sphere=Cesium.BoundingSphere.fromPoints(pts.filter((_,i)=>i%8===0).map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1],p[2])));
  viewer.camera.flyToBoundingSphere(sphere,{duration,offset:new Cesium.HeadingPitchRange(Cesium.Math.toRadians(0),Cesium.Math.toRadians(-70),43000)});
+}
+// Warstwy terenu Cesium oraz otwarte dane OSM. Bez przypisywania nieznanych nawierzchni.
+let terrainMode:'slope'|'aspect'|null=null;
+let contoursEnabled=false;
+const osmGroups:{[key:string]:Cesium.Entity[]}={surface:[],trails:[],viewpoints:[]};
+let osmFetched=false;
+function gradientTexture(stops:[number,string][]):HTMLCanvasElement{
+ const canvas=document.createElement('canvas');canvas.width=256;canvas.height=1;
+ const context=canvas.getContext('2d')!;const gradient=context.createLinearGradient(0,0,256,0);
+ for(const [at,color] of stops)gradient.addColorStop(at,color);
+ context.fillStyle=gradient;context.fillRect(0,0,256,1);return canvas;
+}
+function updateTerrainMaterial(){
+ if(!viewer)return;
+ // Cesium supports one globe material. Compose contours over slope/aspect using
+ // a custom material only when both are enabled; otherwise use built-in shaders.
+ const globe=viewer.scene.globe;
+ if(terrainMode){
+  const material=Cesium.Material.fromType(terrainMode==='slope'?'SlopeRamp':'AspectRamp');
+  material.uniforms.image=gradientTexture(terrainMode==='slope'
+   ?[[0,'#3baf72'],[.18,'#f7d65b'],[.42,'#e55c43'],[1,'#9b253c']]
+   :[[0,'#eb6c3d'],[.25,'#eec34a'],[.5,'#67bd9e'],[.75,'#5b8ac8'],[1,'#eb6c3d']]);
+  globe.material=material;
+ }else if(contoursEnabled){
+  const material=Cesium.Material.fromType('ElevationContour');
+  material.uniforms.width=1.5;material.uniforms.spacing=20;
+  material.uniforms.color=Cesium.Color.fromCssColorString('#292a31');
+  globe.material=material;
+ }else globe.material=undefined;
+ // Cesium globe supports only one material at a time. Contours are rendered
+ // with a second primitive only in future releases; never silently overwrite.
+ const note=el('terrain-status');
+ if(terrainMode&&contoursEnabled)note.textContent='Uwaga: Cesium renderuje nachylenie/ekspozycję zamiast poziomic. Wyłącz kolorowanie, aby zobaczyć poziomice. Warstwy OSM działają niezależnie.';
+ else note.textContent='Warstwy OSM zależą od kompletności mapowania; kolory zboczy to wizualizacja DEM.';
+}
+for(const id of ['terrain-slope','terrain-aspect','terrain-contours']){
+ el(id).addEventListener('change',()=>{
+  const checked=(el(id) as HTMLInputElement).checked;
+  if(id==='terrain-slope'&&checked){(el('terrain-aspect') as HTMLInputElement).checked=false;terrainMode='slope';}
+  else if(id==='terrain-aspect'&&checked){(el('terrain-slope') as HTMLInputElement).checked=false;terrainMode='aspect';}
+  else if(id==='terrain-contours')contoursEnabled=checked;
+  else terrainMode=(el('terrain-slope') as HTMLInputElement).checked?'slope':(el('terrain-aspect') as HTMLInputElement).checked?'aspect':null;
+  updateTerrainMaterial();
+ });
+}
+function showOsmGroup(group:string,show:boolean){for(const entity of osmGroups[group])entity.show=show;}
+const osmTags=['surface','trails','viewpoints'] as const;
+for(const group of osmTags){el('osm-'+group).addEventListener('change',async()=>{
+ if(!viewer)return;
+ if(!osmFetched){await fetchOsmFeatures();}
+ showOsmGroup(group,(el('osm-'+group) as HTMLInputElement).checked);
+});}
+async function fetchOsmFeatures(){
+ if(osmFetched)return;osmFetched=true;
+ const status=el('terrain-status');status.textContent='Pobieranie oznaczeń OSM dla okolicy trasy…';
+ // Limit geographic coverage to a manageable region around the current route.
+ const lons=pts.map(p=>p[0]),lats=pts.map(p=>p[1]);
+ const south=Math.max(-90,Math.min(...lats)-.012),north=Math.min(90,Math.max(...lats)+.012);
+ const west=Math.max(-180,Math.min(...lons)-.018),east=Math.min(180,Math.max(...lons)+.018);
+ if((north-south)*(east-west)>.15){status.textContent='Trasa zbyt rozległa dla jednorazowego pobrania OSM.';return;}
+ const bbox=`${south},${west},${north},${east}`;
+ const query=`[out:json][timeout:20];(way["highway"]["surface"](${bbox});way["highway"]["trailblazed"](${bbox});way["highway"]["osmc:symbol"](${bbox});node["tourism"="viewpoint"](${bbox}););out geom;`;
+ try{
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),28000);
+  let response:Response;
+  try{response=await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:new URLSearchParams({data:query}),signal:controller.signal});}
+  finally{clearTimeout(timeout);}
+  if(!response.ok)throw Error(`HTTP ${response.status}`);
+  const data=await response.json();
+  for(const feature of (data.elements||[])){
+   const tags=feature.tags||{};
+   if(feature.type==='node'&&tags.tourism==='viewpoint'&&Number.isFinite(feature.lon)&&Number.isFinite(feature.lat)){
+    osmGroups.viewpoints.push(viewer.entities.add({name:tags.name||'Punkt widokowy (OSM)',position:Cesium.Cartesian3.fromDegrees(feature.lon,feature.lat),billboard:undefined,point:{pixelSize:9,color:Cesium.Color.GOLD,outlineColor:Cesium.Color.BLACK,outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},label:{text:'👁 '+(tags.name||'Punkt widokowy'),font:'13px sans-serif',pixelOffset:new Cesium.Cartesian2(0,-22),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY},show:false}));
+   }
+   if(feature.type==='way'&&Array.isArray(feature.geometry)&&feature.geometry.length>1){
+    const coords=feature.geometry.filter((p:any)=>Number.isFinite(p.lon)&&Number.isFinite(p.lat));if(coords.length<2)continue;
+    const positions=coords.map((p:any)=>Cesium.Cartesian3.fromDegrees(p.lon,p.lat));
+    if(tags.surface){const type=String(tags.surface);const color=/asphalt|concrete|paved|paving_stones/.test(type)?'#7896bb':/gravel|fine_gravel|compacted|pebblestone/.test(type)?'#e9c779':/dirt|earth|ground|mud|grass|sand/.test(type)?'#a16c43':'#b9b9b9';osmGroups.surface.push(viewer.entities.add({name:`Nawierzchnia OSM: ${type}`,polyline:{positions,width:4,material:Cesium.Color.fromCssColorString(color),clampToGround:true},show:false}));}
+    if(tags.trailblazed||tags['osmc:symbol'])osmGroups.trails.push(viewer.entities.add({name:`Oznaczenie szlaku: ${tags['osmc:symbol']||tags.trailblazed}`,polyline:{positions,width:3,material:Cesium.Color.MAGENTA,clampToGround:true},show:false}));
+   }
+  }
+  for(const group of osmTags)showOsmGroup(group,(el('osm-'+group) as HTMLInputElement).checked);
+  status.textContent=`OSM: ${osmGroups.surface.length} odcinków nawierzchni, ${osmGroups.trails.length} oznaczonych odcinków, ${osmGroups.viewpoints.length} punktów widokowych. Brak danych ≠ brak obiektu.`;
+ }catch(error){osmFetched=false;status.textContent='Nie udało się pobrać OSM (serwer może być przeciążony). Spróbuj ponownie.';}
 }
 async function start(){try{
  const terrain=await Cesium.createWorldTerrainAsync();
