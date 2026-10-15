@@ -25,3 +25,5 @@
 .poi-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e4f5f0;cursor:pointer}
 .poi-toggle input{accent-color:#69e4bd;width:15px;height:15px}
 .poi-note{font-size:11px;opacity:.7;width:100%}
+
+.route-controls{margin:12px 0;padding:10px;border:1px solid #ffffff25;border-radius:10px;display:flex;flex-direction:column;gap:7px}.route-controls input[type=file]{max-width:100%;font-size:12px;color:#e8f4f5}.route-controls input[type=file]::file-selector-button{background:#21454d;color:#fff;border:0;border-radius:6px;padding:6px;cursor:pointer}

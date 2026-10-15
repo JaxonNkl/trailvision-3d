@@ -7,13 +7,14 @@ import route from './route.json';
 import './style.css';
 
 type Pt=[number,number,number];
-const pts=route as Pt[];
+let pts:Pt[]=route as Pt[];
 const app=document.querySelector<HTMLDivElement>('#app')!;
-app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Schroniska: przestrzenne modele poglądowe 3D (nie fotogrametria). Kliknij obiekt, aby zobaczyć nazwę.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
+app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const R=6371000,rad=Math.PI/180;
-const distances=[0];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const dlat=(b[1]-a[1])*rad,dlon=(b[0]-a[0])*rad;const h=Math.sin(dlat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dlon/2)**2;distances.push(distances[i-1]+2*R*Math.asin(Math.sqrt(h)))}
-const total=distances.at(-1)!;el('total').textContent=(total/1000).toFixed(2);
+let distances:number[]=[];let total=0;
+function recomputeDistances(){distances=[0];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const dlat=(b[1]-a[1])*rad,dlon=(b[0]-a[0])*rad;const h=Math.sin(dlat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dlon/2)**2;distances.push(distances[i-1]+2*R*Math.asin(Math.sqrt(h)))}total=distances.at(-1)||1;el('total').textContent=(total/1000).toFixed(2)}
+recomputeDistances();
 let viewer:Cesium.Viewer;let fraction=0,playing=false,mode:'drone'|'hiker'|'overview'='drone',last=0;let freeCamera=false;let satelliteLayer:Cesium.ImageryLayer;let osmLayer:Cesium.ImageryLayer;
 let cinematic=true, smoothness=7;
 let cameraTarget:Cesium.Cartesian3|undefined, cameraHeading:number|undefined, cameraPitch:number|undefined, cameraRange:number|undefined;
@@ -74,21 +75,44 @@ function update(){
  if(!playing)focusOnWalker();
 }
 // Mountain Explorer 3.1: geographically anchored labels, with terrain clamping.
-type Poi={name:string;type:'peak'|'hut';lat:number;lon:number;height:number};
+type Poi={name:string;type:'peak'|'hut'|'landmark';lat:number;lon:number;height:number};
 const places:Poi[]=[
  {name:'Śnieżka',type:'peak',lat:50.735998,lon:15.739546,height:1603},
  {name:'Szrenica',type:'peak',lat:50.791479,lon:15.514064,height:1362},
  {name:'Śnieżne Kotły',type:'peak',lat:50.779080,lon:15.557242,height:1490},
  {name:'Wielki Szyszak',type:'peak',lat:50.777050,lon:15.568858,height:1509},
+ {name:'Obserwatorium na Śnieżce',type:'landmark',lat:50.735998,lon:15.739546,height:1603},
+ {name:'Stacja nad Śnieżnymi Kotłami',type:'landmark',lat:50.779080,lon:15.557242,height:1490},
  {name:'Dom Śląski',type:'hut',lat:50.7395833,lon:15.7289722,height:1400},
  {name:'Samotnia',type:'hut',lat:50.749056,lon:15.702583,height:1195},
  {name:'Strzecha Akademicka',type:'hut',lat:50.7508,lon:15.70836,height:1258},
  {name:'Schronisko na Szrenicy',type:'hut',lat:50.792111,lon:15.514306,height:1362},
  {name:'Hala Szrenicka',type:'hut',lat:50.7939806,lon:15.5010056,height:1195},
- {name:'Pod Łabskim Szczytem',type:'hut',lat:50.788343,lon:15.536461,height:1168}
+ {name:'Pod Łabskim Szczytem',type:'hut',lat:50.788343,lon:15.536461,height:1168},
+ {name:"Luční bouda",type:'hut',lat:50.7345,lon:15.6966,height:1420},
+ {name:"Labská bouda",type:'hut',lat:50.7702,lon:15.5462,height:1320},
+ {name:"Jelenka",type:'hut',lat:50.7419,lon:15.7778,height:0},
+ {name:"Vosecká bouda",type:'hut',lat:50.783,lon:15.511,height:0},
+ {name:"Výrovka",type:'hut',lat:50.7154,lon:15.6803,height:0},
+ {name:"Dvoračky",type:'hut',lat:50.7474,lon:15.5122,height:0},
+ {name:"Bouda Bílé Labe",type:'hut',lat:50.741,lon:15.6475,height:0},
+ {name:"Chalupa Na Rozcestí",type:'hut',lat:50.7057,lon:15.6749,height:0},
+ {name:"Brádlerovy boudy",type:'hut',lat:50.7677,lon:15.5851,height:0},
+ {name:"Medvědí bouda",type:'hut',lat:50.7606,lon:15.5873,height:0},
+ {name:"Richtrovy Boudy",type:'hut',lat:50.7097,lon:15.6994,height:0},
+ {name:"Bouda Růžohorky",type:'hut',lat:50.7104,lon:15.7501,height:0},
+ {name:"Nová Klínovka",type:'hut',lat:50.7085,lon:15.6584,height:0},
+ {name:"Lesní bouda",type:'hut',lat:50.6771,lon:15.7092,height:0},
+ {name:"Lyžařská bouda",type:'hut',lat:50.6839,lon:15.7009,height:0},
+ {name:"Bouda Na Lučinách",type:'hut',lat:50.6714,lon:15.7284,height:1100},
+ {name:"Patejdlova bouda",type:'hut',lat:50.7543,lon:15.5915,height:0},
+ {name:"Sedmidolí",type:'hut',lat:50.7612,lon:15.6011,height:0},
+ {name:"Chata na Pláni",type:'hut',lat:50.703,lon:15.625,height:0},
+ {name:"Novomísečná bouda",type:'hut',lat:50.7363,lon:15.5709,height:0},
 ];
 // 3.2: Inteligentne etykiety + uproszczone bryły schronisk 3D.
 // Modele są poglądowe; nie przedstawiają dokładnej architektury obiektów.
+const hutModelPaths:Record<string,string>={"Dom Śląski": "/models/hut-01.glb", "Strzecha Akademicka": "/models/hut-02.glb", "Schronisko na Szrenicy": "/models/hut-03.glb", "Hala Szrenicka": "/models/hut-04.glb", "Pod Łabskim Szczytem": "/models/hut-05.glb", "Luční bouda": "/models/hut-06.glb", "Labská bouda": "/models/hut-07.glb", "Jelenka": "/models/hut-08.glb", "Vosecká bouda": "/models/hut-09.glb", "Výrovka": "/models/hut-10.glb", "Dvoračky": "/models/hut-11.glb", "Bouda Bílé Labe": "/models/hut-12.glb", "Chalupa Na Rozcestí": "/models/hut-13.glb", "Brádlerovy boudy": "/models/hut-14.glb", "Medvědí bouda": "/models/hut-15.glb", "Richtrovy Boudy": "/models/hut-16.glb", "Bouda Růžohorky": "/models/hut-17.glb", "Nová Klínovka": "/models/hut-18.glb", "Lesní bouda": "/models/hut-19.glb", "Lyžařská bouda": "/models/hut-20.glb", "Bouda Na Lučinách": "/models/hut-21.glb", "Patejdlova bouda": "/models/hut-22.glb", "Sedmidolí": "/models/hut-23.glb", "Chata na Pláni": "/models/hut-24.glb", "Novomísečná bouda": "/models/hut-25.glb"};
 type PoiDisplay={place:Poi;entity:Cesium.Entity;model?:Cesium.Entity};
 const poiEntities:PoiDisplay[]=[];
 function addPlaces(){
@@ -98,14 +122,18 @@ function addPlaces(){
    name:place.name,
    position:Cesium.Cartesian3.fromDegrees(place.lon,place.lat),
    point:{pixelSize:peak?10:6,color:peak?Cesium.Color.fromCssColorString('#ffc36b'):Cesium.Color.fromCssColorString('#69e4bd'),outlineColor:Cesium.Color.fromCssColorString('#12222c'),outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000},
-   label:{text:`${peak?'▲':'⌂'} ${place.name} · ${place.height} m`,font:'bold 14px system-ui',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,205),backgroundPadding:new Cesium.Cartesian2(9,6),style:Cesium.LabelStyle.FILL,pixelOffset:new Cesium.Cartesian2(0,-28),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000}
+   label:{text:`${peak?'▲':'⌂'} ${place.name} · ${place.height?place.height+' m':'Karkonosze'}`,font:'bold 14px system-ui',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,205),backgroundPadding:new Cesium.Cartesian2(9,6),style:Cesium.LabelStyle.FILL,pixelOffset:new Cesium.Cartesian2(0,-28),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000}
   });
   let model:Cesium.Entity|undefined;
   if(!peak){
+   const landmarkModel=place.name==='Obserwatorium na Śnieżce'?'/models/sniezka-obserwatorium.glb':place.name==='Stacja nad Śnieżnymi Kotłami'?'/models/sniezne-kotly-stacja.glb':null;
    model=viewer.entities.add({
     name:place.name,
     position:Cesium.Cartesian3.fromDegrees(place.lon,place.lat),
-    model:{uri:'/models/mountain-hut.glb',scale:1.3,minimumPixelSize:18,maximumScale:5,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,shadows:Cesium.ShadowMode.ENABLED}
+    // Samotnia: oddzielna, pionowa bryła Z-up w glTF, skala w metrach.
+    // Korekta azymutu w stopniach, gdy porównamy obrys z satelitą.
+    orientation:Cesium.Transforms.headingPitchRollQuaternion(Cesium.Cartesian3.fromDegrees(place.lon,place.lat),new Cesium.HeadingPitchRoll(0,0,0)),
+    model:{uri:landmarkModel??(place.name==='Samotnia'?'/models/samotnia.glb':hutModelPaths[place.name]??'/models/mountain-hut.glb'),scale:1,minimumPixelSize:0,maximumScale:5,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,shadows:Cesium.ShadowMode.ENABLED}
    });
   }
   poiEntities.push({place,entity,model});
@@ -114,7 +142,7 @@ function addPlaces(){
  handler.setInputAction((event:{position:Cesium.Cartesian2})=>{
   const picked=viewer.scene.pick(event.position);
   const found=poiEntities.find(x=>x.entity===picked?.id||x.model===picked?.id);
-  if(found){const p=found.place;el('message').textContent=`${p.type==='peak'?'⛰ Szczyt':'⌂ Schronisko'}: ${p.name} · ${p.height} m n.p.m. (wysokość orientacyjna; modele schronisk są poglądowe)`;}
+  if(found){const p=found.place;el('message').textContent=`${p.type==='peak'?'⛰ Szczyt':'⌂ Schronisko'}: ${p.name} · ${p.height?p.height+" m n.p.m.":"Karkonosze"} (model 3D poglądowy)`;}
  },Cesium.ScreenSpaceEventType.LEFT_CLICK);
  // Ograniczamy aktualizacje dla wydajności na telefonach.
  let lastLabels=0;
@@ -136,7 +164,7 @@ function refreshPlaces(){
   const world=Cesium.Cartesian3.fromDegrees(p.lon,p.lat,p.height);
   const distance=Cesium.Cartesian3.distance(camera,world);
   // Szczyty widoczne nieco dalej; schroniska priorytetowo bliżej kamery.
-  const maxDistance=p.type==='peak'?16000:11000;
+  const maxDistance=p.type==='peak'?16000:p.type==='landmark'?14000:11000;
   return {item:x,distance,eligible:distance<maxDistance};
  }).filter(x=>x.eligible).sort((a,b)=>a.distance-b.distance);
  const chosen=new Set((smart?scored.slice(0,4):scored).map(x=>x.item));
@@ -145,12 +173,40 @@ function refreshPlaces(){
   item.entity.show=enabled;
   if(item.entity.label)item.entity.label.show=enabled && (!smart||chosen.has(item));
   if(item.entity.point)item.entity.point.show=enabled && (item.place.type==='peak'||!item.model);
-  if(item.model)item.model.show=enabled;
+  if(item.model){
+   const distance=Cesium.Cartesian3.distance(camera,Cesium.Cartesian3.fromDegrees(item.place.lon,item.place.lat,item.place.height||0));
+   item.model.show=enabled && distance<1600;
+  }
  }
 }
 for(const id of ['showpeaks','showhuts','smartlabels'])el(id).addEventListener('change',refreshPlaces);
 
 let walker:Cesium.Entity;
+let routeSegments:Cesium.Entity[]=[];let startMarker:Cesium.Entity,finishMarker:Cesium.Entity;
+function drawRoute(){if(!viewer)return;routeSegments.forEach(e=>viewer.entities.remove(e));routeSegments=[];
+ const slope=(el('showslope') as HTMLInputElement).checked;
+ if(!slope){routeSegments.push(viewer.entities.add({name:'Trasa GPX',polyline:{positions:pts.map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1])),width:7,material:Cesium.Color.fromCssColorString('#ff9f1c'),clampToGround:true}}));return;}
+ // Uśredniamy nachylenie na ok. 150-metrowych odcinkach, aby nie wzmacniać szumu GPS.
+ let begin=0;while(begin<pts.length-1){let end=begin+1;while(end<pts.length-1&&distances[end]-distances[begin]<150)end++;
+ const grade=Math.abs(pts[end][2]-pts[begin][2])/Math.max(1,distances[end]-distances[begin]);
+ const color=grade>=.16?'#f25b50':grade>=.07?'#ffcf57':'#55d69e';
+ routeSegments.push(viewer.entities.add({name:`Nachylenie ${(grade*100).toFixed(1)}%`,polyline:{positions:pts.slice(begin,end+1).map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1])),width:7,material:Cesium.Color.fromCssColorString(color),clampToGround:true}}));begin=end;}
+}
+el('showslope').addEventListener('change',drawRoute);
+(el('gpxfile') as HTMLInputElement).addEventListener('change',async e=>{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;
+ try{if(file.size>12_000_000)throw Error('Plik GPX jest za duży (maksymalnie 12 MB).');
+ const xml=new DOMParser().parseFromString(await file.text(),'application/xml');if(xml.querySelector('parsererror'))throw Error('Niepoprawny format XML.');
+ const nodes=[...xml.getElementsByTagName('trkpt')];const source=nodes.length?nodes:[...xml.getElementsByTagName('rtept')];
+ const next:Pt[]=source.map(n=>{const lon=Number(n.getAttribute('lon')),lat=Number(n.getAttribute('lat'));const ele=n.getElementsByTagName('ele')[0];return [lon,lat,ele?Number(ele.textContent):NaN] as Pt}).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[1])<=90&&Math.abs(p[0])<=180);
+ if(next.length<2)throw Error('Nie znaleziono poprawnych punktów trasy.');
+ if(next.length>12000)throw Error('Zbyt wiele punktów GPX (maksymalnie 12 000).');
+ // Brak wysokości: próbujemy użyć przybliżenia; dane wysokościowe są niezbędne dla profilu.
+ let lastHeight=next.find(p=>Number.isFinite(p[2]))?.[2]??0;for(const p of next){if(!Number.isFinite(p[2]))p[2]=lastHeight;else lastHeight=p[2];}
+ pts=next;recomputeDistances();fraction=0;playing=false;el('play').textContent='▶ Odtwórz';clearCameraSmoothing();
+ if(viewer){drawRoute();startMarker.position=Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]);const finish=pts[pts.length-1];finishMarker.position=Cesium.Cartesian3.fromDegrees(finish[0],finish[1]);showOverview(1.2)}
+ update();el('message').textContent=`Wczytano ${file.name}: ${next.length} punktów, ${(total/1000).toFixed(1)} km.`;
+ }catch(err){el('message').textContent='Błąd importu GPX: '+String(err)}
+});
 function showOverview(duration=1.5){
  if(!viewer)return;
  clearCameraSmoothing();
@@ -172,10 +228,10 @@ async function start(){try{
  viewer.scene.globe.depthTestAgainstTerrain=false;
  // A ground-clamped line follows the actual Cesium DEM; GPX elevation values
  // are not used to place the polyline, since GPS and terrain heights can differ.
- viewer.entities.add({name:'Trasa GPX · 30,6 km',polyline:{positions:pts.map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1])),width:7,material:Cesium.Color.fromCssColorString('#ff9f1c'),clampToGround:true}});
- viewer.entities.add({name:'Start',position:Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]),point:{pixelSize:14,color:Cesium.Color.LIME,outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+ drawRoute();
+ startMarker=viewer.entities.add({name:'Start',position:Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]),point:{pixelSize:14,color:Cesium.Color.LIME,outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  const finish=pts[pts.length-1];
- viewer.entities.add({name:'Meta',position:Cesium.Cartesian3.fromDegrees(finish[0],finish[1]),point:{pixelSize:14,color:Cesium.Color.ORANGERED,outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+ finishMarker=viewer.entities.add({name:'Meta',position:Cesium.Cartesian3.fromDegrees(finish[0],finish[1]),point:{pixelSize:14,color:Cesium.Color.ORANGERED,outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  addPlaces();
  walker=viewer.entities.add({name:'Turysta',position:Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]),point:{pixelSize:19,color:Cesium.Color.CYAN,outlineColor:Cesium.Color.WHITE,outlineWidth:4,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  // Initially display the full route. Playback switches to the following camera.
