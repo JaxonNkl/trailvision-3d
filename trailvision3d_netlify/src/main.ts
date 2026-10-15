@@ -9,7 +9,7 @@ import './style.css';
 type Pt=[number,number,number];
 const pts=route as Pt[];
 const app=document.querySelector<HTMLDivElement>('#app')!;
-app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska</label><span class="poi-note">Kliknij oznaczenie na mapie, aby poznać miejsce</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
+app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Schroniska: przestrzenne modele poglądowe 3D (nie fotogrametria). Kliknij obiekt, aby zobaczyć nazwę.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const R=6371000,rad=Math.PI/180;
 const distances=[0];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const dlat=(b[1]-a[1])*rad,dlon=(b[0]-a[0])*rad;const h=Math.sin(dlat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dlon/2)**2;distances.push(distances[i-1]+2*R*Math.asin(Math.sqrt(h)))}
@@ -87,27 +87,68 @@ const places:Poi[]=[
  {name:'Hala Szrenicka',type:'hut',lat:50.7939806,lon:15.5010056,height:1195},
  {name:'Pod Łabskim Szczytem',type:'hut',lat:50.788343,lon:15.536461,height:1168}
 ];
-const poiEntities:{entity:Cesium.Entity;type:'peak'|'hut'}[]=[];
+// 3.2: Inteligentne etykiety + uproszczone bryły schronisk 3D.
+// Modele są poglądowe; nie przedstawiają dokładnej architektury obiektów.
+type PoiDisplay={place:Poi;entity:Cesium.Entity;model?:Cesium.Entity};
+const poiEntities:PoiDisplay[]=[];
 function addPlaces(){
  for(const place of places){
   const peak=place.type==='peak';
   const entity=viewer.entities.add({
    name:place.name,
    position:Cesium.Cartesian3.fromDegrees(place.lon,place.lat),
-   point:{pixelSize:peak?10:9,color:peak?Cesium.Color.fromCssColorString('#ffc36b'):Cesium.Color.fromCssColorString('#69e4bd'),outlineColor:Cesium.Color.fromCssColorString('#12222c'),outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000},
-   label:{text:`${peak?'▲':'⌂'} ${place.name} · ${place.height} m`,font:'bold 14px system-ui',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,205),backgroundPadding:new Cesium.Cartesian2(9,6),style:Cesium.LabelStyle.FILL,outlineWidth:0,pixelOffset:new Cesium.Cartesian2(0,-24),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000,distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,peak?19000:11000),translucencyByDistance:new Cesium.NearFarScalar(350,1,19000,0.6)}
+   point:{pixelSize:peak?10:6,color:peak?Cesium.Color.fromCssColorString('#ffc36b'):Cesium.Color.fromCssColorString('#69e4bd'),outlineColor:Cesium.Color.fromCssColorString('#12222c'),outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000},
+   label:{text:`${peak?'▲':'⌂'} ${place.name} · ${place.height} m`,font:'bold 14px system-ui',fillColor:Cesium.Color.WHITE,showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,205),backgroundPadding:new Cesium.Cartesian2(9,6),style:Cesium.LabelStyle.FILL,pixelOffset:new Cesium.Cartesian2(0,-28),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000}
   });
-  poiEntities.push({entity,type:place.type});
+  let model:Cesium.Entity|undefined;
+  if(!peak){
+   model=viewer.entities.add({
+    name:place.name,
+    position:Cesium.Cartesian3.fromDegrees(place.lon,place.lat),
+    model:{uri:'/models/mountain-hut.glb',scale:1.3,minimumPixelSize:18,maximumScale:5,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,shadows:Cesium.ShadowMode.ENABLED}
+   });
+  }
+  poiEntities.push({place,entity,model});
  }
  const handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
- handler.setInputAction((event: {position: Cesium.Cartesian2})=>{
+ handler.setInputAction((event:{position:Cesium.Cartesian2})=>{
   const picked=viewer.scene.pick(event.position);
-  const found=poiEntities.find(x=>x.entity===picked?.id);
-  if(found){const item=places.find(x=>x.name===found.entity.name)!;el('message').textContent=`${item.type==='peak'?'⛰ Szczyt':'⌂ Schronisko'}: ${item.name} · ${item.height} m n.p.m. (wysokość orientacyjna)`;}
+  const found=poiEntities.find(x=>x.entity===picked?.id||x.model===picked?.id);
+  if(found){const p=found.place;el('message').textContent=`${p.type==='peak'?'⛰ Szczyt':'⌂ Schronisko'}: ${p.name} · ${p.height} m n.p.m. (wysokość orientacyjna; modele schronisk są poglądowe)`;}
  },Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ // Ograniczamy aktualizacje dla wydajności na telefonach.
+ let lastLabels=0;
+ viewer.scene.preRender.addEventListener(()=>{
+  const now=performance.now();if(now-lastLabels<500)return;lastLabels=now;
+  refreshPlaces();
+ });
+ refreshPlaces();
 }
-function refreshPlaces(){for(const item of poiEntities)item.entity.show=(el(item.type==='peak'?'showpeaks':'showhuts') as HTMLInputElement).checked;}
-for(const id of ['showpeaks','showhuts'])el(id).addEventListener('change',refreshPlaces);
+function refreshPlaces(){
+ if(!viewer)return;
+ const peaksOn=(el('showpeaks') as HTMLInputElement).checked;
+ const hutsOn=(el('showhuts') as HTMLInputElement).checked;
+ const smart=(el('smartlabels') as HTMLInputElement).checked;
+ const camera=viewer.camera.positionWC;
+ const active=poiEntities.filter(x=>x.place.type==='peak'?peaksOn:hutsOn);
+ const scored=active.map(x=>{
+  const p=x.place;
+  const world=Cesium.Cartesian3.fromDegrees(p.lon,p.lat,p.height);
+  const distance=Cesium.Cartesian3.distance(camera,world);
+  // Szczyty widoczne nieco dalej; schroniska priorytetowo bliżej kamery.
+  const maxDistance=p.type==='peak'?16000:11000;
+  return {item:x,distance,eligible:distance<maxDistance};
+ }).filter(x=>x.eligible).sort((a,b)=>a.distance-b.distance);
+ const chosen=new Set((smart?scored.slice(0,4):scored).map(x=>x.item));
+ for(const item of poiEntities){
+  const enabled=item.place.type==='peak'?peaksOn:hutsOn;
+  item.entity.show=enabled;
+  if(item.entity.label)item.entity.label.show=enabled && (!smart||chosen.has(item));
+  if(item.entity.point)item.entity.point.show=enabled && (item.place.type==='peak'||!item.model);
+  if(item.model)item.model.show=enabled;
+ }
+}
+for(const id of ['showpeaks','showhuts','smartlabels'])el(id).addEventListener('change',refreshPlaces);
 
 let walker:Cesium.Entity;
 function showOverview(duration=1.5){
