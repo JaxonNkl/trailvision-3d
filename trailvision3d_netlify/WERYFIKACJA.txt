@@ -1,3 +1,18 @@
+TRAILVISION 4.2 — NOWY MODEL OBSERWATORIUM
+
+- Wczytanie i oględziny GLB w Cesium: wykonano widok z boku oraz z góry.
+- Khronos glTF Validator: 0 błędów, 0 ostrzeżeń (informacje o nieużywanych UV).
+- GLB: 43732 trójkąty, 2 osadzone tekstury, 1769332 bajty.
+- npm run build: powodzenie po zmianie modelu i dodaniu podglądu.
+- Integralność nowego ZIP, zgodność modelu public/dist: sprawdzono.
+- Nie sprawdzono usytuowania z aktywnym World Terrain i tokenem Cesium ion,
+  pomiarowej zgodności wymiarów, telefonu fizycznego ani wdrożenia Cloudflare.
+- Dotychczasowy raport poniżej odnosi się do wersji 4.1.
+  Jego zgodność 29 modeli ze starym ZIP jest zastąpiona stanem: 28 zachowanych
+  modeli i nowa rekonstrukcja obserwatorium.
+
+---------------- RAPORT POPRZEDNIEJ WERSJI ----------------
+
 TRAILVISION 4.1 TEST — 15.10.2026
 
 WYKONANO:

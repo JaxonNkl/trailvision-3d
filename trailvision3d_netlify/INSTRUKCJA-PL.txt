@@ -1,4 +1,4 @@
-TRAILVISION 4.1 — PACZKA TESTOWA
+TRAILVISION 4.2 — PACZKA TESTOWA
 
 GitHub/Cloudflare Pages:
 1. Rozpakuj ZIP. Wgraj pliki do repozytorium (package.json w głównym katalogu).
@@ -13,3 +13,8 @@ W aplikacji wybierz Satelita / Mapa OSM / Hybryda.
 Przełączniki kategorii działają osobno. Przycisk w prawym górnym rogu chowa panel.
 Dane szlaków i POI są lokalne. Podkłady i teren nadal wymagają internetu.
 Szczegóły, źródła i ograniczenia: README.md oraz WERYFIKACJA.txt.
+
+NOWY MODEL:
+Jeżeli chcesz zmienić tylko obserwatorium w już działającym repozytorium,
+podmień public/models/sniezka-obserwatorium.glb i wykonaj nowe wdrożenie.
+Nowy pełny projekt ma również osobny podgląd /model-preview.html.

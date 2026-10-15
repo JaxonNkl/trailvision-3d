@@ -237,7 +237,7 @@ function addPlaces(){
    model=viewer.entities.add({
     name:place.name,
     position:Cesium.Cartesian3.fromDegrees(place.lon,place.lat),
-    // Samotnia: oddzielna, pionowa bryła Z-up w glTF, skala w metrach.
+    // Nowa rekonstrukcja obserwatorium: standardowy glTF Y-up, skala w metrach.
     // Korekta azymutu w stopniach, gdy porównamy obrys z satelitą.
     orientation:Cesium.Transforms.headingPitchRollQuaternion(Cesium.Cartesian3.fromDegrees(place.lon,place.lat),new Cesium.HeadingPitchRoll(0,0,0)),
     model:{uri:landmarkModel??(place.name==='Samotnia'?'/models/samotnia.glb':hutModelPaths[place.name]??'/models/mountain-hut.glb'),scale:1,minimumPixelSize:0,maximumScale:5,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,shadows:Cesium.ShadowMode.ENABLED}

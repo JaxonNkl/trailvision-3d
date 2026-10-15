@@ -1,7 +1,23 @@
-# TRAILVISION Karkonosze — Hybryda 4.1 TEST
+# TRAILVISION Karkonosze — Hybryda 4.2 TEST
 
 Kompletna paczka źródłowa oraz gotowy folder `dist` do testów. Zachowano Cesium,
 29 plików modeli GLB, ślad GPX, profil wysokości, import GPX, animację i kamery.
+
+## Nowy model obserwatorium — 4.2
+
+Podmieniono public/models/sniezka-obserwatorium.glb. Nowa, oryginalna rekonstrukcja
+na podstawie zdjęć i rysunków użytkownika: trzy połączone spodki, pasy okien,
+ramy, świetliki, blaszane dachy ze szwami, balustrady, maszt i instrumenty.
+43732 trójkąty, 2 tekstury osadzone w GLB, około 1.8 MB. Standard glTF Y-up,
+jednostki w metrach. Pozostałe 28 modeli zachowano.
+Nie jest to skan ani model ze Sketchfab. Wymiary, detale niewidocznych stron,
+materiały i usytuowanie geograficzne są przybliżone. Nie odtworzono otoczenia,
+całego tarasu ani każdego elementu technicznego.
+Przebudowany model zastępuje starą bryłę pod tą samą ścieżką; dotychczasowe
+współrzędne i kierunek osadzenia w mapie pozostają bez pomiarowej weryfikacji.
+Podgląd bez terenu i bez tokenu: /model-preview.html (trzy kierunki kamery).
+Generator do dalszych zmian: tools/build_observatory.py; wymaga numpy i Pillow,
+ale nie jest potrzebny do zwykłej kompilacji ani działania aplikacji.
 
 ## Najszybszy test
 
