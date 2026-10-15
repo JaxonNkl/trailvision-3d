@@ -88,7 +88,7 @@ const places:Poi[]=[
  {name:'Strzecha Akademicka',type:'hut',lat:50.7508,lon:15.70836,height:1258},
  {name:'Schronisko na Szrenicy',type:'hut',lat:50.792111,lon:15.514306,height:1362},
  {name:'Hala Szrenicka',type:'hut',lat:50.7939806,lon:15.5010056,height:1195},
- {name:'Pod Łabskim Szczytem',type:'hut',lat:50.788343,lon:15.536461,height:1168}
+ {name:'Pod Łabskim Szczytem',type:'hut',lat:50.788343,lon:15.536461,height:1168},
  {name:"Luční bouda",type:'hut',lat:50.7345,lon:15.6966,height:1420},
  {name:"Labská bouda",type:'hut',lat:50.7702,lon:15.5462,height:1320},
  {name:"Jelenka",type:'hut',lat:50.7419,lon:15.7778,height:0},
