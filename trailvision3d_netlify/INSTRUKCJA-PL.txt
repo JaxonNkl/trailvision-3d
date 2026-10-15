@@ -1,12 +1,15 @@
-TRAILVISION 3D — NETLIFY
+TRAILVISION 4.1 — PACZKA TESTOWA
 
-1. Rozpakuj ZIP i wrzuc folder trailvision3d_netlify do prywatnego repozytorium GitHub.
-2. W Netlify wybierz Add new project > Import an existing project > GitHub i wskaż repo.
-3. Build command: npm run build, Publish directory: dist (netlify.toml ustawia automatycznie).
-4. W Netlify Project configuration > Environment variables dodaj:
-   Key: VITE_CESIUM_TOKEN
-   Value: TWÓJ TOKEN Z CESIUM ION (bez cudzysłowów)
-5. Uruchom Deploy / Trigger deploy. Otwórz adres *.netlify.app.
-6. Gdy zmienisz token, uruchom nowy deploy, bo token jest wstrzykiwany podczas budowania.
+GitHub/Cloudflare Pages:
+1. Rozpakuj ZIP. Wgraj pliki do repozytorium (package.json w głównym katalogu).
+2. Build: npm run build. Output: dist. Node.js: 22.
+3. Zachowaj VITE_CESIUM_TOKEN w zmiennych Cloudflare, aby działał teren 3D.
+4. Wykonaj ponowne wdrożenie.
 
-UWAGA: VITE_ zmienne są publiczne w kodzie przeglądarki. Użyj ograniczonego tokenu Cesium ion i limitów domen; nigdy nie używaj tokenu z uprawnieniami do zarządzania zasobami.
+Szybki Direct Upload: wgraj zawartość dist.
+Ta gotowa kompilacja ma satelitę Esri bez rzeźby terenu, bo nie zawiera tokenu.
+
+W aplikacji wybierz Satelita / Mapa OSM / Hybryda.
+Przełączniki kategorii działają osobno. Przycisk w prawym górnym rogu chowa panel.
+Dane szlaków i POI są lokalne. Podkłady i teren nadal wymagają internetu.
+Szczegóły, źródła i ograniczenia: README.md oraz WERYFIKACJA.txt.

@@ -1,0 +1,27 @@
+TRAILVISION 4.1 TEST — 15.10.2026
+
+WYKONANO:
+- npm install oraz npm run build: powodzenie (Vite 6.4.4).
+- Kompilator zgłosił ostrzeżenie o dużym pakiecie Cesium; nie jest błędem.
+- Uruchomienie lokalnie w przeglądarce Codex: satelita Esri, lokalne dane OSM,
+  rysowanie kolorowych szlaków i etykiet, trzy tryby mapy,
+  odtwarzanie/pauza/reset, widok całej trasy, chowanie/pokazywanie panelu.
+- Zachowanie ustawienia przełącznika szlaków przy zmianie podkładu.
+- Konsola ostatniej wersji w przeglądarce: brak zgłoszonych błędów error.
+- Katalog po usunięciu bliskich powtórzeń etykiet: 130 skał, 198 miejscowości,
+  1577 punktów przyrody/atrakcji (źródło zawiera odpowiednio 138/199/1643).
+- 29 plików GLB zgodnych bajt w bajt ze źródłowym ZIP.
+- Poprawność JSON, zakresów współrzędnych oraz limitu 25 MiB/plik w dist.
+- Brak połączeń Overpass w kodzie aplikacji; dane czytane z /data/.
+- Integralność ZIP i zgodność public/data z dist/data sprawdzone przy pakowaniu.
+
+NIE SPRAWDZONO:
+- Rzeźby Cesium World Terrain i zdjęć Cesium ion: brak tokenu w środowisku.
+- Wdrożenia na koncie użytkownika GitHub/Cloudflare Pages.
+- Telefonu fizycznego, Safari i działania w terenie.
+- Ręcznej poprawności geograficznej każdego POI, koloru i odcinka.
+- Pełnego przejścia importu GPX, wszystkich modeli i warstwy nawierzchni
+  w przeglądarce; zachowano je z poprzedniego projektu.
+
+Gotowe dist zbudowano bez tokenu: satelita Esri i elipsoida.
+Dla terenu 3D ustaw VITE_CESIUM_TOKEN w Cloudflare i uruchom kompilację.

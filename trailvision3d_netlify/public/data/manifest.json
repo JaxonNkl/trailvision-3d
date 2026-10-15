@@ -1,0 +1,30 @@
+{
+  "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "bbox": [
+    15.35,
+    50.6,
+    15.9,
+    50.85
+  ],
+  "downloaded": "2026-10-15",
+  "osm_timestamp": "2026-10-15T14:03:08Z",
+  "processing": "Coloured trail segments deduplicated and joined at degree-two nodes; trail geometry clipped to bbox. POI polygon labels use OSM center. No invented coordinates.",
+  "counts": {
+    "huts": 2492,
+    "trails": 638,
+    "nature": 1643,
+    "surface": 10211,
+    "rocks": 138,
+    "towns": 199
+  },
+  "trail_colours": {
+    "green": 113,
+    "blue": 93,
+    "yellow": 68,
+    "red": 90,
+    "black": 17
+  }
+}

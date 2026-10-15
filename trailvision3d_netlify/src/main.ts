@@ -9,7 +9,7 @@ import './style.css';
 type Pt=[number,number,number];
 let pts:Pt[]=route as Pt[];
 const app=document.querySelector<HTMLDivElement>('#app')!;
-app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox"/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="osm-rocks" type="checkbox" checked/> 🪨 Skały i formacje</label><label class="poi-toggle"><input id="osm-towns" type="checkbox" checked/> 🏘 Miejscowości</label><label class="poi-toggle"><input id="osm-nature" type="checkbox" checked/> 🌲 Przyroda i obiekty szlakowe</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
+app.innerHTML=`<div id="map"></div><button id="panel-toggle" type="button" aria-expanded="true">Ukryj panel</button><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="hybrid">🛰 Hybryda OSM + Satelita</option><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox" checked/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="showlifts" type="checkbox" checked/> 🚡 Wyciągi i koleje</label><label class="poi-toggle"><input id="osm-rocks" type="checkbox" checked/> 🪨 Skały i formacje</label><label class="poi-toggle"><input id="osm-towns" type="checkbox" checked/> 🏘 Miejscowości</label><label class="poi-toggle"><input id="osm-nature" type="checkbox" checked/> 🌲 Przyroda i obiekty szlakowe</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><div class="poi-note" id="osm-poi-status" role="status">Lokalny katalog OSM: wczytywanie…</div><button id="osm-retry" type="button" style="width:100%;margin-top:6px">↻ Ponów odczyt lokalnego katalogu</button><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Cesium · satelita: Cesium ion / Esri · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · wymagany internet dla podkładów</div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const R=6371000,rad=Math.PI/180;
 let distances:number[]=[];let total=0;
@@ -123,11 +123,9 @@ let osmPoiLoading=false;
 async function loadOsmPoiLabels(){
  if(osmPoiLoaded||osmPoiLoading)return;
  osmPoiLoading=true;
- const query='[out:json][timeout:30];(nwr["tourism"~"^(alpine_hut|wilderness_hut|guest_house|hostel|hotel)$"](50.62,15.38,50.84,15.85);nwr["building"="alpine_hut"](50.62,15.38,50.84,15.85);nwr["aerialway"~"^(station|gondola|chair_lift|cable_car|drag_lift|mixed_lift)$"](50.62,15.38,50.84,15.85););out center;';
+
  try{
-  const response=await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:new URLSearchParams({data:query})});
-  if(!response.ok)throw new Error(String(response.status));
-  const data=await response.json();
+  const data={elements:await loadLocalOsm('huts')};
   const seen=new Set<string>();
   for(const f of data.elements||[]){
    const t=f.tags||{};
@@ -163,41 +161,66 @@ async function loadOsmPoiLabels(){
 type ExtendedPoiCategory='rocks'|'towns'|'nature';
 const extendedPoiEntities:{entity:Cesium.Entity;category:ExtendedPoiCategory}[]=[];
 let extendedPoiLoading=false;
-async function loadExtendedPoi(){
- if(extendedPoiLoading||extendedPoiEntities.length)return;
- extendedPoiLoading=true;
- const bbox='(50.60,15.35,50.85,15.90)';
- const query=`[out:json][timeout:45];(nwr["natural"~"^(rock|stone|cliff|cave_entrance)$"]["name"]${bbox};nwr["place"~"^(city|town|village|hamlet)$"]["name"]${bbox};nwr["natural"~"^(waterfall|spring)$"]["name"]${bbox};nwr["tourism"~"^(information|attraction|picnic_site)$"]["name"]${bbox};nwr["historic"~"^(memorial|monument|wayside_cross)$"]["name"]${bbox};);out center;`;
- try{
-  const response=await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:new URLSearchParams({data:query})});
-  if(!response.ok)throw new Error('Overpass '+response.status);
-  const data=await response.json();
-  const seen=new Set<string>();
-  for(const feature of data.elements||[]){
-   const t=feature.tags||{};
-   const name=String(t['name:pl']||t.name||t['name:cs']||'').trim();
-   const lat=feature.lat??feature.center?.lat;
-   const lon=feature.lon??feature.center?.lon;
-   if(!name||!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-   const category:ExtendedPoiCategory=t.place?'towns':(['rock','stone','cliff','cave_entrance'].includes(t.natural)?'rocks':'nature');
-   const key=category+':'+name.toLowerCase()+':'+Math.round(lat*1000)+':'+Math.round(lon*1000);
-   if(seen.has(key))continue;
-   seen.add(key);
-   const symbol=category==='rocks'?'◆':category==='towns'?'⌂':'✦';
-   const color=category==='rocks'?'#e8d6a5':category==='towns'?'#f9f9ff':'#a8f0bf';
-   const entity=viewer.entities.add({
-    name:name,
-    description:`<strong>${name.replace(/[&<>"']/g,'')}</strong><p>Źródło: OpenStreetMap. Typ: ${category==='rocks'?'formacja skalna':category==='towns'?'miejscowość':'obiekt przyrodniczy lub turystyczny'}.</p>`,
-    position:Cesium.Cartesian3.fromDegrees(lon,lat),
-    point:{pixelSize:5,color:Cesium.Color.fromCssColorString(color),outlineColor:Cesium.Color.BLACK,outlineWidth:1,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},
-    label:{text:symbol+' '+name,font:'bold 12px system-ui',fillColor:Cesium.Color.fromCssColorString(color),showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,200),backgroundPadding:new Cesium.Cartesian2(6,4),pixelOffset:new Cesium.Cartesian2(0,-19),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000}
-   });
-   extendedPoiEntities.push({entity,category});
-  }
-  refreshPlaces();
- }catch(error){console.warn('Warstwy POI OSM niedostępne:',error);}
- finally{extendedPoiLoading=false;}
+const extendedPoiReady=new Set<ExtendedPoiCategory>();
+const localOsmRequests=new Map<string,Promise<any[]>>();
+function loadLocalOsm(category:string):Promise<any[]>{
+ let pending=localOsmRequests.get(category);
+ if(!pending){
+  pending=fetch(`/data/${category}.json`).then(async response=>{
+   if(!response.ok)throw Error(`Brak lokalnych danych ${category}: ${response.status}`);
+   const data=await response.json();
+   if(!Array.isArray(data.elements))throw Error('Nieprawidłowy katalog OSM');
+   return data.elements;
+  }).catch(error=>{localOsmRequests.delete(category);throw error;});
+  localOsmRequests.set(category,pending);
+ }
+ return pending;
 }
+function overlaysEnabled(){return (el('layer') as HTMLSelectElement).value!=='satellite';}
+function addExtendedPoi(category:ExtendedPoiCategory,features:any[]){
+ const seen=new Set<string>();
+ const namedLocations:{name:string;lat:number;lon:number}[]=[];
+ for(const feature of features){
+  const t=feature.tags||{};
+  const name=String(t['name:pl']||t.name||t['name:cs']||'').trim();
+  const lat=feature.lat??feature.center?.lat,lon=feature.lon??feature.center?.lon;
+  if(!name||!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+  const key=`${feature.type}:${feature.id}`;
+  if(seen.has(key)||namedLocations.some(p=>p.name===name.toLocaleLowerCase()&&Math.abs(p.lat-lat)<.0018&&Math.abs(p.lon-lon)<.0028))continue;seen.add(key);
+  namedLocations.push({name:name.toLocaleLowerCase(),lat,lon});
+  const symbol=category==='rocks'?'◆':category==='towns'?'⌂':'✦';
+  const color=category==='rocks'?'#e8d6a5':category==='towns'?'#f9f9ff':'#a8f0bf';
+  const entity=viewer.entities.add({
+   name,
+   position:Cesium.Cartesian3.fromDegrees(lon,lat),
+   point:{pixelSize:5,color:Cesium.Color.fromCssColorString(color),outlineColor:Cesium.Color.BLACK,outlineWidth:1,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},
+   label:{text:symbol+' '+name,font:'bold 12px system-ui',fillColor:Cesium.Color.fromCssColorString(color),showBackground:true,backgroundColor:Cesium.Color.fromBytes(12,25,36,200),backgroundPadding:new Cesium.Cartesian2(6,4),pixelOffset:new Cesium.Cartesian2(0,-19),verticalOrigin:Cesium.VerticalOrigin.BOTTOM,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:3000}
+  });
+  extendedPoiEntities.push({entity,category});
+ }
+}
+async function loadExtendedPoi(){
+ if(extendedPoiLoading)return;
+ extendedPoiLoading=true;
+ const status=el('osm-poi-status');
+ const failed:ExtendedPoiCategory[]=[];
+ const labels:Record<ExtendedPoiCategory,string>={rocks:'skały',towns:'miejscowości',nature:'przyroda i atrakcje'};
+ try{
+  for(const category of ['rocks','towns','nature'] as ExtendedPoiCategory[]){
+   if(extendedPoiReady.has(category))continue;
+   status.textContent=`OSM: pobieranie — ${labels[category]}…`;
+   let features:any[];
+   try{features=await loadLocalOsm(category);}
+   catch(err){console.warn('Nie odczytano',category,err);failed.push(category);continue;}
+   addExtendedPoi(category,features);
+   extendedPoiReady.add(category);
+   refreshPlaces();
+  }
+  const counts=(['rocks','towns','nature'] as ExtendedPoiCategory[]).map(c=>`${labels[c]}: ${extendedPoiEntities.filter(x=>x.category===c).length}`).join(' · ');
+  status.textContent=failed.length?`OSM: ${counts}. Nie pobrano: ${failed.map(x=>labels[x]).join(', ')}. Kliknij „Ponów”.`:`Lokalny OSM · ${counts}`;
+ }finally{extendedPoiLoading=false;}
+}
+el('osm-retry').addEventListener('click',()=>{void loadExtendedPoi();});
 
 function addPlaces(){
  for(const place of places){
@@ -258,7 +281,7 @@ function refreshPlaces(){
  }).filter(x=>x.distance<10000).sort((a,b)=>a.distance-b.distance);
  const chosenAdditional=new Set((smart?additional.slice(0,Math.max(0,8-chosen.size)):additional).map(x=>x.e));
  for(const e of osmPoiEntities){
-  const enabled=(el('showhuts') as HTMLInputElement).checked;
+  const enabled=(el((e as any)._trailvisionLift?'showlifts':'showhuts') as HTMLInputElement).checked;
   const visible=enabled&&(!smart||chosenAdditional.has(e));
   e.show=enabled;
   if(e.label)e.label.show=visible;
@@ -280,6 +303,11 @@ function refreshPlaces(){
    x.entity.show=visible;
   }
  }
+ if(!overlaysEnabled()){
+  for(const entity of osmPoiEntities)entity.show=false;
+  for(const item of extendedPoiEntities)item.entity.show=false;
+ }
+
  for(const item of poiEntities){
   const enabled=item.place.type==='peak'?peaksOn:hutsOn;
   item.entity.show=enabled;
@@ -291,7 +319,7 @@ function refreshPlaces(){
   }
  }
 }
-for(const id of ['showpeaks','showhuts','osm-rocks','osm-towns','osm-nature','smartlabels'])el(id).addEventListener('change',refreshPlaces);
+for(const id of ['showpeaks','showhuts','showlifts','osm-rocks','osm-towns','osm-nature','smartlabels'])el(id).addEventListener('change',refreshPlaces);
 
 let walker:Cesium.Entity;
 let routeSegments:Cesium.Entity[]=[];let startMarker:Cesium.Entity,finishMarker:Cesium.Entity;
@@ -377,54 +405,62 @@ for(const id of ['terrain-slope','terrain-aspect','terrain-contours']){
   updateTerrainMaterial();
  });
 }
-function showOsmGroup(group:string,show:boolean){for(const entity of osmGroups[group])entity.show=show;}
+function showOsmGroup(group:string,show:boolean){for(const entity of osmGroups[group])entity.show=show&&overlaysEnabled();}
 const osmTags=['surface','trails','viewpoints'] as const;
 for(const group of osmTags){el('osm-'+group).addEventListener('change',async()=>{
  if(!viewer)return;
- if(!osmFetched){await fetchOsmFeatures();}
+ if(group==='surface')await fetchOsmSurface();
+ else if(!osmFetched){await fetchOsmFeatures();}
  showOsmGroup(group,(el('osm-'+group) as HTMLInputElement).checked);
 });}
+let surfaceRequest:Promise<void>|undefined;
+async function fetchOsmSurface(){
+ if(surfaceRequest)return surfaceRequest;
+ surfaceRequest=(async()=>{
+  const features=await loadLocalOsm('surface');
+  viewer.entities.suspendEvents();
+  try{for(const feature of features){
+   const coords=(feature.geometry||[]).filter((p:any)=>p&&Number.isFinite(p.lon)&&Number.isFinite(p.lat));
+   if(coords.length<2)continue;
+   const type=String(feature.tags?.surface||'');
+   const color=/asphalt|concrete|paved|paving_stones/.test(type)?'#7896bb':/gravel|fine_gravel|compacted|pebblestone/.test(type)?'#e9c779':/dirt|earth|ground|mud|grass|sand/.test(type)?'#a16c43':'#b9b9b9';
+   osmGroups.surface.push(viewer.entities.add({name:`Nawierzchnia OSM: ${type}`,polyline:{positions:coords.map((p:any)=>Cesium.Cartesian3.fromDegrees(p.lon,p.lat)),width:4,material:Cesium.Color.fromCssColorString(color),clampToGround:true},show:false}));
+  }}finally{viewer.entities.resumeEvents();}
+  showOsmGroup('surface',(el('osm-surface') as HTMLInputElement).checked);
+ })().catch(error=>{surfaceRequest=undefined;el('terrain-status').textContent='Nie odczytano lokalnej nawierzchni. Ponów przełącznikiem.';console.warn(error);});
+ return surfaceRequest;
+}
 async function fetchOsmFeatures(){
  if(osmFetched)return;osmFetched=true;
- const status=el('terrain-status');status.textContent='Pobieranie oznaczeń OSM dla okolicy trasy…';
- // Limit geographic coverage to a manageable region around the current route.
- const lons=pts.map(p=>p[0]),lats=pts.map(p=>p[1]);
- const south=Math.max(-90,Math.min(...lats)-.012),north=Math.min(90,Math.max(...lats)+.012);
- const west=Math.max(-180,Math.min(...lons)-.018),east=Math.min(180,Math.max(...lons)+.018);
- if((north-south)*(east-west)>.15){status.textContent='Trasa zbyt rozległa dla jednorazowego pobrania OSM.';return;}
- const bbox=`${south},${west},${north},${east}`;
- const query=`[out:json][timeout:20];(way["highway"]["surface"](${bbox});way["highway"]["trailblazed"](${bbox});way["highway"]["osmc:symbol"](${bbox});relation["route"="hiking"](${bbox});relation["route"="foot"](${bbox});node["tourism"="viewpoint"](${bbox}););out geom;`;
+ const status=el('terrain-status');status.textContent='Odczyt lokalnych szlaków i punktów widokowych…';
  try{
-  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),28000);
-  let response:Response;
-  try{response=await fetch('https://overpass.kumi.systems/api/interpreter',{method:'POST',body:new URLSearchParams({data:query}),signal:controller.signal});}
-  finally{clearTimeout(timeout);}
-  if(!response.ok)throw Error(`HTTP ${response.status}`);
-  const data=await response.json();
+  const data={elements:await loadLocalOsm('trails')};
   for(const original of (data.elements||[])){
    const features=original.type==='relation'? (original.members||[]).filter((m:any)=>m.type==='way'&&Array.isArray(m.geometry)).map((m:any)=>({...m,type:'relation',tags:{...original.tags,...m.tags}})):[original];
    for(const feature of features){
    const tags=feature.tags||{};
    if(feature.type==='node'&&tags.tourism==='viewpoint'&&Number.isFinite(feature.lon)&&Number.isFinite(feature.lat)){
-    osmGroups.viewpoints.push(viewer.entities.add({name:tags.name||'Punkt widokowy (OSM)',position:Cesium.Cartesian3.fromDegrees(feature.lon,feature.lat),billboard:undefined,point:{pixelSize:9,color:Cesium.Color.GOLD,outlineColor:Cesium.Color.BLACK,outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},label:{text:'👁 '+(tags.name||'Punkt widokowy'),font:'13px sans-serif',pixelOffset:new Cesium.Cartesian2(0,-22),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY},show:false}));
+    osmGroups.viewpoints.push(viewer.entities.add({distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,12000),name:tags.name||'Punkt widokowy (OSM)',position:Cesium.Cartesian3.fromDegrees(feature.lon,feature.lat),billboard:undefined,point:{pixelSize:9,color:Cesium.Color.GOLD,outlineColor:Cesium.Color.BLACK,outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},label:{text:'👁 '+(tags.name||'Punkt widokowy'),font:'13px sans-serif',pixelOffset:new Cesium.Cartesian2(0,-22),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY},show:false}));
    }
    if((feature.type==='way'||feature.type==='relation')&&Array.isArray(feature.geometry)&&feature.geometry.length>1){
     const coords=feature.geometry.filter((p:any)=>Number.isFinite(p.lon)&&Number.isFinite(p.lat));if(coords.length<2)continue;
     const positions=coords.map((p:any)=>Cesium.Cartesian3.fromDegrees(p.lon,p.lat));
-    if(feature.type==='way'&&tags.surface){const type=String(tags.surface);const color=/asphalt|concrete|paved|paving_stones/.test(type)?'#7896bb':/gravel|fine_gravel|compacted|pebblestone/.test(type)?'#e9c779':/dirt|earth|ground|mud|grass|sand/.test(type)?'#a16c43':'#b9b9b9';osmGroups.surface.push(viewer.entities.add({name:`Nawierzchnia OSM: ${type}`,polyline:{positions,width:4,material:Cesium.Color.fromCssColorString(color),clampToGround:true},show:false}));}
-    const color=trailColor(tags);if(color)osmGroups.trails.push(viewer.entities.add({name:`Szlak ${tags['osmc:symbol']||tags['colour']||tags['color']||tags.trailblazed||'OSM'}`,polyline:{positions,width:5,material:Cesium.Color.fromCssColorString(color),clampToGround:true},show:false}));
+
+    const color=trailColor(tags);if(color)osmGroups.trails.push(viewer.entities.add({name:`Szlak ${tags['osmc:symbol']||tags['colour']||tags['color']||tags.trailblazed||'OSM'}`,polyline:{positions,width:5,material:new Cesium.PolylineOutlineMaterialProperty({color:Cesium.Color.fromCssColorString(color),outlineColor:Cesium.Color.WHITE,outlineWidth:2}),clampToGround:true},show:false}));
    }
    }
   }
   for(const group of osmTags)showOsmGroup(group,(el('osm-'+group) as HTMLInputElement).checked);
-  status.textContent=`OSM: ${osmGroups.surface.length} odcinków nawierzchni, ${osmGroups.trails.length} oznaczonych odcinków, ${osmGroups.viewpoints.length} punktów widokowych. Brak danych ≠ brak obiektu.`;
- }catch(error){osmFetched=false;status.textContent='Nie udało się pobrać OSM (serwer może być przeciążony). Spróbuj ponownie.';}
+  status.textContent=`Lokalny OSM: ${osmGroups.trails.length} ciągów szlaków · ${osmGroups.viewpoints.length} punktów widokowych. Nawierzchnie wczytywane po włączeniu. Kolory: czerwony, niebieski, zielony, żółty, czarny.`;
+ }catch(error){osmFetched=false;status.textContent='Nie odczytano pliku /data/trails.json. Ponów przełącznikiem szlaków.';}
 }
 async function start(){try{
- const terrain=await Cesium.createWorldTerrainAsync({requestVertexNormals:true});
+ let terrain:Cesium.TerrainProvider=new Cesium.EllipsoidTerrainProvider();
+ let terrainAvailable=false;
+ if(Cesium.Ion.defaultAccessToken){try{terrain=await Cesium.createWorldTerrainAsync({requestVertexNormals:true});terrainAvailable=true;}catch(error){console.warn('Teren Cesium niedostępny',error);}}
  viewer=new Cesium.Viewer('map',{terrainProvider:terrain,baseLayerPicker:false,animation:false,timeline:false,fullscreenButton:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,infoBox:false,selectionIndicator:false,baseLayer:false});
  // Satelita jest ładowany z Cesium ion, a OSM pozostaje opcjonalną warstwą.
- satelliteLayer=Cesium.ImageryLayer.fromWorldImagery({style:Cesium.IonWorldImageryStyle.AERIAL});
+ satelliteLayer=Cesium.Ion.defaultAccessToken?Cesium.ImageryLayer.fromWorldImagery({style:Cesium.IonWorldImageryStyle.AERIAL}):new Cesium.ImageryLayer(new Cesium.UrlTemplateImageryProvider({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',maximumLevel:19,credit:'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}));
  osmLayer=new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/'}));
  viewer.imageryLayers.add(satelliteLayer);viewer.imageryLayers.add(osmLayer);osmLayer.show=false;
  const ctrl=viewer.scene.screenSpaceCameraController;ctrl.enableRotate=true;ctrl.enableTilt=true;ctrl.enableZoom=true;ctrl.enableLook=true;ctrl.enableInputs=true;
@@ -441,15 +477,22 @@ async function start(){try{
  addPlaces();
  void loadOsmPoiLabels();
  void loadExtendedPoi();
+ void fetchOsmFeatures();
  walker=viewer.entities.add({name:'Turysta',position:Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]),point:{pixelSize:19,color:Cesium.Color.CYAN,outlineColor:Cesium.Color.WHITE,outlineWidth:4,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  // Initially display the full route. Playback switches to the following camera.
  mode='overview';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n==='overview');
  showOverview(2);
- el('message').textContent='Satelita 3D gotowy. Przeciągnij myszą, aby przejąć kamerę. Kliknij Śledź turystę, aby wrócić do animacji.';
+ el('message').textContent=terrainAvailable?'Hybryda 3D gotowa. Lokalne dane OSM obejmują Karkonosze.':'Tryb bez rzeźby terenu: dodaj VITE_CESIUM_TOKEN i przebuduj projekt, aby włączyć teren 3D. Satelita i lokalny OSM działają.';
  update();
  }catch(err){el('message').textContent='Nie udało się pobrać terenu 3D. Sprawdź połączenie internetowe i konfigurację Cesium ion. '+String(err)}}
 function refreshCameraButtons(){el('freecam').classList.toggle('active',freeCamera);el('follow').classList.toggle('active',!freeCamera&&mode!=='overview');}
-(el('layer') as HTMLSelectElement).onchange=e=>{const sat=(e.target as HTMLSelectElement).value==='satellite';if(satelliteLayer)satelliteLayer.show=sat;if(osmLayer)osmLayer.show=!sat;};
+el('panel-toggle').onclick=()=>{const hidden=document.querySelector('.panel')!.classList.toggle('collapsed');el('panel-toggle').textContent=hidden?'Pokaż panel':'Ukryj panel';el('panel-toggle').setAttribute('aria-expanded',String(!hidden));};
+(el('layer') as HTMLSelectElement).onchange=()=>{
+ const value=(el('layer') as HTMLSelectElement).value;
+ if(satelliteLayer)satelliteLayer.show=value!=='map';
+ if(osmLayer)osmLayer.show=value==='map';
+ if(viewer){refreshPlaces();for(const group of osmTags)showOsmGroup(group,(el('osm-'+group) as HTMLInputElement).checked);}
+};
 el('freecam').onclick=()=>{if(!viewer)return;releaseCamera();el('message').textContent='Kamera ręczna: lewy przycisk myszy — obrót, środkowy / Ctrl + przeciąganie — nachylenie, kółko — zoom.'};
 el('follow').onclick=()=>{if(!viewer)return;freeCamera=false;clearCameraSmoothing();if(mode==='overview')mode='drone';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n===mode);refreshCameraButtons();focusOnWalker();el('message').textContent='Kamera automatycznie śledzi turystę. Porusz myszą na mapie, by przejąć sterowanie.'};
 el('play').onclick=()=>{if(mode==='overview'&&!freeCamera){mode='drone';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n==='drone')}refreshCameraButtons();if(fraction>=1){fraction=0;clearCameraSmoothing();}playing=!playing;el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz'};
