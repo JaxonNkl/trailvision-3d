@@ -18,3 +18,10 @@
 .profile-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;font-size:10px;color:#a3d2ca;letter-spacing:.025em}
 #profilepoint{color:#fff;font-weight:700;white-space:nowrap}
 #profile{height:110px;cursor:crosshair;touch-action:manipulation;border-radius:8px;background:#0e2a36aa}
+
+/* Mountain Explorer 3.1 */
+.poi-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:10px}
+.poi-controls>label:first-child{font-size:12px;font-weight:700;color:#d6f0e9;width:100%}
+.poi-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e4f5f0;cursor:pointer}
+.poi-toggle input{accent-color:#69e4bd;width:15px;height:15px}
+.poi-note{font-size:11px;opacity:.7;width:100%}
