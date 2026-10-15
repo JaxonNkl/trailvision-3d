@@ -1,0 +1,1147 @@
+{
+  "type": "FeatureCollection",
+  "name": "TRAILVISION Karkonosze — katalog połączony, współrzędne wymagają weryfikacji",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_001",
+        "name": "Schronisko PTTK Samotnia",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Kultowe schronisko nad Małym Stawem, uznawane za jedno z najpiękniejszych w Polsce.",
+        "elevation_masl": 1195,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.700147,
+          50.748529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_002",
+        "name": "Schronisko PTTK Strzecha Akademicka",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Jedno z najstarszych i największych schronisk w Karkonoszach, położone na grzbiecie nad Samotnią.",
+        "elevation_masl": 1258,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.698656,
+          50.743048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_003",
+        "name": "Schronisko PTTK Szrenica",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Prywatne schronisko górskie położone na samym szczycie Szrenicy.",
+        "elevation_masl": 1362,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.511389,
+          50.801667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_004",
+        "name": "Schronisko PTTK Pod Łabskim Szczytem",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Schronisko położone na Hali pod Łabskim Szczytem, ważny węzeł szlaków nad Szklarską Porębą.",
+        "elevation_masl": 1168,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.546361,
+          50.799722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_005",
+        "name": "Schronisko PTTK Odrodzenie",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Duże schronisko położone na Przełęczy Karkonoskiej, blisko granicy z Czechami.",
+        "elevation_masl": 1236,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.632556,
+          50.774417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_006",
+        "name": "Schronisko PTTK Dom Śląski",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Górskie schronisko zlokalizowane na Przełęczy pod Śnieżką, u stóp najwyższego szczytu.",
+        "elevation_masl": 1400,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.740278,
+          50.736944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_007",
+        "name": "Schronisko Kamieńczyk",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Prywatne schronisko położone tuż obok najwyższego wodospadu polskich Karkonoszy.",
+        "elevation_masl": 840,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.513472,
+          50.822611
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pl_hut_008",
+        "name": "Schronisko Nad Łomniczką",
+        "country": "PL",
+        "category": "schronisko",
+        "subcategory": "schronisko polskie",
+        "description": "Historyczne schronisko w Kotle Łomniczki (obecnie zamknięte/nie świadczy noclegów, punkt orientacyjny).",
+        "elevation_masl": 1002,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.743056,
+          50.751111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_001",
+        "name": "Petrovy boudy (Petrovka)",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Nowoczesny, odbudowany kompleks boud na wysokości 1288 m n.p.m.",
+        "elevation_masl": 1288,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.612224,
+          50.772556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_002",
+        "name": "Labská bouda",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Potężne betonowe schronisko w pobliżu źródła Łaby i Wodospadu Łaby.",
+        "elevation_masl": 1340,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.545361,
+          50.771389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_003",
+        "name": "Martinova bouda",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Jedna z najstarszych boud w Karkonoszach, położona na zboczach Wielkiego Szyszaka.",
+        "elevation_masl": 1288,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.568333,
+          50.773333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_004",
+        "name": "Luční bouda",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Najwyżej położone i największe schronisko na Równi pod Śnieżką ze słynnym własnym browarem.",
+        "elevation_masl": 1410,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.694722,
+          50.735556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_005",
+        "name": "Špindlerova bouda",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Schronisko i hotel górski bezpośrednio na Przełęczy Karkonoskiej po czeskiej stronie.",
+        "elevation_masl": 1198,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.632222,
+          50.774444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_006",
+        "name": "Vosecká bouda",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Malownicze schronisko bez przyłącza prądu w zachodnich Karkonoszach.",
+        "elevation_masl": 1260,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.509722,
+          50.776667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cz_hut_007",
+        "name": "Výrovka",
+        "country": "CZ",
+        "category": "schronisko",
+        "subcategory": "schronisko czeskie",
+        "description": "Duże, strategicznie położone schronisko na grzbiecie między Pecem a Luční boudą.",
+        "elevation_masl": 1358,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.684167,
+          50.718056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_001",
+        "name": "Śląskie Kamienie (Dívčí kameny)",
+        "country": "PL/CZ",
+        "category": "formacja skalna",
+        "subcategory": "skaly na grzbiecie",
+        "description": "Bliźniacza grupa skał granitowych na głównym grzbiecie Karkonoszy.",
+        "elevation_masl": 1414,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.596814,
+          50.776957
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_002",
+        "name": "Czeskie Kamienie (Mužské kameny)",
+        "country": "PL/CZ",
+        "category": "formacja skalna",
+        "subcategory": "skaly na grzbiecie",
+        "description": "Granitowe ostańce na granicy państwowej w pobliżu Śląskich Kamieni.",
+        "elevation_masl": 1417,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.59167,
+          50.77667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_003",
+        "name": "Pielgrzymy",
+        "country": "PL",
+        "category": "formacja skalna",
+        "subcategory": "ostance skalne",
+        "description": "Potężne, trzypoziomowe ostańce granitowe o wysokości do 25 metrów.",
+        "elevation_masl": 1204,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.711944,
+          50.760278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_004",
+        "name": "Słonecznik",
+        "country": "PL",
+        "category": "formacja skalna",
+        "subcategory": "skaly na grzbiecie",
+        "description": "Najbardziej widoczna skała Karkonoszy, wznosząca się ponad Kotłem Wielkiego Stawu.",
+        "elevation_masl": 1423,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.698333,
+          50.757778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_005",
+        "name": "Końskie Łby",
+        "country": "PL",
+        "category": "formacja skalna",
+        "subcategory": "ostance skalne",
+        "description": "Charakterystyczna grupa skalna na tuż pod szczytem Szrenicy.",
+        "elevation_masl": 1290,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.511944,
+          50.804167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_006",
+        "name": "Trzy Świnki",
+        "country": "PL/CZ",
+        "category": "formacja skalna",
+        "subcategory": "skaly na grzbiecie",
+        "description": "Malownicze skały na południowym stoku Szrenicy, na granicy państwa.",
+        "elevation_masl": 1290,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.515833,
+          50.799444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rock_007",
+        "name": "Kukułcze Skały",
+        "country": "PL",
+        "category": "formacja skalna",
+        "subcategory": "ostance skalne",
+        "description": "Trzy baszty granitowe w pobliżu Schroniska pod Łabskim Szczytem.",
+        "elevation_masl": 1125,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.549444,
+          50.803889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "peak_001",
+        "name": "Śnieżka (Sněžka)",
+        "country": "PL/CZ",
+        "category": "szczyt",
+        "subcategory": "szczyt glowny",
+        "description": "Najwyższy szczyt Karkonoszy i Sudetów z Kaplicą św. Wawrzyńca i Obserwatorium IMGW.",
+        "elevation_masl": 1603,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.74,
+          50.744167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "peak_002",
+        "name": "Szrenica",
+        "country": "PL",
+        "category": "szczyt",
+        "subcategory": "szczyt glowny",
+        "description": "Szczyt w zachodniej części Karkonoszy z doskonałą bazą narciarską Sudety Lift.",
+        "elevation_masl": 1362,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.511389,
+          50.801667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "peak_003",
+        "name": "Wielki Szyszak (Vysoké Kolo)",
+        "country": "PL/CZ",
+        "category": "szczyt",
+        "subcategory": "szczyt glowny",
+        "description": "Drugi co do wysokości szczyt Karkonoszy, pokryty gołoborzami granitowymi.",
+        "elevation_masl": 1509,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.568333,
+          50.777778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "peak_004",
+        "name": "Łabski Szczyt (Violík)",
+        "country": "PL/CZ",
+        "category": "szczyt",
+        "subcategory": "szczyt glowny",
+        "description": "Szczyt w głównym grzbiecie Karkonoszy w pobliżu źródeł rzeki Łaby.",
+        "elevation_masl": 1472,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.545833,
+          50.780556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "peak_005",
+        "name": "Czarna Kopa (Svorová hora)",
+        "country": "PL/CZ",
+        "category": "szczyt",
+        "subcategory": "szczyt grzbietowy",
+        "description": "Szczyt na wschód od Śnieżki, w całości zbudowany z łupków łyszczykowych.",
+        "elevation_masl": 1407,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.776667,
+          50.742222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "town_001",
+        "name": "Karpacz",
+        "country": "PL",
+        "category": "miejscowosc",
+        "subcategory": "miasto podgorskie",
+        "description": "Słynne podgórskie miasto turystyczne leżące bezpośrednio u stóp Śnieżki.",
+        "elevation_masl": 530,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.751667,
+          50.775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "town_002",
+        "name": "Szklarska Poręba",
+        "country": "PL",
+        "category": "miejscowosc",
+        "subcategory": "miasto podgorskie",
+        "description": "Główne miasto turystyczne zachodnich Karkonoszy nad rzeką Kamienną.",
+        "elevation_masl": 520,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.526389,
+          50.830556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "town_003",
+        "name": "Pec pod Sněžkou",
+        "country": "CZ",
+        "category": "miejscowosc",
+        "subcategory": "miasto podgorskie",
+        "description": "Ośrodek sportów zimowych i turystyki w Czechach, dolna stacja gondoli na Śnieżkę.",
+        "elevation_masl": 769,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.733333,
+          50.693611
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "town_004",
+        "name": "Špindlerův Mlýn",
+        "country": "CZ",
+        "category": "miejscowosc",
+        "subcategory": "miasto podgorskie",
+        "description": "Największy i najbardziej ekskluzywny kurort narciarski w Czechach.",
+        "elevation_masl": 715,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.608333,
+          50.725833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_001",
+        "name": "Kolej Linowa 'Zbyszek' (Karpacz - Kopa)",
+        "country": "PL",
+        "category": "infrastruktura",
+        "subcategory": "kolej linowa",
+        "description": "Nowoczesny 4-osobowy wyciąg krzesełkowy wożący turystów na Kopę.",
+        "elevation_masl": 820,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.727778,
+          50.771944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_002",
+        "name": "Kolej Linowa na Szrenicę (Sudety Lift)",
+        "country": "PL",
+        "category": "infrastruktura",
+        "subcategory": "wyciag krzeselkowy",
+        "description": "Kolej krzesełkowa podzielona na dwa sekcje: Szrenica I i Szrenica II.",
+        "elevation_masl": 622,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.518611,
+          50.817778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_003",
+        "name": "Lanovka na Sněžku (Pec - Sněžka)",
+        "country": "CZ",
+        "category": "infrastruktura",
+        "subcategory": "kolej gondolowa",
+        "description": "Czeska całoroczna kolej gondolowa wiodąca bezpośrednio na wierzchołek Śnieżki.",
+        "elevation_masl": 771,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.738889,
+          50.715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_004",
+        "name": "Punkt Widokowy nad Śnieżnymi Kotłami",
+        "country": "PL",
+        "category": "infrastruktura",
+        "subcategory": "punkt widokowy",
+        "description": "Zabezpieczone barierami tarasy widokowe tuż przy stacji nad urwiskiem Śnieżnych Kotłów.",
+        "elevation_masl": 1490,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.554722,
+          50.779167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_005",
+        "name": "Świątynia Wang",
+        "country": "PL",
+        "category": "infrastruktura",
+        "subcategory": "zabytek architektury",
+        "description": "Przeniesiony w XIX w. z Norwegii drewniany kościół klepkowy (stavkirke) w Karpaczu Górnym.",
+        "elevation_masl": 885,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.724167,
+          50.777222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "infra_006",
+        "name": "Zamek Chojnik",
+        "country": "PL",
+        "category": "infrastruktura",
+        "subcategory": "zabytek architektury",
+        "description": "Ruiny średniowiecznej warowni na skalistym wzgórzu w Jeleniej Górze - Sobieszowie.",
+        "elevation_masl": 627,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.644167,
+          50.834444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nature_001",
+        "name": "Śnieżne Kotły",
+        "country": "PL",
+        "category": "przyroda",
+        "subcategory": "kotly polodowcowe",
+        "description": "Dwa potężne kotły polodowcowe (Mały i Wielki) stanowiące rezerwat ścisły KPN.",
+        "elevation_masl": 1490,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.556667,
+          50.779444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nature_002",
+        "name": "Kocioł Małego Stawu",
+        "country": "PL",
+        "category": "przyroda",
+        "subcategory": "kotly polodowcowe",
+        "description": "Cyrk polodowcowy z naturalnym stawem i schroniskiem Samotnia na dnie.",
+        "elevation_masl": 1183,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.700556,
+          50.747778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nature_003",
+        "name": "Wodospad Kamieńczyka",
+        "country": "PL",
+        "category": "przyroda",
+        "subcategory": "wodospady",
+        "description": "Najwyższy wodospad po polskiej stronie Karkonoszy spadający do głębokiego wąwozu.",
+        "elevation_masl": 840,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.513056,
+          50.822778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nature_004",
+        "name": "Wodospad Szklarki",
+        "country": "PL",
+        "category": "przyroda",
+        "subcategory": "wodospady",
+        "description": "Kaskadowy wodospad wewnątrz pięknego kanionu rzeki Kamiennej.",
+        "elevation_masl": 520,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.556389,
+          50.829167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nature_005",
+        "name": "Źródło Łaby (Pramen Labe)",
+        "country": "CZ",
+        "category": "przyroda",
+        "subcategory": "zrodla rzeczne",
+        "description": "Symboliczne, obudowane źródło jednej z największych rzek Europy na Łabskiej Łące.",
+        "elevation_masl": 1387,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.536389,
+          50.775278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "trail_001",
+        "name": "Główny Szlak Sudecki (GSS) - Odcinek Grzbietowy",
+        "country": "PL/CZ",
+        "category": "szlak",
+        "subcategory": "szlak pieszy",
+        "trail_color": "red",
+        "description": "Główny grzbietowy szlak turystyczny biegnący wzdłuż granicy państwowej od Szrenicy do przełęczy pod Śnieżką.",
+        "elevation_masl": null,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "schematic_not_for_navigation"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            15.511389,
+            50.801667
+          ],
+          [
+            15.515833,
+            50.799444
+          ],
+          [
+            15.545833,
+            50.780556
+          ],
+          [
+            15.554722,
+            50.779167
+          ],
+          [
+            15.568333,
+            50.777778
+          ],
+          [
+            15.59167,
+            50.77667
+          ],
+          [
+            15.596814,
+            50.776957
+          ],
+          [
+            15.612224,
+            50.772556
+          ],
+          [
+            15.632556,
+            50.774417
+          ],
+          [
+            15.698333,
+            50.757778
+          ],
+          [
+            15.740278,
+            50.736944
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "trail_002",
+        "name": "Szlak Drogi Jubileuszowej na Śnieżkę",
+        "country": "PL/CZ",
+        "category": "szlak",
+        "subcategory": "szlak pieszy",
+        "trail_color": "blue",
+        "description": "Brukowany, łagodny szlak okrążający kopułę Śnieżki.",
+        "elevation_masl": null,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "schematic_not_for_navigation"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            15.740278,
+            50.736944
+          ],
+          [
+            15.748,
+            50.741
+          ],
+          [
+            15.74,
+            50.744167
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "trail_003",
+        "name": "Szlak do Schroniska Samotnia (z Karpacza)",
+        "country": "PL",
+        "category": "szlak",
+        "subcategory": "szlak pieszy",
+        "trail_color": "blue",
+        "description": "Popularny niebieski szlak prowadzący od Ś świątyni Wang przez Polanę do Samotni i Strzechy Akademickiej.",
+        "elevation_masl": null,
+        "source_catalog": "karkonosze_kompletny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "schematic_not_for_navigation"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            15.724167,
+            50.777222
+          ],
+          [
+            15.708889,
+            50.763333
+          ],
+          [
+            15.700147,
+            50.748529
+          ],
+          [
+            15.698656,
+            50.743048
+          ],
+          [
+            15.740278,
+            50.736944
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.73,
+          50.750556
+        ]
+      },
+      "properties": {
+        "name": "Kocioł Wielkiego Stawu",
+        "country": "PL",
+        "category": "przyroda",
+        "subcategory": "kotly polodowcowe",
+        "description": "Największy kocioł polodowcowy w Karkonoszach z największym naturalnym jeziorem tego pasma.",
+        "elevation_masl": 1225,
+        "id": "nature_006",
+        "source_catalog": "karkonosze_pelny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.659722,
+          50.765278
+        ]
+      },
+      "properties": {
+        "name": "Przełęcz Karkonoska",
+        "country": "PL/CZ",
+        "category": "infrastruktura",
+        "subcategory": "przełęcz",
+        "description": "Wyraźne obniżenie głównego grzbietu, granica państwowa i kluczowy węzeł szlaków pieszych oraz rowerowych.",
+        "elevation_masl": 1198,
+        "id": "pass_001",
+        "source_catalog": "karkonosze_pelny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.740278,
+          50.738056
+        ]
+      },
+      "properties": {
+        "name": "Przełęcz pod Śnieżką",
+        "country": "PL/CZ",
+        "category": "infrastruktura",
+        "subcategory": "przełęcz",
+        "description": "Rozległa przełęcz łącząca Śnieżkę z Równią pod Śnieżką, potężny punkt węzłowy ruchu turystycznego.",
+        "elevation_masl": 1389,
+        "id": "pass_002",
+        "source_catalog": "karkonosze_pelny_katalog.geojson",
+        "position_verified": false,
+        "geometry_quality": "unverified_point"
+      }
+    }
+  ],
+  "metadata": {
+    "feature_count": 48,
+    "coverage": "partial",
+    "coordinates_verified": false,
+    "note": "Zestawienie dwóch katalogów użytkownika. Nie stanowi kompletnej ani zweryfikowanej bazy terenowej. Trzy trasy mają przebieg schematyczny i nie nadają się do nawigacji."
+  }
+}
