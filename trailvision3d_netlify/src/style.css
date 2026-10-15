@@ -13,3 +13,8 @@
 .cinematic-controls select{background:#173d47;color:#fff;border:1px solid #4a8491;border-radius:7px;padding:8px;min-height:36px;font:inherit}
 .cinematic-controls input[type=range]{width:90px;accent-color:#47e6b1}
 .cinematic-controls #smoothvalue{color:#c0d7db;font-size:11px}
+
+/* Mountain Explorer 3.0: interaktywny profil */
+.profile-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;font-size:10px;color:#a3d2ca;letter-spacing:.025em}
+#profilepoint{color:#fff;font-weight:700;white-space:nowrap}
+#profile{height:110px;cursor:crosshair;touch-action:manipulation;border-radius:8px;background:#0e2a36aa}
