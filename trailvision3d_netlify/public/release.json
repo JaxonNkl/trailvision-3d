@@ -1,0 +1,9 @@
+{
+  "version": "5.0.0",
+  "release": "5.0 TEST",
+  "date": "2026-10-15",
+  "planner": "local walking network, Karkonosze",
+  "routingTests": 8,
+  "browserValidated": false,
+  "terrainValidated": false
+}

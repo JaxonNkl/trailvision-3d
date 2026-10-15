@@ -1,42 +1,28 @@
-TRAILVISION 4.2 — NOWY MODEL OBSERWATORIUM
-
-- Wczytanie i oględziny GLB w Cesium: wykonano widok z boku oraz z góry.
-- Khronos glTF Validator: 0 błędów, 0 ostrzeżeń (informacje o nieużywanych UV).
-- GLB: 43732 trójkąty, 2 osadzone tekstury, 1769332 bajty.
-- npm run build: powodzenie po zmianie modelu i dodaniu podglądu.
-- Integralność nowego ZIP, zgodność modelu public/dist: sprawdzono.
-- Nie sprawdzono usytuowania z aktywnym World Terrain i tokenem Cesium ion,
-  pomiarowej zgodności wymiarów, telefonu fizycznego ani wdrożenia Cloudflare.
-- Dotychczasowy raport poniżej odnosi się do wersji 4.1.
-  Jego zgodność 29 modeli ze starym ZIP jest zastąpiona stanem: 28 zachowanych
-  modeli i nowa rekonstrukcja obserwatorium.
-
----------------- RAPORT POPRZEDNIEJ WERSJI ----------------
-
-TRAILVISION 4.1 TEST — 15.10.2026
+TRAILVISION 5.0 TEST — 15.10.2026
 
 WYKONANO:
-- npm install oraz npm run build: powodzenie (Vite 6.4.4).
-- Kompilator zgłosił ostrzeżenie o dużym pakiecie Cesium; nie jest błędem.
-- Uruchomienie lokalnie w przeglądarce Codex: satelita Esri, lokalne dane OSM,
-  rysowanie kolorowych szlaków i etykiet, trzy tryby mapy,
-  odtwarzanie/pauza/reset, widok całej trasy, chowanie/pokazywanie panelu.
-- Zachowanie ustawienia przełącznika szlaków przy zmianie podkładu.
-- Konsola ostatniej wersji w przeglądarce: brak zgłoszonych błędów error.
-- Katalog po usunięciu bliskich powtórzeń etykiet: 130 skał, 198 miejscowości,
-  1577 punktów przyrody/atrakcji (źródło zawiera odpowiednio 138/199/1643).
-- 29 plików GLB zgodnych bajt w bajt ze źródłowym ZIP.
-- Poprawność JSON, zakresów współrzędnych oraz limitu 25 MiB/plik w dist.
-- Brak połączeń Overpass w kodzie aplikacji; dane czytane z /data/.
-- Integralność ZIP i zgodność public/data z dist/data sprawdzone przy pakowaniu.
+- npm test: 8/8 testów przechodzi.
+- Najkrótszy przebieg po krawędziach sieci oraz powrót.
+- Brak połączenia: błąd bez prostej linii zastępczej.
+- Respektowanie punktów pośrednich, odrzucanie identycznego startu/celu.
+- Przyciąganie do sieci; odrzucanie punktów poza zakresem i dalej niż 250 m.
+- Eksport GPX: kodowanie znaków XML i brak wymyślonych wysokości.
+- Rzeczywisty graf: Dom Śląski → obserwatorium, 1039 m, 123 punkty;
+  każdy krok jest istniejącym połączeniem grafu; pętla powrotna działa.
+- Jednokierunkowe połączenia piesze: odwrotny kierunek odrzucony.
+- Znane rzeczywiste segmenty foot=no: brak połączeń w wynikowym grafie.
+- npm run build: powodzenie, ostrzeżenie o wielkości pakietu Cesium.
+- Spójność public i dist, wszystkie pliki dist poniżej 25 MiB,
+  modele zachowane z 4.1, integralność ZIP sprawdzona przy pakowaniu.
 
-NIE SPRAWDZONO:
-- Rzeźby Cesium World Terrain i zdjęć Cesium ion: brak tokenu w środowisku.
-- Wdrożenia na koncie użytkownika GitHub/Cloudflare Pages.
-- Telefonu fizycznego, Safari i działania w terenie.
-- Ręcznej poprawności geograficznej każdego POI, koloru i odcinka.
-- Pełnego przejścia importu GPX, wszystkich modeli i warstwy nawierzchni
-  w przeglądarce; zachowano je z poprzedniego projektu.
+NIE WYKONANO:
+- Kontroli UI 5.0 w przeglądarce: lokalny serwer odmówił uruchomienia
+  (ograniczenia środowiska, EPERM). Nie oznaczamy przycisków, mapowego
+  wyboru punktów, zapisu, pobierania GPX ani aktywacji symulacji jako
+  przetestowanych end-to-end w tej wersji.
+- Pobierania wysokości World Terrain, profilu i przewyższeń z tokenem.
+- Testów fizycznego telefonu, Safari, konta Cloudflare/GitHub.
+- Weryfikacji terenowej kompletności, topologii i dostępności każdego szlaku.
 
-Gotowe dist zbudowano bez tokenu: satelita Esri i elipsoida.
-Dla terenu 3D ustaw VITE_CESIUM_TOKEN w Cloudflare i uruchom kompilację.
+Testy jednostkowe są w tests/routing.test.mjs (npm test).
+Stare raporty 4.1 są historyczne i nie stanowią testu interfejsu 5.0.

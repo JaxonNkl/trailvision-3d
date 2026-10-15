@@ -1,0 +1,17 @@
+TRAILVISION — RELEASE 4.1
+
+1. Rozpakuj ZIP i wgraj zawartość do repozytorium (package.json w głównym katalogu).
+2. Cloudflare Pages: npm run build; katalog wynikowy dist; Node.js 22.
+3. Zachowaj VITE_CESIUM_TOKEN, aby działał górski teren 3D. Uruchom wdrożenie.
+   Bez tokenu gotowe dist działa z satelitą Esri, ale bez rzeźby terenu.
+
+Nowości: zwijany panel, wyszukiwanie i karty obiektów, wyraźna trasa GPX,
+ulepszony import, kamera dopasowana do długości trasy, poprawione położenie
+obserwatorium według OSM i regulacja modelu w jego karcie.
+
+Wpisz „Obserwatorium” w wyszukiwarce, wybierz obiekt i rozwiń „Dopasowanie modelu”.
+Obrót, wysokość i skala zapisują się w tej przeglądarce.
+Dokładne osadzenie na górskim terenie wymaga jeszcze wizualnej kontroli z tokenem.
+
+Podgląd samego modelu: /model-preview.html po wdrożeniu.
+Szczegóły: README.md. Rzeczywiste wyniki kontroli: WERYFIKACJA.txt.

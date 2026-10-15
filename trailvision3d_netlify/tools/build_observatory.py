@@ -99,7 +99,7 @@ def dome(c,r,z0,top):
   for (r0,zA),(r1,zB) in zip(profile[2:6],profile[3:7]):
    pipe('roof standing seam',(c[0]+r0*math.cos(t),c[1]+r0*math.sin(t),zA+.025),(c[0]+r1*math.cos(t),c[1]+r1*math.sin(t),zB+.025),.018,edge,4)
 def skirt(c,r,z0,z1,material):lathe('circular structure',c,[(.01,z0),(r,z0),(r,z1),(.01,z1)],material,repeat=6)
-low=(-10,-4);mid=(9,1);top=(0,7)
+low=(-1,18);mid=(.5,-3);top=(0,7)
 # Foundations and genuine occupied volumes; no broad white pedestal.
 skirt(low,9.6,0,2.1,stone);skirt(low,11.6,2.0,2.9,wall)
 windows(low,11.72,2.9,4.35,76);lathe('lower saucer underside',low,[(9.7,1.8),(12.5,2.7),(12.6,2.85)],wall)
@@ -117,11 +117,11 @@ lathe('middle underside',mid,[(8.55,4.55),(10.25,5.1),(10.25,5.35),(9.65,5.35)],
 windows(mid,9.55,5.45,7.25,68);dome(mid,10.15,7.45,10.1)
 skirt(mid,1.5,9.8,10.2,edge);windows(mid,1.5,10.15,10.8,16);dome(mid,1.8,10.85,11.15)
 # Tapered, slightly leaning central circulation tower.
-lathe('tower cladding',top,[(3.8,.1),(3.4,4.0),(2.9,8.0),(2.65,12.7),(2.7,13.1)],wall,n=48,lean=(0,-3))
+lathe('tower cladding',top,[(3.8,.1),(3.4,4.0),(2.9,8.0),(2.65,12.7),(2.7,13.1)],wall,n=48,lean=(0,3))
 for i in range(36):
- t=i*2*math.pi/36;pipe('vertical tower panel seam',(top[0]+3.77*math.cos(t),top[1]+3.77*math.sin(t)-3,.3),(top[0]+2.68*math.cos(t),top[1]+2.68*math.sin(t),12.8),.016,edge,4)
+ t=i*2*math.pi/36;pipe('vertical tower panel seam',(top[0]+3.77*math.cos(t),top[1]+3.77*math.sin(t)+3,.3),(top[0]+2.68*math.cos(t),top[1]+2.68*math.sin(t),12.8),.016,edge,4)
 # Connector corridors tucked between discs and tower.
-box('lower connector',(-4,2,3.6),(6,4.5,3.1),wall);box('upper connector',(4,4,5.0),(6,3.5,3.3),wall)
+box('lower connector',(-.3,12,3.6),(4.5,8,3.1),wall);box('upper connector',(.2,2,5.0),(4.5,8,3.3),wall)
 lathe('upper saucer bowl',top,[(2.65,12.5),(5.9,13.3),(6.1,13.6),(5.6,13.75)],edge)
 windows(top,5.15,13.8,15.5,48)
 lathe('upper shallow roof',top,[(5.7,15.55),(4.9,16.3),(3.9,16.55),(.01,16.55)],roof)
@@ -138,12 +138,12 @@ for c in [(-1.5,7.7,17.1),(1.8,7.4,17.1),(.4,5.5,17.0)]:box('instrument cabinet'
 for z in np.arange(16.7,20.0,.26):pipe('mast ladder rung',(-.25,7.2,z),(.25,7.2,z),.018,rail,5)
 for x in [-.26,.26]:pipe('ladder rail',(x,7.2,16.7),(x,7.2,20),.025,rail,6)
 # Roof vents and a rectangular chimney, as visible on the reference photos.
-box('lower chimney',(-16,-5,6.8),(.85,.75,2.2),wall);box('chimney cap',(-16,-5,7.95),(1.05,.9,.15),edge)
-for x,y,z in [(-16,-8,6.0),(-8,-11,5.9),(6,-5,9.0),(13,3,9.1)]:
+box('lower chimney',(-6,22,6.8),(.85,.75,2.2),wall);box('chimney cap',(-6,22,7.95),(1.05,.9,.15),edge)
+for x,y,z in [(-6,13,6.0),(5,17,5.9),(6,-5,9.0),(4,3,9.1)]:
  pipe('vent pipe',(x,y,z),(x,y,z+.45),.11,frame,10);lathe('vent cap',(x,y),[(.23,z+.45),(.12,z+.58),(.01,z+.58)],frame,n=16)
 # Short entrance staircase, kept inside the building's immediate footprint.
-for i in range(8):box('entrance step',(-.2,-8.8-i*.31,.16+i*.16),(2.1,.35,.22),stone)
-for side in [-1,1]:pipe('stair handrail',(-.2+side*1.1,-9,1.25),(-.2+side*1.1,-11.1,2.45),.035,rail,8)
+for i in range(8):box('entrance step',(-9,7.2-i*.31,.16+i*.16),(2.1,.35,.22),stone)
+for side in [-1,1]:pipe('stair handrail',(-9+side*1.1,7,1.25),(-9+side*1.1,4.9,2.45),.035,rail,8)
 # Export a compact self-contained binary glTF.
 gltf={'asset':{'version':'2.0','generator':'TRAILVISION reference-based reconstruction','copyright':'Original procedural geometry; dimensions approximate.'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':materials,'accessors':[],'bufferViews':[],'buffers':[{'byteLength':0}],'images':[],'textures':[],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':10497,'wrapT':10497}]};binary=bytearray()
 def view(data,target=None):
