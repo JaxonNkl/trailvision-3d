@@ -4,3 +4,5 @@
 .speed-controls label{font-weight:700}
 .speed-controls select{background:#173d47;color:#fff;border:1px solid #4a8491;border-radius:7px;padding:8px;min-height:36px;font:inherit;cursor:pointer}
 .speed-controls #remaining{color:#c0d7db;font-size:11px}
+
+.layer-controls{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:#d6e8e8}.layer-controls label{font-weight:700}.layer-controls select{background:#173d47;color:#fff;border:1px solid #4a8491;border-radius:7px;padding:8px;min-height:36px;font:inherit}#freecam.active,#follow.active{background:#176b56;border-color:#47e6b1}

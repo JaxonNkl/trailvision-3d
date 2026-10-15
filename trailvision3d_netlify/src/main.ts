@@ -9,12 +9,12 @@ import './style.css';
 type Pt=[number,number,number];
 const pts=route as Pt[];
 const app=document.querySelector<HTMLDivElement>('#app')!;
-app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><canvas id="profile" height="85"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · podkład: OpenStreetMap · wymagane połączenie internetowe</div>`;
+app.innerHTML=`<div id="map"></div><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · GPX EXPERIENCE</div></div><section class="panel"><div class="eyebrow">TRASA DEMONSTRACYJNA</div><h1>Karkonosze Ridge</h1><p>Realny ślad GPX · model terenu 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><canvas id="profile" height="85"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div class="hint" id="message">Wczytywanie terenu…</div></section><div class="credit">Teren: Cesium World Terrain · satelita: Cesium ion · mapa: OpenStreetMap · wymagany internet</div>`;
 const el=(id:string)=>document.getElementById(id)!;
 const R=6371000,rad=Math.PI/180;
 const distances=[0];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const dlat=(b[1]-a[1])*rad,dlon=(b[0]-a[0])*rad;const h=Math.sin(dlat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dlon/2)**2;distances.push(distances[i-1]+2*R*Math.asin(Math.sqrt(h)))}
 const total=distances.at(-1)!;el('total').textContent=(total/1000).toFixed(2);
-let viewer:Cesium.Viewer;let fraction=0,playing=false,mode:'drone'|'hiker'|'overview'='drone',last=0;
+let viewer:Cesium.Viewer;let fraction=0,playing=false,mode:'drone'|'hiker'|'overview'='drone',last=0;let freeCamera=false;let satelliteLayer:Cesium.ImageryLayer;let osmLayer:Cesium.ImageryLayer;
 // 1x = 30 minut na pełną trasę. Wyższe mnożniki skracają czas proporcjonalnie.
 const BASE_DURATION_SECONDS=30*60;let playbackSpeed=1;
 function updateRemaining(){const seconds=(1-fraction)*BASE_DURATION_SECONDS/playbackSpeed;const mins=Math.ceil(seconds/60);el('remaining').textContent=`Pozostało: ${mins} min · całość: ${Math.round(BASE_DURATION_SECONDS/playbackSpeed/60*10)/10} min`;}
@@ -22,7 +22,7 @@ function updateRemaining(){const seconds=(1-fraction)*BASE_DURATION_SECONDS/play
 function sample(f:number):Pt{const d=Math.max(0,Math.min(1,f))*total;let lo=0,hi=distances.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(distances[mid]<d)lo=mid+1;else hi=mid}const i=Math.max(1,lo),a=pts[i-1],b=pts[i],t=Math.max(0,Math.min(1,(d-distances[i-1])/(distances[i]-distances[i-1]||1)));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
 function profile(){const canvas=el('profile') as HTMLCanvasElement;const width=canvas.clientWidth||300;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=85*dpr;const c=canvas.getContext('2d')!;c.scale(dpr,dpr);const heights=pts.map(p=>p[2]),min=Math.min(...heights)-40,max=Math.max(...heights)+40;const x=(i:number)=>8+distances[i]/total*(width-16),y=(h:number)=>78-(h-min)/(max-min)*68;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(x(i),y(p[2])):c.moveTo(x(i),y(p[2])));c.strokeStyle='#47e6b1';c.lineWidth=2;c.stroke();const p=sample(fraction);const xx=8+fraction*(width-16);c.beginPath();c.arc(xx,y(p[2]),5,0,Math.PI*2);c.fillStyle='#ffb84d';c.fill()}
 function focusOnWalker(){
- if(!viewer || mode==='overview')return;
+ if(!viewer || mode==='overview' || freeCamera)return;
  const p=sample(fraction),next=sample(Math.min(1,fraction+.003));
  const lat=p[1]*rad;
  const east=(next[0]-p[0])*Math.cos(lat),north=next[1]-p[1];
@@ -55,7 +55,15 @@ function showOverview(duration=1.5){
 }
 async function start(){try{
  const terrain=await Cesium.createWorldTerrainAsync();
- viewer=new Cesium.Viewer('map',{terrainProvider:terrain,baseLayerPicker:false,animation:false,timeline:false,fullscreenButton:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,infoBox:false,selectionIndicator:false,baseLayer:new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/'}))});
+ viewer=new Cesium.Viewer('map',{terrainProvider:terrain,baseLayerPicker:false,animation:false,timeline:false,fullscreenButton:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,infoBox:false,selectionIndicator:false,baseLayer:false});
+ // Satelita jest ładowany z Cesium ion, a OSM pozostaje opcjonalną warstwą.
+ satelliteLayer=Cesium.ImageryLayer.fromWorldImagery({style:Cesium.IonWorldImageryStyle.AERIAL});
+ osmLayer=new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/'}));
+ viewer.imageryLayers.add(satelliteLayer);viewer.imageryLayers.add(osmLayer);osmLayer.show=false;
+ const ctrl=viewer.scene.screenSpaceCameraController;ctrl.enableRotate=true;ctrl.enableTilt=true;ctrl.enableZoom=true;ctrl.enableLook=true;ctrl.enableInputs=true;
+ // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
+ const canvas=viewer.scene.canvas;canvas.addEventListener('pointerdown',()=>{if(!freeCamera){freeCamera=true;viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);refreshCameraButtons();}}, {passive:true});
+ canvas.addEventListener('wheel',()=>{if(!freeCamera){freeCamera=true;viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);refreshCameraButtons();}}, {passive:true});
  viewer.scene.globe.depthTestAgainstTerrain=false;
  // A ground-clamped line follows the actual Cesium DEM; GPX elevation values
  // are not used to place the polyline, since GPS and terrain heights can differ.
@@ -67,12 +75,16 @@ async function start(){try{
  // Initially display the full route. Playback switches to the following camera.
  mode='overview';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n==='overview');
  showOverview(2);
- el('message').textContent='Pomarańczowa linia = trasa. Wybierz Dron lub Turysta, a następnie Odtwórz.';
+ el('message').textContent='Satelita 3D gotowy. Przeciągnij myszą, aby przejąć kamerę. Kliknij Śledź turystę, aby wrócić do animacji.';
  update();
  }catch(err){el('message').textContent='Nie udało się pobrać terenu 3D. Sprawdź połączenie internetowe i konfigurację Cesium ion. '+String(err)}}
-el('play').onclick=()=>{if(mode==='overview'){mode='drone';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n==='drone')}if(fraction>=1)fraction=0;playing=!playing;el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz'};
+function refreshCameraButtons(){el('freecam').classList.toggle('active',freeCamera);el('follow').classList.toggle('active',!freeCamera&&mode!=='overview');}
+(el('layer') as HTMLSelectElement).onchange=e=>{const sat=(e.target as HTMLSelectElement).value==='satellite';if(satelliteLayer)satelliteLayer.show=sat;if(osmLayer)osmLayer.show=!sat;};
+el('freecam').onclick=()=>{if(!viewer)return;freeCamera=true;viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);refreshCameraButtons();el('message').textContent='Kamera ręczna: lewy przycisk myszy — obrót, środkowy / Ctrl + przeciąganie — nachylenie, kółko — zoom.'};
+el('follow').onclick=()=>{if(!viewer)return;freeCamera=false;if(mode==='overview')mode='drone';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n===mode);refreshCameraButtons();focusOnWalker();el('message').textContent='Kamera automatycznie śledzi turystę. Porusz myszą na mapie, by przejąć sterowanie.'};
+el('play').onclick=()=>{if(mode==='overview'&&!freeCamera){mode='drone';for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n==='drone')}refreshCameraButtons();if(fraction>=1)fraction=0;playing=!playing;el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz'};
 el('reset').onclick=()=>{playing=false;fraction=0;el('play').textContent='▶ Odtwórz';update()};
 (el('seek') as HTMLInputElement).oninput=(e)=>{fraction=Number((e.target as HTMLInputElement).value)/1000;playing=false;el('play').textContent='▶ Odtwórz';update()};
-for(const m of ['drone','hiker','overview'] as const){el(m).onclick=()=>{mode=m;for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n===m);if(m==='overview')showOverview(1.3);else update()}};
+for(const m of ['drone','hiker','overview'] as const){el(m).onclick=()=>{mode=m;for(const n of ['drone','hiker','overview'])el(n).classList.toggle('active',n===m);freeCamera=false;refreshCameraButtons();if(m==='overview')showOverview(1.3);else update()}};
 function frame(now:number){const dt=Math.min(.1,(now-last)/1000||0);last=now;if(playing){fraction=Math.min(1,fraction+dt*playbackSpeed/BASE_DURATION_SECONDS);if(fraction>=1){playing=false;el('play').textContent='▶ Odtwórz'}update()}requestAnimationFrame(frame)}
 window.addEventListener('resize',profile);profile();updateRemaining();requestAnimationFrame(frame);start();
