@@ -1,6 +1,6 @@
 {
-  "version": "5.2.0",
-  "release": "5.2 Atlas — Karkonosze i Izery TEST",
+  "version": "5.2.1",
+  "release": "5.2.1 Atlas — spokojna mapa TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,7 +11,8 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 25,
+  "totalTests": 27,
   "graphNodes": 588693,
-  "graphDirectedLinks": 1221088
+  "graphDirectedLinks": 1221088,
+  "poiVisibilityTests": 2
 }

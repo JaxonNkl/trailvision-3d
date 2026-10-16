@@ -1,4 +1,4 @@
-TRAILVISION 5.2 ATLAS — KARKONOSZE I IZERY TEST
+TRAILVISION 5.2.1 ATLAS — KARKONOSZE I IZERY TEST
 
 Wgraj zawartość ZIP do repozytorium. Cloudflare Pages:
 Build command: npm run build; Output: dist; Node.js 22.
@@ -43,3 +43,10 @@ NOWOŚCI 5.2:
 - Pierwsze planowanie wymaga pobrania większej sieci. Obliczenia odbywają się
   w tle przeglądarki. Brak gwarancji FPS bez testu na Twoim telefonie.
 - Wgraj wszystkie części danych routing-* i surface-*; należą do aplikacji.
+
+POPRAWKA 5.2.1:
+Wczytywane POI są od początku ukryte; brak fazy odsłonięcia wszystkich nazw.
+Nazwy przyrody mają neutralny kolor i pojawiają się dopiero przy zbliżeniu,
+standardowo maksymalnie trzy. Nazwy miejscowości nadal widoczne na starcie.
+Po wdrożeniu otwórz prywatną kartę i sprawdź pierwsze sekundy ładowania,
+potem zbliż mapę i oddal ją przyciskiem Region. Test wizualny do wykonania.

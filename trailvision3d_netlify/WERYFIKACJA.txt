@@ -1,4 +1,4 @@
-TRAILVISION 5.2 ATLAS — KARKONOSZE I IZERY TEST — 16.10.2026
+TRAILVISION 5.2.1 ATLAS — KARKONOSZE I IZERY TEST — 16.10.2026
 
 WYKONANO DLA TEJ WERSJI:
 - npm test: 25/25 testów przechodzi.
@@ -43,3 +43,14 @@ Sprawdzono gotowość, wczytywanie części danych z dist, przyciąganie punktó
 wyznaczenie trasy Świeradów → Stóg 3659 m oraz odpowiedź na błąd.
 To nie jest test obsługi Workerów w Safari/Chrome ani renderowania mapy.
 Ponowna próba serwera lokalnego w 5.2: EPERM 127.0.0.1:5174.
+
+SPRAWDZENIA 5.2.1:
+- npm test: 27/27. Dotychczasowe 25 plus dwa testy widoczności POI.
+- Rzeczywista funkcja addExtendedPoi (adapter Cesium/DOM): 181 obiektów
+  pozostaje ukrytych w momencie tworzenia oraz przed każdą przerwą partii.
+- Polityka widoczności ukrywa szczegółowe POI w widoku regionu także po
+  wyłączeniu inteligentnych etykiet. Przy zbliżeniu limit nazw pozostaje skończony.
+- npm run build: powodzenie. Modele i dane geograficzne bez zmian.
+- Nagranie MOV: odczyt metadanych możliwy, dekodowanie klatek AVFoundation
+  niemożliwe w środowisku. Nie obejrzano nagrania; błąd ustalono z kodu.
+- Brak testu wizualnego nowego ładowania w przeglądarce/na telefonie.

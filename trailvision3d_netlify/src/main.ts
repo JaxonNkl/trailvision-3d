@@ -10,6 +10,7 @@ import { initAtlasUi } from "./atlasUi";
 import orientationPlaces from "./orientation-towns.json";
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
+import { poiPolicy } from "./poiPolicy.mjs";
 import { searchPlaces } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
@@ -582,6 +583,7 @@ async function loadOsmPoiLabels() {
         continue;
       const e = viewer.entities.add({
         name: (lift ? "Wyciąg / kolej: " : "Schronisko / obiekt: ") + name,
+        show: false,
         position: Cesium.Cartesian3.fromDegrees(lon, lat),
         point: {
           pixelSize: 6,
@@ -591,6 +593,7 @@ async function loadOsmPoiLabels() {
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
         },
         label: {
+          show: false,
           text: (lift ? "🚡 " : "⌂ ") + name,
           font: "bold 13px system-ui",
           fillColor: Cesium.Color.WHITE,
@@ -739,12 +742,13 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
       category === "rocks" ? "◆" : category === "towns" ? "⌂" : "✦";
     const color =
       category === "rocks"
-        ? "#e8d6a5"
+        ? "#d2cbbc"
         : category === "towns"
           ? "#f9f9ff"
-          : "#a8f0bf";
+          : "#d5ddd7";
     const entity = viewer.entities.add({
       name,
+      show: false,
       position: Cesium.Cartesian3.fromDegrees(lon, lat),
       point: {
         pixelSize: 5,
@@ -754,8 +758,9 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
         heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
       },
       label: {
+        show: false,
         text: symbol + " " + name,
-        font: "bold 12px system-ui",
+        font: "12px system-ui",
         fillColor: Cesium.Color.fromCssColorString(color),
         showBackground: true,
         backgroundColor: Cesium.Color.fromBytes(12, 25, 36, 200),
@@ -1101,6 +1106,8 @@ function refreshPlaces() {
   const hutsOn = (el("showhuts") as HTMLInputElement).checked;
   const smart = (el("smartlabels") as HTMLInputElement).checked;
   const camera = viewer.camera.positionWC;
+  const cameraHeight=viewer.camera.positionCartographic.height;
+  const hutPolicy=poiPolicy("huts",cameraHeight,smart);
   const active = poiEntities.filter((x) =>
     x.place.type === "peak" ? peaksOn : hutsOn,
   );
@@ -1129,13 +1136,10 @@ function refreshPlaces() {
           : Infinity,
       };
     })
-    .filter((x) => x.distance < 10000)
+    .filter((x) => x.distance < hutPolicy.distance)
     .sort((a, b) => a.distance - b.distance);
   const chosenAdditional = new Set(
-    (smart
-      ? additional.slice(0, Math.max(0, 8 - chosen.size))
-      : additional
-    ).map((x) => x.e),
+    additional.slice(0, hutPolicy.limit).map((x) => x.e),
   );
   for (const e of osmPoiEntities) {
     const enabled = (
@@ -1143,22 +1147,12 @@ function refreshPlaces() {
         (e as any)._trailvisionLift ? "showlifts" : "showhuts",
       ) as HTMLInputElement
     ).checked;
-    const visible = enabled && (!smart || chosenAdditional.has(e));
-    e.show = enabled;
+    const visible = enabled && chosenAdditional.has(e);
+    e.show = visible;
     if (e.label) e.label.show = visible;
     if (e.point) e.point.show = visible;
   }
   // Inteligentne etykiety: najbliższe obiekty każdej włączonej kategorii.
-  const poiLimit: Record<ExtendedPoiCategory, number> = {
-    rocks: 6,
-    towns: 4,
-    nature: 5,
-  };
-  const poiMaxDistance: Record<ExtendedPoiCategory, number> = {
-    rocks: 11000,
-    towns: 30000,
-    nature: 8000,
-  };
   const poiControls: Record<ExtendedPoiCategory, string> = {
     rocks: "osm-rocks",
     towns: "osm-towns",
@@ -1170,6 +1164,7 @@ function refreshPlaces() {
     "nature",
   ] as ExtendedPoiCategory[]) {
     const enabled = (el(poiControls[category]) as HTMLInputElement).checked;
+    const policy=poiPolicy(category,cameraHeight,smart);
     const ranked = extendedPoiEntities
       .filter((x) => x.category === category)
       .map((x) => {
@@ -1181,12 +1176,10 @@ function refreshPlaces() {
             : Infinity,
         };
       })
-      .filter((x) => x.distance < poiMaxDistance[category])
+      .filter((x) => x.distance < policy.distance)
       .sort((a, b) => a.distance - b.distance);
     const chosenExtended = new Set(
-      (smart ? ranked.slice(0, poiLimit[category]) : ranked).map(
-        (x) => x.entity,
-      ),
+      ranked.slice(0,policy.limit).map((x)=>x.entity),
     );
     for (const x of extendedPoiEntities.filter(
       (x) => x.category === category,
