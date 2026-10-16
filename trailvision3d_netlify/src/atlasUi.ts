@@ -1,0 +1,55 @@
+import { icon } from './icons';
+type Mode='discover'|'plan'|'playback';
+export function initAtlasUi(options:{beforePlayback:()=>boolean;pause:()=>void;stopPicking:()=>void;fit:()=>void;overview:()=>void;onMode:(mode:Mode)=>void}){
+ const el=(id:string)=>document.getElementById(id)!;
+ const panel=document.querySelector('.panel') as HTMLElement;
+ document.querySelector('.top')?.remove();
+ const header=document.createElement('header');header.className='atlas-header';
+ header.innerHTML=`<a class="atlas-brand" href="#" aria-label="Trailvision, planowanie trasy">${icon('mountain')}<span>TRAILVISION<small>ATLAS GÓRSKI</small></span></a><nav class="mode-nav" aria-label="Tryb aplikacji"><button data-mode="discover">${icon('compass')}<span>Odkrywaj</span></button><button data-mode="plan" aria-pressed="true">${icon('route')}<span>Zaplanuj</span></button><button data-mode="playback">${icon('play')}<span>Odtwórz</span></button></nav><div class="atlas-region"><span class="region-dot"></span>Karkonosze <span class="region-divider">/</span><small>PL · CZ</small></div>`;
+ document.querySelector('#app')!.append(header);
+ const sheetToggle=document.createElement('button');sheetToggle.id='sheet-toggle';sheetToggle.setAttribute('aria-label','Zwiń lub rozwiń dolną kartę');sheetToggle.setAttribute('aria-expanded','true');sheetToggle.innerHTML='<span class="sheet-handle"></span>';
+ const peek=document.createElement('div');peek.className='sheet-peek-content';peek.innerHTML='<div><span class="eyebrow">TWÓJ PLAN</span><strong id="sheet-peek-title">Zaplanuj trasę</strong></div><button id="sheet-expand" class="icon-button" aria-label="Rozwiń planowanie">'+icon('up')+'</button>';
+ panel.prepend(sheetToggle,peek);
+ const playPane=document.createElement('section');playPane.className='workspace-pane playback-pane';playPane.setAttribute('aria-label','Odtwarzanie trasy');
+ const planPane=document.createElement('section');planPane.className='workspace-pane plan-pane';planPane.setAttribute('aria-label','Planowanie trasy');
+ const discoverPane=document.createElement('section');discoverPane.className='workspace-pane discover-pane';discoverPane.setAttribute('aria-label','Odkrywanie miejsc');
+ const planner=document.querySelector('.planner-shell')!;planPane.append(planner);
+ const search=document.querySelector('.object-search')!;
+ discoverPane.innerHTML='<div class="view-heading"><span class="eyebrow">POLSKA I CZECHY</span><h1>Odkrywaj<br>Karkonosze</h1><p>Szczyty, schroniska i miejsca po drodze.</p></div>';
+ discoverPane.append(search);
+ const suggested=document.createElement('div');suggested.className='suggested-places';suggested.innerHTML=`<span class="eyebrow">OD CZEGO ZACZNIEMY?</span><button data-place="Śnieżka"><span class="place-icon">${icon('mountain')}</span><span>Śnieżka<small>Szczyt i obserwatorium</small></span>${icon('arrow')}</button><button data-place="Samotnia"><span class="place-icon">${icon('pin')}</span><span>Samotnia<small>Schronisko nad Małym Stawem</small></span>${icon('arrow')}</button><button data-place="Słonecznik"><span class="place-icon">${icon('compass')}</span><span>Słonecznik<small>Formacja skalna na grzbiecie</small></span>${icon('arrow')}</button>`;
+ discoverPane.append(suggested);suggested.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.onclick=()=>{const input=el('object-search') as HTMLInputElement;input.value=button.dataset.place!;input.dispatchEvent(new Event('input'));input.focus();});
+ const layerSection=document.querySelector('[data-section="layers"]') as HTMLDetailsElement;layerSection.open=true;
+ const layerPanel=document.createElement('aside');layerPanel.id='map-settings';layerPanel.hidden=true;layerPanel.setAttribute('aria-label','Warstwy mapy');layerPanel.innerHTML=`<div class="popover-heading"><h2>Twoja mapa</h2><button id="layers-close" class="icon-button" aria-label="Zamknij warstwy">${icon('close')}</button></div>`;layerPanel.append(layerSection);document.querySelector('#app')!.append(layerPanel);
+ const health=el('terrain-health');health.classList.add('map-health');document.querySelector('#app')!.append(health);
+ const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek);
+ const playbackHeading=document.createElement('div');playbackHeading.className='view-heading';playbackHeading.innerHTML='<span class="eyebrow">ZOBACZ TRASĘ Z INNEJ STRONY</span><h1>Odtwórz trasę</h1>';
+ playPane.append(playbackHeading,...remaining);panel.append(planPane,discoverPane,playPane);
+ const mapTools=document.createElement('div');mapTools.className='map-tools';mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę">${icon('fit')}<span>Cała trasa</span></button>`;document.querySelector('#app')!.append(mapTools);
+ const modes:Record<Mode,HTMLElement>={plan:planPane,discover:discoverPane,playback:playPane};let mode:Mode='plan';
+ function setMode(next:Mode){mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent='Ukryj panel';el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj Karkonosze':'Odtwórz trasę';updateFit();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.onclick=()=>{if(button.dataset.mode==='playback'&&options.beforePlayback())return;setMode(button.dataset.mode as Mode);});header.querySelector('a')!.onclick=event=>{event.preventDefault();setMode('plan');};
+ function sheet(open:boolean){panel.classList.remove('collapsed');panel.classList.toggle('sheet-peek',!open);sheetToggle.setAttribute('aria-expanded',String(open));el('panel-toggle').setAttribute('aria-expanded',String(open));el('panel-toggle').textContent=open?'Zwiń kartę':'Pokaż kartę';}
+ sheetToggle.onclick=()=>sheet(panel.classList.contains('sheet-peek'));el('sheet-expand').onclick=()=>sheet(true);
+ el('panel-toggle').onclick=()=>{if(matchMedia('(max-width:700px)').matches)sheet(panel.classList.contains('sheet-peek')||panel.classList.contains('collapsed'));else{const hidden=panel.classList.toggle('collapsed');el('panel-toggle').textContent=hidden?'Pokaż panel':'Ukryj panel';el('panel-toggle').setAttribute('aria-expanded',String(!hidden));}};
+ function updateFit(){(el('map-fit') as HTMLButtonElement).disabled=mode==='plan'&&el('plan-point-count').textContent?.startsWith('0 ')===true;}
+ new MutationObserver(updateFit).observe(el('plan-point-count'),{childList:true});
+ function layers(open:boolean){layerPanel.hidden=!open;el('map-layers').setAttribute('aria-expanded',String(open));}
+ el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus();};el('map-fit').onclick=()=>mode==='plan'?options.fit():options.overview();
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!layerPanel.hidden){layers(false);el('map-layers').focus();}});
+ document.addEventListener('atlas:reveal-plan',()=>{setMode('plan');sheet(true);});
+ document.addEventListener('atlas:picking',event=>{document.body.dataset.picking=String((event as CustomEvent).detail);if((event as CustomEvent).detail&&matchMedia('(max-width:700px)').matches)sheet(false);});
+ el('poi-close').addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)sheet(false);});
+ // Semantic button labels stay available even when compact controls use only icons.
+ const decorate=(id:string,name:string,text:string)=>{el(id).innerHTML=icon(name)+`<span>${text}</span>`;};
+ for(const [id,name,text] of [['reset','undo','Od początku'],['drone','eye','Dron'],['hiker','compass','Turysta'],['overview','fit','Cała trasa'],['freecam','compass','Wolna kamera'],['follow','pin','Śledź'],['osm-retry','undo','Wczytaj ponownie'],['observatory-shortcut','mountain','Obserwatorium na Śnieżce'],['poi-focus','eye','Pokaż z bliska'],['poi-plan-start','pin','Start tutaj'],['poi-plan-end','pin','Cel tutaj'],['poi-plan-via','plus','Dodaj do trasy']] as const)decorate(id,name,text);
+ function decoratePlay(){if(!el('play').querySelector('svg')){const playing=el('play').textContent?.includes('Pauza');decorate('play',playing?'pause':'play',playing?'Pauza':'Odtwórz');}}
+ new MutationObserver(decoratePlay).observe(el('play'),{childList:true});decoratePlay();
+ el('cinematic').querySelectorAll('option').forEach(option=>option.textContent=option.value==='cinematic'?'Filmowa · płynna':'Bezpośrednia');
+ const optionLabels:Record<string,string>={hybrid:'Hybryda',satellite:'Satelita',map:'Mapa OSM'};el('layer').querySelectorAll('option').forEach(option=>option.textContent=optionLabels[option.value]);
+ const cleanLabels:Record<string,string>={showpeaks:'Szczyty',showhuts:'Schroniska i budowle',showlifts:'Wyciągi i koleje','osm-rocks':'Skały i formacje','osm-towns':'Miejscowości','osm-nature':'Przyroda i atrakcje',smartlabels:'Inteligentne etykiety','terrain-slope':'Nachylenie zboczy','terrain-contours':'Poziomice · 20 m','terrain-aspect':'Ekspozycja zboczy','osm-surface':'Nawierzchnia','osm-trails':'Kolorowe szlaki','osm-viewpoints':'Punkty widokowe'};
+ for(const [id,label] of Object.entries(cleanLabels)){const input=el(id);const parent=input.parentElement!;parent.replaceChildren(input,document.createTextNode(label));}
+ let touchStart=0;sheetToggle.addEventListener('touchstart',event=>{touchStart=event.touches[0].clientY;},{passive:true});sheetToggle.addEventListener('touchend',event=>{const dy=event.changedTouches[0].clientY-touchStart;if(Math.abs(dy)>25)sheet(dy<0);},{passive:true});
+ const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',()=>{panel.classList.remove('sheet-peek','collapsed');sheetToggle.setAttribute('aria-expanded','true');});
+ setMode('plan');return {setMode};
+}

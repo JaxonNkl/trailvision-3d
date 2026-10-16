@@ -6,16 +6,23 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 import route from "./route.json";
 import "./style.css";
 import { createPlanner } from "./planner";
+import { initAtlasUi } from "./atlasUi";
+import { searchPlaces } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
 let pts: Pt[] = route as Pt[];
 let routeElevationAvailable = true;
+let workspaceMode="plan";
+let activeRoute: "demo" | "gpx" | "plan" | null = "demo";
+let importedGpx: { points: Pt[]; elevation: boolean; name: string; summary: string } | undefined;
+let importRevision = 0;
 const app = document.querySelector<HTMLDivElement>("#app")!;
-app.innerHTML = `<div id="map"></div><button id="panel-toggle" type="button" aria-expanded="true">Ukryj panel</button><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · RELEASE 5.0</div></div><section class="panel"><div class="eyebrow" id="route-kind">TRASA DEMONSTRACYJNA</div><h1 id="route-name">Karkonosze Ridge</h1><p id="route-summary">Ślad GPX · profil wysokości · symulacja 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"/><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="hybrid">🛰 Hybryda OSM + Satelita</option><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox" checked/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="showlifts" type="checkbox" checked/> 🚡 Wyciągi i koleje</label><label class="poi-toggle"><input id="osm-rocks" type="checkbox" checked/> 🪨 Skały i formacje</label><label class="poi-toggle"><input id="osm-towns" type="checkbox" checked/> 🏘 Miejscowości</label><label class="poi-toggle"><input id="osm-nature" type="checkbox" checked/> 🌲 Przyroda i obiekty szlakowe</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><div class="poi-note" id="osm-poi-status" role="status">Lokalny katalog OSM: wczytywanie…</div><button id="osm-retry" type="button" style="width:100%;margin-top:6px">↻ Ponów odczyt lokalnego katalogu</button><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div id="terrain-health" class="health" role="status">Sprawdzanie terenu…</div><div class="hint" role="status" id="message">Wczytywanie terenu…</div></section><div class="credit">Cesium · satelita: Cesium ion / Esri · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · wymagany internet dla podkładów</div>`;
+app.innerHTML = `<div id="map"></div><button id="panel-toggle" type="button" aria-expanded="true">Ukryj panel</button><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · RELEASE 5.0</div></div><section class="panel"><div class="eyebrow" id="route-kind">TRASA DEMONSTRACYJNA</div><h1 id="route-name">Grań Karkonoszy</h1><p id="route-summary">Ślad GPX · profil wysokości · symulacja 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" hidden accept=".gpx,application/gpx+xml,application/xml,text/xml"/><button id="gpx-choose" type="button">Wybierz plik GPX</button><span id="gpx-filename" role="status">Nie wybrano pliku</span><div class="route-source-actions"><button id="use-plan" type="button">Odtwórz plan z mapy</button><button id="use-gpx" type="button" disabled>Odtwórz wgrany GPX</button><button id="remove-gpx" type="button" disabled>Usuń GPX</button></div><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="hybrid">🛰 Hybryda OSM + Satelita</option><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox"/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="showlifts" type="checkbox" checked/> 🚡 Wyciągi i koleje</label><label class="poi-toggle"><input id="osm-rocks" type="checkbox" checked/> 🪨 Skały i formacje</label><label class="poi-toggle"><input id="osm-towns" type="checkbox" checked/> 🏘 Miejscowości</label><label class="poi-toggle"><input id="osm-nature" type="checkbox" checked/> 🌲 Przyroda i obiekty szlakowe</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><div class="poi-note" id="osm-poi-status" role="status">Lokalny katalog OSM: wczytywanie…</div><button id="osm-retry" type="button" style="width:100%;margin-top:6px">↻ Ponów odczyt lokalnego katalogu</button><span class="poi-note">Budynki 3D są uproszczonymi wizualizacjami, nie fotorealistycznymi skanami. Modele blisko kamery, etykiety dalej.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div id="terrain-health" class="health" role="status">Sprawdzanie terenu…</div><div class="hint" role="status" id="message">Wczytywanie terenu…</div></section><div class="credit">Cesium · satelita: Cesium ion / Esri · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · wymagany internet dla podkładów</div>`;
 const el = (id: string) => document.getElementById(id)!;
 function section(title: string, selectors: string[], open = false) {
   const details = document.createElement("details");
   details.className = "panel-section";
+  details.dataset.section = title === "Mapa i warstwy" ? "layers" : "camera";
   details.open = open;
   const summary = document.createElement("summary");
   summary.textContent = title;
@@ -55,9 +62,7 @@ el("object-search").addEventListener("input", () => {
   const results = el("object-results");
   results.replaceChildren();
   if (query.length < 2) return;
-  const matches = [...new Set(objectInfo.values())]
-    .filter((info) => info.name.toLocaleLowerCase().includes(query))
-    .slice(0, 6);
+  const matches = searchPlaces([...new Set(objectInfo.values())],query);
   if (!matches.length) {
     results.textContent = "Brak obiektów w lokalnym katalogu.";
     return;
@@ -158,6 +163,7 @@ function updateRemaining() {
   updateRemaining();
 };
 function sample(f: number): Pt {
+  if(pts.length < 2) return [0,0,0];
   const d = Math.max(0, Math.min(1, f)) * total;
   let lo = 0,
     hi = distances.length - 1;
@@ -190,10 +196,10 @@ function profile() {
   canvas.height = 110 * dpr;
   const c = canvas.getContext("2d")!;
   c.scale(dpr, dpr);
-  if (!routeElevationAvailable) {
+  if (!activeRoute || !routeElevationAvailable) {
     c.fillStyle = "#b5ccd0";
     c.font = "12px system-ui";
-    c.fillText("Brak danych wysokości w pliku GPX", 8, 45);
+    c.fillText(activeRoute ? "Brak danych wysokości trasy" : "Wybierz GPX lub plan z mapy", 8, 45);
     c.fillText("Profil wysokości jest niedostępny.", 8, 67);
     return;
   }
@@ -227,7 +233,7 @@ function profile() {
   c.stroke();
 }
 function focusOnWalker(dt = 1 / 60) {
-  if (!viewer || mode === "overview" || freeCamera) return;
+  if (!viewer || !activeRoute || mode === "overview" || freeCamera) return;
   const p = sample(fraction);
   // Kierunek patrzenia obliczamy z dalszego odcinka trasy, co wygładza ostre
   // zakręty i eliminuje gwałtowne ruchy przy gęstych punktach GPX.
@@ -292,6 +298,11 @@ function focusOnWalker(dt = 1 / 60) {
   );
 }
 function update() {
+  if (!activeRoute) {
+    for (const id of ["km", "alt", "total", "profilepoint"]) el(id).textContent="—";
+    el("pct").textContent="0%";el("remaining").textContent="Wybierz trasę do odtwarzania";
+    (el("seek") as HTMLInputElement).value="0";profile();return;
+  }
   const p = sample(fraction);
   el("km").textContent = ((fraction * total) / 1000).toFixed(2);
   el("alt").textContent = routeElevationAvailable
@@ -644,10 +655,12 @@ function loadLocalOsm(category: string): Promise<any[]> {
 function overlaysEnabled() {
   return (el("layer") as HTMLSelectElement).value !== "satellite";
 }
-function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
+async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
   const namedLocations: { name: string; lat: number; lon: number }[] = [];
+  let batch=0;
   for (const feature of features) {
+    if(++batch % 60 === 0) await new Promise(resolve=>setTimeout(resolve,0));
     const t = feature.tags || {};
     const name = String(t["name:pl"] || t.name || t["name:cs"] || "").trim();
     const lat = feature.lat ?? feature.center?.lat,
@@ -741,7 +754,7 @@ async function loadExtendedPoi() {
         failed.push(category);
         continue;
       }
-      addExtendedPoi(category, features);
+      await addExtendedPoi(category, features);
       extendedPoiReady.add(category);
       refreshPlaces();
     }
@@ -1002,12 +1015,16 @@ function addPlaces() {
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   // Ograniczamy aktualizacje dla wydajności na telefonach.
   let lastLabels = 0;
+  let labelCamera: Cesium.Cartesian3 | undefined;
+  let labelDirection: Cesium.Cartesian3 | undefined;
   viewer.scene.preRender.addEventListener(() => {
     const now = performance.now();
     if (now - lastLabels < 500) return;
-    lastLabels = now;
+    if(labelCamera && labelDirection && Cesium.Cartesian3.equalsEpsilon(labelCamera,viewer.camera.positionWC,0,0.05) && Cesium.Cartesian3.equalsEpsilon(labelDirection,viewer.camera.directionWC,0,0.00001)) return;
+    lastLabels = now;labelCamera=Cesium.Cartesian3.clone(viewer.camera.positionWC);labelDirection=Cesium.Cartesian3.clone(viewer.camera.directionWC);
     refreshPlaces();
   });
+  viewer.scene.globe.tileLoadProgressEvent.addEventListener((count:number)=>{if(count===0)labelCamera=undefined;});
   applyModelPlacement();
   refreshPlaces();
 }
@@ -1219,11 +1236,13 @@ function drawRoute() {
   if (!viewer) return;
   routeSegments.forEach((e) => viewer.entities.remove(e));
   routeSegments = [];
+  if (!activeRoute || workspaceMode!=="playback") return;
   const slope = (el("showslope") as HTMLInputElement).checked;
   if (!slope || !routeElevationAvailable) {
     routeSegments.push(
       viewer.entities.add({
         name: "Trasa GPX",
+        show:workspaceMode==="playback" && activeRoute!==null,
         polyline: {
           positions: pts.map((p) => Cesium.Cartesian3.fromDegrees(p[0], p[1])),
           width: 7,
@@ -1253,6 +1272,7 @@ function drawRoute() {
     routeSegments.push(
       viewer.entities.add({
         name: `Nachylenie ${(grade * 100).toFixed(1)}%`,
+        show:workspaceMode==="playback" && activeRoute!==null,
         polyline: {
           positions: pts
             .slice(begin, end + 1)
@@ -1275,11 +1295,14 @@ el("showslope").addEventListener("change", drawRoute);
 (el("gpxfile") as HTMLInputElement).addEventListener("change", async (e) => {
   const file = (e.target as HTMLInputElement).files?.[0];
   if (!file) return;
+  const currentImport = ++importRevision;
   try {
     if (file.size > 12_000_000)
       throw Error("Plik GPX jest za duży (maksymalnie 12 MB).");
+    const text = await file.text();
+    if (currentImport !== importRevision) return;
     const xml = new DOMParser().parseFromString(
-      await file.text(),
+      text,
       "application/xml",
     );
     if (xml.querySelector("parsererror"))
@@ -1317,41 +1340,15 @@ el("showslope").addEventListener("change", drawRoute);
       if (!Number.isFinite(p[2])) p[2] = lastHeight;
       else lastHeight = p[2];
     }
-    routeElevationAvailable = missingElevations < next.length;
-    (el("showslope") as HTMLInputElement).disabled = !routeElevationAvailable;
-    if (!routeElevationAvailable)
-      (el("showslope") as HTMLInputElement).checked = false;
-    pts = next;
-    mode = "overview";
-    freeCamera = false;
-    for (const m of ["drone", "hiker", "overview"])
-      el(m).classList.toggle("active", m === mode);
-    refreshCameraButtons();
-    recomputeDistances();
-    fraction = 0;
-    playing = false;
-    el("play").textContent = "▶ Odtwórz";
-    clearCameraSmoothing();
-    if (viewer) {
-      drawRoute();
-      startMarker.position = Cesium.Cartesian3.fromDegrees(
-        pts[0][0],
-        pts[0][1],
-      );
-      const finish = pts[pts.length - 1];
-      finishMarker.position = Cesium.Cartesian3.fromDegrees(
-        finish[0],
-        finish[1],
-      );
-      showOverview(1.2);
-    }
-    el("route-name").textContent = file.name.replace(/\.gpx$/i, "");
-    el("route-kind").textContent = "TWOJA TRASA GPX";
-    el("route-summary").textContent = !routeElevationAvailable
+    const summary = missingElevations === next.length
       ? "GPX nie zawiera wysokości — profil niedostępny."
-      : missingElevations
-        ? `Brak wysokości dla ${missingElevations} punktów — profil zawiera przybliżenia.`
-        : "Wysokości ze śladu GPX";
+      : missingElevations ? `Brak wysokości dla ${missingElevations} punktów — profil zawiera przybliżenia.`
+      : "Wysokości ze śladu GPX";
+    importedGpx = {points:next, elevation:missingElevations < next.length, name:file.name.replace(/\.gpx$/i,""), summary};
+    el("gpx-filename").textContent=file.name;
+    (el("use-gpx") as HTMLButtonElement).disabled=false;
+    (el("remove-gpx") as HTMLButtonElement).disabled=false;
+    selectPlaybackRoute(next, importedGpx.elevation, "gpx", importedGpx.name, summary, false);
     update();
     el("message").textContent =
       `Wczytano ${file.name}: ${next.length} punktów, ${(total / 1000).toFixed(1)} km.` +
@@ -1361,11 +1358,13 @@ el("showslope").addEventListener("change", drawRoute);
         ? " Część trasy jest poza lokalnym katalogiem Karkonoszy."
         : "");
   } catch (err) {
-    el("message").textContent = "Błąd importu GPX: " + String(err);
+    if(currentImport === importRevision) el("message").textContent = "Błąd importu GPX: " + String(err);
+  } finally {
+    if(currentImport === importRevision) (el("gpxfile") as HTMLInputElement).value="";
   }
 });
 function showOverview(duration = 1.5) {
-  if (!viewer) return;
+  if (!viewer || !activeRoute) return;
   clearCameraSmoothing();
   viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
   const sphere = Cesium.BoundingSphere.fromPoints(
@@ -1566,14 +1565,21 @@ async function fetchOsmSurface() {
   });
   return surfaceRequest;
 }
-async function fetchOsmFeatures() {
+let featureRequest: Promise<void> | undefined;
+function fetchOsmFeatures() {
+  if (!featureRequest) featureRequest=buildOsmFeatures().finally(()=>{featureRequest=undefined;});
+  return featureRequest;
+}
+async function buildOsmFeatures() {
   if (osmFetched) return;
   osmFetched = true;
   const status = el("terrain-status");
   status.textContent = "Odczyt lokalnych szlaków i punktów widokowych…";
   try {
     const data = { elements: await loadLocalOsm("trails") };
+    let batch=0;
     for (const original of data.elements || []) {
+      if(++batch % 24===0) await new Promise(resolve=>setTimeout(resolve,0));
       const features =
         original.type === "relation"
           ? (original.members || [])
@@ -1768,7 +1774,8 @@ async function start() {
     drawRoute();
     startMarker = viewer.entities.add({
       name: "Start",
-      position: Cesium.Cartesian3.fromDegrees(pts[0][0], pts[0][1]),
+      show:workspaceMode==="playback" && activeRoute!==null,
+      position: Cesium.Cartesian3.fromDegrees((pts[0]||route[0])[0], (pts[0]||route[0])[1]),
       point: {
         pixelSize: 14,
         color: Cesium.Color.LIME,
@@ -1778,9 +1785,10 @@ async function start() {
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
     });
-    const finish = pts[pts.length - 1];
+    const finish = pts.at(-1)||route.at(-1)!;
     finishMarker = viewer.entities.add({
       name: "Meta",
+      show:workspaceMode==="playback" && activeRoute!==null,
       position: Cesium.Cartesian3.fromDegrees(finish[0], finish[1]),
       point: {
         pixelSize: 14,
@@ -1794,10 +1802,11 @@ async function start() {
     addPlaces();
     void loadOsmPoiLabels();
     void loadExtendedPoi();
-    void fetchOsmFeatures();
+    el("terrain-status").textContent="Szlaki i punkty widokowe wczytujemy po włączeniu warstwy.";
     walker = viewer.entities.add({
       name: "Turysta",
-      position: Cesium.Cartesian3.fromDegrees(pts[0][0], pts[0][1]),
+      show:workspaceMode==="playback" && activeRoute!==null,
+      position: Cesium.Cartesian3.fromDegrees((pts[0]||route[0])[0], (pts[0]||route[0])[1]),
       point: {
         pixelSize: 19,
         color: Cesium.Color.CYAN,
@@ -1821,7 +1830,7 @@ async function start() {
     }
     el("terrain-health").textContent = terrainReady
       ? "Teren 3D aktywny"
-      : "Tryb bez rzeźby terenu · brak dostępu do Cesium World Terrain";
+      : "Podkład bez rzeźby terenu";
     el("terrain-health").classList.toggle("limited", !terrainReady);
     el("message").textContent = terrainAvailable
       ? "Hybryda 3D gotowa. Lokalne dane OSM obejmują Karkonosze."
@@ -1878,7 +1887,7 @@ el("follow").onclick = () => {
     "Kamera automatycznie śledzi turystę. Porusz myszą na mapie, by przejąć sterowanie.";
 };
 el("play").onclick = () => {
-  if (!viewer) return;
+  if (!viewer || !activeRoute) return;
   viewer.camera.cancelFlight();
   if (mode === "overview" && !freeCamera) {
     mode = "drone";
@@ -1904,6 +1913,7 @@ el("reset").onclick = () => {
 };
 (el("profile") as HTMLCanvasElement).addEventListener("pointerdown", (e) => {
   if (viewer) viewer.camera.cancelFlight();
+  if(!activeRoute)return;
   const canvas = el("profile") as HTMLCanvasElement;
   const r = canvas.getBoundingClientRect();
   fraction = Math.max(
@@ -1953,7 +1963,7 @@ let lastUi = 0;
 function frame(now: number) {
   const dt = Math.min(0.1, (now - last) / 1000 || 0);
   last = now;
-  if (playing) {
+  if (playing && activeRoute) {
     fraction = Math.min(
       1,
       fraction + (dt * playbackSpeed) / BASE_DURATION_SECONDS,
@@ -1977,7 +1987,49 @@ function frame(now: number) {
 window.addEventListener("resize", profile);
 profile();
 updateRemaining();
+function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
+  activeRoute=source;pts=points;routeElevationAvailable=elevation;
+  playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
+  if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
+  el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
+  el("route-summary").textContent=summary;
+  (el("showslope") as HTMLInputElement).disabled=!elevation;
+  (el("showslope") as HTMLInputElement).checked=false;
+  for(const id of ["play","reset","drone","hiker","overview","follow","seek"]) (el(id) as HTMLButtonElement).disabled=false;
+  recomputeDistances();clearCameraSmoothing();
+  atlasUi?.setMode("playback");
+  if(viewer){
+    drawRoute();
+    if(startMarker)startMarker.position=Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]);
+    const end=pts.at(-1)!;
+    if(finishMarker)finishMarker.position=Cesium.Cartesian3.fromDegrees(end[0],end[1]);
+    if(!autoplay)showOverview(1);
+    playing=autoplay;
+  }
+  el("play").textContent=playing?"Ⅱ Pauza":"▶ Odtwórz";
+  refreshCameraButtons();update();
+  el("message").textContent=source==="plan"?"Odtwarzasz plan wybrany na mapie.":"Wybrano wgrany GPX.";
+}
+el("gpx-choose").onclick=()=> (el("gpxfile") as HTMLInputElement).click();
+el("use-gpx").onclick=()=>{if(importedGpx)selectPlaybackRoute(importedGpx.points,importedGpx.elevation,"gpx",importedGpx.name,importedGpx.summary,true);};
+el("use-plan").onclick=()=>{if(!planner.play()){atlasUi.setMode("plan");el("plan-status").textContent="Wybierz start i cel, a potem odtwórz plan.";}};
+el("remove-gpx").onclick=()=>{
+  ++importRevision;importedGpx=undefined;(el("gpxfile") as HTMLInputElement).value="";
+  el("gpx-filename").textContent="Nie wybrano pliku";
+  (el("use-gpx") as HTMLButtonElement).disabled=true;(el("remove-gpx") as HTMLButtonElement).disabled=true;
+  if(activeRoute==="gpx"){
+    playing=false;fraction=0;activeRoute=null;routeElevationAvailable=false;pts=[];distances=[];total=0;
+    if(viewer){viewer.camera.cancelFlight();releaseCamera();drawRoute();for(const entity of [startMarker,finishMarker,walker])if(entity)entity.show=false;}
+    el("route-name").textContent="Wybierz trasę";el("route-kind").textContent="BRAK AKTYWNEJ TRASY";
+    el("route-summary").textContent="Wczytaj GPX lub odtwórz własny plan z mapy.";el("play").textContent="▶ Odtwórz";
+    for(const id of ["play","reset","drone","hiker","overview","follow","seek","showslope"]) (el(id) as HTMLButtonElement).disabled=true;
+    update();
+  }
+  el("message").textContent="Usunięto wgrany GPX. Plan z mapy pozostaje dostępny.";
+};
+let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
+  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map(info=>({name:info.name,point:[info.lon,info.lat]})),
   viewer: () => viewer,
   terrain: () => terrainReady,
   pause: () => {
@@ -1985,33 +2037,7 @@ const planner = createPlanner({
     el("play").textContent = "▶ Odtwórz";
     if (viewer) releaseCamera();
   },
-  activate: (points, hasElevation) => {
-    pts = points as Pt[];
-    routeElevationAvailable = hasElevation;
-    playing = false;
-    fraction = 0;
-    mode = "overview";
-    freeCamera = false;
-    el("play").textContent = "▶ Odtwórz";
-    el("route-name").textContent = "Zaplanowana trasa";
-    el("route-kind").textContent = "TWÓJ PLAN";
-    el("route-summary").textContent = hasElevation
-      ? "Wysokości przybliżone z modelu terenu"
-      : "Plan po lokalnej sieci OSM · bez danych wysokości";
-    (el("showslope") as HTMLInputElement).disabled = !hasElevation;
-    (el("showslope") as HTMLInputElement).checked = false;
-    recomputeDistances();
-    drawRoute();
-    const first = pts[0],
-      last = pts.at(-1)!;
-    startMarker.position = Cesium.Cartesian3.fromDegrees(first[0], first[1]);
-    finishMarker.position = Cesium.Cartesian3.fromDegrees(last[0], last[1]);
-    clearCameraSmoothing();
-    refreshCameraButtons();
-    update();
-    showOverview(1);
-    el("message").textContent = "Plan gotowy do odtwarzania.";
-  },
+  activate: (points, hasElevation) => selectPlaybackRoute(points as Pt[], hasElevation, "plan", "Zaplanowana trasa", hasElevation ? "Wysokości przybliżone z modelu terenu" : "Plan po lokalnej sieci OSM · bez danych wysokości", true),
 });
 for (const [id, role] of [
   ["poi-plan-start", "start"],
@@ -2028,5 +2054,6 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
+atlasUi=initAtlasUi({beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
 requestAnimationFrame(frame);
 start();

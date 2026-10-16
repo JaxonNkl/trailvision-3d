@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+import ts from 'typescript';
+// Exercise production handlers with a small DOM/Cesium adapter; this is not a browser test.
+const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+const planner=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8');
+function fixture(){
+ const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,click(){this.clicked=true;}});return elements.get(id);};
+ const context=vm.createContext({el,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},Matrix4:{IDENTITY:[]}}});
+ const handlers=main.slice(main.indexOf('function selectPlaybackRoute('),main.indexOf('let atlasUi: ReturnType'));
+ const play=planner.slice(planner.indexOf('  function play() {'),planner.indexOf('  el("plan-use").onclick = play;'));
+ vm.runInContext(ts.transpileModule(`
+ let activeRoute="gpx", importedGpx={points:[[1,2,3],[2,3,4]],elevation:true,name:"GPX",summary:"GPX"}, importRevision=0;
+ let pts=importedGpx.points, routeElevationAvailable=true,playing=false,fraction=0,mode="overview",freeCamera=false,distances=[],total=100;
+ let draws=0,updates=0,hidden=0,workspaceMode="plan";
+ const viewer={camera:{cancelFlight(){},lookAtTransform(){}}};
+ const startMarker={},finishMarker={},walker={};
+ function drawRoute(){draws++;}function recomputeDistances(){}function clearCameraSmoothing(){}function refreshCameraButtons(){}function update(){updates++;}function showOverview(){}function releaseCamera(){}
+ const atlasUi={setMode(mode){workspaceMode=mode;}};
+ let result={points:[[15.7,50.7],[15.8,50.8]],hasElevation:false};
+ function setPicking(){}function clearDrawing(){hidden++;}function status(){}
+ const options={viewer:()=>viewer,activate:(points,elevation)=>selectPlaybackRoute(points,elevation,"plan","Zaplanowana trasa","Plan",true)};
+ ${play}
+ const planner={play,hasPoints:()=>true};
+ ${handlers}
+ `,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText,context);
+ return {context,el,run:code=>vm.runInContext(code,context)};
+}
+test('map plan replaces imported GPX in simulation and GPX remains selectable',()=>{
+ const f=fixture();assert.equal(f.run('play()'),true);
+ assert.equal(f.run('activeRoute'),'plan');assert.equal(f.run('pts[0][0]'),15.7);
+ assert.equal(f.run('playing'),true);assert.equal(f.run('workspaceMode'),'playback');
+ assert.equal(f.run('hidden'),1);
+ f.el('use-gpx').onclick();assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
+ assert.equal(f.el('route-kind').textContent,'TWOJA TRASA GPX');
+});
+test('removing active GPX stops animation, clears points, disables playback and permits reimport',()=>{
+ const f=fixture();f.run('playing=true');f.el('gpxfile').value='same.gpx';f.el('remove-gpx').onclick();
+ assert.equal(f.run('activeRoute'),null);assert.equal(f.run('importedGpx'),undefined);assert.equal(f.run('pts.length'),0);
+ assert.equal(f.run('playing'),false);assert.equal(f.el('play').disabled,true);assert.equal(f.el('use-gpx').disabled,true);
+ assert.equal(f.el('gpxfile').value,'');assert.equal(f.run('importRevision'),1);
+ assert.equal(f.run('play()'),true);assert.equal(f.run('activeRoute'),'plan');assert.equal(f.el('play').disabled,false);
+});
+test('deleting saved GPX preserves an active map plan and unavailable plan never falls back to GPX',()=>{
+ const f=fixture();f.run('play()');f.el('remove-gpx').onclick();
+ assert.equal(f.run('activeRoute'),'plan');assert.equal(f.run('pts[0][0]'),15.7);assert.equal(f.run('playing'),true);
+ f.run('result=undefined');assert.equal(f.run('play()'),false);assert.equal(f.run('activeRoute'),'plan');
+});
+test('Polish file button opens native picker without displaying its localized label',()=>{
+ const f=fixture();f.el('gpx-choose').onclick();assert.equal(f.el('gpxfile').clicked,true);
+ assert.match(main, /id="gpxfile" type="file" hidden/);
+ assert.match(main, /id="gpx-choose" type="button">Wybierz plik GPX/);
+ assert.match(main, /id="osm-trails" type="checkbox"\//);
+});
+
+test('playback navigation from planning selects the plan and blocks stale GPX while plan is incomplete',()=>{
+ const f=fixture();
+ const callback=main.match(/beforePlayback:(\(\)=>\{.*?\}),pause:/)[1];
+ f.run(`const beforePlayback=${callback}`);
+ assert.equal(f.run('beforePlayback()'),true);assert.equal(f.run('activeRoute'),'plan');
+ f.run('workspaceMode="plan";activeRoute="gpx";result=undefined');
+ assert.equal(f.run('beforePlayback()'),true);assert.equal(f.run('workspaceMode'),'plan');
+ f.run('workspaceMode="playback"');assert.equal(f.run('beforePlayback()'),false);
+});

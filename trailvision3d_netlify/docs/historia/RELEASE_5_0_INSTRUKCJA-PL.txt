@@ -1,0 +1,18 @@
+TRAILVISION 5.0 TEST — PLANER KARKONOSZY
+
+GitHub: wgraj zawartość ZIP (package.json w głównym katalogu).
+Cloudflare Pages: npm run build, output dist, Node.js 22.
+Zachowaj VITE_CESIUM_TOKEN dla terenu 3D i przewyższeń.
+
+1. W „Zaplanuj trasę · 5.0” włącz dodawanie punktów na mapie.
+2. Kliknij start i cel; kolejne kliknięcia dodają dalsze punkty.
+   Możesz też użyć przycisków start/cel/punkt pośredni w kartach obiektów.
+3. Fioletowy plan biegnie po lokalnej sieci. Bez połączenia pojawi się błąd.
+4. Użyj w symulacji lub Eksport GPX. Plan można odwrócić i zamknąć w pętlę.
+5. Po ponownym otwarciu wybierz Przywróć zapisany plan.
+
+Bez tokenu wysokości i przewyższenia są niedostępne; dystans i eksport działają.
+Dane nie zawierają aktualnych zamknięć szlaków. To wersja do testowania.
+Kompilacja i testy algorytmu przeszły. Interfejs 5.0 nie był jeszcze sprawdzony
+w przeglądarce z powodu blokady serwera podglądu w tym środowisku.
+Szczegóły: README.md i WERYFIKACJA.txt.
