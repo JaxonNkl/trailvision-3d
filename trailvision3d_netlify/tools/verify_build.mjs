@@ -20,3 +20,18 @@ for(const name of [...data.nodeFiles,...data.linkFiles]){
  if(name.includes('-nodes-'))nodes+=part.length;else links+=part.length;
 }
 console.log('Regional data verified:',data.version,nodes,'nodes,',links,'directed links');
+// The display catalogue is versioned separately from the precise route network.
+const display=JSON.parse(readFileSync(new URL('trail-display.json',base)));
+if(createHash('sha256').update(readFileSync(new URL('trails.json',base))).digest('hex')!==display.sourceHash)throw Error('Rebuild trail display data after changing source trails.');
+if(JSON.stringify(display.bbox)!==JSON.stringify(region.bbox))throw Error('Wrong trail display region.');
+for(const [level,entry] of Object.entries(display.levels)){
+ if(!/^trail-display-(detail|region|overview)-[a-f0-9]{12}\.json$/.test(entry.file))throw Error('Invalid display data filename.');
+ const bytes=readFileSync(new URL(entry.file,base));
+ if(createHash('sha256').update(bytes).digest('hex')!==entry.hash)throw Error('Wrong trail display data: '+entry.file);
+ const catalogue=JSON.parse(bytes);
+ if(catalogue.level!==level||catalogue.lines.reduce((sum,line)=>sum+line.points.length,0)!==entry.vertices)throw Error('Invalid trail display metadata.');
+ if(level==='overview'&&entry.vertices>12000)throw Error('Trail overview exceeds display budget.');
+}
+const vp=display.viewpoints;
+if(!/^trail-viewpoints-[a-f0-9]{12}\.json$/.test(vp.file)||createHash('sha256').update(readFileSync(new URL(vp.file,base))).digest('hex')!==vp.hash)throw Error('Invalid viewpoint catalogue.');
+console.log('Trail display verified:',display.sourceVertices,'source vertices →',display.levels.overview.vertices,'overview vertices');

@@ -20,7 +20,7 @@ function fixture(){
  function drawRoute(){draws++;}function recomputeDistances(){}function clearCameraSmoothing(){}function refreshCameraButtons(){}function update(){updates++;}function showOverview(){}function releaseCamera(){}
  const atlasUi={setMode(mode){workspaceMode=mode;}};
  let result={points:[[15.7,50.7],[15.8,50.8]],hasElevation:false};
- function setPicking(){}function clearDrawing(){hidden++;}function status(){}
+ const mapSelection={stop(){}};function setPicking(){}function clearDrawing(){hidden++;}function status(){}
  const options={viewer:()=>viewer,activate:(points,elevation)=>selectPlaybackRoute(points,elevation,"plan","Zaplanowana trasa","Plan",true)};
  ${play}
  const planner={play,hasPoints:()=>true};

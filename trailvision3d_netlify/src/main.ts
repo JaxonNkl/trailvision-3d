@@ -1,3 +1,5 @@
+import { createTrailRenderer } from "./trailRenderer";
+import trailDisplayManifest from "../public/data/trail-display.json";
 import * as Cesium from "cesium";
 
 Cesium.Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_TOKEN || "";
@@ -1461,32 +1463,7 @@ const osmGroups: { [key: string]: Cesium.Entity[] } = {
   viewpoints: [],
 };
 let osmFetched = false;
-const trailColors: Record<string, string> = {
-  red: "#e53935",
-  blue: "#1976d2",
-  green: "#27994a",
-  yellow: "#f4d03f",
-  black: "#222222",
-};
-function trailColor(tags: Record<string, string>): string | null {
-  const candidates = [
-    tags["osmc:symbol"],
-    tags["colour"],
-    tags["color"],
-    tags["route_marker"],
-    tags["trailblazed"],
-  ].filter(Boolean);
-  for (const raw of candidates) {
-    const parts = String(raw)
-      .toLowerCase()
-      .split(/[:;,_\s-]+/);
-    for (const part of parts) {
-      if (trailColors[part]) return trailColors[part];
-    }
-  }
-  return null;
-}
-
+let trailRenderer: ReturnType<typeof createTrailRenderer> | undefined;
 function gradientTexture(stops: [number, string][]): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -1561,6 +1538,11 @@ for (const id of ["terrain-slope", "terrain-aspect", "terrain-contours"]) {
   });
 }
 function showOsmGroup(group: string, show: boolean) {
+  if(group==='trails'){
+    if(!trailRenderer&&viewer)trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;});
+    trailRenderer?.setEnabled(show&&overlaysEnabled());
+    return;
+  }
   for (const entity of osmGroups[group])
     entity.show = show && overlaysEnabled();
 }
@@ -1568,6 +1550,9 @@ const osmTags = ["surface", "trails", "viewpoints"] as const;
 for (const group of osmTags) {
   el("osm-" + group).addEventListener("change", async () => {
     if (!viewer) return;
+    const checked=(el("osm-"+group) as HTMLInputElement).checked;
+    if(group==='trails'){showOsmGroup(group,checked);return;}
+    if(!checked){showOsmGroup(group,false);return;}
     if (group === "surface") await fetchOsmSurface();
     else if (!osmFetched) {
       await fetchOsmFeatures();
@@ -1631,9 +1616,11 @@ async function buildOsmFeatures() {
   if (osmFetched) return;
   osmFetched = true;
   const status = el("terrain-status");
-  status.textContent = "Odczyt lokalnych szlaków i punktów widokowych…";
+  status.textContent = "Odczyt lokalnych punktów widokowych…";
   try {
-    const data = { elements: await loadLocalOsm("trails") };
+    const response=await fetch(`/data/${trailDisplayManifest.viewpoints.file}`);
+    if(!response.ok)throw Error('Brak katalogu punktów widokowych');
+    const data = await response.json();
     let batch=0;
     for (const original of data.elements || []) {
       if(++batch % 24===0) await new Promise(resolve=>setTimeout(resolve,0));
@@ -1701,48 +1688,14 @@ async function buildOsmFeatures() {
             entity: viewpoint,
           });
         }
-        if (
-          (feature.type === "way" || feature.type === "relation") &&
-          Array.isArray(feature.geometry) &&
-          feature.geometry.length > 1
-        ) {
-          const coords = feature.geometry.filter(
-            (p: any) => Number.isFinite(p.lon) && Number.isFinite(p.lat),
-          );
-          if (coords.length < 2) continue;
-          const positions = coords.map((p: any) =>
-            Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
-          );
-
-          const color = trailColor(tags);
-          if (color)
-            osmGroups.trails.push(
-              viewer.entities.add({
-                name: `Szlak ${tags["osmc:symbol"] || tags["colour"] || tags["color"] || tags.trailblazed || "OSM"}`,
-                polyline: {
-                  positions,
-                  width: 7,
-                  material: new Cesium.PolylineOutlineMaterialProperty({
-                    color: Cesium.Color.fromCssColorString(color),
-                    outlineColor: Cesium.Color.WHITE,
-                    outlineWidth: 2.5,
-                  }),
-                  zIndex: 5,
-                  clampToGround: true,
-                },
-                show: false,
-              }),
-            );
-        }
       }
     }
-    for (const group of osmTags)
-      showOsmGroup(group, (el("osm-" + group) as HTMLInputElement).checked);
-    status.textContent = `Lokalny OSM: ${osmGroups.trails.length} ciągów szlaków · ${osmGroups.viewpoints.length} punktów widokowych. Nawierzchnie wczytywane po włączeniu. Kolory: czerwony, niebieski, zielony, żółty, czarny.`;
+    showOsmGroup('viewpoints',(el('osm-viewpoints') as HTMLInputElement).checked);
+    status.textContent = `Lokalny OSM: ${osmGroups.viewpoints.length} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.`;
   } catch (error) {
     osmFetched = false;
     status.textContent =
-      "Nie odczytano pliku /data/trails.json. Ponów przełącznikiem szlaków.";
+      "Nie odczytano punktów widokowych. Ponów ich przełącznikiem.";
   }
 }
 function setTerrainStatus(message:string,ready=false){

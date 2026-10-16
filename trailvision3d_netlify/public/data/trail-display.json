@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "bbox": [
+    15,
+    50.6,
+    15.9,
+    51
+  ],
+  "sourceHash": "ad1215a935059d6a0dbfa33146ebfa0b1aba0a411cb99a443694501e65132b60",
+  "sourceLines": 889,
+  "sourceVertices": 147877,
+  "levels": {
+    "detail": {
+      "file": "trail-display-detail-c05aa011096f.json",
+      "hash": "c05aa011096f74f27da8193f8296580d58084fd0e89dcec1256fac686d89bca9",
+      "vertices": 40914,
+      "lines": 1242,
+      "toleranceMetres": 5,
+      "bytes": 1073683
+    },
+    "region": {
+      "file": "trail-display-region-db551bcb2f1e.json",
+      "hash": "db551bcb2f1e2ffa457363b78a1228c8a52a6ee037673b0f58c094465df71fe6",
+      "vertices": 15609,
+      "lines": 940,
+      "toleranceMetres": 25,
+      "bytes": 448704
+    },
+    "overview": {
+      "file": "trail-display-overview-542efcad1e72.json",
+      "hash": "542efcad1e72cc1ea0ae0ebb704a777f2f6d7126515c4ddd87d69bb402433001",
+      "vertices": 6499,
+      "lines": 893,
+      "toleranceMetres": 100,
+      "bytes": 228832
+    }
+  },
+  "viewpoints": {
+    "file": "trail-viewpoints-c7ed8f283745.json",
+    "hash": "c7ed8f28374537d5047de97a689fcd5144e5d74a1c7c70764420edf1c6812b60",
+    "count": 257
+  }
+}

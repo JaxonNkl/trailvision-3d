@@ -1,6 +1,6 @@
 {
-  "version": "5.3.2",
-  "release": "5.3.2 Atlas — kolejność punktów trasy TEST",
+  "version": "5.3.3",
+  "release": "5.3.3 Atlas — lżejsze szlaki TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,7 +11,7 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 43,
+  "totalTests": 57,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -19,5 +19,10 @@
   "terrainTokenRequired": true,
   "mapSelectionTests": 5,
   "routingManifestTests": 2,
-  "waypointControlTests": 2
+  "waypointControlTests": 2,
+  "trailLayerTests": 14,
+  "trailSourceVertices": 147877,
+  "trailOverviewVertices": 6499,
+  "trailDisplayVertexBudget": 12000,
+  "performanceBrowserValidated": false
 }

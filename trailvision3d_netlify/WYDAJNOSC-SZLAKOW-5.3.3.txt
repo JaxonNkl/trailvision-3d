@@ -1,0 +1,34 @@
+TRAILVISION 5.3.3 — LŻEJSZA WARSTWA SZLAKÓW
+
+USTALENIA Z KODU I DANYCH
+Poprzednio włączenie szlaków pobierało trails.json (5 498 907 bajtów) i budowało 889 obiektów Entity dla rozpoznanych pięciu kolorów, łącznie 147 877 punktów linii. Każda linia miała szeroki biały obrys i była dopasowana do terenu. Jednocześnie tworzono 257 punktów widokowych, nawet gdy ich warstwa była wyłączona. Wyłączenie szlaków tylko ukrywało obiekty; dane i obiekty pozostawały w pamięci.
+To istotne źródło obciążenia wynikające z konstrukcji warstwy. Nie wykonano pomiaru FPS ani RAM na komputerze użytkownika, więc nie jest to kompletny profil całej aplikacji.
+
+ZMIANY
+- Trzy statycznie przygotowane poziomy szczegółowości: lokalny (tolerancja uproszczenia 5 m), regionalny (25 m), przeglądowy (100 m). Tolerancje dotyczą wyłącznie wizualizacji, a nie wyznaczania trasy.
+- Przegląd całego regionu: 6 499 punkty zamiast 147 877, redukcja około 95,6%. Plik przeglądowy: 228 832 bajty zamiast 5 498 907, bez uwzględnienia kompresji transportowej. To nie jest procent redukcji RAM ani wzrost FPS.
+- Wybór fragmentów według obszaru kamery z niewielkim zapasem. Przestrzenne porcje do 64 punktów. Odcinki poza zapasem nie są przekazywane do renderowania.
+- Limit 12 000 wejściowych punktów na gotowy batch; jeżeli limit jest przekroczony, wybierany jest mniej szczegółowy poziom, zamiast usuwania losowych szlaków. Podczas wymiany może istnieć poprzedni batch oraz jeden przygotowywany zamiennik.
+- Jeden GroundPolylinePrimitive z kolorami poszczególnych odcinków zamiast osobnego Entity na szlak. Linie są węższe (4 px), bez szerokiego białego obrysu. Dopasowanie do rzeczywistego terenu pozostaje.
+- Budowa geometrii Cesium asynchroniczna, przygotowanie w małych porcjach; szlaki bez obsługi wskazywania i bez nakładania na modele 3D.
+- Rzadkie aktualizacje, bufor przestrzenny i histereza przybliżenia ograniczają przebudowy podczas ruchu kamery.
+- Wyłączenie usuwa geometrię GPU, przerywa pobieranie i usuwa referencje do danych katalogu. Odzyskanie pamięci JS następuje zgodnie z działaniem przeglądarki. Ponowne włączenie może użyć jej pamięci podręcznej HTTP.
+- Punkty widokowe mają osobny mały katalog; włączenie szlaków nie tworzy ich Entity ani etykiet.
+- Dokładne dane planera, kolejność przystanków z 5.3.2, GPX, teren 3D i modele zachowane. Brak nowych zależności i brak zapytań Overpass.
+
+SPRAWDZENIE
+57 testów automatycznych: poprawność katalogów i kolorów, limit szczegółów, ponawianie, anulowanie, spóźnione odpowiedzi, usuwanie obiektów i nasłuchów, zmiana widoku, powrót do dokładnych linii, wcześniejsze funkcje aplikacji. Cykl życia renderera testowany z adapterem Cesium, nie z prawdziwym GPU.
+npm run build: powodzenie. Przed kompilacją weryfikowane są sumy kontrolne danych planera i nowych katalogów szlaków.
+ZIP: sprawdzenie integralności i porównanie jego plików ze źródłami.
+Lokalny serwer podglądu został zablokowany przez środowisko (listen EPERM). Nie przetestowano tej wersji w przeglądarce, na telefonie ani z rzeczywistym tokenem terenu. Brak porównania FPS/RAM; wymaga sprawdzenia po wdrożeniu.
+
+TEST PO WDROŻENIU
+1. Odśwież stronę; sprawdź tytuł TRAILVISION 5.3.3.
+2. Włącz Oznaczenia szlaków w widoku całego regionu i poczekaj na komunikat gotowości. Obracaj i przybliżaj mapę do Stogu Izerskiego oraz Śnieżki.
+3. Sprawdź, czy podczas przybliżania wzrasta dokładność linii, a przesunięcie mapy doczytuje szlaki w nowym obszarze.
+4. Kilka razy szybko wyłącz i włącz warstwę; po wyłączeniu linie nie powinny powrócić same.
+5. Zaplanuj trasę, zmień kolejność przystanków, uruchom odtwarzanie i eksport GPX. Sprawdź niezależnie punkty widokowe i teren 3D.
+6. Przy porównywaniu wydajności użyj tego samego położenia kamery, rozmiaru okna i warstw; odczekaj na wczytanie terenu. Osobno porównaj szlaki OFF i ON. Nie porównuj samego czasu pobierania terenu z czasem rysowania szlaków.
+
+ZAKRES
+Inne warstwy (zwłaszcza Nawierzchnie) nie zostały w tej aktualizacji przebudowane. Ta poprawka dotyczy zgłoszonej warstwy Oznaczenia szlaków.

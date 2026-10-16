@@ -1,0 +1,16 @@
+TRAILVISION 5.3.3 — AKTUALIZACJA SZLAKÓW
+
+Dla istniejącego repozytorium z kompletnymi danymi 5.3.1 lub 5.3.2.
+Zawiera również zmianę kolejności punktów trasy z 5.3.2.
+Nie jest samodzielną instalacją. Dane mapy i modele pozostają w repozytorium.
+Jeśli poprzednia paczka jest wgrywana w 5 częściach, najpierw dokończ wszystkie jej części.
+
+1. Rozpakuj ZIP.
+2. Otwórz główny katalog repozytorium w GitHub → Add file → Upload files.
+3. Przeciągnij całą ZAWARTOŚĆ rozpakowanego katalogu: src, public, tools, tests oraz pliki obok nich. Zachowaj ścieżki. Nie usuwaj istniejących folderów ani pozostałych plików. Nie wgrywaj samego ZIP-a.
+4. Zatwierdź zmiany i poczekaj na zakończenie wdrożenia Cloudflare Pages. Polecenie: npm run build, katalog wynikowy: dist. Zachowaj ustawioną zmienną VITE_CESIUM_TOKEN.
+5. Odśwież aplikację. Tytuł strony powinien zawierać 5.3.3.
+
+Nie trzeba ponownie przesyłać dużych danych planera ani modeli.
+Nowe pliki public/data/trail-display*.json i trail-viewpoints*.json są konieczne — wgraj całą zawartość paczki, nie samo src.
+Szczegóły i test ręczny: WYDAJNOSC-SZLAKOW-5.3.3.txt.
