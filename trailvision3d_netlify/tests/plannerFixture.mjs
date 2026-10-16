@@ -5,7 +5,7 @@ import {createMapSelection} from '../src/mapSelection.mjs';
 import {wireWaypointDrag} from '../src/waypointDrag.mjs';
 import {toGpx} from '../src/routing.mjs';
 export const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
-export function plannerFixture({nearest,stored}={}){
+export function plannerFixture({nearest,stored,savedInstaller=()=>({refresh(){}})}={}){
  const elements=new Map(),listeners=new Map(),storage=new Map(stored?[['trailvision-plan-v5',JSON.stringify(stored)]]:[]),activated=[],plans=[],entities=[];
  let doc,blob;class Element{
   constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.value='';this.disabled=false;this.hidden=false;this.listeners=new Map();this.attributes={};this.classList={remove(){},add(){}};}
@@ -26,10 +26,10 @@ export function plannerFixture({nearest,stored}={}){
  let node=0;const coords=new Map();
  const graph={version:'test',nearest:nearest||(async(point)=>{const id=++node;coords.set(id,point);return {id,point:[...point],distance:0};}),plan:async(ids)=>{plans.push([...ids]);return {distance:ids.length*100,points:ids.map(id=>coords.get(id)||[id,50])};}};
  class Value{constructor(...args){this.args=args;}}
- const viewer={entities:{add(e){entities.push(e);return e;},remove(e){const i=entities.indexOf(e);if(i>=0)entities.splice(i,1);}},camera:{getPickRay:p=>p},scene:{globe:{pick:p=>p.point},pickPositionSupported:false}};
- const Cesium={Cartesian3:{fromDegrees:(...p)=>p},Cartesian2:Value,Cartographic:{fromCartesian:p=>({longitude:p[0],latitude:p[1]})},Math:{toDegrees:v=>v},Color:{LIME:'lime',ORANGERED:'red',WHITE:'white',fromCssColorString:v=>v},HeightReference:{CLAMP_TO_GROUND:0},PolylineOutlineMaterialProperty:Value};
+ const viewer={entities:{add(e){entities.push(e);return e;},remove(e){const i=entities.indexOf(e);if(i>=0)entities.splice(i,1);}},camera:{getPickRay:p=>p,flyToBoundingSphere(){}},scene:{globe:{pick:p=>p.point},pickPositionSupported:false}};
+ const Cesium={Cartesian3:{fromDegrees:(...p)=>p},Cartesian2:Value,BoundingSphere:{fromPoints:()=>({radius:100})},HeadingPitchRange:Value,Cartographic:{fromDegrees:(longitude,latitude)=>({longitude,latitude}),fromCartesian:p=>({longitude:p[0],latitude:p[1]})},Math:{toDegrees:v=>v,toRadians:v=>v*Math.PI/180},Color:{LIME:'lime',ORANGERED:'red',WHITE:'white',fromCssColorString:v=>v},HeightReference:{CLAMP_TO_GROUND:0},PolylineOutlineMaterialProperty:Value};
  const options={viewer:()=>viewer,terrain:()=>false,pause(){},activate:(p,e)=>activated.push(p),search:q=>[{name:'Samotnia',point:[15.7,50.75]},{name:'Śnieżka',point:[15.739,50.736]}].filter(p=>p.name.toLowerCase().includes(q.toLowerCase()))};
- const context=vm.createContext({document:doc,options,Cesium,insertWaypoint,moveWaypoint,createPlanHistory,replaceWaypoint,removeWaypoint,wireWaypointDrag:args=>wireWaypointDrag({...args,doc}),createMapSelection,createRoutingClient:async()=>graph,icon:()=>'',toGpx,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout,CustomEvent:class{},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)}});
+ const context=vm.createContext({document:doc,options,Cesium,installSavedRoutes:savedInstaller,insertWaypoint,moveWaypoint,createPlanHistory,replaceWaypoint,removeWaypoint,wireWaypointDrag:args=>wireWaypointDrag({...args,doc}),createMapSelection,createRoutingClient:async()=>graph,icon:()=>'',toGpx,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout,CustomEvent:class{},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)}});
  const source=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
  vm.runInContext(ts.transpileModule(source.replace('export function createPlanner','function createPlanner')+'\nconst planner=createPlanner(options);',{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText,context);
  return {el,doc,plans,activated,entities,run:code=>vm.runInContext(code,context),stored:()=>JSON.parse(storage.get('trailvision-plan-v5')||'null'),blob:()=>blob,async add(point,name,role='append'){const ok=await vm.runInContext(`planner.add(${JSON.stringify(point)},${JSON.stringify(name)},${JSON.stringify(role)})`,context);await tick();return ok;},async search(role,query){el(`plan-${role}-input`).value=query;el(`plan-${role}-input`).dispatchEvent({type:'input'});await el(`plan-${role}-results`).children[0]?.click();await tick();}};

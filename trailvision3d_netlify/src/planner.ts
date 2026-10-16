@@ -1,3 +1,4 @@
+import { installSavedRoutes } from "./savedRoutesUi";
 import * as Cesium from "cesium";
 import { icon } from "./icons";
 import { insertWaypoint, moveWaypoint } from "./waypoints.mjs";
@@ -20,6 +21,7 @@ export function createPlanner(options: Options) {
   shell.setAttribute("aria-label","Planowanie trasy");
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
  <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>Karkonosze i Góry Izerskie · Polska i Czechy.</p></div>
+ <div id="my-routes-mount"></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>
  <button id="plan-reverse" class="swap-button icon-button" aria-label="Zamień start i cel" title="Zamień start i cel">${icon('swap')}</button>
  <div class="route-field"><span class="field-dot end-dot"></span><div><label for="plan-end-input">CEL</label><input id="plan-end-input" type="search" placeholder="Dokąd chcesz dotrzeć?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-end-results" aria-expanded="false"></div><button id="pick-end" class="icon-button" aria-label="Wybierz cel na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-end-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania celu" hidden></div></div></div>
@@ -29,7 +31,7 @@ export function createPlanner(options: Options) {
  <div id="plan-empty" class="planner-empty">${icon('route')}<strong>Każda wyprawa zaczyna się od punktu.</strong><p>Wyszukaj miejsce lub wybierz je na mapie.</p><button id="plan-map-pick" class="secondary-button">${icon('pin')} Wybierz na mapie</button></div>
  <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
- <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć zapisany plan</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Plan jest zapisany w tej przeglądarce.</p></details></div>
+ <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
  <footer class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Odtwórz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Eksport GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
   const banner = document.createElement("div");
@@ -49,9 +51,11 @@ export function createPlanner(options: Options) {
   let editingIndex:number|undefined;
   let operation=0;
   let cancelDrag=()=>{};
+  let savedRoutesUi:ReturnType<typeof installSavedRoutes>|undefined;
 
   let result: any;
   let revision = 0;
+  let fitAfterRevision:number|undefined;
   let entities: Cesium.Entity[] = [];
   let drawingVisible = true;
   const key = "trailvision-plan-v5";
@@ -273,7 +277,7 @@ export function createPlanner(options: Options) {
     el("plan-time").textContent = result
       ? `Szacowany czas: ${Math.max(1, Math.round((result.distance / 4000 + (result.up || 0) / 600) * 60))} min (${result.up !== undefined ? "4 km/h + 1 h na 600 m podejścia" : "4 km/h, bez uwzględnienia podejść"}).`
       : "";
-    draw();
+    draw();savedRoutesUi?.refresh();
   }
   async function calculate() {
     const current = ++revision;
@@ -296,6 +300,7 @@ export function createPlanner(options: Options) {
       if(current!==revision)return;
       result=planned;
       render();
+      if(fitAfterRevision===current){fitAfterRevision=undefined;fit();}
       status("Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.");
       if (options.terrain() && options.viewer()) {
         const route = result;
@@ -490,6 +495,25 @@ export function createPlanner(options: Options) {
   el('plan-via-toggle').onclick=()=>{++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
   el('plan-map-pick').onclick=()=>void pick('append');
   function fit(){const viewer=options.viewer();const coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);if(!viewer||!coords.length)return;options.pause();const positions=coords.map((p:number[])=>{const c=Cesium.Cartographic.fromDegrees(p[0],p[1]);return Cesium.Cartesian3.fromDegrees(p[0],p[1],options.terrain()?(viewer.scene.globe.getHeight(c)??p[2]??0):0);});const sphere=Cesium.BoundingSphere.fromPoints(positions);viewer.camera.flyToBoundingSphere(sphere,{duration:1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-60),Math.max(options.terrain()?2500:650,sphere.radius*2.9))});}
+  savedRoutesUi=installSavedRoutes({
+    mount:el('my-routes-mount'),
+    draft:()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),ready:Boolean(result)&&destinationSet&&!pendingEnd,networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined}),
+    open:async(record:any)=>{
+      const ticket=++operation;mapSelection.stop();closeEditor();reveal();
+      try{
+        const network=await loadGraph();if(ticket!==operation)return false;
+        const restored:Waypoint[]=[];
+        for(const point of record.points){
+          const snapped=await network.nearest(point.point);if(ticket!==operation)return false;
+          restored.push({...snapped,name:point.name});
+        }
+        if(ticket!==operation)return false;
+        if(!commitPlan({points:restored,destinationSet:true,pendingEnd:undefined}))void calculate();
+        fitAfterRevision=revision;
+        return true;
+      }catch(error){if(ticket===operation)status(error instanceof Error?error.message:String(error));throw error;}
+    },
+  });
   render();
   return {
     add,

@@ -1,0 +1,20 @@
+TRAILVISION 5.5.0 — MOJE TRASY
+
+Aktualizacja dla istniejącego repozytorium z kompletnymi danymi/modelami 5.3.1 lub nowszymi. Zawiera także wszystkie poprawki do 5.4.1.
+
+1. Rozpakuj ZIP.
+2. W głównym katalogu repozytorium GitHub wybierz Add file → Upload files.
+3. Wgraj całą rozpakowaną zawartość: src, public, tools, tests i pliki obok nich. Zachowaj ścieżki i pozostałe pliki repozytorium. Nie wgrywaj samego ZIP-a.
+4. Zatwierdź zmiany i poczekaj na wdrożenie Cloudflare Pages: npm run build, katalog dist, VITE_CESIUM_TOKEN pozostaje bez zmian.
+5. Odśwież stronę; tytuł powinien zawierać 5.5.0. Moje trasy znajdziesz nad polami Start i Cel.
+
+Nie trzeba ponownie przesyłać dużych danych mapy ani modeli. Nie wystarczy samo src — lekkie katalogi public/data z paczki też są wymagane.
+
+UŻYCIE
+Wyznacz trasę → Moje trasy → nazwa → Zapisz jako nową.
+Otwórz zapis, zmień punkty i użyj Aktualizuj otwartą, aby zachować zmiany.
+Zapisz jako nową tworzy kopię; Usuń wymaga potwierdzenia w liście.
+Pobierz kopię / Wczytaj kopię służą do przenoszenia biblioteki przez JSON.
+Zapisy lokalne są związane z urządzeniem, przeglądarką i adresem strony; nie synchronizują się automatycznie. Przed czyszczeniem danych pobierz kopię.
+
+95 testów i npm run build: PASS. Brak testu tej wersji w prawdziwej przeglądarce/na telefonie. Test ręczny i ograniczenia: README.md.

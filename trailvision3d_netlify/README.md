@@ -1,7 +1,53 @@
-# TRAILVISION 5.4.1 Atlas — edycja planu i pomiar płynności TEST
+# TRAILVISION 5.5.0 Atlas — Moje trasy TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Moje trasy — 5.5.0
+
+Nad polami startu i celu znajduje się rozwijana biblioteka „Moje trasy”.
+
+- Do 50 nazwanych planów lokalnie w przeglądarce, każdy do 12 punktów.
+- Zapisz jako nową: zapis bieżącego, poprawnie wyznaczonego planu pod nazwą.
+- Otwórz: przyciągnięcie punktów do aktualnej sieci, przeliczenie trasy
+  i dopasowanie kamery po uzyskaniu przebiegu. Nie zapisujemy wielkiej
+  geometrii trasy ani modeli. Katalog nie pobiera sieci szlaków przy starcie.
+- Edytuj punkty normalnymi narzędziami planera. „Aktualizuj otwartą” zastępuje
+  wybrany zapis wraz z nazwą; „Zapisz jako nową” tworzy osobną kopię.
+- Zmiany mapy nie nadpisują biblioteki automatycznie. Widać informację
+  o niezapisanych zmianach. Otworzenie innego planu jest odwracalne przez Cofnij.
+- Usuń: potwierdzenie wewnątrz listy. Usunięcie zapisu nie usuwa bieżącego
+  planu z mapy. Biblioteka ma oddzielny klucz od automatycznego szkicu.
+- Pobierz kopię: cały katalog jako JSON. Wczytaj kopię: sprawdzony plik JSON
+  do 1 MB; dopisuje plany pod nowymi identyfikatorami, bez nadpisywania wpisów.
+  Ponowny import tej samej kopii tworzy duplikaty, zgodnie z tym zachowaniem.
+- Błędy lub brak miejsca w localStorage są komunikowane; aplikacja nie
+  potwierdza nieudanego zapisu. Nieprawidłowe dane nie są automatycznie kasowane.
+  Typowe nieaktualne próby aktualizacji/usuwania z innej karty są odrzucane.
+
+Dane są przypisane do urządzenia, profilu przeglądarki i adresu strony
+(origin). Inna domena/podgląd Cloudflare ma oddzielną bibliotekę.
+Nie ma kont ani automatycznej synchronizacji. Czyszczenie danych przeglądarki
+lub zakończenie sesji prywatnej może usunąć zapisy. Przenoszenie na telefon
+odbywa się przez pobraną kopię JSON. GPX nadal eksportuje aktualną trasę,
+zaś kopia JSON przechowuje nazwane plany i ich punkty. Przebieg otwieranej
+trasy może zmienić się wraz z aktualizacją danych sieci.
+
+### Sprawdzenie Moich tras po wdrożeniu
+
+1. Wyznacz trasę, rozwiń Moje trasy, nadaj nazwę, kliknij Zapisz jako nową.
+2. Odśwież stronę na tym samym adresie. Otwórz zapis; sprawdź punkty i linię.
+3. Zmień przystanek. Sprawdź, że biblioteka nie zmieniła się sama; następnie
+   kliknij Aktualizuj otwartą i otwórz wpis ponownie.
+4. Zmień nazwę i użyj Zapisz jako nową; powinny istnieć dwa osobne zapisy.
+5. Sprawdź Anuluj i Usuń zapis. Bieżący plan powinien pozostać na mapie.
+6. Pobierz kopię JSON i wczytaj ją na telefonie, na tym samym lub innym
+   urządzeniu. Import dopisuje trasy. Sprawdź odtwarzanie i GPX otwartego planu.
+
+95 testów automatycznych i kompilacja zakończone powodzeniem. Testy biblioteki
+obejmują walidację, zapis/odczyt, aktualizację, konflikty, usuwanie, limity,
+kopie i integrację z produkcyjnym planerem przez adapter DOM/Cesium.
+Brak nowego testu w rzeczywistej przeglądarce lub na telefonie.
 
 ## Poprawka 5.4.1: start i kolejne miejsca z kart obiektów
 
@@ -14,7 +60,7 @@ przed wcześniej ustalony cel — to odrębne pole do punktów pośrednich.
 
 Po usunięciu celu poprzedni punkt staje się celem, jeżeli pozostają przynajmniej
 dwa miejsca. Przywrócenie starszego, wielopunktowego planu bez flagi celu
-również uruchamia jego przeliczenie. Więcej opcji → Przywróć zapisany plan
+również uruchamia jego przeliczenie. Więcej opcji → Przywróć ostatni szkic
 pozwala odzyskać plan z poprzedniej wersji.
 
 Trzy nowe testy wykonują rzeczywiste procedury przycisków z kart miejsc,
@@ -60,7 +106,7 @@ części danych planera i modeli, które pozostają w istniejącym repozytorium.
 
 ## Weryfikacja
 
-81 testów automatycznych przeszło; npm run build zakończone powodzeniem.
+95 testów automatycznych przeszło; npm run build zakończone powodzeniem.
 Testy obsługi edytora i renderera wykonano z adapterami DOM/Cesium,
 a nie w prawdziwej przeglądarce. Kompilacja sprawdza sumy kontrolne grafu
 oraz nowych katalogów szlaków. Vite zgłasza znane ostrzeżenie o dużej
@@ -87,4 +133,4 @@ zebranie wyników po wdrożeniu; samo jego dodanie nie dowodzi wzrostu FPS.
    zużycie RAM/GPU. Wykonaj osobne porównanie na komputerze i telefonie.
 
 Planowanie nadal wybiera najkrótsze połączenia między kolejnymi punktami.
-Moje trasy, konta, warianty widokowe i migracja silnika nie są częścią tej wersji.
+Konta, synchronizacja w chmurze, warianty widokowe i migracja silnika nie są częścią tej wersji.

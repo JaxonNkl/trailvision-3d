@@ -1,0 +1,12 @@
+TRAILVISION 5.5.0 — WERYFIKACJA
+
+95/95 testów automatycznych: PASS.
+- 81 wcześniejszych testów planowania, kart miejsc, edycji i historii, GPX/odtwarzania, sieci regionalnej, warstwy szlaków, terenu, pomiaru płynności.
+- 8 testów biblioteki: trwały zapis, nazwy, aktualizacja/kopie, odczyt, walidacja uszkodzonych danych, typowy konflikt wersji pomiędzy kartami, brak miejsca, import/eksport, limity, mały format bez geometrii.
+- 6 testów UI biblioteki połączonego z produkcyjnym planerem przez adapter DOM/Cesium: otwieranie, cofanie, jawny zapis zmian, usuwanie, kopie, błędy zapisu, anulowanie spóźnionego otwierania.
+
+npm run build: PASS. Sumy kontrolne regionalnego grafu i katalogów szlaków poprawne. Pozostaje znane ostrzeżenie Vite o wielkości biblioteki Cesium.
+ZIP: integralność i zgodność plików ze źródłami sprawdzone.
+
+Nie wykonano nowego testu UI w prawdziwej przeglądarce ani na telefonie. Testy z adapterami nie potwierdzają wyglądu i działania systemowego wyboru/pobierania pliku. Brak rzeczywistych pomiarów FPS/RAM i nowego testu terenu z tokenem.
+Dane biblioteki: lokalne, oddzielne od dotychczasowego szkicu. Maksymalnie 50 planów po 12 punktów. Import kopii dopisuje nowe wpisy. Otwieranie przelicza przebieg według bieżącej sieci. Brak kont i synchronizacji.

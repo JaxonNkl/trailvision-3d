@@ -1,6 +1,6 @@
 {
   "name": "trailvision-3d",
-  "version": "5.4.1",
+  "version": "5.5.0",
   "private": true,
   "type": "module",
   "scripts": {

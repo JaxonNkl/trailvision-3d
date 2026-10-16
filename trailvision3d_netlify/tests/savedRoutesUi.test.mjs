@@ -1,0 +1,54 @@
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';import ts from 'typescript';
+import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY} from '../src/savedRoutes.mjs';
+import {plannerFixture,tick} from './plannerFixture.mjs';
+function uiFixture(options,{storage=new Map()}={}){
+ const elements=new Map(),events=new Map();let blob,writeError=false,seq=0;
+ class Element{
+  constructor(){this.children=[];this.dataset={};this.listeners=new Map();this.value='';this.disabled=false;}
+  querySelector(selector){if(!elements.has(selector))elements.set(selector,new Element());return elements.get(selector);}
+  append(...items){this.children.push(...items);}replaceChildren(...items){this.children=[];this.append(...items);}setAttribute(){}focus(){}remove(){}
+  addEventListener(key,fn){this.listeners.set(key,fn);}click(){return this.onclick?.();}
+ }
+ const doc={createElement:()=>new Element()};
+ const localStorage={getItem:k=>storage.get(k)??null,setItem(k,v){if(writeError)throw Error('quota');storage.set(k,v);}};
+ const ctx=vm.createContext({document:doc,options,createSavedRoutes:args=>createSavedRoutes({...args,id:()=>`route-${++seq}`}),routeFingerprint,ROUTE_LIBRARY_KEY,localStorage,window:{addEventListener:(k,fn)=>events.set(k,fn),removeEventListener:k=>events.delete(k)},Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout});
+ const source=fs.readFileSync(new URL('../src/savedRoutesUi.ts',import.meta.url),'utf8').replace(/^import.*;\n/gm,'').replace('export function installSavedRoutes','function installSavedRoutes');
+ const ui=vm.runInContext(ts.transpileModule(source+'\ninstallSavedRoutes(options);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,ctx);
+ return {ui,el:key=>elements.get(key),storage,records:()=>JSON.parse(storage.get(ROUTE_LIBRARY_KEY)||'{"routes":[]}').routes,blob:()=>blob,failWrites:()=>{writeError=true;},events};
+}
+async function fixture(config={}){
+ let captured,ui;
+ const planner=plannerFixture({...config,savedInstaller:options=>{captured=options;return {refresh(){ui?.ui.refresh();}};}});
+ await planner.add([15.3,50.9],'Stóg','start');await planner.add([15.8,50.7],'Okraj','end');
+ ui=uiFixture(captured);return {planner,ui,async save(name='Weekend'){ui.el('#saved-route-name').value=name;ui.el('[data-save]').click();await tick();},row:()=>ui.el('[data-list]').children[0]};
+}
+test('saving, opening and undoing a library plan uses the actual planner and survives re-reading storage',async()=>{
+ const f=await fixture();await f.save();assert.equal(f.ui.records().length,1);assert.equal(f.ui.records()[0].name,'Weekend');
+ f.planner.el('plan-clear').click();await tick();assert.equal(f.planner.el('plan-use').disabled,true);
+ await f.row().children[2].children[0].click();await tick();assert.deepEqual(f.planner.stored().points.map(p=>p.name),['Stóg','Okraj']);assert.equal(f.planner.el('plan-use').disabled,false);
+ f.planner.el('plan-undo').click();await tick();assert.equal(f.planner.stored().points.length,0);assert.equal(f.ui.records().length,1);
+ const fresh=uiFixture({mount:{append(){}},draft:()=>({points:[],ready:false}),open:async()=>false},{storage:f.ui.storage});assert.equal(fresh.el('[data-list]').children[0].children[0].textContent,'Weekend');
+});
+test('editing a map plan never overwrites its saved version until explicit update; save-as creates a copy',async()=>{
+ const f=await fixture();await f.save();await f.planner.add([15.4,50.8],'Przystanek','via');
+ assert.equal(f.ui.records()[0].points.length,2);assert.equal(f.ui.el('[data-update]').disabled,false);assert.match(f.ui.el('[data-state]').textContent,/niezapisane/);
+ f.ui.el('#saved-route-name').value='Nowy weekend';f.ui.el('[data-update]').click();assert.equal(f.ui.records().length,1);assert.equal(f.ui.records()[0].points.length,3);assert.equal(f.ui.records()[0].name,'Nowy weekend');
+ await f.save('Kopia');assert.equal(f.ui.records().length,2);
+});
+test('deletion is confirmed inline and never clears the currently displayed plan',async()=>{
+ const f=await fixture();await f.save();f.row().children[2].children[1].click();f.row().children[2].children[2].click();assert.equal(f.ui.records().length,1);
+ f.row().children[2].children[1].click();f.row().children[2].children[1].click();assert.equal(f.ui.records().length,0);assert.equal(f.planner.stored().points.length,2);assert.equal(f.planner.el('plan-use').disabled,false);
+});
+test('quota failures show an error without a fake saved record',async()=>{
+ const f=await fixture();f.ui.failWrites();await f.save();assert.equal(f.ui.records().length,0);assert.match(f.ui.el('[data-status]').textContent,/Nie zapisano/);
+});
+test('backup download/import restores named plans as new records without touching the map plan',async()=>{
+ const f=await fixture();await f.save();f.ui.el('[data-export]').click();const text=await f.ui.blob().text();assert.equal(JSON.parse(text).routes[0].name,'Weekend');
+ const input=f.ui.el('[data-file]');input.files=[{size:text.length,text:async()=>text}];await input.onchange();assert.equal(f.ui.records().length,2);assert.equal(input.value,'');assert.equal(f.planner.stored().points.length,2);
+});
+test('a late library opening cannot overwrite a newer map edit',async()=>{
+ let defer=false,resolve,counter=0;
+ const f=await fixture({nearest:async point=>{if(defer)return new Promise(r=>{resolve=r;});return {id:++counter,point:[...point],distance:0};}});
+ await f.save();defer=true;const opening=f.row().children[2].children[0].click();await tick();f.planner.el('plan-clear').click();
+ resolve({id:9,point:[15.3,50.9],distance:0});await opening;await tick();assert.equal(f.planner.stored().points.length,0);assert.match(f.ui.el('[data-status]').textContent,/przerwano/);
+});

@@ -1,6 +1,6 @@
 {
-  "version": "5.4.1",
-  "release": "5.4.1 Atlas — dodawanie miejsc do trasy FIX TEST",
+  "version": "5.5.0",
+  "release": "5.5.0 Atlas — Moje trasy TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,7 +11,7 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 81,
+  "totalTests": 95,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -30,5 +30,8 @@
   "frameSampleTests": 3,
   "performancePanelTests": 3,
   "undoHistoryLimit": 40,
-  "cardRouteTests": 3
+  "cardRouteTests": 3,
+  "savedRoutesTests": 8,
+  "savedRoutesUiTests": 6,
+  "savedRouteLimit": 50
 }
