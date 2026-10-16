@@ -1744,7 +1744,7 @@ async function activateTerrain(){
     terrainErrorRemove=result.provider.errorEvent?.addEventListener(()=>{
       setTerrainStatus("Nie pobrano części terenu 3D. Sprawdź połączenie i ponów próbę.",true);
     });
-    applyModelPlacement();refreshPlaces();clearCameraSmoothing();
+    applyModelPlacement();refreshPlaces();planner.terrainChanged();clearCameraSmoothing();
     viewer.scene.requestRender();
   })().finally(()=>{terrainRequest=undefined;(el("terrain-retry") as HTMLButtonElement).disabled=!Cesium.Ion.defaultAccessToken;});
   return terrainRequest;

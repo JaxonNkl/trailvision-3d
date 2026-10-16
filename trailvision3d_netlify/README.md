@@ -1,7 +1,63 @@
-# TRAILVISION 5.5.0 Atlas — Moje trasy TEST
+# TRAILVISION 5.6.0 Atlas — profil i odcinki TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Profil i odcinki — 5.6.0
+
+W planowaniu, pod listą punktów, znajduje się sekcja „Przebieg wyprawy”.
+
+- Po wyznaczeniu trasy widać odcinki między kolejnymi przystankami, ich
+  dystanse i szacowane czasy. Granice odcinków pochodzą z planera, dlatego
+  działają również dla pętli, powrotów tą samą drogą i powtórzonych punktów.
+- Po uzyskaniu wysokości pojawiają się wykres, najniższy i najwyższy punkt
+  modelu terenu, podejścia i zejścia dla każdego odcinka. Całkowite podejścia
+  i zejścia są widoczne także w dotychczasowym podsumowaniu.
+- Wskaż wykres myszą lub dotknij go: odpowiadający punkt zostanie oznaczony
+  na mapie. Kliknięcie/puszczenie palca przybliża kamerę do tego miejsca.
+  Suwak pod wykresem działa też z klawiatury. Nie zmienia przebiegu trasy.
+- Brak wysokości jest pokazany wprost. Nie rysujemy płaskiego fikcyjnego
+  profilu i nie wyświetlamy zerowych przewyższeń. Odległości i odtwarzanie
+  nadal działają, zaś czas jest opisany jako nieuwzględniający podejść.
+- Przy błędzie można ponowić pobieranie wysokości bez ponownego wyznaczania
+  trasy. Gdy teren 3D stanie się dostępny później, profil uzupełnia się sam.
+- Wysokości próbkowane są w istniejących punktach trasy, według dystansu,
+  z zachowaniem granic odcinków. Limit 1200 próbek; interpolacja według
+  odległości, nie numerów wierzchołków. Oczekiwanie ograniczone do 25 s;
+  spóźniona odpowiedź nie aktualizuje nowszej trasy. Samo upłynięcie limitu
+  nie anuluje wszystkich wewnętrznych żądań sieciowych dostawcy terenu.
+- Wykres ma najwyżej 600 punktów wizualizacji z zachowaniem ekstremów
+  w przedziałach. To ograniczenie dotyczy wykresu, nie danych planowania.
+- Dane po uzyskaniu wysokości trafiają również do GPX i odtwarzania
+  uruchamianego po ich pobraniu. Moje trasy nadal zapisują lekki plan
+  punktów; otwieranie przelicza trasę i pobiera aktualne wysokości.
+
+Wysokości pochodzą z modelu terenu. Nie są niezależnie zweryfikowanymi
+wysokościami n.p.m. i mogą różnić się od oznaczeń mapowych. Profil,
+przewyższenia i czas są przybliżone; nie uwzględniają warunków i przerw.
+Bez terenu 3D (VITE_CESIUM_TOKEN i dostęp do usługi) profil nie będzie
+wypełniony. Dostępność samego podkładu satelitarnego nie potwierdza
+pobrania wysokości.
+
+### Sprawdzenie profilu po wdrożeniu
+
+1. Wyznacz trasę z przynajmniej jednym przystankiem. Sprawdź, że odcinki
+   mają właściwe nazwy i ich dystanse sumują się do całej trasy.
+2. Poczekaj na profil; porównaj sumę podejść/zejść odcinków z podsumowaniem
+   całkowitym (zaokrąglenia poszczególnych wartości mogą dać drobną różnicę).
+3. Wskaż różne miejsca wykresu i użyj suwaka. Sprawdź znacznik na mapie,
+   etykietę dystansu/wysokości oraz przybliżenie po kliknięciu.
+4. Powtórz na telefonie i za pomocą klawiatury.
+5. Zmień kolejność punktów lub otwórz Moje trasy; wykres powinien dotyczyć
+   nowego planu, a znacznik starego profilu zniknąć.
+6. Przy braku wysokości sprawdź komunikat i dostępność odtwarzania/GPX.
+   Po odzyskaniu dostępu do terenu użyj ponawiania.
+7. Sprawdź eksport GPX po uzyskaniu wysokości oraz odtwarzanie planu.
+
+106 testów automatycznych, kompilacja i próba skompilowanego Workera
+w adapterze Node zakończone powodzeniem. Testy UI wykorzystują adapter
+DOM/Cesium. Brak potwierdzenia wyglądu i obsługi w prawdziwej przeglądarce
+oraz na telefonie; nie pobrano rzeczywistych wysokości z tokenem.
 
 ## Moje trasy — 5.5.0
 
@@ -44,7 +100,7 @@ trasy może zmienić się wraz z aktualizacją danych sieci.
 6. Pobierz kopię JSON i wczytaj ją na telefonie, na tym samym lub innym
    urządzeniu. Import dopisuje trasy. Sprawdź odtwarzanie i GPX otwartego planu.
 
-95 testów automatycznych i kompilacja zakończone powodzeniem. Testy biblioteki
+106 testów automatycznych i kompilacja zakończone powodzeniem. Testy biblioteki
 obejmują walidację, zapis/odczyt, aktualizację, konflikty, usuwanie, limity,
 kopie i integrację z produkcyjnym planerem przez adapter DOM/Cesium.
 Brak nowego testu w rzeczywistej przeglądarce lub na telefonie.
@@ -106,7 +162,7 @@ części danych planera i modeli, które pozostają w istniejącym repozytorium.
 
 ## Weryfikacja
 
-95 testów automatycznych przeszło; npm run build zakończone powodzeniem.
+106 testów automatycznych przeszło; npm run build zakończone powodzeniem.
 Testy obsługi edytora i renderera wykonano z adapterami DOM/Cesium,
 a nie w prawdziwej przeglądarce. Kompilacja sprawdza sumy kontrolne grafu
 oraz nowych katalogów szlaków. Vite zgłasza znane ostrzeżenie o dużej

@@ -1,0 +1,17 @@
+TRAILVISION 5.6.0 — PROFIL I ODCINKI
+
+Aktualizacja dla repozytorium z kompletnymi danymi/modelami 5.3.1 lub nowszymi. Zawiera również Moje trasy i wszystkie wcześniejsze poprawki.
+
+1. Rozpakuj ZIP.
+2. W głównym katalogu repozytorium GitHub wybierz Add file → Upload files.
+3. Wgraj całą rozpakowaną zawartość: src, public, tools, tests i pliki obok nich. Zachowaj ścieżki i pozostałe pliki. Nie wgrywaj samego ZIP-a.
+4. Poczekaj na wdrożenie Cloudflare Pages: npm run build, katalog dist, istniejące VITE_CESIUM_TOKEN bez zmian.
+5. Odśwież stronę; tytuł powinien zawierać 5.6.0.
+
+Nie trzeba ponownie przesyłać dużych danych i modeli. Wgraj wszystkie pliki z paczki, nie tylko src. Poprawka silnika planowania i jego Workera są w źródłach i wymagają przebudowania aplikacji.
+
+W planowaniu pojawi się „Przebieg wyprawy”: odcinki, profil, najniższy i najwyższy punkt modelu terenu. Wskaż wykres lub suwak, aby zobaczyć miejsce na mapie; kliknięcie przybliża kamerę.
+Profil i przewyższenia wymagają danych terenu 3D. Bez nich nadal działają dystanse i odtwarzanie, a czas jest opisany jako bez uwzględnienia podejść. Można ponowić pobranie wysokości.
+
+106 testów, npm run build oraz próba skompilowanego Workera w Node: PASS.
+Nie przetestowano tej wersji w prawdziwej przeglądarce/na telefonie ani z rzeczywistymi wysokościami z tokenem. Weryfikacja po wdrożeniu: README.md.

@@ -1,0 +1,50 @@
+import {indexAtDistance,profilePlotIndices} from './routeProfile.mjs';
+export function installRouteProfile(options:{mount:HTMLElement;select:(point:number[],distance:number,focus:boolean)=>void;clear:()=>void;retry:()=>void;terrain:()=>boolean}){
+ const shell=document.createElement('section');shell.className='route-profile';shell.setAttribute('aria-label','Profil i odcinki zaplanowanej trasy');
+ shell.innerHTML='<h2>Przebieg wyprawy</h2><p data-elevation-status role="status">Wyznacz trasę, aby zobaczyć profil i odcinki.</p><div data-chart hidden><svg viewBox="0 0 600 180" role="img" aria-label="Profil wysokości zaplanowanej trasy" data-svg></svg><label for="plan-profile-seek">Wskaż miejsce na trasie</label><input id="plan-profile-seek" type="range" min="0" max="1000" value="0" step="1"><p data-selection aria-live="polite">Wskaż wykres lub użyj suwaka.</p><div class="profile-extremes"><span>Najniżej<strong data-min>—</strong></span><span>Najwyżej<strong data-max>—</strong></span></div></div><button type="button" data-retry hidden>Ponów pobieranie wysokości</button><ol data-legs></ol><small>Czas szacunkowy: 4 km/h + 1 h na 600 m podejścia. Wysokości pochodzą z modelu terenu i mogą różnić się od oznaczeń na mapach. Czas nie obejmuje przerw i warunków na szlaku.</small>';
+ options.mount.append(shell);const find=<T extends HTMLElement>(selector:string)=>shell.querySelector<T>(selector)!;
+ const svg=shell.querySelector<SVGSVGElement>('[data-svg]')!,seek=find<HTMLInputElement>('#plan-profile-seek');let route:any,analysis:any,selected:number|undefined,lastMove=0;
+ const height=(n:number|null)=>n===null?'—':`${Math.round(n)} m`;
+ function select(index:number,focus=false){
+  if(!route||!analysis?.elevated||index<0)return;selected=index;const point=route.points[index],distance=analysis.distances[index],total=analysis.distance;
+  seek.value=String(total?Math.round(distance/total*1000):0);seek.setAttribute('aria-valuetext',`${(distance/1000).toFixed(2)} km, ${Math.round(point[2])} m (model terenu)`);
+  find('[data-selection]').textContent=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m (model terenu)`;
+  const x=38+(total?distance/total:0)*548,y=145-(point[2]-analysis.min)/Math.max(1,analysis.max-analysis.min)*120;
+  svg.querySelector('[data-cursor]')?.setAttribute('x1',String(x));svg.querySelector('[data-cursor]')?.setAttribute('x2',String(x));
+  svg.querySelector('[data-dot]')?.setAttribute('cx',String(x));svg.querySelector('[data-dot]')?.setAttribute('cy',String(y));
+  svg.querySelector('[data-cursor]')?.removeAttribute('visibility');svg.querySelector('[data-dot]')?.removeAttribute('visibility');
+  options.select(point,distance,focus);
+ }
+ function pointer(event:PointerEvent,focus:boolean){
+  if(!analysis?.elevated)return;const now=performance.now();if(!focus&&now-lastMove<70)return;lastMove=now;
+  const box=svg.getBoundingClientRect(),x=(event.clientX-box.left)/Math.max(1,box.width)*600;
+  select(indexAtDistance(analysis.distances,Math.max(0,Math.min(1,(x-38)/548))*analysis.distance),focus);
+ }
+ svg.addEventListener('pointerdown',event=>{svg.setPointerCapture(event.pointerId);pointer(event,false);});
+ svg.addEventListener('pointermove',event=>{if(event.pointerType==='mouse'||event.buttons)pointer(event,false);});
+ svg.addEventListener('pointerup',event=>{pointer(event,true);if(svg.hasPointerCapture(event.pointerId))svg.releasePointerCapture(event.pointerId);});
+ seek.addEventListener('input',()=>select(indexAtDistance(analysis?.distances||[],Number(seek.value)/1000*(analysis?.distance||0))));
+ seek.addEventListener('change',()=>{if(selected!==undefined)select(selected,true);});
+ find<HTMLButtonElement>('[data-retry]').onclick=options.retry;
+ function update(next:any,stats:any,names:string[]){
+  if(next!==route){selected=undefined;options.clear();find('[data-selection]').textContent='Wskaż wykres lub użyj suwaka.';seek.value='0';seek.removeAttribute('aria-valuetext');}
+  route=next;analysis=stats;
+  find('[data-chart]').hidden=!stats?.elevated;
+  const retry=find<HTMLButtonElement>('[data-retry]');retry.hidden=!route||stats?.elevated||route.elevationState==='loading';retry.disabled=!options.terrain();
+  find('[data-elevation-status]').textContent=!route?'Wyznacz trasę, aby zobaczyć profil i odcinki.':stats?.elevated?'Profil z modelu terenu · wartości przybliżone.':route.elevationState==='loading'?'Pobieranie wysokości terenu…':options.terrain()?'Wysokości niedostępne. Dystanse odcinków są dostępne.':'Brak danych terenu 3D. Dystanse są dostępne; czas nie uwzględnia podejść.';
+  if(stats?.elevated){
+   const indices=profilePlotIndices(route.points),path=indices.map((i:number,j:number)=>`${j?'L':'M'}${(38+stats.distances[i]/Math.max(1,stats.distance)*548).toFixed(2)},${(145-(route.points[i][2]-stats.min)/Math.max(1,stats.max-stats.min)*120).toFixed(2)}`).join(' ');
+   svg.innerHTML=`<path d="${path} L586,145 L38,145 Z" fill="#91e0ca16"/><path d="${path}" stroke="#91e0ca" stroke-width="2" fill="none"/><path d="M38 15V145H586" stroke="#ffffff25" fill="none"/><text x="0" y="24">${Math.round(stats.max)} m</text><text x="0" y="145">${Math.round(stats.min)} m</text><text x="38" y="172">0 km</text><text x="535" y="172">${(stats.distance/1000).toFixed(1)} km</text><line data-cursor x1="38" x2="38" y1="15" y2="145" stroke="#f3f0e8" stroke-dasharray="3 3" visibility="hidden"/><circle data-dot r="4" fill="#f3f0e8" visibility="hidden"/>`;
+   find('[data-min]').textContent=height(stats.min);find('[data-max]').textContent=height(stats.max);
+   if(selected!==undefined)select(Math.min(selected,route.points.length-1));
+  }
+  const list=find<HTMLOListElement>('[data-legs]');list.replaceChildren();
+  for(const [i,leg] of (stats?.legs||[]).entries()){
+   const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p');
+   title.textContent=`${i+1}. ${names[i]||'Punkt'} → ${names[i+1]||'Punkt'}`;
+   detail.textContent=`${(leg.distance/1000).toFixed(2)} km · ↑ ${height(leg.up)} · ↓ ${height(leg.down)} · ok. ${Math.max(0,Math.round(leg.minutes))} min${stats.elevated?'':' (bez podejść)'}`;
+   row.append(title,detail);list.append(row);
+  }
+ }
+ return {update,restore(){if(selected!==undefined)select(selected);},dispose(){options.clear();shell.remove();}};
+}

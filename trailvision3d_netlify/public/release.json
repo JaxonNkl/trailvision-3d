@@ -1,6 +1,6 @@
 {
-  "version": "5.5.0",
-  "release": "5.5.0 Atlas — Moje trasy TEST",
+  "version": "5.6.0",
+  "release": "5.6.0 Atlas — profil i odcinki TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,7 +11,7 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 95,
+  "totalTests": 106,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -33,5 +33,10 @@
   "cardRouteTests": 3,
   "savedRoutesTests": 8,
   "savedRoutesUiTests": 6,
-  "savedRouteLimit": 50
+  "savedRouteLimit": 50,
+  "routeProfileTests": 8,
+  "routeProfileUiTests": 3,
+  "elevationSampleLimit": 1200,
+  "elevationTimeoutMs": 25000,
+  "profilePlotPointLimit": 600
 }

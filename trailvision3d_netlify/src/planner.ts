@@ -1,3 +1,6 @@
+import { installRouteProfile } from "./routeProfileUi";
+import { analyseRoute, elevationIndices, applyElevations } from "./routeProfile.mjs";
+import { withTimeout } from "./terrainLoading.mjs";
 import { installSavedRoutes } from "./savedRoutesUi";
 import * as Cesium from "cesium";
 import { icon } from "./icons";
@@ -31,6 +34,7 @@ export function createPlanner(options: Options) {
  <div id="plan-empty" class="planner-empty">${icon('route')}<strong>Każda wyprawa zaczyna się od punktu.</strong><p>Wyszukaj miejsce lub wybierz je na mapie.</p><button id="plan-map-pick" class="secondary-button">${icon('pin')} Wybierz na mapie</button></div>
  <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
+ <div id="plan-profile-mount"></div>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
  <footer class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Odtwórz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Eksport GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
@@ -54,6 +58,11 @@ export function createPlanner(options: Options) {
   let savedRoutesUi:ReturnType<typeof installSavedRoutes>|undefined;
 
   let result: any;
+  let profileAnalysis:any;
+  let profileUi:ReturnType<typeof installRouteProfile>|undefined;
+  let profileMarker:Cesium.Entity|undefined;
+  let elevationGeneration=0;
+  let elevationPending=false;
   let revision = 0;
   let fitAfterRevision:number|undefined;
   let entities: Cesium.Entity[] = [];
@@ -277,11 +286,12 @@ export function createPlanner(options: Options) {
     el("plan-time").textContent = result
       ? `Szacowany czas: ${Math.max(1, Math.round((result.distance / 4000 + (result.up || 0) / 600) * 60))} min (${result.up !== undefined ? "4 km/h + 1 h na 600 m podejścia" : "4 km/h, bez uwzględnienia podejść"}).`
       : "";
-    draw();savedRoutesUi?.refresh();
+    draw();savedRoutesUi?.refresh();profileUi?.update(result,profileAnalysis,points.map(p=>p.name));
   }
   async function calculate() {
     const current = ++revision;
-    result = undefined;
+    ++elevationGeneration;elevationPending=false;clearProfileMarker();
+    result = undefined;profileAnalysis=undefined;
     render();
     save();
     if (points.length < 2 || !destinationSet) {
@@ -298,72 +308,37 @@ export function createPlanner(options: Options) {
       if (current !== revision) return;
       const planned = await network.plan(points.map((p) => p.id));
       if(current!==revision)return;
-      result=planned;
+      result=planned;profileAnalysis=analyseRoute(result);
       render();
       if(fitAfterRevision===current){fitAfterRevision=undefined;fit();}
       status("Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.");
-      if (options.terrain() && options.viewer()) {
-        const route = result;
-        status("Plan gotowy. Pobieranie wysokości terenu…");
-        const step = Math.max(1, Math.ceil(route.points.length / 1200));
-        const indices: number[] = [];
-        for (let i = 0; i < route.points.length; i += step) indices.push(i);
-        if (indices.at(-1) !== route.points.length - 1)
-          indices.push(route.points.length - 1);
-        try {
-          const heights = await Cesium.sampleTerrainMostDetailed(
-            options.viewer()!.terrainProvider,
-            indices.map((i) =>
-              Cesium.Cartographic.fromDegrees(
-                route.points[i][0],
-                route.points[i][1],
-              ),
-            ),
-          );
-          if (current !== revision) return;
-          if (!heights.every((p) => Number.isFinite(p.height)))
-            throw Error("Brak wysokości");
-          let up = 0,
-            down = 0;
-          for (let i = 1; i < heights.length; i++) {
-            const d = heights[i].height - heights[i - 1].height;
-            if (d > 0) up += d;
-            else down -= d;
-          }
-          for (let i = 1; i < indices.length; i++)
-            for (let j = indices[i - 1]; j <= indices[i]; j++) {
-              const f =
-                (j - indices[i - 1]) / (indices[i] - indices[i - 1] || 1);
-              route.points[j] = [
-                route.points[j][0],
-                route.points[j][1],
-                heights[i - 1].height * (1 - f) + heights[i].height * f,
-              ];
-            }
-          route.up = up;
-          route.down = down;
-          route.hasElevation = true;
-          render();
-          status(
-            "Plan gotowy. Wysokości i przewyższenia są przybliżeniem z modelu terenu.",
-          );
-        } catch {
-          if (current === revision)
-            status(
-              "Plan gotowy. Wysokości niedostępne; eksport nie będzie zawierał wysokości.",
-            );
-        }
-      } else
-        status(
-          "Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.",
-        );
+      if (options.terrain() && options.viewer())void fetchElevations(result,current);
+      else status('Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.');
     } catch (error) {
       if (current === revision) {
-        result = undefined;
+        result = undefined;profileAnalysis=undefined;
         render();
         status(error instanceof Error ? error.message : String(error));
       }
     }
+  }
+  function clearProfileMarker(){
+    const viewer=options.viewer();if(profileMarker&&viewer)viewer.entities.remove(profileMarker);profileMarker=undefined;
+  }
+  async function fetchElevations(route:any,current=revision){
+    if(!options.terrain()||!options.viewer()||elevationPending||route!==result)return;
+    const generation=++elevationGeneration;elevationPending=true;route.elevationState='loading';render();
+    status('Plan gotowy. Pobieranie wysokości terenu…');
+    try{
+      const indices=elevationIndices(route);
+      const heights=await withTimeout(()=>Cesium.sampleTerrainMostDetailed(options.viewer()!.terrainProvider,indices.map((i:number)=>Cesium.Cartographic.fromDegrees(route.points[i][0],route.points[i][1]))),25000);
+      if(current!==revision||generation!==elevationGeneration||route!==result)return;
+      route.points=applyElevations(route,indices,heights.map((p:any)=>p.height));route.hasElevation=true;route.elevationState='ready';
+      profileAnalysis=analyseRoute(route);route.up=profileAnalysis.up;route.down=profileAnalysis.down;
+      status('Plan gotowy. Profil i przewyższenia są przybliżeniem z modelu terenu.');
+    }catch{
+      if(current===revision&&generation===elevationGeneration){route.elevationState='unavailable';status('Plan gotowy. Wysokości niedostępne; możesz ponowić pobieranie w profilu.');}
+    }finally{if(current===revision&&generation===elevationGeneration){elevationPending=false;render();}}
   }
   async function add(
     point: number[],
@@ -421,7 +396,7 @@ export function createPlanner(options: Options) {
       result.points.map((p: number[]) => [p[0], p[1], p[2] ?? 0]),
       Boolean(result.hasElevation),
     );
-    clearDrawing();
+    clearDrawing();clearProfileMarker();
     status(
       "Plan przeniesiony do symulacji. Możesz odtwarzać trasę." +
         (result.hasElevation
@@ -495,6 +470,18 @@ export function createPlanner(options: Options) {
   el('plan-via-toggle').onclick=()=>{++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
   el('plan-map-pick').onclick=()=>void pick('append');
   function fit(){const viewer=options.viewer();const coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);if(!viewer||!coords.length)return;options.pause();const positions=coords.map((p:number[])=>{const c=Cesium.Cartographic.fromDegrees(p[0],p[1]);return Cesium.Cartesian3.fromDegrees(p[0],p[1],options.terrain()?(viewer.scene.globe.getHeight(c)??p[2]??0):0);});const sphere=Cesium.BoundingSphere.fromPoints(positions);viewer.camera.flyToBoundingSphere(sphere,{duration:1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-60),Math.max(options.terrain()?2500:650,sphere.radius*2.9))});}
+  profileUi=installRouteProfile({mount:el('plan-profile-mount'),terrain:options.terrain,retry:()=>{if(result)void fetchElevations(result);},clear:clearProfileMarker,
+    select:(point:number[],distance:number,focus:boolean)=>{
+      const viewer=options.viewer();if(!viewer||!drawingVisible)return;
+      const position=Cesium.Cartesian3.fromDegrees(point[0],point[1]);
+      if(!profileMarker)profileMarker=viewer.entities.add({name:'Punkt profilu planowanej trasy',position,
+        point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#91e0ca'),outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
+        label:{text:'',font:'12px sans-serif',showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
+      profileMarker.position=position as any;
+      profileMarker.label!.text=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m` as any;
+      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
+    },
+  });
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
     draft:()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),ready:Boolean(result)&&destinationSet&&!pendingEnd,networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined}),
@@ -520,9 +507,10 @@ export function createPlanner(options: Options) {
     fit,
     play,
     hasPoints:()=>points.length>0||Boolean(pendingEnd),
-    hide:()=>{drawingVisible=false;clearDrawing();},
+    hide:()=>{drawingVisible=false;clearDrawing();clearProfileMarker();},
     stopPicking:()=>{++operation;closeEditor();mapSelection.stop();},
-    refresh:()=>{drawingVisible=true;draw();},
+    refresh:()=>{drawingVisible=true;draw();profileUi?.restore();},
+    terrainChanged:()=>{if(result&&!result.hasElevation)void fetchElevations(result);},
     handleClick:mapSelection.handle,
   };
 }

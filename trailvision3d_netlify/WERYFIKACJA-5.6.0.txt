@@ -1,0 +1,15 @@
+TRAILVISION 5.6.0 — WERYFIKACJA
+
+106/106 testów automatycznych: PASS.
+- 95 wcześniejszych testów.
+- 8 testów analizy profilu i odcinków: pętle, powtórzone punkty i zerowe odcinki; sumy i ekstrema; brak/niepełne wysokości; budżet próbek i zachowanie granic; interpolacja według odległości; wyszukiwanie punktu i limit wizualizacji; spóźnione odpowiedzi; późniejsze udostępnienie terenu.
+- 3 testy interfejsu profilu połączonego z produkcyjnym planerem przez adapter DOM/Cesium: wybór punktu i znacznik, czyszczenie, brak terenu, ponawianie, GPX z wysokościami.
+
+npm run build: PASS. Sumy kontrolne regionalnego grafu i katalogów szlaków poprawne. Nowy Worker zawiera granice odcinków; dane sieci nie są uproszczone ani zmienione.
+node tools/check_built_worker.mjs: PASS — skompilowany Worker: uruchomienie, części grafu, przyciąganie, trasa Stóg (3659 m) i odpowiedź błędu.
+ZIP: integralność i zgodność plików ze źródłami sprawdzone.
+Pozostaje znane ostrzeżenie Vite o wielkości biblioteki Cesium.
+
+Nie przeprowadzono testu nowej wersji w prawdziwej przeglądarce/na telefonie, testu rzeczywistego GPU ani pobierania wysokości z tokenem. Adaptery nie potwierdzają wyglądu, rzeczywistego dotyku ani zachowania kamery w przeglądarce. Brak nowego pomiaru FPS/RAM.
+
+Limit próbek: 1200; wizualizacja wykresu: do 600 punktów; oczekiwanie na wysokości: do 25 s. Wysokości z modelu są przybliżone; nie zweryfikowano ich względem lokalnego poziomu odniesienia wysokości n.p.m. Czas: 4 km/h + 1 h/600 m podejścia; bez przerw i warunków szlaku. Bez wysokości podejścia, zejścia i ekstrema pozostają nieznane, a czas nie uwzględnia podejść.

@@ -136,14 +136,16 @@ export class WalkingGraph {
   }
   plan(ids) {
     if (ids.length < 2) throw Error("Wybierz start i cel.");
-    let path = [];
+    let path = [];const legs=[];
     for (let i = 1; i < ids.length; i++) {
       const leg = this.route(ids[i - 1], ids[i]);
       if (path.length + leg.length - (i === 1 ? 0 : 1) > 12000)
         throw Error(
           "Plan jest zbyt rozległy. Skróć trasę (limit 12 000 punktów).",
         );
+      const fromIndex=path.length?path.length-1:0;
       path.push(...(i === 1 ? leg : leg.slice(1)));
+      legs.push({fromIndex,toIndex:path.length-1});
     }
     const points = path.map((id) => this.nodes[id]);
     const distance = points.reduce(
@@ -151,7 +153,7 @@ export class WalkingGraph {
       0,
     );
     if (distance < 1) throw Error("Start i cel wskazują to samo miejsce.");
-    return { points, distance, ids: path };
+    return { points, distance, ids: path, legs };
   }
 }
 export function toGpx(points, name = "TRAILVISION — zaplanowana trasa") {
