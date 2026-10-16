@@ -1,5 +1,7 @@
+import {tripTiming,arrivalLabel} from './tripTiming.mjs';
+import {formatDuration} from './routeProfile.mjs';
 import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY} from './savedRoutes.mjs';
-type Draft={points:{name:string;point:number[]}[];ready:boolean;networkVersion?:string;stats?:any};
+type Draft={points:{name:string;point:number[]}[];ready:boolean;networkVersion?:string;stats?:any;schedule?:{departure:string;breakMinutes:number}};
 export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;open:(record:any)=>Promise<boolean>}){
  const shell=document.createElement('details');shell.className='saved-routes';
  shell.innerHTML='<summary>Moje trasy <span data-count>0</span></summary><p class="saved-notice">Zapis na tym urządzeniu, w tej przeglądarce i dla tego adresu strony. Pobierz kopię przed czyszczeniem danych lub zmianą urządzenia.</p><label for="saved-route-name">Nazwa trasy</label><input id="saved-route-name" maxlength="80" placeholder="Np. Poranek na Stogu" autocomplete="off"><div class="saved-actions"><button type="button" data-save>Zapisz jako nową</button><button type="button" data-update disabled>Aktualizuj otwartą</button></div><p data-state></p><p data-status role="status"></p><ul data-list></ul><div class="saved-actions"><button type="button" data-export>Pobierz kopię</button><button type="button" data-import>Wczytaj kopię</button><input type="file" data-file hidden accept=".json,application/json"></div>';
@@ -26,7 +28,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
    if(!routes.length){const empty=document.createElement('li');empty.className='saved-empty';empty.textContent='Twoje zapisane trasy pojawią się tutaj.';list.append(empty);}
    for(const item of routes){
     const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('small'),actions=document.createElement('div');
-    row.dataset.active=String(active?.id===item.id);title.textContent=item.name;detail.textContent=`${item.points.length} punktów${Number.isFinite(item.stats.distance)?' · '+(item.stats.distance/1000).toFixed(1)+' km':''} · zapis ${new Date(item.updatedAt).toLocaleDateString('pl-PL')}`;
+    row.dataset.active=String(active?.id===item.id);title.textContent=item.name;const timing=tripTiming(item.stats,item.schedule.departure,item.schedule.breakMinutes),legs=item.points.length-1;detail.textContent=`${legs} ${legs===1?'etap':legs<5?'etapy':'etapów'}${Number.isFinite(item.stats.distance)?' · '+(item.stats.distance/1000).toFixed(1)+' km':''}${timing?` · ok. ${formatDuration(timing.total)} z przerwami`:''} · wyjście ${item.schedule.departure}${timing?` · dotarcie ok. ${arrivalLabel(timing)}${timing.elevated?'':' (bez podejść)'}`:''} · zapis ${new Date(item.updatedAt).toLocaleDateString('pl-PL')}`;
     actions.className='saved-actions';
     const open=document.createElement('button');open.type='button';open.textContent='Otwórz';open.disabled=busy;open.setAttribute('aria-label',`Otwórz trasę ${item.name}`);
     open.onclick=async()=>{
@@ -42,14 +44,21 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
      no.onclick=()=>render();yes.onclick=()=>{try{library.remove(item);if(active?.id===item.id){active=undefined;baseline='';}render();message('Usunięto zapis. Bieżący plan na mapie pozostał bez zmian.');}catch(error){message(error instanceof Error?error.message:String(error));}};
      actions.append(warning,yes,no);yes.focus();
     };
-    actions.append(open,remove);row.append(title,detail,actions);list.append(row);
+    const duplicate=document.createElement('button');duplicate.type='button';duplicate.textContent='Duplikuj';duplicate.disabled=busy;duplicate.setAttribute('aria-label',`Duplikuj trasę ${item.name}`);
+    duplicate.onclick=()=>{
+     actions.replaceChildren();const prompt=document.createElement('span');prompt.textContent=`Utworzyć kopię: ${item.name}?`;
+     const yes=document.createElement('button'),no=document.createElement('button');yes.type=no.type='button';yes.textContent='Utwórz kopię';no.textContent='Anuluj';let done=false;
+     no.onclick=()=>render();yes.onclick=()=>{if(done)return;try{const copy=library.duplicate(item);done=true;render();message(`Utworzono: ${copy.name}. Otwórz kopię, aby zmienić wariant. Bieżący plan pozostał bez zmian.`);}catch(error){message(error instanceof Error?error.message:String(error));}};
+     actions.append(prompt,yes,no);yes.focus();
+    };
+    actions.append(open,remove,duplicate);row.append(title,detail,actions);list.append(row);
    }
   }catch(error){available=false;message(error instanceof Error?error.message:String(error));}
   refresh();
  }
  function persist(replace:boolean){
   if(busy)return;
-  try{const draft=options.draft();if(!draft.ready)throw Error('Poczekaj na wyznaczenie trasy przed zapisaniem.');const item=replace?library.update(active,name.value,draft):library.save(name.value,draft);active=item;baseline=routeFingerprint(draft);name.value=item.name;render();message(replace?'Zaktualizowano zapis trasy.':'Zapisano nową trasę na tym urządzeniu.');}
+  try{const draft=options.draft();if(!draft.ready)throw Error('Wyznacz trasę i uzupełnij poprawnie godzinę wyjścia oraz minuty przerw.');const item=replace?library.update(active,name.value,draft):library.save(name.value,draft);active=item;baseline=routeFingerprint(draft);name.value=item.name;render();message(replace?'Zaktualizowano zapis trasy.':'Zapisano nową trasę na tym urządzeniu.');}
   catch(error){message(error instanceof Error?error.message:String(error));}
  }
  save.onclick=()=>persist(false);update.onclick=()=>persist(true);name.addEventListener('input',refresh);

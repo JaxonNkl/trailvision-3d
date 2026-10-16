@@ -1,0 +1,11 @@
+TRAILVISION 5.9.0 — WERYFIKACJA
+
+132/132 testy automatyczne: PASS. npm run build: PASS. Integralność ZIP i zgodność źródeł: PASS. Pozostaje dotychczasowe ostrzeżenie Vite o wielkości biblioteki Cesium.
+
+7 nowych testów obejmuje: trwałość harmonogramu, update/export/import i stare dane formatu 1; odrzucenie błędnego harmonogramu bez uszkodzenia biblioteki; porównanie planu wraz z harmonogramem, bez zależności od późniejszych statystyk terenu; pełne kopie z unikalnymi nazwami, limit długości/liczby i kontrola starej rewizji; ponowne otwarcie przez rzeczywisty planer z odtworzeniem godzin i cofnięciem do poprzedniej wyprawy; niezapisane zmiany czasu, walidację i aktualizację bez zmiany identyfikatora; potwierdzenie duplikowania i ochronę przed kolejnymi wywołaniami potwierdzenia.
+
+Lokalna przeglądarka: odczytano zapis ze starszej wersji 5.8 (08:00, 0 minut). Zmieniono godzinę na 23:30, przerwy na 30 minut i zaktualizowano. Po pełnym odświeżeniu lista zachowała ustawienia i czas 11 h 7 min. Ponowne otwarcie odtworzyło ustawienia oraz dotarcie 10:37 następnego dnia. Sprawdzono potwierdzenie duplikowania, wzrost licznika 1 → 2, osobną nazwę i otwarcie kopii z tym samym harmonogramem. Obejrzano listę przy 390×844 oraz układ komputera. Brak błędów konsoli w końcowej kontroli.
+
+Brak testu fizycznego telefonu/dotyku/klawiatury ekranowej, rzeczywistych wysokości Cesium z tokenem, pełnej dostępności oraz FPS/RAM. Lokalnie użyto podkładu Esri bez tokenu terenu. Nie opublikowano aplikacji w tej sesji.
+
+Format biblioteki i kopii JSON: 2; odczyt formatu 1 nadal dostępny; brakujący harmonogram dostaje 08:00 i 0 minut. Starsza aplikacja nie obsługuje formatu 2. Zapis wyłącznie lokalny, limit 50 planów. Import nadal dodaje nowe rekordy. Czas na liście jest szacunkiem według statystyk ostatniego zapisu; po otwarciu jest przeliczany. Godziny bez daty i zmian czasu; przerwy dla całej wyprawy. Bez wysokości szacunek pomija podejścia. GPX nie zapisuje harmonogramu. Brak transakcyjnej blokady jednoczesnych zapisów z dwóch kart.

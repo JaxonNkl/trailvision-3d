@@ -70,3 +70,6 @@
 .trip-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}.trip-inputs label{font-size:12px;color:var(--muted);min-width:0}.trip-inputs input{display:block;margin-top:7px;width:100%;min-width:0;font-size:16px;min-height:44px}.trip-legs{border-top:1px solid var(--line)}
 #trip-validation:not(:empty){margin-top:10px;color:#efce9c}.plan-primary-actions{grid-template-columns:1fr 1fr}.plan-primary-actions #plan-use{grid-column:1/-1}.plan-summary[data-ready=false] #plan-save{display:none}
 @media(max-width:700px){.trip-card{padding:14px}.trip-highlights strong{font-size:18px}.plan-summary{padding-top:12px;padding-bottom:12px}.plan-primary-actions button{padding:9px;min-height:44px}}
+
+/* 5.9: readable expedition summaries in the saved library. */
+.saved-routes li>small{font-size:12px;line-height:1.7}.saved-routes .saved-actions button{min-height:44px}

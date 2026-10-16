@@ -1,7 +1,28 @@
-# TRAILVISION 5.8.0 Atlas — wygodniejsze planowanie TEST
+# TRAILVISION 5.9.0 Atlas — zapisana wyprawa TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Zapisana wyprawa — 5.9.0
+
+- Moje trasy zachowują teraz także godzinę wyjścia i łączną liczbę minut przerw. Po otwarciu przywracamy te ustawienia i przeliczamy trasę oraz orientacyjne dotarcie. Zmiana samych ustawień czasu oznacza niezapisane zmiany i umożliwia „Aktualizuj otwartą”. Puste/błędne wartości blokują zapis, ale nie blokują podglądu ani GPX.
+- Lista pokazuje liczbę etapów, dystans, szacowany czas z przerwami, wyjście i dotarcie. Dystans/czas na liście opierają się na danych ostatniego zapisu. Jeśli brakuje wysokości, lista zaznacza, że czas pomija podejścia. Otwarcie korzysta z aktualnej sieci i danych terenu.
+- „Duplikuj” → „Utwórz kopię” zachowuje punkty, statystyki i ustawienia czasu pod osobną nazwą „— kopia”, „— kopia 2” itd. Nie zmienia bieżącego planu ani oryginału. Otwórz kopię, aby edytować wariant. Potwierdzenie nie tworzy wielokrotnych kopii po powtórnym wywołaniu.
+- Zabezpieczenie zwykłego zapisu przed duplikatami uwzględnia punkty, nazwę i ustawienia czasu. Zmiana wysokości/statystyk nie tworzy nowego wariantu.
+- Godziny i przerwy są także w kopii JSON biblioteki i ostatnim szkicu. Cofnięcie otwarcia wyprawy przywraca poprzednie ustawienia czasu wraz z punktami. Przy chwilowo błędnych polach szkic zachowuje ostatnie prawidłowe ustawienia.
+- Starsze zapisy oraz kopie JSON w wersji 1 pozostają obsługiwane; brakujące ustawienia otrzymują 08:00 i 0 minut. Nowe zapisy/eksport mają format 2. Starsze wydania aplikacji nie odczytają formatu 2. Miejsce przechowywania i limit 50 planów pozostają takie same. Warto pobrać kopię przed aktualizacją.
+
+Godziny pozostają lokalnym szacunkiem bez wyboru daty i zmian czasu; przerwy dotyczą całej wyprawy, nie konkretnych etapów. Eksport GPX nadal zawiera geometrię/wysokości trasy, bez harmonogramu. Moje trasy są lokalne dla urządzenia, przeglądarki i adresu strony.
+
+Weryfikacja: 132 testy automatyczne i kompilacja PASS. Lokalnie w przeglądarce sprawdzono starszy zapis 5.8, aktualizację godziny 23:30 i 30 minut przerw, odświeżenie strony, ponowne otwarcie z odtworzonym czasem (11 h 7 min, dotarcie 10:37 następnego dnia), utworzenie i otwarcie kopii oraz wygląd listy przy 390×844. Konsola bez błędów w końcowym sprawdzeniu. Nie testowano fizycznego telefonu, rzeczywistych wysokości z tokenem, GPU/FPS/RAM ani pełnej dostępności.
+
+### Szybki test po wdrożeniu
+
+1. Otwórz istniejącą wyprawę lub zaplanuj nową, ustaw godzinę oraz przerwy, zapisz.
+2. Odśwież stronę, otwórz ją w Moich trasach i porównaj ustawienia oraz dotarcie.
+3. Zmień tylko przerwy: powinny pojawić się niezapisane zmiany. Aktualizuj i sprawdź, że liczba rekordów nie wzrosła.
+4. Duplikuj zapis, potwierdź, otwórz kopię. Zmień jej punkty lub czas i aktualizuj — oryginał powinien pozostać bez zmian.
+5. Pobierz kopię JSON i sprawdź jej wczytanie na drugim urządzeniu. Wczytanie, tak jak wcześniej, dodaje rekordy do biblioteki.
 
 ## Podsumowanie wyprawy — 5.8.0
 

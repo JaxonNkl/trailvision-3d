@@ -1,3 +1,5 @@
+import {tripTiming,arrivalLabel} from '../src/tripTiming.mjs';
+import {formatDuration} from '../src/routeProfile.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';import ts from 'typescript';
 import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY} from '../src/savedRoutes.mjs';
 import {plannerFixture,tick} from './plannerFixture.mjs';
@@ -11,7 +13,7 @@ function uiFixture(options,{storage=new Map()}={}){
  }
  const doc={createElement:()=>new Element()};
  const localStorage={getItem:k=>storage.get(k)??null,setItem(k,v){if(writeError)throw Error('quota');storage.set(k,v);}};
- const ctx=vm.createContext({document:doc,options,createSavedRoutes:args=>createSavedRoutes({...args,id:()=>`route-${++seq}`}),routeFingerprint,ROUTE_LIBRARY_KEY,localStorage,window:{addEventListener:(k,fn)=>events.set(k,fn),removeEventListener:k=>events.delete(k)},Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout});
+ const ctx=vm.createContext({document:doc,options,tripTiming,arrivalLabel,formatDuration,createSavedRoutes:args=>createSavedRoutes({...args,id:()=>`route-${++seq}`}),routeFingerprint,ROUTE_LIBRARY_KEY,localStorage,window:{addEventListener:(k,fn)=>events.set(k,fn),removeEventListener:k=>events.delete(k)},Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout});
  const source=fs.readFileSync(new URL('../src/savedRoutesUi.ts',import.meta.url),'utf8').replace(/^import.*;\n/gm,'').replace('export function installSavedRoutes','function installSavedRoutes');
  const ui=vm.runInContext(ts.transpileModule(source+'\ninstallSavedRoutes(options);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,ctx);
  return {ui,el:key=>elements.get(key),storage,records:()=>JSON.parse(storage.get(ROUTE_LIBRARY_KEY)||'{"routes":[]}').routes,blob:()=>blob,failWrites:()=>{writeError=true;},events};
@@ -64,4 +66,26 @@ test('editing the plan enables saving again and undo recognises an existing save
  const f=await fixture();await f.save();assert.equal(f.ui.el('[data-save]').disabled,true);
  await f.planner.add([15.4,50.8],'Przystanek','via');assert.equal(f.ui.el('[data-save]').disabled,false);
  f.planner.el('plan-undo').click();await tick();assert.equal(f.ui.el('[data-save]').disabled,true);
+});
+
+test('a saved expedition reopens with schedule, recomputes arrival and undo restores previous settings',async()=>{
+ const f=await fixture();f.planner.el('trip-departure').value='23:30';f.planner.el('trip-breaks').value='45';f.planner.el('trip-breaks').dispatchEvent({type:'input'});await f.save();
+ assert.equal(f.ui.records()[0].schedule.departure,'23:30');assert.match(f.row().children[1].textContent,/1 etap.*km.*z przerwami.*wyjście 23:30/);
+ let options;const planner=plannerFixture({savedInstaller:o=>{options=o;return {refresh(){}};}});
+ await planner.add([15.2,50.8],'Inny start','start');await planner.add([15.4,50.9],'Inny cel','end');planner.el('trip-departure').value='07:00';planner.el('trip-breaks').value='0';planner.el('trip-departure').dispatchEvent({type:'input'});
+ const ui=uiFixture(options,{storage:f.ui.storage});await ui.el('[data-list]').children[0].children[2].children[0].click();await tick();
+ assert.equal(planner.el('trip-departure').value,'23:30');assert.equal(planner.el('trip-breaks').value,'45');assert.equal(planner.el('trip-arrival').textContent,'00:18 · następnego dnia');
+ planner.el('plan-undo').click();await tick();assert.equal(planner.el('trip-departure').value,'07:00');assert.equal(planner.el('trip-breaks').value,'0');
+});
+test('schedule edits mark the opened expedition dirty; invalid fields disable saving; update preserves identity',async()=>{
+ const f=await fixture();await f.save();const id=f.ui.records()[0].id;
+ f.planner.el('trip-breaks').value='30';f.planner.el('trip-breaks').dispatchEvent({type:'input'});assert.equal(f.ui.el('[data-update]').disabled,false);assert.match(f.ui.el('[data-state]').textContent,/niezapisane/);
+ f.ui.el('[data-update]').click();assert.equal(f.ui.records().length,1);assert.equal(f.ui.records()[0].id,id);assert.equal(f.ui.records()[0].schedule.breakMinutes,30);assert.equal(f.ui.el('[data-save]').disabled,true);
+ f.planner.el('trip-departure').value='';f.planner.el('trip-departure').dispatchEvent({type:'input'});assert.equal(f.ui.el('[data-save]').disabled,true);assert.equal(f.ui.el('[data-update]').disabled,true);assert.equal(f.planner.el('plan-save').disabled,true);
+});
+test('duplicate confirmation creates one named copy without changing the current plan or schedule',async()=>{
+ const f=await fixture();await f.save();const before=JSON.stringify(f.planner.stored());
+ f.row().children[2].children[2].click();let actions=f.row().children[2];actions.children[2].click();assert.equal(f.ui.records().length,1);
+ f.row().children[2].children[2].click();actions=f.row().children[2];const yes=actions.children[1];for(let i=0;i<5;i++)yes.click();
+ assert.equal(f.ui.records().length,2);assert.ok(f.ui.records().some(r=>r.name==='Weekend — kopia'));assert.equal(JSON.stringify(f.planner.stored()),before);
 });

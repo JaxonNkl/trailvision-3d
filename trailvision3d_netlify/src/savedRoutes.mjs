@@ -7,27 +7,33 @@ function points(value){
 }
 function title(value){const name=String(value||'').trim();if(!name||name.length>80)throw Error('Podaj nazwę trasy: od 1 do 80 znaków.');return name;}
 function stats(value){const result={};for(const key of ['distance','up','down'])if(Number.isFinite(value?.[key])&&value[key]>=0)result[key]=value[key];return result;}
+export function normaliseSchedule(value){
+ if(value===undefined)return {departure:'08:00',breakMinutes:0};
+ if(!value||typeof value.departure!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value.departure)||!Number.isInteger(value.breakMinutes)||value.breakMinutes<0||value.breakMinutes>1440)fail();
+ return {departure:value.departure,breakMinutes:value.breakMinutes};
+}
 function record(value){
  if(!value||typeof value.name!=='string'||typeof value.id!=='string'||!value.id||value.id.length>100||!Number.isInteger(value.revision)||value.revision<1||![value.createdAt,value.updatedAt].every(v=>typeof v==='string'&&Number.isFinite(Date.parse(v))))fail();
- return {id:value.id,revision:value.revision,name:title(value.name),createdAt:value.createdAt,updatedAt:value.updatedAt,networkVersion:typeof value.networkVersion==='string'?value.networkVersion.slice(0,100):'',points:points(value.points),stats:stats(value.stats)};
+ return {id:value.id,revision:value.revision,name:title(value.name),createdAt:value.createdAt,updatedAt:value.updatedAt,networkVersion:typeof value.networkVersion==='string'?value.networkVersion.slice(0,100):'',points:points(value.points),stats:stats(value.stats),schedule:normaliseSchedule(value.schedule)};
 }
 export function parseRouteLibrary(text){
  let data;try{data=JSON.parse(text);}catch{fail();}
- if(data?.version!==1||!Array.isArray(data.routes)||data.routes.length>ROUTE_LIBRARY_LIMIT)fail();
+ if(![1,2].includes(data?.version)||!Array.isArray(data.routes)||data.routes.length>ROUTE_LIBRARY_LIMIT)fail();
  const routes=data.routes.map(record);if(new Set(routes.map(r=>r.id)).size!==routes.length)fail();return routes;
 }
-export function routeFingerprint(draft){return JSON.stringify(draft.points.map(p=>({name:p.name,point:p.point})));}
+export function routeFingerprint(draft){return JSON.stringify({points:draft.points.map(p=>({name:p.name,point:p.point})),schedule:{departure:draft.schedule?.departure??'08:00',breakMinutes:draft.schedule?.breakMinutes??0}});}
 export function createSavedRoutes({storage,key=ROUTE_LIBRARY_KEY,id=()=>crypto.randomUUID(),now=()=>new Date().toISOString()}){
  function read(){try{const text=storage.getItem(key);return text===null?[]:parseRouteLibrary(text);}catch(error){if(error?.message?.startsWith('Nieprawidłowa'))throw Error('Nie można odczytać zapisanych tras. Dane zachowano; nie zapisuj ich ponownie przed odzyskaniem kopii.');throw Error('Przeglądarka nie udostępnia pamięci na zapisane trasy.');}}
- function write(routes){try{storage.setItem(key,JSON.stringify({version:1,routes}));}catch{throw Error('Nie zapisano zmian. Pamięć przeglądarki jest pełna lub niedostępna. Pobierz GPX bieżącej trasy.');}}
- function fresh(name,draft){const time=now();return record({id:id(),revision:1,name:title(name),createdAt:time,updatedAt:time,networkVersion:draft.networkVersion||'',points:draft.points,stats:draft.stats});}
+ function write(routes){try{storage.setItem(key,JSON.stringify({version:2,routes}));}catch{throw Error('Nie zapisano zmian. Pamięć przeglądarki jest pełna lub niedostępna. Pobierz GPX bieżącej trasy.');}}
+ function fresh(name,draft){const time=now();return record({id:id(),revision:1,name:title(name),createdAt:time,updatedAt:time,networkVersion:draft.networkVersion||'',points:draft.points,stats:draft.stats,schedule:draft.schedule});}
  function expected(routes,target){const index=routes.findIndex(r=>r.id===target.id);if(index<0)throw Error('Ta trasa została usunięta. Możesz zapisać bieżący plan jako nową trasę.');if(routes[index].revision!==target.revision)throw Error('Trasa została zmieniona w innej karcie. Otwórz ją ponownie lub zapisz bieżący plan jako nową trasę.');return index;}
  return {
   list:()=>read().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),
-  save(name,draft){const routes=read(),validatedName=title(name),validatedPoints=points(draft.points),fingerprint=routeFingerprint({points:validatedPoints});const existing=routes.find(r=>r.name===validatedName&&routeFingerprint(r)===fingerprint);if(existing)return existing;if(routes.length>=ROUTE_LIBRARY_LIMIT)throw Error('Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.');const item=fresh(name,draft);routes.push(item);write(routes);return item;},
-  update(target,name,draft){const routes=read(),index=expected(routes,target),old=routes[index];const item=record({...old,name:title(name),points:draft.points,stats:draft.stats,networkVersion:draft.networkVersion,updatedAt:now(),revision:old.revision+1});routes[index]=item;write(routes);return item;},
+  save(name,draft){const routes=read(),validatedName=title(name),validatedPoints=points(draft.points),fingerprint=routeFingerprint({points:validatedPoints,schedule:normaliseSchedule(draft.schedule)});const existing=routes.find(r=>r.name===validatedName&&routeFingerprint(r)===fingerprint);if(existing)return existing;if(routes.length>=ROUTE_LIBRARY_LIMIT)throw Error('Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.');const item=fresh(name,draft);routes.push(item);write(routes);return item;},
+  update(target,name,draft){const routes=read(),index=expected(routes,target),old=routes[index];const item=record({...old,name:title(name),points:draft.points,stats:draft.stats,schedule:draft.schedule,networkVersion:draft.networkVersion,updatedAt:now(),revision:old.revision+1});routes[index]=item;write(routes);return item;},
+  duplicate(target){const routes=read(),index=expected(routes,target);if(routes.length>=ROUTE_LIBRARY_LIMIT)throw Error('Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.');const source=routes[index];let suffix=1,name;do{const ending=` — kopia${suffix===1?'':' '+suffix}`;name=source.name.slice(0,80-ending.length)+ending;suffix++;}while(routes.some(r=>r.name===name));const item=fresh(name,source);routes.push(item);write(routes);return item;},
   remove(target){const routes=read(),index=expected(routes,target);routes.splice(index,1);write(routes);},
-  export(){return JSON.stringify({version:1,routes:read()},null,2);},
+  export(){return JSON.stringify({version:2,routes:read()},null,2);},
   import(text){const imported=parseRouteLibrary(text),routes=read();if(routes.length+imported.length>ROUTE_LIBRARY_LIMIT)throw Error('Po wczytaniu byłoby więcej niż 50 tras. Najpierw zwolnij miejsce.');const copies=imported.map(r=>fresh(r.name,r));write([...routes,...copies]);return copies.length;},
  };
 }

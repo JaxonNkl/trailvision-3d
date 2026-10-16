@@ -1,11 +1,12 @@
 function snapshot(state){
  const copy=p=>({...p,point:[...p.point]});
- return {points:state.points.map(copy),destinationSet:Boolean(state.destinationSet),pendingEnd:state.pendingEnd?copy(state.pendingEnd):undefined};
+ return {points:state.points.map(copy),destinationSet:Boolean(state.destinationSet),pendingEnd:state.pendingEnd?copy(state.pendingEnd):undefined,...(state.schedule?{schedule:{...state.schedule}}:{})};
 }
 // Keep only the small waypoint state, never routes, terrain samples or Cesium objects.
 export function createPlanHistory(initial,limit=40){
  let present=snapshot(initial),past=[],future=[];
  return {
+  setSchedule(schedule){present.schedule={...schedule};},
   read:()=>snapshot(present),canUndo:()=>past.length>0,canRedo:()=>future.length>0,
   commit(next){
    const copy=snapshot(next);

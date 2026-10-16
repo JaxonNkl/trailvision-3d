@@ -1,0 +1,15 @@
+TRAILVISION 5.9.0 — ZAPISANA WYPRAWA
+
+Przed aktualizacją możesz pobrać kopię JSON w Moich trasach.
+1. Rozpakuj ZIP.
+2. Wgraj całą rozpakowaną zawartość do głównego katalogu obecnego repozytorium GitHub, zachowując ścieżki i pozostałe pliki. Nie wgrywaj samego ZIP-a ani katalogu opakowującego paczkę.
+3. Cloudflare Pages: npm run build; katalog dist; VITE_CESIUM_TOKEN bez zmian.
+4. Po wdrożeniu odśwież stronę. Tytuł karty: 5.9.0.
+
+Paczka jest aktualizacją dla pełnego repozytorium z danymi/modelami 5.3.1 lub nowszego. Zawiera kolejne poprawki źródeł do 5.9.0. Nie usuwa i nie powiela dużych danych/modeli.
+
+Nowości: zapis godziny i przerw wraz z planem, przywracanie i ponowne obliczanie dotarcia, skrót wyprawy na liście, „Duplikuj” z potwierdzeniem. Zmiana samych godzin/przerw pozwala zaktualizować otwartą wyprawę. Zwykły zapis nadal chroni przed powtórnymi kopiami.
+
+Starsze trasy pozostają dostępne, z domyślną godziną 08:00 i 0 minutami przerw. Nowe kopie JSON mają format 2, obsługiwany od 5.9.0. Dotychczasowe kopie formatu 1 można wczytywać. Zapisy nadal są lokalne dla urządzenia/przeglądarki/adresu; na inne urządzenie przenosi je kopia JSON. GPX nie zawiera harmonogramu.
+
+Test po wdrożeniu: ustaw wyjście 23:30 i 30 minut przerw, zapisz. Odśwież i otwórz zapis — ustawienia powinny wrócić. Zmień tylko przerwy i aktualizuj bez dodania kolejnej kopii. Duplikuj zapis, potwierdź, otwórz kopię i zmień jej wariant; oryginał ma pozostać bez zmian.

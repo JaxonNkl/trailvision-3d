@@ -1,3 +1,4 @@
+import { normaliseSchedule } from './savedRoutes.mjs';
 import { tripTiming, arrivalLabel } from './tripTiming.mjs';
 import { createPointQueue } from "./pointQueue.mjs";
 import { installRouteProfile } from "./routeProfileUi";
@@ -58,7 +59,7 @@ export function createPlanner(options: Options) {
   let points: Waypoint[] = [];
   let destinationSet = false;
   let pendingEnd:Waypoint|undefined;
-  const history=createPlanHistory({points,destinationSet,pendingEnd});
+  const history=createPlanHistory({points,destinationSet,pendingEnd,schedule:currentSchedule()});
   let editingIndex:number|undefined;
   let operation=0;
   const pendingLabels=new Map<string,{id:number;name:string}>();let choice=0;
@@ -86,9 +87,13 @@ export function createPlanner(options: Options) {
   let entities: Cesium.Entity[] = [];
   let drawingVisible = true;
   const key = "trailvision-plan-v5";
+  function currentSchedule(){const value=(el('trip-breaks') as HTMLInputElement).value;return {departure:(el('trip-departure') as HTMLInputElement).value,breakMinutes:value.trim()===''?NaN:Number(value)};}
+  function setSchedule(value:any){const schedule=value??normaliseSchedule(undefined);(el('trip-departure') as HTMLInputElement).value=schedule.departure;(el('trip-breaks') as HTMLInputElement).value=Number.isFinite(schedule.breakMinutes)?String(schedule.breakMinutes):'';}
+  let lastValidSchedule=currentSchedule();
   let presentedTrip:any;
   function renderTiming(){
     const timing=tripTiming(result,(el('trip-departure') as HTMLInputElement).value,(el('trip-breaks') as HTMLInputElement).value);
+    if(timing?.validDeparture&&timing?.validBreaks)lastValidSchedule=currentSchedule();
     el('plan-trip').hidden=!result||Boolean(pointQueue.pending);
     el('trip-endpoints').textContent=result?`${points[0]?.name||'Start'} → ${points.at(-1)?.name||'Cel'}`:'';
     el('trip-duration').textContent=timing&&timing.total!==null?formatDuration(timing.total):'—';
@@ -96,6 +101,7 @@ export function createPlanner(options: Options) {
     el('trip-note').textContent=timing?`Marsz: ok. ${formatDuration(timing.walking)}${timing.breaks!==null?` · przerwy: ${formatDuration(timing.breaks)}`:''}. ${timing.elevated?'Czas przybliżony; nie uwzględnia warunków na szlaku.':'Brak wysokości — czas nie uwzględnia podejść.'}`:'';
     if(!result)presentedTrip=undefined;
     if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
+    (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
     el('trip-validation').textContent=!timing?'':!timing.validBreaks?'Podaj pełną liczbę minut przerw od 0 do 1440.':!timing.validDeparture?'Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.':'';
   }
   function status(text: string) {
@@ -159,11 +165,11 @@ export function createPlanner(options: Options) {
     if(!keepQueue){pointQueue.cancel();pendingLabels.clear();}
     ++operation;cancelDrag();closeEditor();
     if(!keepPicking)mapSelection.stop();
-    points=next.points;destinationSet=next.destinationSet;pendingEnd=next.pendingEnd;
+    points=next.points;destinationSet=next.destinationSet;pendingEnd=next.pendingEnd;setSchedule(next.schedule);
     options.pause();syncFields();void calculate();
   }
   function commitPlan(next:any,keepPicking=false,keepQueue=false){
-    if(!history.commit(next))return false;
+    if(!history.commit({...next,schedule:next.schedule??currentSchedule()}))return false;
     applyPlan(history.read(),keepPicking,keepQueue);return true;
   }
   function beginEdit(index:number){
@@ -241,11 +247,14 @@ export function createPlanner(options: Options) {
     );
   }
   function save() {
+    const schedule=currentSchedule(),timing=tripTiming({distance:0},schedule.departure,schedule.breakMinutes);
+    if(timing?.validDeparture&&timing?.validBreaks)lastValidSchedule=schedule;
     try {
       localStorage.setItem(
         key,
         JSON.stringify({
           version: graph?.version,
+          schedule:lastValidSchedule,
           destinationSet,
           pendingEnd:pendingEnd?{point:pendingEnd.point,name:pendingEnd.name}:undefined,
           points: points.map((p) => ({ point: p.point, name: p.name })),
@@ -441,8 +450,9 @@ export function createPlanner(options: Options) {
     return true;
   }
   el("plan-use").onclick = play;
-  el('trip-departure').addEventListener('input',renderTiming);
-  el('trip-breaks').addEventListener('input',renderTiming);
+  function timingChanged(){++operation;history.setSchedule(currentSchedule());renderTiming();savedRoutesUi?.refresh();save();}
+  el('trip-departure').addEventListener('input',timingChanged);
+  el('trip-breaks').addEventListener('input',timingChanged);
   el('plan-save').onclick=()=>{if(result&&!pointQueue.pending)savedRoutesUi?.beginSave();};
 
   el("plan-export").onclick = () => {
@@ -465,6 +475,7 @@ export function createPlanner(options: Options) {
         status("Brak zapisanego planu.");
         return;
       }
+      const schedule=normaliseSchedule(stored.schedule);
       const network = await loadGraph();
       const restored: Waypoint[] = [];
       for (const p of stored.points.slice(0, 12)) {
@@ -482,7 +493,7 @@ export function createPlanner(options: Options) {
       let restoredEnd:Waypoint|undefined;
       if(stored.pendingEnd){const p=stored.pendingEnd;if(!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite))throw Error('Nieprawidłowy zapis celu.');restoredEnd={...await network.nearest(p.point),name:String(p.name||'Cel').slice(0,100)};}
       if(ticket!==operation)return;
-      commitPlan({points:restored,pendingEnd:restoredEnd,destinationSet:restored.length>=2});
+      commitPlan({points:restored,pendingEnd:restoredEnd,destinationSet:restored.length>=2,schedule});
     } catch (error) {
       if(ticket===operation)status(String(error));
     }
@@ -524,10 +535,11 @@ export function createPlanner(options: Options) {
   });
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
-    draft:()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending,networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined}),
+    draft:()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined}),
     open:async(record:any)=>{
       pointQueue.cancel();pendingLabels.clear();const ticket=++operation;mapSelection.stop();closeEditor();reveal();
       try{
+        const schedule=normaliseSchedule(record.schedule);
         const network=await loadGraph();if(ticket!==operation)return false;
         const restored:Waypoint[]=[];
         for(const point of record.points){
@@ -535,7 +547,7 @@ export function createPlanner(options: Options) {
           restored.push({...snapped,name:point.name});
         }
         if(ticket!==operation)return false;
-        if(!commitPlan({points:restored,destinationSet:true,pendingEnd:undefined}))void calculate();
+        if(!commitPlan({points:restored,destinationSet:true,pendingEnd:undefined,schedule}))void calculate();
         fitAfterRevision=revision;
         return true;
       }catch(error){if(ticket===operation)status(error instanceof Error?error.message:String(error));throw error;}

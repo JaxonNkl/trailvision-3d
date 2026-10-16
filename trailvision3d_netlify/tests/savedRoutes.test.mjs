@@ -49,3 +49,28 @@ test('duplicate save succeeds at the library limit and after reopening storage',
  const f=fixture();for(let i=0;i<50;i++)f.store.save('Trasa '+i,draft());
  const reopened=createSavedRoutes({storage:f.storage});const a=reopened.save('Trasa 0',draft());assert.equal(a.name,'Trasa 0');assert.equal(reopened.list().length,50);
 });
+
+test('schedule survives fresh reads, updates, export and import; old version one records receive defaults',()=>{
+ const f=fixture(),d={...draft(),schedule:{departure:'23:30',breakMinutes:45}},a=f.store.save('Nocna',d);
+ assert.deepEqual(createSavedRoutes({storage:f.storage}).list()[0].schedule,d.schedule);
+ const backup=f.store.export();assert.equal(JSON.parse(backup).version,2);f.store.import(backup);assert.deepEqual(f.store.list()[1].schedule,d.schedule);
+ const b=f.store.update(a,'Nocna',{...d,schedule:{departure:'06:15',breakMinutes:0}});assert.equal(b.schedule.departure,'06:15');
+ const legacy={version:1,routes:[{...b}]};delete legacy.routes[0].schedule;assert.deepEqual(parseRouteLibrary(JSON.stringify(legacy))[0].schedule,{departure:'08:00',breakMinutes:0});
+});
+test('invalid schedule cannot be saved, updated or imported, and preserves the previous library',()=>{
+ const f=fixture(),a=f.store.save('A',draft()),before=f.map.get(ROUTE_LIBRARY_KEY);
+ for(const schedule of [null,{}, {departure:'24:00',breakMinutes:0},{departure:'08:00',breakMinutes:-1},{departure:'08:00',breakMinutes:1.5},{departure:'08:00',breakMinutes:1441},{departure:'08:00',breakMinutes:'30'}]){
+  assert.throws(()=>f.store.save('B',{...draft(),schedule}));assert.throws(()=>f.store.update(a,'A',{...draft(),schedule}));
+  assert.throws(()=>f.store.import(JSON.stringify({version:2,routes:[{...a,schedule}]})));assert.equal(f.map.get(ROUTE_LIBRARY_KEY),before);
+ }
+});
+test('schedule affects duplicate detection but refreshed terrain statistics do not',()=>{
+ const f=fixture(),d=draft();const a=f.store.save('A',d);const b=f.store.save('A',{...d,stats:{distance:123,up:999}});assert.equal(b.id,a.id);
+ const changed={...d,schedule:{departure:'09:00',breakMinutes:30}};assert.notEqual(f.store.save('A',changed).id,a.id);assert.equal(f.store.list().length,2);
+});
+test('explicit duplicates preserve the whole expedition with unique bounded names and enforce stale/limit guards',()=>{
+ const f=fixture(),d={...draft(),schedule:{departure:'06:00',breakMinutes:60}},a=f.store.save('A'.repeat(80),d),b=f.store.duplicate(a),c=f.store.duplicate(a);
+ assert.notEqual(a.id,b.id);assert.notEqual(b.name,c.name);assert.ok(b.name.length<=80);assert.match(b.name,/kopia$/);assert.match(c.name,/kopia 2$/);assert.deepEqual(b.schedule,d.schedule);assert.deepEqual(b.points,a.points);
+ f.store.update(a,'Nowa',d);assert.throws(()=>f.store.duplicate(a),/innej karcie/);
+ for(let i=3;i<50;i++)f.store.save('Trasa '+i,d);assert.throws(()=>f.store.duplicate(b),/50/);assert.equal(f.store.list().length,50);
+});

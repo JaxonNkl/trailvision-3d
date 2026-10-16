@@ -1,6 +1,6 @@
 {
-  "version": "5.8.0",
-  "release": "5.8.0 Atlas — podsumowanie wyprawy TEST",
+  "version": "5.9.0",
+  "release": "5.9.0 Atlas — zapisana wyprawa TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 125,
+  "totalTests": 132,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -31,8 +31,8 @@
   "performancePanelTests": 3,
   "undoHistoryLimit": 40,
   "cardRouteTests": 3,
-  "savedRoutesTests": 10,
-  "savedRoutesUiTests": 8,
+  "savedRoutesTests": 14,
+  "savedRoutesUiTests": 11,
   "savedRouteLimit": 50,
   "routeProfileTests": 9,
   "routeProfileUiTests": 3,
@@ -42,5 +42,6 @@
   "pointQueueTests": 6,
   "responsiveBrowserValidated": true,
   "physicalMobileValidated": false,
-  "tripTimingTests": 7
+  "tripTimingTests": 7,
+  "routeLibrarySchema": 2
 }
