@@ -1,0 +1,11 @@
+TRAILVISION 5.4.1 — WERYFIKACJA
+
+Odtworzono problem w teście korzystającym z produkcyjnych procedur przycisków kart miejsc. Przed poprawką: Start → Dodaj do trasy pozostawiało nieaktywny przycisk odtwarzania. Przyczyną było przekazywanie roli via (przystanek wymagający osobnego celu) zamiast append (kolejne miejsce na końcu trasy).
+
+Poprawiono powiązanie przycisku, normalizację celu przy przywracaniu starego planu i wybór nowego celu po usunięciu ostatniego punktu. Dodano komunikat wyznaczania trasy.
+
+81/81 testów automatycznych: PASS. W tym 3 nowe przypadki obsługi kart i starszych planów, wcześniejsze testy edycji/historii, przeciągania, GPX/odtwarzania, sieci regionalnej, terenu i warstwy szlaków. Testy obsługi UI wykorzystują adapter DOM/Cesium.
+npm run build: PASS. Sumy kontrolne grafu i danych szlaków poprawne. Pozostaje znane ostrzeżenie Vite o wielkości biblioteki Cesium.
+ZIP: integralność i zgodność plików ze źródłami sprawdzone.
+
+Nie przetestowano tej wersji w rzeczywistej przeglądarce, na telefonie ani z danymi wysokości z tokenem. Nie wykonano rzeczywistych pomiarów FPS/RAM.

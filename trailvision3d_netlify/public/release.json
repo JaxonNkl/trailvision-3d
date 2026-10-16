@@ -1,6 +1,6 @@
 {
-  "version": "5.4.0",
-  "release": "5.4.0 Atlas — edycja trasy i pomiar płynności TEST",
+  "version": "5.4.1",
+  "release": "5.4.1 Atlas — dodawanie miejsc do trasy FIX TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,7 +11,7 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 78,
+  "totalTests": 81,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -29,5 +29,6 @@
   "waypointDragTests": 3,
   "frameSampleTests": 3,
   "performancePanelTests": 3,
-  "undoHistoryLimit": 40
+  "undoHistoryLimit": 40,
+  "cardRouteTests": 3
 }

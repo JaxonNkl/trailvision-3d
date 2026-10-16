@@ -1,9 +1,28 @@
-# TRAILVISION 5.4.0 Atlas — edycja planu i pomiar płynności TEST
+# TRAILVISION 5.4.1 Atlas — edycja planu i pomiar płynności TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
 
-## Nowości
+## Poprawka 5.4.1: start i kolejne miejsca z kart obiektów
+
+„Dodaj do trasy” na karcie miejsca dopisuje punkt na końcu planu, zgodnie
+z kolejnością kliknięć. Ostatnie dodane miejsce staje się celem. Po drugim
+punkcie uruchamia się wyznaczanie po sieci; po jego powodzeniu pojawia się
+linia i staje się dostępne odtwarzanie/GPX. Podczas liczenia widoczny jest
+komunikat. Przystanki dodawane polem „Dodaj przystanek” nadal trafiają
+przed wcześniej ustalony cel — to odrębne pole do punktów pośrednich.
+
+Po usunięciu celu poprzedni punkt staje się celem, jeżeli pozostają przynajmniej
+dwa miejsca. Przywrócenie starszego, wielopunktowego planu bez flagi celu
+również uruchamia jego przeliczenie. Więcej opcji → Przywróć zapisany plan
+pozwala odzyskać plan z poprzedniej wersji.
+
+Trzy nowe testy wykonują rzeczywiste procedury przycisków z kart miejsc,
+sprawdzając konfigurację linii, kolejność, dostępność odtwarzania, GPX,
+cofanie, przywracanie starego planu i usunięcie celu. Są to testy z adapterem
+DOM/Cesium, nie test w prawdziwej przeglądarce.
+
+## Funkcje odziedziczone z 5.4.0
 
 - Kliknij nazwę punktu na liście, aby zastąpić go miejscem z wyszukiwarki
   albo wskazać nową lokalizację na mapie. Działa również dla startu i celu.
@@ -41,7 +60,7 @@ części danych planera i modeli, które pozostają w istniejącym repozytorium.
 
 ## Weryfikacja
 
-78 testów automatycznych przeszło; npm run build zakończone powodzeniem.
+81 testów automatycznych przeszło; npm run build zakończone powodzeniem.
 Testy obsługi edytora i renderera wykonano z adapterami DOM/Cesium,
 a nie w prawdziwej przeglądarce. Kompilacja sprawdza sumy kontrolne grafu
 oraz nowych katalogów szlaków. Vite zgłasza znane ostrzeżenie o dużej

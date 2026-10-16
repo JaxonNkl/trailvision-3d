@@ -1,0 +1,16 @@
+TRAILVISION 5.4.1 — NAPRAWA „DODAJ DO TRASY”
+
+1. Rozpakuj ZIP.
+2. W głównym katalogu istniejącego repozytorium wybierz Add file → Upload files.
+3. Wgraj całą zawartość paczki (foldery i pliki), zachowując ścieżki. Nie usuwaj pozostałych danych i modeli. Nie wgrywaj samego ZIP-a.
+4. Zatwierdź i poczekaj na wdrożenie Cloudflare Pages. npm run build, katalog dist, VITE_CESIUM_TOKEN pozostaje bez zmian.
+5. Odśwież stronę; tytuł powinien zawierać 5.4.1.
+
+Test: karta pierwszego miejsca → Start tutaj; karta drugiego → Dodaj do trasy; karta trzeciego → Dodaj do trasy. Kolejność powinna odpowiadać kliknięciom. Ostatnie miejsce jest celem. Po poprawnym wyznaczeniu powinna pojawić się fioletowa linia oraz aktywny przycisk Odtwórz trasę.
+Jeżeli połączenia nie ma w danych sieci lub występuje błąd wczytywania, odczytaj komunikat pod statystykami — nie zastępujemy trasy prostą linią.
+
+Stary zablokowany plan: Więcej opcji → Przywróć zapisany plan. Wielopunktowy plan zostanie przeliczony również wtedy, gdy poprzednia wersja nie oznaczyła celu.
+
+Paczka aktualizacyjna wymaga kompletnych danych/modeli 5.3.1 lub nowszych. Zawiera wszystkie zmiany 5.3.2–5.4.1. Nie trzeba nakładać starszych poprawek po niej ani ponownie przesyłać dużych danych i modeli. Nowe lekkie pliki public/data są wymagane; nie wystarczy samo src.
+
+81 testów automatycznych i npm run build: PASS. Brak testu tej wersji w rzeczywistej przeglądarce/na telefonie. Szczegóły: README.md.

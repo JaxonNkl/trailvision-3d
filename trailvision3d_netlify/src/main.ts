@@ -2089,7 +2089,7 @@ const planner = createPlanner({
 });
 for (const [id, role] of [
   ["poi-plan-start", "start"],
-  ["poi-plan-via", "via"],
+  ["poi-plan-via", "append"],
   ["poi-plan-end", "end"],
 ] as const)
   el(id).onclick = () => {

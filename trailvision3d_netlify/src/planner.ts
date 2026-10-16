@@ -289,6 +289,7 @@ export function createPlanner(options: Options) {
       return;
     }
     try {
+      status("Wyznaczanie trasy po sieci szlaków…");
       const network = await loadGraph();
       if (current !== revision) return;
       const planned = await network.plan(points.map((p) => p.id));
@@ -462,7 +463,7 @@ export function createPlanner(options: Options) {
       let restoredEnd:Waypoint|undefined;
       if(stored.pendingEnd){const p=stored.pendingEnd;if(!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite))throw Error('Nieprawidłowy zapis celu.');restoredEnd={...await network.nearest(p.point),name:String(p.name||'Cel').slice(0,100)};}
       if(ticket!==operation)return;
-      commitPlan({points:restored,pendingEnd:restoredEnd,destinationSet:stored.destinationSet!==false&&restored.length>=2});
+      commitPlan({points:restored,pendingEnd:restoredEnd,destinationSet:restored.length>=2});
     } catch (error) {
       if(ticket===operation)status(String(error));
     }

@@ -26,5 +26,5 @@ export function removeWaypoint(state,index){
  if(index===state.points.length&&state.pendingEnd)return {...state,pendingEnd:undefined};
  if(!Number.isInteger(index)||index<0||index>=state.points.length)return state;
  const points=state.points.filter((_,i)=>i!==index);
- return {...state,points,destinationSet:state.destinationSet&&index!==state.points.length-1&&points.length>=2};
+ return {...state,points,destinationSet:points.length>=2};
 }
