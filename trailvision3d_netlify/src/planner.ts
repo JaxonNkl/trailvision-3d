@@ -1,6 +1,8 @@
 import * as Cesium from "cesium";
 import { icon } from "./icons";
 import { insertWaypoint, moveWaypoint } from "./waypoints.mjs";
+import { createPlanHistory, replaceWaypoint, removeWaypoint } from "./planHistory.mjs";
+import { wireWaypointDrag } from "./waypointDrag.mjs";
 import { toGpx } from "./routing.mjs";
 import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
@@ -23,9 +25,10 @@ export function createPlanner(options: Options) {
  <div class="route-field"><span class="field-dot end-dot"></span><div><label for="plan-end-input">CEL</label><input id="plan-end-input" type="search" placeholder="Dokąd chcesz dotrzeć?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-end-results" aria-expanded="false"></div><button id="pick-end" class="icon-button" aria-label="Wybierz cel na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-end-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania celu" hidden></div></div></div>
  <button id="plan-via-toggle" class="text-button">${icon('plus')} Dodaj przystanek</button>
  <div id="plan-via-field" class="via-field" hidden><label for="plan-via-input">PRZYSTANEK</label><div class="via-input-row"><input id="plan-via-input" type="search" placeholder="Schronisko, szczyt, miejscowość…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-via-results" aria-expanded="false"><button id="pick-via" class="icon-button" aria-label="Wybierz przystanek na mapie">${icon('pin')}</button></div><div id="plan-via-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania przystanku" hidden></div></div>
+ <div id="plan-edit-field" class="via-field waypoint-editor" hidden><label id="plan-edit-label" for="plan-edit-input">ZMIEŃ MIEJSCE</label><div class="via-input-row"><input id="plan-edit-input" type="search" placeholder="Wyszukaj nowe miejsce…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-edit-results" aria-expanded="false"><button id="pick-edit" class="icon-button" aria-label="Wskaż nowe miejsce na mapie">${icon('pin')}</button></div><div id="plan-edit-results" class="place-results" role="listbox" aria-label="Nowe miejsce punktu trasy" hidden></div><button id="plan-edit-cancel" class="text-button">Anuluj zmianę</button></div>
  <div id="plan-empty" class="planner-empty">${icon('route')}<strong>Każda wyprawa zaczyna się od punktu.</strong><p>Wyszukaj miejsce lub wybierz je na mapie.</p><button id="plan-map-pick" class="secondary-button">${icon('pin')} Wybierz na mapie</button></div>
- <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień kolejność strzałkami. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
- <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
+ <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
+ <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć zapisany plan</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Plan jest zapisany w tej przeglądarce.</p></details></div>
  <footer class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Odtwórz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Eksport GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
@@ -42,6 +45,10 @@ export function createPlanner(options: Options) {
   let points: Waypoint[] = [];
   let destinationSet = false;
   let pendingEnd:Waypoint|undefined;
+  const history=createPlanHistory({points,destinationSet,pendingEnd});
+  let editingIndex:number|undefined;
+  let operation=0;
+  let cancelDrag=()=>{};
 
   let result: any;
   let revision = 0;
@@ -95,6 +102,38 @@ export function createPlanner(options: Options) {
     add:(point:number[],role:any,current:()=>boolean)=>add(point,"Punkt na mapie",role,false,current),
     notify:status,changed:setPicking,completed:reveal,
   });
+  function closeEditor(){
+    editingIndex=undefined;el('plan-edit-field').hidden=true;el('plan-edit-results').hidden=true;
+    el('plan-edit-input').setAttribute('aria-expanded','false');
+  }
+  function syncFields(){
+    (el('plan-start-input') as HTMLInputElement).value=points[0]?.name||'';
+    (el('plan-end-input') as HTMLInputElement).value=pendingEnd?.name||(destinationSet?points.at(-1)?.name||'':'');
+  }
+  function applyPlan(next:any,keepPicking=false){
+    ++operation;cancelDrag();closeEditor();
+    if(!keepPicking)mapSelection.stop();
+    points=next.points;destinationSet=next.destinationSet;pendingEnd=next.pendingEnd;
+    options.pause();syncFields();void calculate();
+  }
+  function commitPlan(next:any,keepPicking=false){
+    if(!history.commit(next))return false;
+    applyPlan(history.read(),keepPicking);return true;
+  }
+  function beginEdit(index:number){
+    ++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=true;
+    const point=(pendingEnd?[...points,pendingEnd]:points)[index];if(!point)return;
+    editingIndex=index;
+    el('plan-edit-field').hidden=false;
+    el('plan-edit-label').textContent=`ZMIEŃ ${pendingEnd===point?'CEL':index===0?'START':destinationSet&&index===points.length-1?'CEL':`PUNKT ${index+1}`}: ${point.name}`;
+    const input=el('plan-edit-input') as HTMLInputElement;input.value=point.name;input.focus();input.select();
+    el('plan-edit-field').scrollIntoView({block:'nearest',behavior:'smooth'});
+    status('Wybierz nowe miejsce z wyszukiwarki lub wskaż je na mapie. Kolejność pozostałych punktów zostanie zachowana.');
+  }
+  function movePoint(from:number,to:number){
+    const changed=commitPlan(moveWaypoint({points,destinationSet,pendingEnd},from,to));
+    if(changed)(el('plan-points').children[to]?.querySelector('.waypoint-marker') as HTMLButtonElement)?.focus();
+  }
   function clearDrawing() {
     const viewer = options.viewer();
     if (viewer) entities.forEach((e) => viewer.entities.remove(e));
@@ -170,7 +209,7 @@ export function createPlanner(options: Options) {
   }
   function render() {
     const list = el("plan-points");
-    list.replaceChildren();
+    cancelDrag();list.replaceChildren();
     el('plan-empty').hidden=points.length>0||Boolean(pendingEnd);
     const count=points.length+(pendingEnd?1:0);el('plan-point-count').textContent=`${count} ${count===1?'punkt':count>=2&&count<=4?'punkty':'punktów'}`;
     (el('plan-via-toggle') as HTMLButtonElement).disabled=!points.length;
@@ -180,8 +219,10 @@ export function createPlanner(options: Options) {
     el("plan-order-hint").hidden=points.length<2;
     const displayPoints=pendingEnd?[...points,pendingEnd]:points;
     displayPoints.forEach((p, i) => {
-      const li = document.createElement("li");
-      const text = document.createElement("span");
+      const li = document.createElement("li");li.dataset.waypointIndex=String(i);
+      const text = document.createElement("button");text.type='button';text.className='waypoint-name';
+      text.setAttribute('aria-label',`Zmień miejsce punktu ${i+1}: ${p.name}`);text.title='Zmień miejsce';
+      text.onclick=()=>beginEdit(i);
       text.textContent = `${pendingEnd===p?"Cel":i === 0 ? "Start" : destinationSet && i === points.length - 1 ? "Cel" : "Przez"}: ${p.name}`;
       const note = document.createElement("small");
       note.textContent = `Przyciągnięcie do sieci: ${Math.round(p.distance)} m`;
@@ -189,13 +230,11 @@ export function createPlanner(options: Options) {
       button.innerHTML = icon("close");
       button.className="icon-button";
       button.setAttribute("aria-label", `Usuń punkt ${i + 1}`);
-      button.onclick = () => {
-        if (i === points.length - 1) destinationSet = false;
-        if(pendingEnd===p)pendingEnd=undefined;else points.splice(i, 1);
-        if (points.length < 2) destinationSet = false;
-        void calculate();
-      };
-      const marker=document.createElement('span');marker.className='waypoint-marker';marker.textContent=String(i+1);
+      button.onclick = () => {commitPlan(removeWaypoint({points,destinationSet,pendingEnd},i));};
+      const marker=document.createElement('button');marker.type='button';marker.className='waypoint-marker';marker.innerHTML=`<span>${i+1}</span>${icon('grip')}`;
+      marker.title='Przeciągnij, aby zmienić kolejność';marker.setAttribute('aria-label',`Przeciągnij punkt ${i+1}: ${p.name}. Możesz też użyć strzałek obok.`);
+      marker.disabled=pendingEnd===p||points.length<2;
+      wireWaypointDrag({handle:marker,list,index:i,count:points.length,onMove:movePoint,onStart:(cancel:()=>void)=>{cancelDrag();cancelDrag=cancel;}});
       const copy=document.createElement('div');copy.className='waypoint-copy';copy.append(text,note);
       const order=document.createElement('div');order.className='waypoint-order';
       for(const [offset,label,arrow] of [[-1,'Przesuń wcześniej','↑'],[1,'Przesuń później','↓']] as const){
@@ -204,14 +243,8 @@ export function createPlanner(options: Options) {
         move.dataset.move=String(offset);
         move.disabled=pendingEnd===p||i+offset<0||i+offset>=points.length;
         move.onclick=()=>{
-          mapSelection.stop();
           const target=i+offset;
-          const updated=moveWaypoint({points,destinationSet,pendingEnd},i,target);
-          points=updated.points;
-          // Update endpoint fields even when their search input still has focus.
-          start.value=points[0]?.name||'';
-          end.value=pendingEnd?.name||(destinationSet?points.at(-1)?.name||'':'');
-          void calculate();
+          movePoint(i,target);
           const row=list.children[target];
           const preferred=row?.querySelector<HTMLButtonElement>(`button[data-move="${offset}"]`);
           (preferred&&!preferred.disabled?preferred:row?.querySelector<HTMLButtonElement>('button[data-move]:not(:disabled)'))?.focus();
@@ -221,7 +254,8 @@ export function createPlanner(options: Options) {
       li.append(marker,copy,order,button);
       list.append(li);
     });
-    (el("plan-undo") as HTMLButtonElement).disabled = !points.length&&!pendingEnd;
+    (el("plan-undo") as HTMLButtonElement).disabled = !history.canUndo();
+    (el("plan-redo") as HTMLButtonElement).disabled = !history.canRedo();
     (el("plan-reverse") as HTMLButtonElement).disabled =
       points.length < 2 || !destinationSet;
     (el("plan-loop") as HTMLButtonElement).disabled =
@@ -328,10 +362,13 @@ export function createPlanner(options: Options) {
   async function add(
     point: number[],
     name = "Punkt na mapie",
-    role: "start" | "via" | "end" | "append" = "append",
+    role: "start" | "via" | "end" | "append" | "edit" = "append",
     show = true,
     current:()=>boolean = ()=>true,
   ) {
+    const ticket=++operation,target=editingIndex;
+    const valid=()=>current()&&ticket===operation;
+    if(role==='edit'&&target===undefined){status('Wybierz punkt, który chcesz zmienić.');return false;}
     if (!options.viewer()) {
       status("Poczekaj na uruchomienie mapy.");
       return false;
@@ -339,49 +376,41 @@ export function createPlanner(options: Options) {
     if (show) reveal();
     try {
       const network = await loadGraph();
-      if(!current())return false;
+      if(!valid())return false;
       const snapped = await network.nearest(point);
-      if(!current())return false;
+      if(!valid())return false;
       const p = { ...snapped, name: name.slice(0, 100) };
-      const updated=insertWaypoint({points,destinationSet,pendingEnd},p,role);
-      points=updated.points;destinationSet=updated.destinationSet;pendingEnd=updated.pendingEnd;
-      void calculate();
+      const updated=role==='edit'?replaceWaypoint({points,destinationSet,pendingEnd},target,p):insertWaypoint({points,destinationSet,pendingEnd},p,role);
+      if(!commitPlan(updated,!show)){
+        ++operation;closeEditor();if(show)mapSelection.stop();syncFields();status('To miejsce jest już wybrane.');
+      }
       return true;
     } catch (error) {
-      if(current())status(error instanceof Error ? error.message : String(error));
+      if(valid())status(error instanceof Error ? error.message : String(error));
       return false;
     }
   }
-  enabled.onchange = () => {if(enabled.checked)void mapSelection.start("append");else mapSelection.stop();};
+  enabled.onchange = () => {if(enabled.checked)void pick("append");else{++operation;mapSelection.stop();}};
   el("plan-done").onclick = () => mapSelection.stop();
   el("plan-undo").onclick = () => {
-    if(pendingEnd)pendingEnd=undefined;else points.pop();
-    destinationSet = points.length >= 2;
-    void calculate();
+    ++operation;mapSelection.stop();closeEditor();const previous=history.undo();if(previous)applyPlan(previous);
+  };
+  el("plan-redo").onclick = () => {
+    ++operation;mapSelection.stop();closeEditor();const next=history.redo();if(next)applyPlan(next);
   };
   el("plan-clear").onclick = () => {
-    points = [];pendingEnd=undefined;
-    destinationSet = false;
-    mapSelection.stop();
-    void calculate();
+    ++operation;mapSelection.stop();closeEditor();commitPlan({points:[],destinationSet:false,pendingEnd:undefined});
   };
-  el("plan-reverse").onclick = () => {
-    points.reverse();
-    void calculate();
-  };
+  el("plan-reverse").onclick = () => {commitPlan({points:[...points].reverse(),destinationSet,pendingEnd});};
   el("plan-loop").onclick = () => {
-    if (points.length >= 12) {
-      status("Maksymalnie 12 punktów planu.");
-      return;
-    }
-    if (points[0]?.id !== points.at(-1)?.id)
-      points.push({ ...points[0], distance: 0 });
-    destinationSet = true;
-    void calculate();
+    if(points[0]?.id===points.at(-1)?.id)return;
+    if (points.length >= 12) {status("Maksymalnie 12 punktów planu.");return;}
+    commitPlan({points:[...points,{...points[0],point:[...points[0].point],distance:0}],destinationSet:true,pendingEnd});
   };
+  el('plan-edit-cancel').onclick=()=>{++operation;mapSelection.stop();closeEditor();status('Zmiana miejsca anulowana.');};
   function play() {
     if (!result || !options.viewer()) {status("Poczekaj na gotowy plan albo wybierz start i cel.");return false;}
-    mapSelection.stop();
+    ++operation;closeEditor();mapSelection.stop();
     options.activate(
       result.points.map((p: number[]) => [p[0], p[1], p[2] ?? 0]),
       Boolean(result.hasElevation),
@@ -409,7 +438,7 @@ export function createPlanner(options: Options) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   el("plan-restore").onclick = async () => {
-    reveal();
+    ++operation;mapSelection.stop();closeEditor();const ticket=operation;reveal();
     try {
       const stored = JSON.parse(localStorage.getItem(key) || "null");
       if (!stored?.points?.length&&!stored?.pendingEnd) {
@@ -432,28 +461,32 @@ export function createPlanner(options: Options) {
       }
       let restoredEnd:Waypoint|undefined;
       if(stored.pendingEnd){const p=stored.pendingEnd;if(!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite))throw Error('Nieprawidłowy zapis celu.');restoredEnd={...await network.nearest(p.point),name:String(p.name||'Cel').slice(0,100)};}
-      points = restored;pendingEnd=restoredEnd;
-      destinationSet = stored.destinationSet !== false && points.length >= 2;
-      await calculate();
+      if(ticket!==operation)return;
+      commitPlan({points:restored,pendingEnd:restoredEnd,destinationSet:stored.destinationSet!==false&&restored.length>=2});
     } catch (error) {
-      status(String(error));
+      if(ticket===operation)status(String(error));
     }
   };
-  async function pick(role:"start"|"end"|"via"|"append"){await mapSelection.start(role);}
-  for(const role of ['start','end','via'] as const){
+  async function pick(role:"start"|"end"|"via"|"append"|"edit"){
+    ++operation;if(role!=='edit')closeEditor();
+    if(role==='edit'&&editingIndex===undefined)return;
+    await mapSelection.start(role);
+  }
+  for(const role of ['start','end','via','edit'] as const){
     const input=el(`plan-${role}-input`) as HTMLInputElement,results=el(`plan-${role}-results`);
     input.addEventListener('input',()=>{
+      ++operation;mapSelection.stop();if(role!=='edit')closeEditor();
       results.replaceChildren();const query=input.value.trim();const matches=query.length>=2?options.search(query):[];
       results.hidden=query.length<2;input.setAttribute('aria-expanded',String(!results.hidden));
       if(query.length>=2&&!matches.length){const message=document.createElement('p');message.textContent='Brak wyniku. Spróbuj innej nazwy lub wskaż miejsce na mapie.';results.append(message);}
-      matches.forEach((place,index)=>{const item=document.createElement('button');item.type='button';item.setAttribute('role','option');item.textContent=place.name;item.onclick=async()=>{results.hidden=true;input.setAttribute('aria-expanded','false');input.blur();await add(place.point,place.name,role);if(role==='via'){input.value='';el('plan-via-field').hidden=true;}};results.append(item);});
+      matches.forEach((place,index)=>{const item=document.createElement('button');item.type='button';item.setAttribute('role','option');item.textContent=place.name;item.onclick=async()=>{results.hidden=true;input.setAttribute('aria-expanded','false');input.blur();const accepted=await add(place.point,place.name,role);if(accepted&&role==='via'){input.value='';el('plan-via-field').hidden=true;}};results.append(item);});
     });
     input.addEventListener('keydown',event=>{if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');}if(event.key==='Enter'&&!results.hidden){event.preventDefault();results.querySelector('button')?.click();}if(event.key==='ArrowDown'){event.preventDefault();(results.querySelector('button') as HTMLButtonElement)?.focus();}});
     results.addEventListener('keydown',event=>{const buttons=[...results.querySelectorAll('button')];const index=buttons.indexOf(document.activeElement as HTMLButtonElement);if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();buttons[(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');input.focus();}});
     el(`pick-${role}`).onclick=()=>void pick(role);
   }
-  document.addEventListener('pointerdown',event=>{for(const role of ['start','end','via']){const input=el(`plan-${role}-input`);const results=el(`plan-${role}-results`);if(event.target!==input&&!results.contains(event.target as Node)){results.hidden=true;input.setAttribute('aria-expanded','false');}}});
-  el('plan-via-toggle').onclick=()=>{el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
+  document.addEventListener('pointerdown',event=>{for(const role of ['start','end','via','edit']){const input=el(`plan-${role}-input`);const results=el(`plan-${role}-results`);if(event.target!==input&&!results.contains(event.target as Node)){results.hidden=true;input.setAttribute('aria-expanded','false');}}});
+  el('plan-via-toggle').onclick=()=>{++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
   el('plan-map-pick').onclick=()=>void pick('append');
   function fit(){const viewer=options.viewer();const coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);if(!viewer||!coords.length)return;options.pause();const positions=coords.map((p:number[])=>{const c=Cesium.Cartographic.fromDegrees(p[0],p[1]);return Cesium.Cartesian3.fromDegrees(p[0],p[1],options.terrain()?(viewer.scene.globe.getHeight(c)??p[2]??0):0);});const sphere=Cesium.BoundingSphere.fromPoints(positions);viewer.camera.flyToBoundingSphere(sphere,{duration:1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-60),Math.max(options.terrain()?2500:650,sphere.radius*2.9))});}
   render();
@@ -463,7 +496,7 @@ export function createPlanner(options: Options) {
     play,
     hasPoints:()=>points.length>0||Boolean(pendingEnd),
     hide:()=>{drawingVisible=false;clearDrawing();},
-    stopPicking:mapSelection.stop,
+    stopPicking:()=>{++operation;closeEditor();mapSelection.stop();},
     refresh:()=>{drawingVisible=true;draw();},
     handleClick:mapSelection.handle,
   };

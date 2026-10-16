@@ -1,3 +1,4 @@
+import { installPerformancePanel } from "./performancePanel";
 import { createTrailRenderer } from "./trailRenderer";
 import trailDisplayManifest from "../public/data/trail-display.json";
 import * as Cesium from "cesium";
@@ -2102,5 +2103,11 @@ for (const [id, role] of [
     }
   };
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
+installPerformancePanel({viewer:()=>viewer,context:()=>({
+ layer:(el('layer') as HTMLSelectElement).value,terrain:terrainReady,
+ layers:Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('#map-settings input[type="checkbox"]')].map(input=>[input.id,input.checked])),
+ width:viewer?.scene.canvas.width,height:viewer?.scene.canvas.height,pixelRatio:window.devicePixelRatio,
+ trails:trailRenderer?.stats()||{enabled:false,vertices:0,pending:false},
+})});
 requestAnimationFrame(frame);
 start();

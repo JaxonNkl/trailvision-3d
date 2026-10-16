@@ -1,4 +1,4 @@
-const instruction=role=>role==='start'?'Wybierz punkt startowy na mapie.':role==='end'?'Wybierz cel na mapie.':role==='via'?'Wybierz przystanek na mapie.':'Klikaj na mapie, aby dodać punkty trasy.';
+const instruction=role=>role==='start'?'Wybierz punkt startowy na mapie.':role==='end'?'Wybierz cel na mapie.':role==='via'?'Wybierz przystanek na mapie.':role==='edit'?'Wskaż nowe miejsce wybranego punktu na mapie.':'Klikaj na mapie, aby dodać punkty trasy.';
 export function createMapSelection({prepare,locate,add,notify,changed,completed}){
  let active=false,ready=false,generation=0,role='append',queue=Promise.resolve();
  function stop(){++generation;active=false;ready=false;changed(false);}

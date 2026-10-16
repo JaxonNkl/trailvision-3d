@@ -22,3 +22,14 @@
 .waypoint-list>li{flex-wrap:wrap}.waypoint-list .waypoint-copy{min-width:0;flex:1;overflow-wrap:anywhere}
 .waypoint-list .waypoint-order{display:flex;gap:4px;flex:none}.waypoint-order .icon-button{width:36px;min-height:44px;padding:4px;font-size:20px;background:#91e0ca08;border:1px solid var(--line)}
 @media(max-width:380px){.waypoint-list>li{column-gap:6px}.waypoint-order .icon-button{width:32px}}
+
+.waypoint-list .waypoint-name{display:block;text-align:left;border:0;background:transparent;padding:5px 0;min-height:40px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;width:100%;color:var(--text)}
+.waypoint-list .waypoint-name:hover{color:var(--accent);background:transparent}
+.waypoint-list .waypoint-marker{width:30px;height:44px;min-height:44px;border-radius:9px;padding:3px;display:flex;flex-direction:column;gap:1px;touch-action:none;cursor:grab}
+.waypoint-marker .icon{width:14px;height:14px;color:var(--muted)}.waypoint-marker.dragging{cursor:grabbing;outline:2px solid var(--accent)}
+.waypoint-list li[data-drop=before]{box-shadow:0 -2px var(--accent)}.waypoint-list li[data-drop=after]{box-shadow:0 2px var(--accent)}
+.waypoint-list li:not(:last-child):after{left:14px;pointer-events:none}.waypoint-editor{border:1px solid #91e0ca44;padding:12px;border-radius:12px;background:#91e0ca08;scroll-margin:12px}
+.waypoint-editor>label{overflow-wrap:anywhere;line-height:1.6}.route-tools{flex-wrap:wrap}.route-tools #plan-redo{font-size:12px}
+
+.performance-panel{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.performance-panel summary{font-size:12px;cursor:pointer;color:var(--muted)}
+.performance-panel p,.performance-panel small,.performance-panel li{font-size:11px;line-height:1.7;margin-top:12px}.performance-panel button{margin-top:12px;width:100%}.performance-panel small{display:block;color:var(--muted)}.performance-panel ol{padding-left:20px}

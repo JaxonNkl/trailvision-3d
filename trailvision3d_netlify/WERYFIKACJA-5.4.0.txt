@@ -1,0 +1,21 @@
+WERYFIKACJA TRAILVISION 5.4.0
+
+78/78 testów automatycznych: PASS.
+- 57 wcześniejszych testów funkcji (w tym zaktualizowane testy obsługi kolejności).
+- 12 testów historii i pełnej obsługi edytora z adapterem DOM/Cesium.
+- 3 testy obsługi przeciągania wskaźnikiem.
+- 3 testy obliczania metryk klatek.
+- 3 testy cyklu pomiarowego z adapterem DOM/Cesium i zegara.
+
+npm run build: PASS. Sumy kontrolne danych regionalnego grafu i katalogów szlaków poprawne. Ostrzeżenie o wielkości wspólnej biblioteki Cesium pozostaje.
+ZIP: integralność i zgodność bajtowa plików ze źródłami sprawdzone.
+
+Sprawdzenie wyboru geometrii szlaków (to NIE pomiar FPS ani RAM):
+- Cały region: poziom przeglądowy, 6 499 wejściowych punktów, 893 fragmenty.
+- Okolice Stogu: lokalny poziom, 2 635 punktów, 76 fragmentów.
+- Okolice Śnieżki: lokalny poziom, 5 522 punkty, 150 fragmentów.
+Wyniki obejmują zapas obszaru używany przez renderer. Limit: 12 000 punktów na gotowy batch. Dokładny graf planowania nie został uproszczony.
+
+Nie uruchomiono prawdziwej przeglądarki dla tej wersji. Próba podglądu lokalnego zakończyła się listen EPERM. Nie sprawdzono rzeczywistego przeciągania na telefonie, wyglądu, GPU, danych wysokości z tokenem ani porównania FPS/RAM. Narzędzie w Warstwy → Sprawdź płynność mapy służy do zebrania wyników po wdrożeniu.
+
+Pamięć w narzędziu to performance.memory.usedJSHeapSize, o ile przeglądarka je udostępnia. Nie obejmuje całego procesu aplikacji, wszystkich workerów ani GPU. FPS jest obliczany z odstępów między zdarzeniami postRender Cesium. Pomiary z różnym ruchem kamery i stopniem załadowania danych nie stanowią kontrolowanego benchmarku.

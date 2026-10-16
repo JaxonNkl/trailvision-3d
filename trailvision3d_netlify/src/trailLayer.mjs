@@ -60,5 +60,5 @@ export function createTrailLayer({manifest,read,render,notify=()=>{},delay=180,m
   if(!enabled){release();notify('Szlaki wyłączone · pamięć warstwy zwolniona.');return;}
   if(view)void update(view);
  }
- return {setEnabled,schedule,update,dispose(){enabled=false;clear();cancel();release();},stats:()=>({enabled,vertices:active?.vertices||0,level:active?.level||null,cachedLevels:loaded?1:0})};
+ return {setEnabled,schedule,update,dispose(){enabled=false;clear();cancel();release();},stats:()=>({enabled,pending:Boolean(request),vertices:active?.vertices||0,level:active?.level||null,cachedLevels:loaded?1:0})};
 }

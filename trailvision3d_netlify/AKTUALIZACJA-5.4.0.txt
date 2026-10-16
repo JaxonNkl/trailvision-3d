@@ -1,0 +1,15 @@
+TRAILVISION 5.4.0 — JAK WGRAĆ
+
+Aktualizacja dla repozytorium z kompletnymi danymi wersji 5.3.1 lub nowszej.
+Zawiera edytor punktów, przeciąganie, Cofnij/Ponów oraz pomiar płynności.
+Zawiera też poprzednią optymalizację szlaków — nie nakładaj starszych poprawek po tej wersji.
+
+1. Rozpakuj ZIP.
+2. Otwórz GŁÓWNY katalog repozytorium w GitHub → Add file → Upload files.
+3. Przeciągnij całą zawartość rozpakowanej paczki: src, public, tools, tests i pliki obok nich. Zachowaj ścieżki. Nie usuwaj pozostałych plików repozytorium. Nie wgrywaj ZIP-a ani katalogu zawierającego całą paczkę.
+4. Zatwierdź zmiany i poczekaj na wdrożenie Cloudflare Pages. npm run build, katalog dist, istniejące VITE_CESIUM_TOKEN bez zmian.
+5. Odśwież aplikację. Tytuł strony powinien zawierać 5.4.0.
+
+Dużych danych mapy i modeli nie trzeba przesyłać ponownie. Nowe lekkie pliki public/data w tej paczce są wymagane — nie wgrywaj samego src.
+Jeżeli wcześniejszy projekt przesyłasz w 5 częściach, najpierw dokończ wszystkie jego części.
+Test funkcji i pomiaru: README.md. Ograniczenia testów: WERYFIKACJA-5.4.0.txt.
