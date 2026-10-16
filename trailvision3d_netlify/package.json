@@ -1,12 +1,13 @@
 {
   "name": "trailvision-3d",
-  "version": "5.3.1",
+  "version": "5.3.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "node tools/verify_build.mjs && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "cesium": "^1.133.0",

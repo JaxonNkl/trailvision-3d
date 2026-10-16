@@ -1,0 +1,17 @@
+TRAILVISION 5.3.2 — KOLEJNOŚĆ PUNKTÓW
+
+AKTUALIZACJA istniejącego projektu 5.3.1. Nie zawiera danych mapy ani modeli.
+Jeżeli wgrywasz poprzednią paczkę w 5 częściach, najpierw dokończ wszystkie jej części, następnie zastosuj tę aktualizację.
+
+1. Rozpakuj ZIP.
+2. W głównym katalogu repozytorium GitHub wybierz Add file → Upload files.
+3. Przeciągnij zawartość rozpakowanej paczki (foldery src i public oraz pliki obok nich). Zachowaj ścieżki. Nie usuwaj istniejących folderów src/public ani pozostałych plików.
+4. Zatwierdź zmiany. Cloudflare: npm run build, katalog dist. Istniejące VITE_CESIUM_TOKEN pozostaje wymagane dla terenu 3D.
+5. Po wdrożeniu odśwież stronę.
+
+TEST RĘCZNY
+Wybierz Stóg Izerski jako start i Przełęcz Okraj jako cel. Dodaj przystanek. Na liście użyj ↑ / ↓ przy przystanku. Przenieś go przed start lub za cel. Pola Start/Cel i przebieg trasy powinny się zmienić. Sprawdź odtwarzanie i eksport GPX.
+Każda para kolejnych punktów nadal jest łączona najkrótszą drogą po dostępnej sieci. Ta zmiana nie dodaje wariantów widokowych ani automatycznego wyboru dłuższej trasy.
+
+WERYFIKACJA
+43 testy automatyczne przeszły, w tym testy kolejności i obsługi przycisków przez adapter DOM. npm run build zakończony powodzeniem. Brak testu tej wersji w prawdziwej przeglądarce i na telefonie. Zmiana nie dodaje bibliotek ani nowych pobrań danych.

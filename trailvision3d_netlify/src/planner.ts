@@ -1,6 +1,6 @@
 import * as Cesium from "cesium";
 import { icon } from "./icons";
-import { insertWaypoint } from "./waypoints.mjs";
+import { insertWaypoint, moveWaypoint } from "./waypoints.mjs";
 import { toGpx } from "./routing.mjs";
 import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
@@ -24,7 +24,7 @@ export function createPlanner(options: Options) {
  <button id="plan-via-toggle" class="text-button">${icon('plus')} Dodaj przystanek</button>
  <div id="plan-via-field" class="via-field" hidden><label for="plan-via-input">PRZYSTANEK</label><div class="via-input-row"><input id="plan-via-input" type="search" placeholder="Schronisko, szczyt, miejscowość…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-via-results" aria-expanded="false"><button id="pick-via" class="icon-button" aria-label="Wybierz przystanek na mapie">${icon('pin')}</button></div><div id="plan-via-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania przystanku" hidden></div></div>
  <div id="plan-empty" class="planner-empty">${icon('route')}<strong>Każda wyprawa zaczyna się od punktu.</strong><p>Wyszukaj miejsce lub wybierz je na mapie.</p><button id="plan-map-pick" class="secondary-button">${icon('pin')} Wybierz na mapie</button></div>
- <ol id="plan-points" class="waypoint-list"></ol>
+ <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień kolejność strzałkami. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć zapisany plan</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Plan jest zapisany w tej przeglądarce.</p></details></div>
  <footer class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Odtwórz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Eksport GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
@@ -177,6 +177,7 @@ export function createPlanner(options: Options) {
     const start=el('plan-start-input') as HTMLInputElement,end=el('plan-end-input') as HTMLInputElement;
     if(document.activeElement!==start)start.value=points[0]?.name||'';
     if(document.activeElement!==end)end.value=pendingEnd?.name||(destinationSet?points.at(-1)?.name||'':'');
+    el("plan-order-hint").hidden=points.length<2;
     const displayPoints=pendingEnd?[...points,pendingEnd]:points;
     displayPoints.forEach((p, i) => {
       const li = document.createElement("li");
@@ -195,7 +196,29 @@ export function createPlanner(options: Options) {
         void calculate();
       };
       const marker=document.createElement('span');marker.className='waypoint-marker';marker.textContent=String(i+1);
-      const copy=document.createElement('div');copy.append(text,note);li.append(marker,copy,button);
+      const copy=document.createElement('div');copy.className='waypoint-copy';copy.append(text,note);
+      const order=document.createElement('div');order.className='waypoint-order';
+      for(const [offset,label,arrow] of [[-1,'Przesuń wcześniej','↑'],[1,'Przesuń później','↓']] as const){
+        const move=document.createElement('button');move.type='button';move.className='icon-button';move.textContent=arrow;
+        move.setAttribute('aria-label',`${label}: ${p.name}`);move.title=label;
+        move.dataset.move=String(offset);
+        move.disabled=pendingEnd===p||i+offset<0||i+offset>=points.length;
+        move.onclick=()=>{
+          mapSelection.stop();
+          const target=i+offset;
+          const updated=moveWaypoint({points,destinationSet,pendingEnd},i,target);
+          points=updated.points;
+          // Update endpoint fields even when their search input still has focus.
+          start.value=points[0]?.name||'';
+          end.value=pendingEnd?.name||(destinationSet?points.at(-1)?.name||'':'');
+          void calculate();
+          const row=list.children[target];
+          const preferred=row?.querySelector<HTMLButtonElement>(`button[data-move="${offset}"]`);
+          (preferred&&!preferred.disabled?preferred:row?.querySelector<HTMLButtonElement>('button[data-move]:not(:disabled)'))?.focus();
+        };
+        order.append(move);
+      }
+      li.append(marker,copy,order,button);
       list.append(li);
     });
     (el("plan-undo") as HTMLButtonElement).disabled = !points.length&&!pendingEnd;

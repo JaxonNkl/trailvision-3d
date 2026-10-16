@@ -1,22 +1,23 @@
 {
-  "version": "5.3.1",
-  "release": "5.3.1 Atlas — wybieranie trasy na mapie FIX TEST",
+  "version": "5.3.2",
+  "release": "5.3.2 Atlas — kolejność punktów trasy TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
   "browserValidated": false,
   "visualBoardIsIllustration": true,
   "terrainValidated": false,
-  "waypointTests": 3,
+  "waypointTests": 6,
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 38,
+  "totalTests": 43,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
   "terrainTests": 4,
   "terrainTokenRequired": true,
   "mapSelectionTests": 5,
-  "routingManifestTests": 2
+  "routingManifestTests": 2,
+  "waypointControlTests": 2
 }

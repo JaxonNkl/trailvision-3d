@@ -15,3 +15,10 @@ export function insertWaypoint(state,point,role){
  if(points.length+(pendingEnd?1:0)>12)throw Error('Maksymalnie 12 punktów planu.');
  return {points,destinationSet,pendingEnd};
 }
+
+// Move the existing snapped point, keeping its identity and the plan's completeness.
+export function moveWaypoint(state,from,to){
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=state.points.length||to>=state.points.length)return state;
+ const points=[...state.points];const [point]=points.splice(from,1);points.splice(to,0,point);
+ return {...state,points};
+}

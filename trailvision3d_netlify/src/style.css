@@ -16,3 +16,9 @@
 .terrain-connection{padding:14px 0;border-bottom:1px solid #ffffff14;margin-bottom:12px}.terrain-connection>strong{font-size:11px;letter-spacing:1px}.terrain-connection p{font-size:12px;line-height:1.5;color:var(--text,#f3f0e8)}.terrain-connection small{display:block;font-size:10px;color:var(--muted,#a2adae);margin-top:10px}.terrain-connection button{width:100%;font-size:12px}
 
 #planning-banner>span{min-width:0;overflow-wrap:anywhere;line-height:1.4}#planning-banner>button{flex-shrink:0}
+
+/* Route order controls stay usable with touch and long place names. */
+.waypoint-order-hint{font-size:11px;line-height:1.6;margin:12px 0;color:var(--muted)}
+.waypoint-list>li{flex-wrap:wrap}.waypoint-list .waypoint-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+.waypoint-list .waypoint-order{display:flex;gap:4px;flex:none}.waypoint-order .icon-button{width:36px;min-height:44px;padding:4px;font-size:20px;background:#91e0ca08;border:1px solid var(--line)}
+@media(max-width:380px){.waypoint-list>li{column-gap:6px}.waypoint-order .icon-button{width:32px}}
