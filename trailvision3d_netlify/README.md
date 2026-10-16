@@ -1,7 +1,19 @@
-# TRAILVISION 5.6.0 Atlas — profil i odcinki TEST
+# TRAILVISION 5.7.0 Atlas — wygodniejsze planowanie TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Wygodniejsze planowanie — 5.7.0
+
+- Start i cel wybrane podczas pierwszego wczytywania sieci są zachowywane w kolejności. Wpisywanie kolejnego miejsca nie kasuje poprzedniego wyboru. Widać komunikat oczekiwania.
+- Na telefonie formularz jest od razu rozwinięty; przycisk „Zobacz mapę” odsłania mapę. Większe przyciski i czytelniejsze opisy.
+- Wyszukiwarka pokazuje typ miejsca, wysokość i pobliską miejscowość. Zapytanie wpisane przed wczytaniem katalogu uzupełnia wyniki automatycznie.
+- Podstawowe warstwy są zebrane razem. Dodatkowe opcje są zwinięte. Szlaki nadal domyślnie wyłączone.
+- Puste podsumowanie i pusty profil nie obciążają pierwszego ekranu. Odtwarzanie ma jasną nazwę „Zobacz trasę w 3D”, a długie czasy są podane w godzinach i minutach.
+
+Aktualizacja wymaga istniejących danych i modeli 5.3.1 lub nowszych. Wgraj całą rozpakowaną zawartość paczki do głównego katalogu repozytorium, zachowując pozostałe pliki. Build: npm run build; publikowany katalog: dist.
+
+Weryfikacja 5.7.0: 114 testów automatycznych, kompilacja i próba skompilowanego Workera. Lokalnie sprawdzono w przeglądarce plan Stóg Izerski → Śnieżka, szybki wybór punktów, wyszukiwanie przy starcie i układ w rozmiarze telefonu oraz komputera. Nie testowano fizycznego telefonu, rzeczywistych wysokości Cesium z tokenem ani FPS/RAM. Lokalny test mapy korzystał z podkładu Esri bez tokenu terenu.
 
 ## Profil i odcinki — 5.6.0
 

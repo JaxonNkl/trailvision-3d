@@ -42,3 +42,7 @@ test('a plan made before terrain is ready acquires a profile when terrain become
  await f.add([15.3,50.9],'A','start');await f.add([15.31,50.9],'B','end');assert.equal(updates.at(-1).analysis.elevated,false);
  ready=true;f.run('planner.terrainChanged()');await tick();await tick();assert.equal(updates.at(-1).analysis.elevated,true);assert.equal(updates.at(-1).analysis.max,110);
 });
+
+test('durations use readable hours/minutes and handle rounding at an hour boundary',async()=>{
+ const {formatDuration}=await import('../src/routeProfile.mjs');assert.equal(formatDuration(637),'10 h 37 min');assert.equal(formatDuration(59.8),'1 h');assert.equal(formatDuration(0),'0 min');assert.equal(formatDuration(NaN),'—');
+});

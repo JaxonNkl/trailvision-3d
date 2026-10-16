@@ -16,7 +16,7 @@ import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
-import { searchPlaces } from "./placeSearch.mjs";
+import { searchPlaces, describePlace } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
 let pts: Pt[] = route as Pt[];
@@ -80,6 +80,7 @@ el("object-search").addEventListener("input", () => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = info.name;
+    const detail=document.createElement("small");detail.textContent=describePlace(info,orientationPlaces);button.append(detail);
     button.onclick = () => {
       openObject(info);
       focusObject();
@@ -857,6 +858,8 @@ type ObjectInfo = {
   model?: Cesium.Entity;
 };
 const objectInfo = new Map<Cesium.Entity, ObjectInfo>();
+let searchCatalogReady=false;
+let searchRefreshTimer:ReturnType<typeof setTimeout>|undefined;
 let selectedObject: ObjectInfo | undefined;
 const modelDefaults = { heading: 0, height: 0, scale: 1 };
 let modelPlacement = { ...modelDefaults };
@@ -879,6 +882,7 @@ try {
 function registerObject(info: ObjectInfo) {
   objectInfo.set(info.entity, info);
   if (info.model) objectInfo.set(info.model, info);
+  if(!searchRefreshTimer)searchRefreshTimer=setTimeout(()=>{searchRefreshTimer=undefined;document.dispatchEvent(new Event('atlas:places-ready'));},200);
 }
 function openObject(info: ObjectInfo) {
   if (matchMedia("(max-width:700px)").matches) {
@@ -1699,7 +1703,8 @@ async function buildOsmFeatures() {
       "Nie odczytano punktów widokowych. Ponów ich przełącznikiem.";
   }
 }
-function setTerrainStatus(message:string,ready=false){
+function setTerrainStatus(message:string,ready=false,retry=false){
+  el("terrain-retry").hidden=!retry;
   el("terrain-health").textContent=message;
   el("terrain-connection-status").textContent=message;
   el("terrain-health").classList.toggle("limited",!ready);
@@ -1719,7 +1724,7 @@ async function activateTerrain(){
     }});
     if(result.state!=="ready"){
       // A retry failure must not discard a previously working terrain provider.
-      setTerrainStatus(result.message,terrainReady);
+      setTerrainStatus(result.message,terrainReady,true);
       el("message").textContent=result.message+(result.state==="missing"?" Właściciel strony musi skonfigurować usługę terenu.":" Mapa pozostaje dostępna.");
       (el("terrain-retry") as HTMLButtonElement).disabled=!token;
       return;
@@ -1742,7 +1747,7 @@ async function activateTerrain(){
     setTerrainStatus(result.message,true);
     el("message").textContent="Teren 3D aktywny. Przybliż mapę, aby zobaczyć szczegóły zboczy.";
     terrainErrorRemove=result.provider.errorEvent?.addEventListener(()=>{
-      setTerrainStatus("Nie pobrano części terenu 3D. Sprawdź połączenie i ponów próbę.",true);
+      setTerrainStatus("Nie pobrano części terenu 3D. Sprawdź połączenie i ponów próbę.",true,true);
     });
     applyModelPlacement();refreshPlaces();planner.terrainChanged();clearCameraSmoothing();
     viewer.scene.requestRender();
@@ -1853,8 +1858,7 @@ async function start() {
     });
     addOrientationTowns();
     addPlaces();
-    void loadOsmPoiLabels();
-    void loadExtendedPoi();
+    void Promise.all([loadOsmPoiLabels(),loadExtendedPoi()]).finally(()=>{searchCatalogReady=true;document.dispatchEvent(new Event('atlas:places-ready'));});
     el("terrain-status").textContent="Szlaki i punkty widokowe wczytujemy po włączeniu warstwy.";
     walker = viewer.entities.add({
       name: "Turysta",
@@ -2077,7 +2081,8 @@ el("remove-gpx").onclick=()=>{
 };
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
-  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map(info=>({name:info.name,point:[info.lon,info.lat]})),
+  searchReady:()=>searchCatalogReady,
+  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map(info=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces)})),
   viewer: () => viewer,
   terrain: () => terrainReady,
   pause: () => {

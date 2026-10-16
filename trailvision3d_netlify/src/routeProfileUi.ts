@@ -1,4 +1,4 @@
-import {indexAtDistance,profilePlotIndices} from './routeProfile.mjs';
+import {indexAtDistance,profilePlotIndices,formatDuration} from './routeProfile.mjs';
 export function installRouteProfile(options:{mount:HTMLElement;select:(point:number[],distance:number,focus:boolean)=>void;clear:()=>void;retry:()=>void;terrain:()=>boolean}){
  const shell=document.createElement('section');shell.className='route-profile';shell.setAttribute('aria-label','Profil i odcinki zaplanowanej trasy');
  shell.innerHTML='<h2>Przebieg wyprawy</h2><p data-elevation-status role="status">Wyznacz trasę, aby zobaczyć profil i odcinki.</p><div data-chart hidden><svg viewBox="0 0 600 180" role="img" aria-label="Profil wysokości zaplanowanej trasy" data-svg></svg><label for="plan-profile-seek">Wskaż miejsce na trasie</label><input id="plan-profile-seek" type="range" min="0" max="1000" value="0" step="1"><p data-selection aria-live="polite">Wskaż wykres lub użyj suwaka.</p><div class="profile-extremes"><span>Najniżej<strong data-min>—</strong></span><span>Najwyżej<strong data-max>—</strong></span></div></div><button type="button" data-retry hidden>Ponów pobieranie wysokości</button><ol data-legs></ol><small>Czas szacunkowy: 4 km/h + 1 h na 600 m podejścia. Wysokości pochodzą z modelu terenu i mogą różnić się od oznaczeń na mapach. Czas nie obejmuje przerw i warunków na szlaku.</small>';
@@ -28,9 +28,9 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
  find<HTMLButtonElement>('[data-retry]').onclick=options.retry;
  function update(next:any,stats:any,names:string[]){
   if(next!==route){selected=undefined;options.clear();find('[data-selection]').textContent='Wskaż wykres lub użyj suwaka.';seek.value='0';seek.removeAttribute('aria-valuetext');}
-  route=next;analysis=stats;
+  route=next;analysis=stats;shell.hidden=!next;
   find('[data-chart]').hidden=!stats?.elevated;
-  const retry=find<HTMLButtonElement>('[data-retry]');retry.hidden=!route||stats?.elevated||route.elevationState==='loading';retry.disabled=!options.terrain();
+  const retry=find<HTMLButtonElement>('[data-retry]');retry.hidden=!route||stats?.elevated||route.elevationState==='loading'||!options.terrain();retry.disabled=!options.terrain();
   find('[data-elevation-status]').textContent=!route?'Wyznacz trasę, aby zobaczyć profil i odcinki.':stats?.elevated?'Profil z modelu terenu · wartości przybliżone.':route.elevationState==='loading'?'Pobieranie wysokości terenu…':options.terrain()?'Wysokości niedostępne. Dystanse odcinków są dostępne.':'Brak danych terenu 3D. Dystanse są dostępne; czas nie uwzględnia podejść.';
   if(stats?.elevated){
    const indices=profilePlotIndices(route.points),path=indices.map((i:number,j:number)=>`${j?'L':'M'}${(38+stats.distances[i]/Math.max(1,stats.distance)*548).toFixed(2)},${(145-(route.points[i][2]-stats.min)/Math.max(1,stats.max-stats.min)*120).toFixed(2)}`).join(' ');
@@ -42,7 +42,7 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
   for(const [i,leg] of (stats?.legs||[]).entries()){
    const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p');
    title.textContent=`${i+1}. ${names[i]||'Punkt'} → ${names[i+1]||'Punkt'}`;
-   detail.textContent=`${(leg.distance/1000).toFixed(2)} km · ↑ ${height(leg.up)} · ↓ ${height(leg.down)} · ok. ${Math.max(0,Math.round(leg.minutes))} min${stats.elevated?'':' (bez podejść)'}`;
+   detail.textContent=`${(leg.distance/1000).toFixed(2)} km · ↑ ${height(leg.up)} · ↓ ${height(leg.down)} · ok. ${formatDuration(leg.minutes)}${stats.elevated?'':' (bez podejść)'}`;
    row.append(title,detail);list.append(row);
   }
  }

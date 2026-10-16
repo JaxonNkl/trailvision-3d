@@ -37,3 +37,8 @@ export function profilePlotIndices(points,limit=600){
  for(let start=0;start<points.length;start+=step){let low=start,high=start;for(let i=start;i<Math.min(points.length,start+step);i++){if(points[i][2]<points[low][2])low=i;if(points[i][2]>points[high][2])high=i;}indices.add(low);indices.add(high);}
  return [...indices].sort((a,b)=>a-b);
 }
+export function formatDuration(minutes){
+ if(!Number.isFinite(minutes)||minutes<0)return '—';
+ const rounded=Math.round(minutes),hours=Math.floor(rounded/60),rest=rounded%60;
+ return hours?`${hours} h${rest?' '+rest+' min':''}`:`${rounded} min`;
+}

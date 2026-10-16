@@ -1,0 +1,15 @@
+TRAILVISION 5.7.0 — WYGODNIEJSZE PLANOWANIE
+
+Paczka aktualizacyjna dla repozytorium z danymi i modelami 5.3.1 lub nowszymi. Zawiera wcześniejsze poprawki, Moje trasy oraz profil i odcinki.
+
+1. Rozpakuj ZIP.
+2. W GitHub otwórz główny katalog repozytorium → Add file → Upload files.
+3. Wgraj CAŁĄ rozpakowaną zawartość: src, public, tools, tests oraz pliki obok nich. Zachowaj ścieżki i pozostałe pliki repozytorium. Nie wgrywaj samego ZIP-a ani katalogu opakowującego paczkę.
+4. Cloudflare Pages: npm run build; katalog dist; dotychczasowe VITE_CESIUM_TOKEN bez zmian.
+5. Odśwież aplikację. Tytuł karty powinien zawierać 5.7.0.
+
+Nie usuwaj dużych danych i modeli z repozytorium. Paczka ich nie powiela. Wgraj wszystko z aktualizacji, nie tylko src.
+
+Zmiany: prostszy pierwszy ekran, rozwinięty formularz na telefonie, czytelniejsze przyciski i komunikaty, kontekst w wynikach wyszukiwania, automatyczne uzupełnienie wyników po wczytaniu katalogu, podstawowe i dodatkowe warstwy, nazwa „Zobacz trasę w 3D”. Naprawiono utratę startu przy szybkim wyborze celu podczas pierwszego ładowania szlaków.
+
+Testy i ograniczenia: WERYFIKACJA-5.7.0.txt.

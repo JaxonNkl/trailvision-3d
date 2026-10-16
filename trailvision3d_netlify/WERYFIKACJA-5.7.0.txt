@@ -1,0 +1,15 @@
+TRAILVISION 5.7.0 — WERYFIKACJA
+
+114/114 testów automatycznych: PASS.
+Nowe scenariusze: kolejka szybkich wyborów startu/celu, zachowanie wpisywanego zapytania, kolejność dodawania, anulowanie i zastępowanie oczekujących wyborów, odświeżenie wyszukiwarki po wczytaniu katalogu, opisy miejsc i format godzin/minut.
+
+npm run build: PASS. Weryfikacja sum kontrolnych danych: PASS.
+node tools/check_built_worker.mjs: PASS — uruchomienie skompilowanego Workera, wczytanie grafu, przyciąganie punktów, wyznaczenie trasy i odpowiedź błędu.
+Pozostaje ostrzeżenie Vite o wielkości biblioteki Cesium.
+ZIP: integralność i zgodność zawartości ze źródłami sprawdzone.
+
+Prawdziwa lokalna przeglądarka Chromium: sprawdzono szybki wybór Stóg Izerski → Śnieżka (42,47 km), zachowanie obu punktów i aktywny przycisk podglądu, automatyczne wyniki po wczytaniu katalogu, opisy miejsc, rozwinięty formularz mobilny oraz zwinięte dodatkowe warstwy. Oglądano układ telefonu (390×844, także węższy) i komputera (1280×800).
+
+Lokalnie brak tokenu terenu: mapa korzystała z podkładu Esri. Nie potwierdzono rzeczywistych wysokości Cesium ani profilu z tokenem, fizycznego dotyku na telefonie, działania czytnika ekranu ani zmiany FPS/RAM. Test rozmiaru mobilnego nie zastępuje testu fizycznego telefonu. Aplikacja nie została opublikowana przez tę sesję.
+
+Wysokości i czasy pozostają przybliżone. Profile wymagają dostępu do terenu 3D. Zachowane limity: 1200 próbek, 600 punktów wykresu, 25 s oczekiwania.
