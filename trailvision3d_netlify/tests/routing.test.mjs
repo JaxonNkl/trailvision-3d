@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { WalkingGraph, toGpx } from "../src/routing.mjs";
+import {readRegionalGraph,readCatalogue} from "./data.mjs";
 const fixture = () =>
   new WalkingGraph({
     version: "test",
@@ -54,9 +55,7 @@ test("GPX escapes names and never invents elevations", () => {
 });
 test("regional graph produces a connected mountain route and round trip", () => {
   const g = new WalkingGraph(
-    JSON.parse(
-      readFileSync(new URL("../public/data/routing.json", import.meta.url)),
-    ),
+    readRegionalGraph(),
   );
   const a = g.nearest([15.7289722, 50.7395833]),
     b = g.nearest([15.7397073, 50.7363626]);
@@ -86,14 +85,10 @@ test("walking-specific one-way edges cannot be reversed", () => {
   assert.throws(() => g.route(1, 0), /Brak połączenia/);
 });
 test("known OSM foot=no segments are excluded from the regional network", () => {
-  const data = JSON.parse(
-    readFileSync(new URL("../public/data/routing.json", import.meta.url)),
-  );
+  const data = readRegionalGraph();
   const g = new WalkingGraph(data);
   const index = new Map(data.nodes.map((p, i) => [p.join(","), i]));
-  const source = JSON.parse(
-    readFileSync(new URL("../public/data/surface.json", import.meta.url)),
-  );
+  const source = {elements:readCatalogue("surface")};
   let checked = 0;
   for (const way of source.elements) {
     if (way.tags?.foot !== "no") continue;
@@ -115,4 +110,21 @@ test("known OSM foot=no segments are excluded from the regional network", () => 
   }
   assert.ok(checked > 0);
   console.log("Checked foot=no segments:", checked);
+});
+
+test('Izery network connects Swieradow, Stog Izerski, Smrk, Jizerka and the existing Szklarska area',()=>{
+ const data=readRegionalGraph(),g=new WalkingGraph(data);
+ assert.deepEqual(data.bbox,[15,50.6,15.9,51]);
+ const start=g.nearest([15.3332153,50.9093388]);
+ for(const [name,p,min,max] of [
+  ['Stóg Izerski',[15.3038222,50.8910033],2000,10000],
+  ['Smrk',[15.2730576,50.8891265],4000,15000],
+  ['Jizerka',[15.3462608,50.8185193],9000,25000],
+  ['Szklarska Poręba',[15.5221261,50.8268011],12000,35000],
+ ]){
+  const end=g.nearest(p),route=g.plan([start.id,end.id]);
+  assert.ok(route.distance>min&&route.distance<max,name);
+  for(let i=1;i<route.ids.length;i++)assert.ok(g.adj[route.ids[i-1]].some(([n])=>n===route.ids[i]));
+  console.log('Świeradów-Zdrój → '+name+': '+Math.round(route.distance)+' m');
+ }
 });

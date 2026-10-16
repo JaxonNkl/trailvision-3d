@@ -78,7 +78,7 @@ export class WalkingGraph {
       throw Error("Nieprawidłowy punkt.");
     const [w, s, e, n] = this.bbox;
     if (p[0] < w || p[0] > e || p[1] < s || p[1] > n)
-      throw Error("Punkt jest poza lokalnym obszarem Karkonoszy.");
+      throw Error("Punkt jest poza lokalnym obszarem Karkonoszy i Izerów.");
     const x = Math.floor(p[0] / 0.005),
       y = Math.floor(p[1] / 0.005);
     let best = -1,

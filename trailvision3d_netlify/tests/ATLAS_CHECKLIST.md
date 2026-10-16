@@ -12,3 +12,15 @@ Nie wykonano jej w tym środowisku.
 6. Przenieś plan do Odtwórz. Trasa powinna być widoczna w tym trybie.
 7. Sprawdź eksport GPX, przywracanie planu i brak utraty punktów przy zmianie trybu.
 8. Sprawdź zmniejszone animacje, kontrast, fokus i działanie w Safari.
+
+
+## 5.2 — do ręcznego sprawdzenia po wdrożeniu
+
+- Widok startowy: miejscowości i zakres od Świeradowa po wschodnie Karkonosze.
+- Przycisk Region przywraca całość i zatrzymuje symulację.
+- Nazwy miast widoczne także na Satelicie; przełącznik Miejscowości je wyłącza.
+- Telefon: karta początkowo zwinięta; rozwinięcie nie zasłania etykiet pozostających na mapie.
+- Wyszukanie i odtwarzanie Świeradów-Zdrój → Stóg Izerski / Smrk.
+- Pierwsze planowanie: stan pobierania, brak błędów części routing-* i Workera.
+- Po zmianie regionu nadal działa import/usuwanie GPX i odtwarzanie planu.
+- Zmierz na urządzeniu czas startu i responsywność przy pierwszym planowaniu.

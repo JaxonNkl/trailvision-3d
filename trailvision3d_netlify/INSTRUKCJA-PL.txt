@@ -1,18 +1,45 @@
-TRAILVISION 5.0 TEST — PLANER KARKONOSZY
+TRAILVISION 5.2 ATLAS — KARKONOSZE I IZERY TEST
 
-GitHub: wgraj zawartość ZIP (package.json w głównym katalogu).
-Cloudflare Pages: npm run build, output dist, Node.js 22.
-Zachowaj VITE_CESIUM_TOKEN dla terenu 3D i przewyższeń.
+Wgraj zawartość ZIP do repozytorium. Cloudflare Pages:
+Build command: npm run build; Output: dist; Node.js 22.
+Zachowaj VITE_CESIUM_TOKEN dla terenu 3D. Folder dist możesz pominąć w GitHub.
 
-1. W „Zaplanuj trasę · 5.0” włącz dodawanie punktów na mapie.
-2. Kliknij start i cel; kolejne kliknięcia dodają dalsze punkty.
-   Możesz też użyć przycisków start/cel/punkt pośredni w kartach obiektów.
-3. Fioletowy plan biegnie po lokalnej sieci. Bez połączenia pojawi się błąd.
-4. Użyj w symulacji lub Eksport GPX. Plan można odwrócić i zamknąć w pętlę.
-5. Po ponownym otwarciu wybierz Przywróć zapisany plan.
+ZAPLANUJ: wpisz start i cel, wybierz podpowiedzi. Dodaj przystanek lub użyj
+ikon mapy przy polach. Podsumowanie i eksport są na stałe u dołu karty.
+ODKRYWAJ: wyszukaj miejsce, otwórz kartę, dodaj je do planu.
+ODTWÓRZ: trasa, profil, import GPX, kamery i tempo.
+WARSTWY: przycisk na mapie po prawej.
+TELEFON: kliknij/przesuń uchwyt dolnej karty, aby ją zwinąć lub rozwinąć.
 
-Bez tokenu wysokości i przewyższenia są niedostępne; dystans i eksport działają.
-Dane nie zawierają aktualnych zamknięć szlaków. To wersja do testowania.
-Kompilacja i testy algorytmu przeszły. Interfejs 5.0 nie był jeszcze sprawdzony
-w przeglądarce z powodu blokady serwera podglądu w tym środowisku.
-Szczegóły: README.md i WERYFIKACJA.txt.
+Plansza docs/design/ATLAS_DESIGN_BOARD.png to wizualizacja projektu.
+Nie jest zrzutem uruchomionej aplikacji. Kompilacja i 25 testów przeszły,
+kontrola UI w przeglądarce pozostaje niewykonana z powodu ograniczeń środowiska.
+Szczegóły: README.md, WERYFIKACJA.txt.
+
+POPRAWKI GPX / PLAN:
+Po wyklikaniu trasy wybierz „Odtwórz trasę” lub górną zakładkę „Odtwórz”.
+Wgrany wcześniej GPX nie powinien zastępować nowego planu.
+W panelu odtwarzania możesz jawnie wybrać „Odtwórz wgrany GPX”,
+„Odtwórz plan z mapy” lub „Usuń GPX”. Plan zostaje po usunięciu GPX.
+Kolorowe oznaczenia szlaków włączysz w Warstwach; początkowo są wyłączone.
+Polski przycisk wyboru pliku nie zmienia języka systemowego okna telefonu.
+
+SZYBKI TEST PO WDROŻENIU (do wykonania):
+1. Otwórz stronę w prywatnej karcie telefonu i sprawdź, że szlaki są wyłączone.
+2. Wgraj GPX, potem w Zaplanuj wskaż start i cel na szlakach.
+3. Kliknij górne Odtwórz: nazwa „Zaplanowana trasa”, przebieg nowego planu.
+4. Wybierz „Odtwórz wgrany GPX”, sprawdź zmianę przebiegu.
+5. Usuń GPX: animacja się zatrzymuje, ślad i znaczniki znikają.
+6. Odtwórz plan z mapy — powinien nadal być dostępny.
+7. Wgraj ponownie ten sam plik GPX. Sprawdź polski przycisk wyboru pliku.
+
+NOWOŚCI 5.2:
+- Na początku widok regionu i nazwy miejscowości. Na telefonie rozwiń dolną
+  kartę, aby zacząć planować. Przycisk Region przywraca widok całości.
+- Miejscowości działają na wszystkich trzech podkładach; wyłączysz je w Warstwach.
+- Planowanie obejmuje Świeradów-Zdrój i Góry Izerskie po obu stronach granicy.
+- Wyszukaj „Świeradów-Zdrój” jako start i „Stóg Izerski” lub „Smrk” jako cel.
+  Wybierz podpowiedź, potem Odtwórz trasę. Obiekty są wczytywane stopniowo.
+- Pierwsze planowanie wymaga pobrania większej sieci. Obliczenia odbywają się
+  w tle przeglądarki. Brak gwarancji FPS bez testu na Twoim telefonie.
+- Wgraj wszystkie części danych routing-* i surface-*; należą do aplikacji.

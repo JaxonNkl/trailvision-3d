@@ -1,12 +1,17 @@
 {
-  "version": "5.1.1",
-  "release": "5.1.1 Atlas FIX TEST",
+  "version": "5.2.0",
+  "release": "5.2 Atlas — Karkonosze i Izery TEST",
   "date": "2026-10-16",
-  "routingTests": 8,
+  "routingTests": 9,
   "searchTests": 2,
   "browserValidated": false,
   "visualBoardIsIllustration": true,
   "terrainValidated": false,
   "waypointTests": 3,
-  "playbackTests": 5
+  "playbackTests": 5,
+  "townLabelTests": 3,
+  "routingServiceTests": 3,
+  "totalTests": 25,
+  "graphNodes": 588693,
+  "graphDirectedLinks": 1221088
 }

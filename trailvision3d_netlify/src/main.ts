@@ -7,6 +7,9 @@ import route from "./route.json";
 import "./style.css";
 import { createPlanner } from "./planner";
 import { initAtlasUi } from "./atlasUi";
+import orientationPlaces from "./orientation-towns.json";
+import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
+import { REGION_BBOX } from "./region";
 import { searchPlaces } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
@@ -642,6 +645,14 @@ function loadLocalOsm(category: string): Promise<any[]> {
         const data = await response.json();
         if (!Array.isArray(data.elements))
           throw Error("Nieprawidłowy katalog OSM");
+        if(data.files){
+          const parts=[];
+          for(const name of data.files){
+            if(!/^surface-elements-[0-9]+\.json$/.test(name))throw Error("Niepoprawny katalog części OSM");
+            const part=await fetch(`/data/${name}`);if(!part.ok)throw Error("Brak części katalogu OSM");parts.push(...await part.json());
+          }
+          return parts;
+        }
         return data.elements;
       })
       .catch((error) => {
@@ -655,14 +666,59 @@ function loadLocalOsm(category: string): Promise<any[]> {
 function overlaysEnabled() {
   return (el("layer") as HTMLSelectElement).value !== "satellite";
 }
+const orientationEntities: {entity:Cesium.Entity;name:string;id:number;kind:string;lon:number;lat:number}[]=[];
+const orientationIds=new Set<number>();
+function addOrientationTowns(){
+  for(const town of orientationTowns(orientationPlaces)){
+    orientationIds.add(town.id);
+    const entity=viewer.entities.add({name:town.name,position:Cesium.Cartesian3.fromDegrees(town.lon,town.lat),show:false,label:{
+      text:town.name,font:town.kind==="village"?"12px system-ui":"bold 14px system-ui",fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
+      style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.fromCssColorString("#10191e"),outlineWidth:4,
+      showBackground:true,backgroundColor:Cesium.Color.fromBytes(20,28,32,205),backgroundPadding:new Cesium.Cartesian2(5,3),
+      heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY,
+    }});
+    orientationEntities.push({...town,entity});
+    registerObject({name:town.name,category:"Miejscowość",lat:town.lat,lon:town.lon,source:"OpenStreetMap · lokalny katalog",entity});
+  }
+}
+function refreshOrientationTowns(){
+  const enabled=(el("osm-towns") as HTMLInputElement).checked;
+  const panel=document.querySelector(".panel") as HTMLElement;
+  const mobile=matchMedia("(max-width:700px)").matches;
+  const rect=panel.getBoundingClientRect();
+  const candidates=orientationEntities.flatMap(town=>{
+    const world=Cesium.Cartesian3.fromDegrees(town.lon,town.lat,terrainReady?(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(town.lon,town.lat))??0):0);
+    const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,world);
+    return screen?[{...town,x:screen.x,y:screen.y,distance:Cesium.Cartesian3.distance(viewer.camera.positionWC,world)}]:[];
+  });
+  const selected=new Set(enabled?selectTownLabels(candidates,{width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
+    close:viewer.camera.positionCartographic.height<22000,
+    excludeLeft:!mobile&&!panel.classList.contains("collapsed")?Math.max(0,rect.right):0,
+    excludeBottom:mobile?Math.max(0,window.innerHeight-rect.top):0,excludeTop:mobile?125:100}):[]);
+  for(const town of orientationEntities)town.entity.show=selected.has(town.id);
+}
+function showRegion(duration=1){
+  if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
+  const [west,south,east,north]=REGION_BBOX;
+  const mobile=matchMedia("(max-width:700px)").matches;
+  const panel=document.querySelector(".panel") as HTMLElement;
+  const width=viewer.canvas.clientWidth,height=viewer.canvas.clientHeight;
+  const hidden=panel.classList.contains("collapsed"),rect=panel.getBoundingClientRect();
+  const padLeft=!mobile&&!hidden?Math.min(.8,rect.right/Math.max(1,width-rect.right)):0;
+  const bottom=mobile&&!hidden?Math.max(0,height-rect.top):0;
+  const padBottom=Math.min(.7,bottom/Math.max(1,height-bottom));
+  viewer.camera.flyTo({destination:Cesium.Rectangle.fromDegrees(west-(east-west)*padLeft,south-(north-south)*padBottom,east,north+.04),duration});
+}
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
   const namedLocations: { name: string; lat: number; lon: number }[] = [];
   let batch=0;
   for (const feature of features) {
     if(++batch % 60 === 0) await new Promise(resolve=>setTimeout(resolve,0));
+    if(category==="towns" && feature.type==="node" && orientationIds.has(feature.id))continue;
     const t = feature.tags || {};
     const name = String(t["name:pl"] || t.name || t["name:cs"] || "").trim();
+    if(category==="towns" && orientationEntities.some(town=>town.name===name))continue;
     const lat = feature.lat ?? feature.center?.lat,
       lon = feature.lon ?? feature.center?.lon;
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
@@ -1040,6 +1096,7 @@ function placeWorld(place: Poi) {
 }
 function refreshPlaces() {
   if (!viewer) return;
+  refreshOrientationTowns();
   const peaksOn = (el("showpeaks") as HTMLInputElement).checked;
   const hutsOn = (el("showhuts") as HTMLInputElement).checked;
   const smart = (el("smartlabels") as HTMLInputElement).checked;
@@ -1353,9 +1410,9 @@ el("showslope").addEventListener("change", drawRoute);
     el("message").textContent =
       `Wczytano ${file.name}: ${next.length} punktów, ${(total / 1000).toFixed(1)} km.` +
       (next.some(
-        (p) => p[0] < 15.35 || p[0] > 15.9 || p[1] < 50.6 || p[1] > 50.85,
+        (p) => p[0] < REGION_BBOX[0] || p[0] > REGION_BBOX[2] || p[1] < REGION_BBOX[1] || p[1] > REGION_BBOX[3],
       )
-        ? " Część trasy jest poza lokalnym katalogiem Karkonoszy."
+        ? " Część trasy jest poza lokalnym katalogiem Karkonoszy i Izerów."
         : "");
   } catch (err) {
     if(currentImport === importRevision) el("message").textContent = "Błąd importu GPX: " + String(err);
@@ -1799,6 +1856,7 @@ async function start() {
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
     });
+    addOrientationTowns();
     addPlaces();
     void loadOsmPoiLabels();
     void loadExtendedPoi();
@@ -1820,7 +1878,7 @@ async function start() {
     mode = "overview";
     for (const n of ["drone", "hiker", "overview"])
       el(n).classList.toggle("active", n === "overview");
-    showOverview(1.2);
+    if(workspaceMode==="playback" && activeRoute!=="demo")showOverview(1.2);else showRegion(0);
     refreshCameraButtons();
     for (const id of ["terrain-slope", "terrain-aspect", "terrain-contours"]) {
       const control = el(id) as HTMLInputElement;
@@ -1833,7 +1891,7 @@ async function start() {
       : "Podkład bez rzeźby terenu";
     el("terrain-health").classList.toggle("limited", !terrainReady);
     el("message").textContent = terrainAvailable
-      ? "Hybryda 3D gotowa. Lokalne dane OSM obejmują Karkonosze."
+      ? "Hybryda 3D gotowa. Lokalne dane OSM obejmują Karkonosze i Izery."
       : "Mapa działa bez rzeźby terenu. Lokalne szlaki i obiekty są dostępne.";
     update();
   } catch (err) {
@@ -1984,7 +2042,7 @@ function frame(now: number) {
   }
   requestAnimationFrame(frame);
 }
-window.addEventListener("resize", profile);
+window.addEventListener("resize", ()=>{profile();if(viewer)refreshPlaces();});
 profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
@@ -2054,6 +2112,6 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
 requestAnimationFrame(frame);
 start();

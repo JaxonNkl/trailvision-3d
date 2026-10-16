@@ -2,9 +2,13 @@
 from pathlib import Path
 import json,math,collections
 base=Path(__file__).resolve().parents[1]/'public/data'
-surface=json.loads((base/'surface.json').read_text())['elements'];trails=json.loads((base/'trails.json').read_text())['elements']
+manifest=json.loads((base/'manifest.json').read_text());bbox=manifest['bbox']
+def elements(name):
+ d=json.loads((base/f'{name}.json').read_text())
+ return [e for file in d['files'] for e in json.loads((base/file).read_text())] if 'files' in d else d['elements']
+surface=elements('surface');trails=json.loads((base/'trails.json').read_text())['elements']
 def key(p):return (round(p['lon'],7),round(p['lat'],7))
-def inside(p):return 15.35<=p['lon']<=15.90 and 50.60<=p['lat']<=50.85
+def inside(p):return bbox[0]<=p['lon']<=bbox[2] and bbox[1]<=p['lat']<=bbox[3]
 def pair(a,b):return tuple(sorted((a,b)))
 def denied(t):
  return t.get('foot') in ['no','private','use_sidepath'] or (t.get('access') in ['no','private'] and t.get('foot') not in ['yes','designated','permissive']) or 'foot:conditional' in t or 'access:conditional' in t or t.get('highway')=='construction'
@@ -45,6 +49,8 @@ for way in trails:
   add_way([p,q],way.get('tags',{}).get('colour'),t)
 vertices=sorted({p for e in edges for p in e});ids={p:i for i,p in enumerate(vertices)}
 links=[[ids[a],ids[b]] for a,b in sorted(edges)]
-d={'version':'karkonosze-2026-10-15-v1','bbox':[15.35,50.60,15.90,50.85],'attribution':'© OpenStreetMap contributors','license':'ODbL-1.0','source':'Bundled surface.json and trails.json snapshots','limitations':'Only mapped shared vertices connect paths. Known foot/access restrictions excluded; conditional access excluded conservatively. Not a live closure database. Coloured trails without access metadata remain approximate. No straight-line fallback.','nodes':vertices,'links':links}
+d={'version':'sudety-zachodnie-2026-10-16-v2','bbox':bbox,'attribution':'© OpenStreetMap contributors','license':'ODbL-1.0','source':'Bundled surface.json and trails.json snapshots','limitations':'Only mapped shared vertices connect paths. Known foot/access restrictions excluded; conditional access excluded conservatively. Not a live closure database. Coloured trails without access metadata remain approximate. No straight-line fallback.','nodes':vertices,'links':links}
 (base/'routing.json').write_text(json.dumps(d,separators=(',',':'),ensure_ascii=False))
 print('Routing graph:',len(vertices),'nodes,',len(links),'directed links;',len(blocked),'known restricted segments excluded')
+
+# Use tools/split_catalogues.py after rebuilding to keep every deploy asset below 25 MiB.

@@ -1,7 +1,8 @@
 import * as Cesium from "cesium";
 import { icon } from "./icons";
 import { insertWaypoint } from "./waypoints.mjs";
-import { WalkingGraph, toGpx } from "./routing.mjs";
+import { toGpx } from "./routing.mjs";
+import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
   viewer: () => Cesium.Viewer | undefined;
@@ -15,7 +16,7 @@ export function createPlanner(options: Options) {
   shell.className = "panel-section planner-shell";
   shell.setAttribute("aria-label","Planowanie trasy");
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
- <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>Po obu stronach Karkonoszy.</p></div>
+ <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>Karkonosze i Góry Izerskie · Polska i Czechy.</p></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>
  <button id="plan-reverse" class="swap-button icon-button" aria-label="Zamień start i cel" title="Zamień start i cel">${icon('swap')}</button>
  <div class="route-field"><span class="field-dot end-dot"></span><div><label for="plan-end-input">CEL</label><input id="plan-end-input" type="search" placeholder="Dokąd chcesz dotrzeć?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-end-results" aria-expanded="false"></div><button id="pick-end" class="icon-button" aria-label="Wybierz cel na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-end-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania celu" hidden></div></div></div>
@@ -69,13 +70,8 @@ export function createPlanner(options: Options) {
     if (graph) return graph;
     if (!graphRequest) {
       status("Wczytywanie lokalnej sieci szlaków…");
-      graphRequest = fetch("/data/routing.json")
-        .then(async (response) => {
-          if (!response.ok)
-            throw Error("Nie odczytano sieci szlaków. Spróbuj ponownie.");
-          graph = new WalkingGraph(await response.json());
-          return graph;
-        })
+      graphRequest = createRoutingClient()
+        .then(client=>{graph=client;return graph;})
         .catch((error) => {
           graphRequest = undefined;
           throw error;
@@ -222,7 +218,9 @@ export function createPlanner(options: Options) {
     try {
       const network = await loadGraph();
       if (current !== revision) return;
-      result = network.plan(points.map((p) => p.id));
+      const planned = await network.plan(points.map((p) => p.id));
+      if(current!==revision)return;
+      result=planned;
       render();
       status("Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.");
       if (options.terrain() && options.viewer()) {
@@ -301,7 +299,7 @@ export function createPlanner(options: Options) {
     if (show) reveal();
     try {
       const network = await loadGraph();
-      const snapped = network.nearest(point);
+      const snapped = await network.nearest(point);
       const p = { ...snapped, name: name.slice(0, 100) };
       const updated=insertWaypoint({points,destinationSet,pendingEnd},p,role);
       points=updated.points;destinationSet=updated.destinationSet;pendingEnd=updated.pendingEnd;
@@ -393,12 +391,12 @@ export function createPlanner(options: Options) {
         )
           throw Error("Nieprawidłowy zapis planu.");
         restored.push({
-          ...network.nearest(p.point),
+          ...await network.nearest(p.point),
           name: String(p.name || "Zapisany punkt").slice(0, 100),
         });
       }
       let restoredEnd:Waypoint|undefined;
-      if(stored.pendingEnd){const p=stored.pendingEnd;if(!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite))throw Error('Nieprawidłowy zapis celu.');restoredEnd={...network.nearest(p.point),name:String(p.name||'Cel').slice(0,100)};}
+      if(stored.pendingEnd){const p=stored.pendingEnd;if(!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite))throw Error('Nieprawidłowy zapis celu.');restoredEnd={...await network.nearest(p.point),name:String(p.name||'Cel').slice(0,100)};}
       points = restored;pendingEnd=restoredEnd;
       destinationSet = stored.destinationSet !== false && points.length >= 2;
       await calculate();

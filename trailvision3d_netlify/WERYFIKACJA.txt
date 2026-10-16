@@ -1,28 +1,45 @@
-TRAILVISION 5.0 TEST — 15.10.2026
+TRAILVISION 5.2 ATLAS — KARKONOSZE I IZERY TEST — 16.10.2026
 
-WYKONANO:
-- npm test: 8/8 testów przechodzi.
-- Najkrótszy przebieg po krawędziach sieci oraz powrót.
-- Brak połączenia: błąd bez prostej linii zastępczej.
-- Respektowanie punktów pośrednich, odrzucanie identycznego startu/celu.
-- Przyciąganie do sieci; odrzucanie punktów poza zakresem i dalej niż 250 m.
-- Eksport GPX: kodowanie znaków XML i brak wymyślonych wysokości.
-- Rzeczywisty graf: Dom Śląski → obserwatorium, 1039 m, 123 punkty;
-  każdy krok jest istniejącym połączeniem grafu; pętla powrotna działa.
-- Jednokierunkowe połączenia piesze: odwrotny kierunek odrzucony.
-- Znane rzeczywiste segmenty foot=no: brak połączeń w wynikowym grafie.
-- npm run build: powodzenie, ostrzeżenie o wielkości pakietu Cesium.
-- Spójność public i dist, wszystkie pliki dist poniżej 25 MiB,
-  modele zachowane z 4.1, integralność ZIP sprawdzona przy pakowaniu.
+WYKONANO DLA TEJ WERSJI:
+- npm test: 25/25 testów przechodzi.
+- Pięć nowych testów wykonuje produkcyjne funkcje przełączania tras i usuwania
+  GPX z adapterami DOM/Cesium w Node (bez przeglądarki i WebGL).
+- Regresje: plan po GPX, powrót do GPX, usunięcie aktywnego GPX, zachowanie
+  aktywnego planu po usunięciu GPX, blokada starego GPX przy niegotowym planie,
+  polski przycisk wyboru pliku i domyślnie wyłączone oznaczenia szlaków.
+- npm run build: powodzenie; pozostaje ostrzeżenie o rozmiarze pakietu Cesium.
+- Integralność archiwum, zgodność public/dist, modele i routing kontrolowane
+  przy pakowaniu. Brak node_modules i sekretów w archiwum.
 
 NIE WYKONANO:
-- Kontroli UI 5.0 w przeglądarce: lokalny serwer odmówił uruchomienia
-  (ograniczenia środowiska, EPERM). Nie oznaczamy przycisków, mapowego
-  wyboru punktów, zapisu, pobierania GPX ani aktywacji symulacji jako
-  przetestowanych end-to-end w tej wersji.
-- Pobierania wysokości World Terrain, profilu i przewyższeń z tokenem.
-- Testów fizycznego telefonu, Safari, konta Cloudflare/GitHub.
-- Weryfikacji terenowej kompletności, topologii i dostępności każdego szlaku.
+- Testu w przeglądarce i na fizycznym telefonie. Serwer lokalny zablokowany
+  przez środowisko: listen EPERM 127.0.0.1:5174. Nie obchodzono ograniczenia.
+- Pomiaru FPS, czasu startu i płynności na urządzeniach użytkownika.
+- Testu wysokości z tokenem Cesium, publikacji na GitHub/Cloudflare.
 
-Testy jednostkowe są w tests/routing.test.mjs (npm test).
-Stare raporty 4.1 są historyczne i nie stanowią testu interfejsu 5.0.
+Instrukcja testu na wdrożonej stronie: INSTRUKCJA-PL.txt.
+Dist bez tokenu działa z podkładem Esri i bez rzeźby terenu; zachowaj własny
+VITE_CESIUM_TOKEN w ustawieniach kompilacji Cloudflare dla terenu 3D.
+
+DODATKOWE SPRAWDZENIA 5.2:
+- Rozszerzony graf testuje rzeczywiste połączenia Świeradów → Stóg Izerski,
+  Smrk, Jizerka i Szklarska Poręba, zgodność wszystkich krawędzi z siecią.
+- Regresja dawnej trasy Dom Śląski → obserwatorium nadal około 1039 m.
+- Odcinki foot=no wykluczone także w nowym obszarze.
+- Wybór etykiet miast: ponad cztery miejscowości, kolizje i obszar zasłonięty
+  panelem, obecność głównych miast w faktycznej paczce OSM.
+- Serwis Workera: wspólne pobieranie grafu, kolejność/identyfikatory odpowiedzi,
+  obsługa błędu i ponowienie, składanie plików grafu i błąd brakującej części.
+- Dane rozdzielone pod limit 25 MiB na plik; 29 modeli pozostaje bez zmian.
+
+Brak testu wizualnego nowej kamery i etykiet w Cesium oraz Workera w realnej
+przeglądarce. Test serwisu Workera odbywa się w Node. Nie zmierzono czasu
+pobierania ani płynności na telefonie. Plansza docs/design pochodzi z 5.1,
+nie pokazuje widoku 5.2 i nadal nie jest zrzutem aplikacji.
+
+Dodatkowo wykonano tools/check_built_worker.mjs: rzeczywisty skompilowany
+bundle Vite uruchomiony w osobnym Workerze Node z adapterami self/fetch.
+Sprawdzono gotowość, wczytywanie części danych z dist, przyciąganie punktów,
+wyznaczenie trasy Świeradów → Stóg 3659 m oraz odpowiedź na błąd.
+To nie jest test obsługi Workerów w Safari/Chrome ani renderowania mapy.
+Ponowna próba serwera lokalnego w 5.2: EPERM 127.0.0.1:5174.
