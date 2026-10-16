@@ -1,30 +1,34 @@
 {
-  "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "bbox": [
+    15.0,
+    50.6,
+    15.9,
+    51.0
+  ],
   "attribution": "© OpenStreetMap contributors",
   "license": "ODbL-1.0",
   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-  "bbox": [
-    15.35,
-    50.6,
-    15.9,
-    50.85
+  "downloaded": "2026-10-16",
+  "sources": [
+    {
+      "file": "dolnoslaskie-latest.osm.pbf",
+      "sha256": "92192c1d7b2dfaf0c9fd6170c105a97268c2e9d38fb9591c00a1ee89a64649b8",
+      "osm_timestamp": "2026-10-15T20:21:00+00:00"
+    },
+    {
+      "file": "liberecky-latest.osm.pbf",
+      "sha256": "2859a6a7a89c9a2607298627b831695a7608a01b3a2cba7adc1778975f198292",
+      "osm_timestamp": "2026-10-15T20:21:00+00:00"
+    }
   ],
-  "downloaded": "2026-10-15",
-  "osm_timestamp": "2026-10-15T14:03:08Z",
-  "processing": "Coloured trail segments deduplicated and joined at degree-two nodes; trail geometry clipped to bbox. POI polygon labels use OSM center. No invented coordinates.",
+  "processing": "Original PBF node geometry and pedestrian access tags. Geometry split at missing nodes, never joined across a missing node. Old snapshot merged outside new extract coverage.",
   "counts": {
-    "huts": 2492,
-    "trails": 638,
-    "nature": 1643,
-    "surface": 10211,
-    "rocks": 138,
-    "towns": 199
+    "towns": 682,
+    "surface": 90174,
+    "trails": 1181,
+    "rocks": 750,
+    "nature": 5832,
+    "huts": 2868
   },
-  "trail_colours": {
-    "green": 113,
-    "blue": 93,
-    "yellow": 68,
-    "red": 90,
-    "black": 17
-  }
+  "trail_processing": "Segments deduplicated per colour, joined only at degree-two nodes; all original coordinates retained."
 }
