@@ -1,17 +1,17 @@
 {
-  "version": "5.7.1",
-  "release": "5.7.1 Atlas — ochrona przed powtórnym zapisem TEST",
+  "version": "5.8.0",
+  "release": "5.8.0 Atlas — podsumowanie wyprawy TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 3,
-  "browserValidated": false,
+  "browserValidated": true,
   "visualBoardIsIllustration": true,
   "terrainValidated": false,
   "waypointTests": 6,
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 118,
+  "totalTests": 125,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -41,5 +41,6 @@
   "profilePlotPointLimit": 600,
   "pointQueueTests": 6,
   "responsiveBrowserValidated": true,
-  "physicalMobileValidated": false
+  "physicalMobileValidated": false,
+  "tripTimingTests": 7
 }

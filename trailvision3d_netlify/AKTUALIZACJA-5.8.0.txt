@@ -1,0 +1,15 @@
+TRAILVISION 5.8.0 — PODSUMOWANIE WYPRAWY
+
+1. Rozpakuj ZIP.
+2. Wgraj całą jego zawartość do głównego katalogu obecnego repozytorium GitHub, zachowując ścieżki. Nie wgrywaj samego ZIP-a ani katalogu opakowującego pliki.
+3. Zachowaj pozostałe dane i modele repozytorium. Paczka jest aktualizacją dla bazy 5.3.1 lub nowszej; zawiera wszystkie późniejsze poprawki źródeł.
+4. Cloudflare Pages: npm run build; katalog dist; dotychczasowe VITE_CESIUM_TOKEN bez zmian.
+5. Po wdrożeniu odśwież stronę. Tytuł karty powinien zawierać 5.8.0.
+
+Zaplanuj trasę. Panel pokaże kartę Twoja wyprawa. Rozwiń „Godzina wyjścia i przerwy”, ustaw godzinę oraz minuty przerw; zobaczysz łączny czas i orientacyjne dotarcie. Profil i etapy rozwija się osobno. Dół panelu zawiera podgląd 3D, zapis i GPX.
+
+Zapisz trasę otwiera formularz nazwy w Moich trasach. Potwierdź zapis tam; ta sama nazwa i plan nie tworzą kolejnej kopii. Godzina i przerwy służą bieżącej sesji, nie są zapisywane w bibliotece ani GPX.
+
+Czas jest przybliżeniem 4 km/h + 1 h/600 m podejścia. Przy braku wysokości pomija podejścia. Przerwy doliczamy do całej wyprawy, nie do poszczególnych etapów. Brak wyboru daty i uwzględnienia zmiany czasu.
+
+Test na telefonie po wdrożeniu: zaplanuj trasę, ustaw 23:30 i 30 minut przerw, rozwiń etapy, otwórz zapis, nadaj nazwę i sprawdź, że kolejne dotknięcia nie dodają kopii. Sprawdź też podgląd i eksport GPX.

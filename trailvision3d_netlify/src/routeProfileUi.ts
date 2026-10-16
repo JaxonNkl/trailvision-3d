@@ -1,7 +1,7 @@
 import {indexAtDistance,profilePlotIndices,formatDuration} from './routeProfile.mjs';
 export function installRouteProfile(options:{mount:HTMLElement;select:(point:number[],distance:number,focus:boolean)=>void;clear:()=>void;retry:()=>void;terrain:()=>boolean}){
  const shell=document.createElement('section');shell.className='route-profile';shell.setAttribute('aria-label','Profil i odcinki zaplanowanej trasy');
- shell.innerHTML='<h2>Przebieg wyprawy</h2><p data-elevation-status role="status">Wyznacz trasę, aby zobaczyć profil i odcinki.</p><div data-chart hidden><svg viewBox="0 0 600 180" role="img" aria-label="Profil wysokości zaplanowanej trasy" data-svg></svg><label for="plan-profile-seek">Wskaż miejsce na trasie</label><input id="plan-profile-seek" type="range" min="0" max="1000" value="0" step="1"><p data-selection aria-live="polite">Wskaż wykres lub użyj suwaka.</p><div class="profile-extremes"><span>Najniżej<strong data-min>—</strong></span><span>Najwyżej<strong data-max>—</strong></span></div></div><button type="button" data-retry hidden>Ponów pobieranie wysokości</button><ol data-legs></ol><small>Czas szacunkowy: 4 km/h + 1 h na 600 m podejścia. Wysokości pochodzą z modelu terenu i mogą różnić się od oznaczeń na mapach. Czas nie obejmuje przerw i warunków na szlaku.</small>';
+ shell.innerHTML='<h2>Przebieg wyprawy</h2><p data-elevation-status role="status">Wyznacz trasę, aby zobaczyć profil i odcinki.</p><details class="profile-details"><summary>Profil wysokości i szczegóły</summary><div data-chart hidden><svg viewBox="0 0 600 180" role="img" aria-label="Profil wysokości zaplanowanej trasy" data-svg></svg><label for="plan-profile-seek">Wskaż miejsce na trasie</label><input id="plan-profile-seek" type="range" min="0" max="1000" value="0" step="1"><p data-selection aria-live="polite">Wskaż wykres lub użyj suwaka.</p><div class="profile-extremes"><span>Najniżej<strong data-min>—</strong></span><span>Najwyżej<strong data-max>—</strong></span></div></div><button type="button" data-retry hidden>Ponów pobieranie wysokości</button><small>Czas szacunkowy: 4 km/h + 1 h na 600 m podejścia. Wysokości pochodzą z modelu terenu i mogą różnić się od oznaczeń na mapach. Czas nie obejmuje przerw i warunków na szlaku.</small></details><details class="trip-legs"><summary>Etapy trasy <span data-leg-count></span></summary><ol data-legs></ol></details>';
  options.mount.append(shell);const find=<T extends HTMLElement>(selector:string)=>shell.querySelector<T>(selector)!;
  const svg=shell.querySelector<SVGSVGElement>('[data-svg]')!,seek=find<HTMLInputElement>('#plan-profile-seek');let route:any,analysis:any,selected:number|undefined,lastMove=0;
  const height=(n:number|null)=>n===null?'—':`${Math.round(n)} m`;
@@ -38,7 +38,7 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
    find('[data-min]').textContent=height(stats.min);find('[data-max]').textContent=height(stats.max);
    if(selected!==undefined)select(Math.min(selected,route.points.length-1));
   }
-  const list=find<HTMLOListElement>('[data-legs]');list.replaceChildren();
+  const list=find<HTMLOListElement>('[data-legs]');list.replaceChildren();find('[data-leg-count]').textContent=String(stats?.legs?.length||0);
   for(const [i,leg] of (stats?.legs||[]).entries()){
    const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p');
    title.textContent=`${i+1}. ${names[i]||'Punkt'} → ${names[i+1]||'Punkt'}`;

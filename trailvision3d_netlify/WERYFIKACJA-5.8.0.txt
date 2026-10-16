@@ -1,0 +1,11 @@
+TRAILVISION 5.8.0 — WERYFIKACJA
+
+125/125 testów automatycznych: PASS. npm run build: PASS. Integralność ZIP i zgodność źródeł: PASS. Pozostaje dotychczasowe ostrzeżenie Vite o wielkości biblioteki Cesium.
+
+7 nowych testów: czas z podejściami i przerwami; dotarcie kolejnego dnia oraz po wielu dniach; rozróżnienie braku wysokości i zerowego podejścia; odrzucenie błędnych godzin/przerw; pusty plan i minimalny czas; aktualizacja podsumowania bez ponownego wyznaczenia trasy i czyszczenie; skrót do zapisu tylko przy gotowym planie. Dotychczasowe testy planera, profilu i biblioteki nadal przechodzą.
+
+Lokalna przeglądarka: wyznaczono Stóg Izerski → Śnieżka, 42,47 km. Marsz bez danych wysokości: 10 h 37 min. Wyjście 23:30 i przerwy 30 min: 11 h 7 min oraz dotarcie 10:37 następnego dnia. Sprawdzono to również w widoku 390×844. Po wyznaczeniu panel odsłania kartę wyprawy; na zrzucie obejrzano dolne przyciski i podsumowanie. Sprawdzono rozwinięcie etapów, skrót do nazwy trasy, zapis i stan „Trasa zapisana” (licznik 1, przycisk nieaktywny). Brak błędów konsoli podczas końcowego sprawdzenia.
+
+Nie sprawdzano fizycznego telefonu, rzeczywistego dotyku/klawiatury ekranowej, czytnika ekranu, wysokości Cesium z tokenem ani wydajności GPU/FPS/RAM. Lokalnie mapa używała podkładu Esri bez tokenu terenu. Nie opublikowano aplikacji w tej sesji.
+
+Godziny są orientacyjne, lokalne, bez daty i zmian czasu; ustawienia dotyczą bieżącej sesji. Biblioteka i GPX nie zapisują harmonogramu. Czas marszu nie uwzględnia warunków na szlaku. Przy braku wysokości podejścia są nieznane i pomijane w szacunku. Doliczenie przerw nie zmienia przebiegu ani czasów poszczególnych etapów.

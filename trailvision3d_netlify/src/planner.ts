@@ -1,3 +1,4 @@
+import { tripTiming, arrivalLabel } from './tripTiming.mjs';
 import { createPointQueue } from "./pointQueue.mjs";
 import { installRouteProfile } from "./routeProfileUi";
 import { analyseRoute, elevationIndices, applyElevations, formatDuration } from "./routeProfile.mjs";
@@ -39,9 +40,10 @@ export function createPlanner(options: Options) {
  <div id="plan-empty" class="planner-empty">${icon('route')}<strong>Każda wyprawa zaczyna się od punktu.</strong><p>Wyszukaj miejsce lub wybierz je na mapie.</p></div>
  <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
+ <section id="plan-trip" class="trip-card" aria-label="Podsumowanie wyprawy" hidden><div class="trip-card-heading"><span class="eyebrow">TWOJA WYPRAWA</span><strong id="trip-endpoints"></strong></div><div class="trip-highlights"><span>Czas z przerwami<strong id="trip-duration">—</strong></span><span>Dotarcie około<strong id="trip-arrival">—</strong></span></div><p id="trip-note"></p><details class="trip-settings"><summary>Godzina wyjścia i przerwy</summary><div class="trip-inputs"><label for="trip-departure">Wyjście<input id="trip-departure" type="time" value="08:00" required></label><label for="trip-breaks">Przerwy łącznie (min)<input id="trip-breaks" type="number" min="0" max="1440" step="1" inputmode="numeric" value="0" required></label></div><p>Godziny lokalne. Przerwy doliczamy do całej wyprawy, bez przypisywania do etapów.</p></details><p id="trip-validation" role="status"></p></section>
  <div id="plan-profile-mount"></div>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
- <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
+ <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
   const banner = document.createElement("div");
   banner.id = "planning-banner";
@@ -64,6 +66,8 @@ export function createPlanner(options: Options) {
     el('plan-pending').hidden=!count;
     (el('plan-use') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
+    (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
+    renderTiming();
     savedRoutesUi?.refresh();
     el('plan-pending').textContent=count?`Dodawanie ${count>1?'wybranych miejsc':'wybranego miejsca'}… Możesz już wybrać kolejny punkt.`:'';
     (el('plan-clear') as HTMLButtonElement).disabled=!points.length&&!pendingEnd&&!count;
@@ -82,6 +86,18 @@ export function createPlanner(options: Options) {
   let entities: Cesium.Entity[] = [];
   let drawingVisible = true;
   const key = "trailvision-plan-v5";
+  let presentedTrip:any;
+  function renderTiming(){
+    const timing=tripTiming(result,(el('trip-departure') as HTMLInputElement).value,(el('trip-breaks') as HTMLInputElement).value);
+    el('plan-trip').hidden=!result||Boolean(pointQueue.pending);
+    el('trip-endpoints').textContent=result?`${points[0]?.name||'Start'} → ${points.at(-1)?.name||'Cel'}`:'';
+    el('trip-duration').textContent=timing&&timing.total!==null?formatDuration(timing.total):'—';
+    el('trip-arrival').textContent=arrivalLabel(timing);
+    el('trip-note').textContent=timing?`Marsz: ok. ${formatDuration(timing.walking)}${timing.breaks!==null?` · przerwy: ${formatDuration(timing.breaks)}`:''}. ${timing.elevated?'Czas przybliżony; nie uwzględnia warunków na szlaku.':'Brak wysokości — czas nie uwzględnia podejść.'}`:'';
+    if(!result)presentedTrip=undefined;
+    if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
+    el('trip-validation').textContent=!timing?'':!timing.validBreaks?'Podaj pełną liczbę minut przerw od 0 do 1440.':!timing.validDeparture?'Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.':'';
+  }
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
@@ -303,8 +319,10 @@ export function createPlanner(options: Options) {
     el("plan-down").textContent =
       result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
     el("plan-time").textContent = result
-      ? `Szacowany czas: ${formatDuration(Math.max(1,(result.distance/4000+(result.up||0)/600)*60))} · ${result.up!==undefined?"bez przerw":"bez uwzględnienia podejść"}.`
+      ? `Marsz: ok. ${formatDuration(Math.max(1,(result.distance/4000+(result.up||0)/600)*60))} · ${result.up!==undefined?"bez przerw":"bez uwzględnienia podejść"}.`
       : "";
+    (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
+    renderTiming();
     draw();savedRoutesUi?.refresh();profileUi?.update(result,profileAnalysis,points.map(p=>p.name));
   }
   async function calculate() {
@@ -423,6 +441,10 @@ export function createPlanner(options: Options) {
     return true;
   }
   el("plan-use").onclick = play;
+  el('trip-departure').addEventListener('input',renderTiming);
+  el('trip-breaks').addEventListener('input',renderTiming);
+  el('plan-save').onclick=()=>{if(result&&!pointQueue.pending)savedRoutesUi?.beginSave();};
+
   el("plan-export").onclick = () => {
     if (!result||pointQueue.pending) return;
     const blob = new Blob([toGpx(result.points)], {

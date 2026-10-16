@@ -1,7 +1,17 @@
-# TRAILVISION 5.7.1 Atlas — wygodniejsze planowanie TEST
+# TRAILVISION 5.8.0 Atlas — wygodniejsze planowanie TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Podsumowanie wyprawy — 5.8.0
+
+Po wyznaczeniu trasy panel przewija się do karty „Twoja wyprawa”. Karta pokazuje start i cel, łączny szacowany czas z przerwami oraz orientacyjną godzinę dotarcia. Dystans, podejścia i zejścia oraz trzy główne działania pozostają w dolnym podsumowaniu: podgląd 3D, zapis i GPX.
+
+W „Godzina wyjścia i przerwy” podaj godzinę lokalną i pełne minuty przerw (0–1440). Domyślne wartości: 08:00 i 0 minut. Dotarcie po północy ma oznaczenie kolejnego dnia. Godziny są orientacyjne, bez wyboru daty, stref czasowych i uwzględnienia zmiany czasu. Przerwy dotyczą całej wyprawy; etapy nadal pokazują sam czas marszu. Przy brakujących wysokościach czas pomija podejścia i jest tak opisany. Błędne lub puste wartości nie dają fikcyjnej godziny dotarcia. Godzina i przerwy dotyczą bieżącej sesji; Moje trasy i GPX nadal przechowują dotychczasowy plan/dane trasy, bez harmonogramu.
+
+Profil wysokości oraz lista etapów są zwinięte do rozwinięcia na żądanie. „Zapisz trasę” otwiera Moje trasy i ustawia kursor w nazwie; zapis potwierdza się tam, z zachowaniem zabezpieczenia przed duplikatami 5.7.1. Zmiana godziny/przerw nie uruchamia ponownie planera sieci.
+
+125 testów automatycznych i npm run build: PASS. W lokalnej przeglądarce sprawdzono trasę Stóg Izerski → Śnieżka, zmianę godziny i przerw, dotarcie następnego dnia, rozwijanie etapów, skrót do zapisu i nieaktywny przycisk po zapisie. Obejrzano układ komputera i 390×844. Brak nowego testu fizycznego telefonu, rzeczywistych wysokości z tokenem, FPS/RAM i pełnej dostępności. Podkład lokalnie: Esri, bez tokenu terenu. ZIP jest aktualizacją dla pełnego repozytorium z danymi i modelami 5.3.1 lub nowszego.
 
 ## Ochrona przed powtórnym zapisem — 5.7.1
 
