@@ -1,4 +1,5 @@
 // Clock-only estimate in the user's local time; no date, weather or trail conditions.
+/** @param {any} route @param {string} [departure] @param {number|string} [breakValue] */
 export function tripTiming(route,departure='08:00',breakValue=0){
  if(!route||!Number.isFinite(route.distance)||route.distance<0)return null;
  const elevated=Number.isFinite(route.up)&&route.up>=0;

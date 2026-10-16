@@ -1,0 +1,19 @@
+TRAILVISION 5.9.1 — WERYFIKACJA
+
+134/134 testy automatyczne: PASS. Dwa dodatkowe testy potwierdzają zachowanie obiektu właściwości Cesium przy aktualizacji pozycji oraz widoczności.
+
+npm run typecheck: PASS, strict true; bez @ts-ignore/ts-nocheck. Początkowo wykryto 16 błędów; poprawiono je. Oddzielna próba z celowym przypisaniem string do number potwierdziła odrzucenie błędu przez skonfigurowany tsc. Plik próbny usunięty. Kontrola dotyczy źródeł TS i konfiguracji Vite; JavaScript checkJs=false, deklaracje zależności skipLibCheck=true.
+
+npm run build: PASS — typy, sumy kontrolne danych, Vite, raport paczek i kontrola odroczonych modułów/budżetu ekranu uruchamiania.
+node tools/check_built_worker.mjs: PASS — skompilowany Worker, gotowość, ładowanie grafu, przyciąganie, trasa Stóg 3659 m i odpowiedź błędu.
+ZIP: integralność, zgodność źródeł i wersji sprawdzone.
+
+Wymiary plików końcowej kompilacji:
+- Początkowy ekran: JS 3032 B / gzip 1605 B, bez CSS i kodu mapy.
+- Największa paczka Cesium: 2411852 B / gzip 608500 B.
+- Zestaw statycznego JS mapy ze startem: 4458663 B / gzip 1195019 B, bez późniejszych Workerów/danych/modeli.
+Raport nie mierzy opóźnień, szybkości parsowania, brotli, FPS ani pamięci. Suma kodu pozostaje podobna; największa paczka zmalała o ok. 43%, nie cała aplikacja. Ostrzeżenie >500 KB pozostaje, bez podnoszenia progu lub jego ukrywania.
+
+Lokalna prawdziwa przeglądarka korzystała ze skompilowanego dist przez preview (nie wyłącznie z serwera deweloperskiego). Sprawdzono start i mapę, szukanie miejsc, wyznaczenie Stóg Izerski → Śnieżka 42,47 km, uruchomienie odtwarzania i pauzę po postępie trasy, ładowaną na żądanie warstwę szlaków (status szczegółowości lokalnej), szybkie włączenie/wyłączenie, rozwinięcie odroczonego narzędzia diagnostyki. Osobna strona model-preview.html potwierdziła wczytanie GLB. Końcowe konsole obu stron bez błędów.
+
+Bez testu fizycznego telefonu, ograniczonej sieci/CPU, FPS/RAM, rzeczywistych wysokości Cesium z tokenem i pełnej dostępności. Lokalnie podkład Esri i brak konfiguracji terenu. Nie opublikowano strony w tej sesji.

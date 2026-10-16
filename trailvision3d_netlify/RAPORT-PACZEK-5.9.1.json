@@ -1,0 +1,92 @@
+{
+  "description": "Raw and per-file gzip sizes; not a timing, FPS or memory benchmark. Shell excludes deferred 3D app; map includes its static dependencies, not runtime workers/assets.",
+  "shell": {
+    "files": [
+      "assets/main-DLNRf8Bn.js",
+      "assets/vite-runtime-B8tWKQ1F.js"
+    ],
+    "bytes": 3032,
+    "gzipBytes": 1605
+  },
+  "map": {
+    "files": [
+      "assets/main-DLNRf8Bn.js",
+      "assets/vite-runtime-B8tWKQ1F.js",
+      "assets/main-CxwvG2p4.js",
+      "assets/vendor-Zi6tS07x.js",
+      "assets/cesium-core-Cdm98rQ9.js",
+      "assets/cesium-engine-bNu1EMgS.js",
+      "assets/cesium-shaders-BSmShXwO.js",
+      "assets/cesium-widgets-C5VwMn2E.js"
+    ],
+    "bytes": 4458663,
+    "gzipBytes": 1195019
+  },
+  "largestChunk": {
+    "file": "assets/cesium-engine-bNu1EMgS.js",
+    "bytes": 2411852,
+    "gzipBytes": 608500
+  },
+  "chunks": [
+    {
+      "file": "assets/cesium-engine-bNu1EMgS.js",
+      "bytes": 2411852,
+      "gzipBytes": 608500
+    },
+    {
+      "file": "assets/cesium-shaders-BSmShXwO.js",
+      "bytes": 572607,
+      "gzipBytes": 129756
+    },
+    {
+      "file": "assets/vendor-Zi6tS07x.js",
+      "bytes": 547166,
+      "gzipBytes": 195922
+    },
+    {
+      "file": "assets/cesium-core-Cdm98rQ9.js",
+      "bytes": 485832,
+      "gzipBytes": 127950
+    },
+    {
+      "file": "assets/main-CxwvG2p4.js",
+      "bytes": 226713,
+      "gzipBytes": 67643
+    },
+    {
+      "file": "assets/cesium-widgets-C5VwMn2E.js",
+      "bytes": 211461,
+      "gzipBytes": 63643
+    },
+    {
+      "file": "assets/routingWorker-U4kQZ0ov.js",
+      "bytes": 7628,
+      "gzipBytes": 3744
+    },
+    {
+      "file": "assets/trailRenderer-lejLWfxh.js",
+      "bytes": 5567,
+      "gzipBytes": 2663
+    },
+    {
+      "file": "assets/performancePanel-BZjGtZDe.js",
+      "bytes": 4106,
+      "gzipBytes": 2170
+    },
+    {
+      "file": "assets/vite-runtime-B8tWKQ1F.js",
+      "bytes": 1852,
+      "gzipBytes": 944
+    },
+    {
+      "file": "assets/modelPreview-SERhLo7w.js",
+      "bytes": 1665,
+      "gzipBytes": 904
+    },
+    {
+      "file": "assets/main-DLNRf8Bn.js",
+      "bytes": 1180,
+      "gzipBytes": 661
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import {trailLevel,bufferedTrailBounds,contains,intersects,selectTrails,TRAIL_VERTEX_BUDGET} from './trailGeometry.mjs';
 // A bounded, cancellable layer. No Entity per trail; at most one visible batch
 // and one replacement being prepared. Raw display arrays are released on OFF.
+/** @param {{manifest:any,read:Function,render:Function,notify?:(text:string)=>void,delay?:number,maxWait?:number}} options */
 export function createTrailLayer({manifest,read,render,notify=()=>{},delay=180,maxWait=1000}){
  let enabled=false,active,loaded,timer,latest,firstScheduled=0,generation=0,request,preferred,preparing;
  function clear(){clearTimeout(timer);timer=undefined;firstScheduled=0;}

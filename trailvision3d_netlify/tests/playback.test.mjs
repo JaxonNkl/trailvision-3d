@@ -8,7 +8,7 @@ const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const planner=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8');
 function fixture(){
  const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,click(){this.clicked=true;}});return elements.get(id);};
- const context=vm.createContext({el,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},Matrix4:{IDENTITY:[]}}});
+ const context=vm.createContext({el,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
  const handlers=main.slice(main.indexOf('function selectPlaybackRoute('),main.indexOf('let atlasUi: ReturnType'));
  const play=planner.slice(planner.indexOf('  function play() {'),planner.indexOf('  el("plan-use").onclick = play;'));
  vm.runInContext(ts.transpileModule(`
@@ -64,4 +64,13 @@ test('playback navigation from planning selects the plan and blocks stale GPX wh
  f.run('workspaceMode="plan";activeRoute="gpx";result=undefined');
  assert.equal(f.run('beforePlayback()'),true);assert.equal(f.run('workspaceMode'),'plan');
  f.run('workspaceMode="playback"');assert.equal(f.run('beforePlayback()'),false);
+});
+
+test('animation position updates retain the Cesium property wrapper',()=>{
+ const f=fixture();f.run('setEntityPosition(walker,[1,2,3]);const property=walker.position;setEntityPosition(walker,[4,5,6]);');
+ assert.equal(f.run('walker.position===property'),true);assert.equal(f.run('walker.position.value[0]'),4);
+});
+test('POI visibility updates retain a Property rather than assigning a raw boolean',()=>{
+ const f=fixture();f.run('const graphic={};setGraphicVisibility(graphic,false);const show=graphic.show;setGraphicVisibility(graphic,true);');
+ assert.equal(f.run('graphic.show===show'),true);assert.equal(f.run('graphic.show.value'),true);
 });

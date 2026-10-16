@@ -1,7 +1,26 @@
-# TRAILVISION 5.9.0 Atlas — zapisana wyprawa TEST
+# TRAILVISION 5.9.1 Atlas — podział kodu i kontrola typów TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Podział kodu i kontrola typów — 5.9.1
+
+`npm run build` uruchamia teraz kolejno `npm run typecheck` (`tsc --noEmit`), weryfikację danych, Vite oraz raport paczek. Konfiguracja TypeScript obejmuje pliki TS aplikacji, Worker i konfigurację Vite, z `strict: true`, obsługą importów JSON i typami Vite. `skipLibCheck` pomija kontrolę deklaracji zależności. Moduły JavaScript są używane do wnioskowania typów, ale nie są osobno sprawdzane (`checkJs: false`).
+
+Naprawiono 16 wykrytych błędów: przypisania pozycji i widoczności do właściwości Cesium, sygnatury funkcji zwrotnych oraz parametrów. Aktualizacje pozycji i widoczności wykorzystują istniejące obiekty ConstantPositionProperty/ConstantProperty zamiast zastępować je przy każdej zmianie. Test z celowym błędem typu potwierdził, że kontrola kończy się błędem; plik próbny usunięto.
+
+Strona startuje od lekkiego ekranu ładowania, a następnie pobiera aplikację 3D. Cesium podzielono na rdzeń, silnik, shadery, widgety i pozostałe zależności. Kod warstwy szlaków jest pobierany dopiero po jej włączeniu, a narzędzie diagnostyki po rozwinięciu. Szybkie wyłączenie szlaków podczas pobierania modułu nie włącza ich później samoczynnie. Osobna strona modelu pozostaje osobnym wejściem.
+
+Wyniki bieżącej kompilacji (bajty dziesiętne; gzip osobno dla każdego pliku):
+
+- Początkowy JS ekranu uruchamiania: 3032 B, 1605 B gzip. Nie obejmuje CSS ani silnika mapy.
+- Największa paczka: 2 411 852 B, 608 500 B gzip, zamiast wcześniejszych ok. 4,23 MB i 1,14 MB gzip w jednej paczce.
+- Cały statyczny zestaw JS potrzebny do mapy wraz ze startem: 4 458 663 B, ok. 1,195 MB gzip. Podział nie oznacza usunięcia całej biblioteki; suma transferu pozostaje podobna.
+- Vite nadal ostrzega o paczkach powyżej 500 KB. Próg nie został zwiększony, ostrzeżenia nie wyłączono. Nie dzielono wzajemnie zależnych klas Scene/Renderer tylko po to, by zejść poniżej progu.
+
+Po kompilacji `dist/bundle-report.json` zawiera aktualny raport. Kompilacja sprawdza też budżet 32 KB JS początkowego ekranu i brak statycznego importu opcjonalnych modułów szlaków/diagnostyki przez aplikację mapy. Do paczki dołączono raport tej wersji jako RAPORT-PACZEK-5.9.1.json.
+
+134 testy, kontrola typów, kompilacja i skompilowany Worker: PASS. Testowano skompilowany `dist` przez lokalny serwer preview: start, mapę, plan Stóg Izerski → Śnieżka, odtwarzanie/pauzę, szlaki (także szybkie włączenie/wyłączenie), narzędzie diagnostyki oraz osobny podgląd modelu GLB. Konsola bez błędów w końcowym sprawdzeniu. Brak pomiaru czasu startu na ograniczonej sieci/CPU, FPS/RAM, testu fizycznego telefonu i rzeczywistych wysokości z tokenem. Podział paczek nie jest dowodem poprawy tych parametrów.
 
 ## Zapisana wyprawa — 5.9.0
 

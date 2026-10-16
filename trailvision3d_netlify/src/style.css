@@ -73,3 +73,5 @@
 
 /* 5.9: readable expedition summaries in the saved library. */
 .saved-routes li>small{font-size:12px;line-height:1.7}.saved-routes .saved-actions button{min-height:44px}
+
+.startup{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:28px;text-align:center;background:var(--surface)}.startup-logo{color:var(--accent);font-size:18px;font-weight:700;letter-spacing:3px}.startup h1{font-size:30px}.startup p{max-width:340px;font-size:14px}.startup button{min-height:44px}

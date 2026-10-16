@@ -1,0 +1,17 @@
+TRAILVISION 5.9.1 — PODZIAŁ KODU I KONTROLA TYPÓW
+
+1. Rozpakuj ZIP.
+2. Wgraj całą zawartość do głównego katalogu obecnego repozytorium GitHub, zachowując ścieżki i pozostałe dane/modele. Nie wgrywaj ZIP-a ani katalogu opakowującego pliki.
+3. Koniecznie dodaj także tsconfig.json, nowe src/bootstrap.ts i tools/bundle_report.mjs oraz zaktualizowany package.json — nie przesyłaj tylko src.
+4. Cloudflare Pages: npm run build; katalog dist; VITE_CESIUM_TOKEN bez zmian.
+5. Po wdrożeniu odśwież stronę; tytuł karty powinien zawierać 5.9.1.
+
+Paczka kumuluje poprawki do 5.9.1 i wymaga istniejącego pełnego repozytorium z danymi/modelami 5.3.1 lub nowszego. Dużych danych i modeli nie powiela.
+
+Zmiany: strict TypeScript sprawdzany przed każdą kompilacją, poprawione błędy typów, lżejszy ekran uruchamiania, Cesium w oddzielnych paczkach, szlaki i diagnostyka ładowane na żądanie. Zachowano funkcje mapy, bibliotekę wypraw i modele.
+
+Największa paczka ma ok. 2,41 MB zamiast 4,23 MB; cały JS potrzebny do mapy nadal ok. 4,46 MB (1,195 MB gzip). Ostrzeżenie 500 KB pozostaje widoczne. Nie zmierzono poprawy czasu startu/FPS/RAM.
+
+Raport rozmiarów: RAPORT-PACZEK-5.9.1.json, a po każdym buildzie dist/bundle-report.json. Szczegóły testów: WERYFIKACJA-5.9.1.txt.
+
+Po wdrożeniu sprawdź uruchomienie mapy, planowanie i podgląd, włącz/wyłącz szlaki, rozwiń Sprawdź płynność mapy oraz otwórz model-preview.html. Nowa kontrola TypeScript zatrzyma build, jeśli później pojawią się błędy typów.

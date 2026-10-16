@@ -2,8 +2,22 @@ import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 export default defineConfig({
   build: {
+    manifest: true,
     rollupOptions: {
       input: { main: "index.html", modelPreview: "model-preview.html" },
+      output: {
+        // Keep pure shader strings and math/geometry separate from the engine.
+        // Avoid splitting interdependent Scene/Renderer classes across chunks.
+        manualChunks(id) {
+          if (id.includes('vite/preload-helper') || id.includes('vite/modulepreload-polyfill')) return 'vite-runtime';
+          if (!id.includes('/node_modules/')) return;
+          if (id.includes('/@cesium/core/')) return 'cesium-core';
+          if (id.includes('/@cesium/engine/Source/Shaders/')) return 'cesium-shaders';
+          if (id.includes('/@cesium/engine/')) return 'cesium-engine';
+          if (id.includes('/@cesium/widgets/')) return 'cesium-widgets';
+          return 'vendor';
+        },
+      },
     },
   },
   define: { CESIUM_BASE_URL: JSON.stringify("/cesiumStatic") },

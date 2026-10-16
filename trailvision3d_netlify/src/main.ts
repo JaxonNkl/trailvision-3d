@@ -1,5 +1,5 @@
-import { installPerformancePanel } from "./performancePanel";
-import { createTrailRenderer } from "./trailRenderer";
+
+import type { createTrailRenderer } from "./trailRenderer";
 import trailDisplayManifest from "../public/data/trail-display.json";
 import * as Cesium from "cesium";
 
@@ -327,7 +327,7 @@ function update() {
   profile();
   updateRemaining();
   if (!viewer || !walker) return;
-  walker.position = Cesium.Cartesian3.fromDegrees(p[0], p[1]);
+  setEntityPosition(walker,Cesium.Cartesian3.fromDegrees(p[0], p[1]));
   if (!playing) focusOnWalker();
 }
 // Mountain Explorer 3.1: geographically anchored labels, with terrain clamping.
@@ -1163,8 +1163,8 @@ function refreshPlaces() {
     ).checked;
     const visible = enabled && chosenAdditional.has(e);
     e.show = visible;
-    if (e.label) e.label.show = visible;
-    if (e.point) e.point.show = visible;
+    if (e.label) setGraphicVisibility(e.label,visible);
+    if (e.point) setGraphicVisibility(e.point,visible);
   }
   // Inteligentne etykiety: najbliższe obiekty każdej włączonej kategorii.
   const poiControls: Record<ExtendedPoiCategory, string> = {
@@ -1213,10 +1213,9 @@ function refreshPlaces() {
     const enabled = item.place.type === "peak" ? peaksOn : hutsOn;
     item.entity.show = enabled;
     if (item.entity.label)
-      item.entity.label.show = enabled && (!smart || chosen.has(item));
+      setGraphicVisibility(item.entity.label,enabled && (!smart || chosen.has(item)));
     if (item.entity.point)
-      item.entity.point.show =
-        enabled && (item.place.type === "peak" || !item.model);
+      setGraphicVisibility(item.entity.point,enabled && (item.place.type === "peak" || !item.model));
     if (item.model) {
       const distance = Cesium.Cartesian3.distance(
         camera,
@@ -1469,6 +1468,7 @@ const osmGroups: { [key: string]: Cesium.Entity[] } = {
 };
 let osmFetched = false;
 let trailRenderer: ReturnType<typeof createTrailRenderer> | undefined;
+let trailRendererLoading:Promise<void>|undefined;
 function gradientTexture(stops: [number, string][]): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -1544,8 +1544,16 @@ for (const id of ["terrain-slope", "terrain-aspect", "terrain-contours"]) {
 }
 function showOsmGroup(group: string, show: boolean) {
   if(group==='trails'){
-    if(!trailRenderer&&viewer)trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;});
-    trailRenderer?.setEnabled(show&&overlaysEnabled());
+    if(!show||!overlaysEnabled()){trailRenderer?.setEnabled(false);return;}
+    if(trailRenderer){trailRenderer.setEnabled(true);return;}
+    if(viewer&&!trailRendererLoading){
+      el('terrain-status').textContent='Przygotowywanie warstwy szlaków…';
+      trailRendererLoading=import('./trailRenderer').then(({createTrailRenderer})=>{
+        if(!viewer)return;
+        trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;});
+        trailRenderer.setEnabled((el('osm-trails') as HTMLInputElement).checked&&overlaysEnabled());
+      }).catch(()=>{el('terrain-status').textContent='Nie udało się wczytać warstwy szlaków. Wyłącz i włącz ją ponownie.';}).finally(()=>{trailRendererLoading=undefined;});
+    }
     return;
   }
   for (const entity of osmGroups[group])
@@ -1715,7 +1723,7 @@ async function activateTerrain(){
     const token=Cesium.Ion.defaultAccessToken;
     (el("terrain-retry") as HTMLButtonElement).disabled=true;
     setTerrainStatus("Wczytywanie rzeźby terenu 3D…");
-    const result=await loadTerrain({token,create:()=>Cesium.createWorldTerrainAsync({requestVertexNormals:true}),validate:async(provider)=>{
+    const result=await loadTerrain({token,create:()=>Cesium.createWorldTerrainAsync({requestVertexNormals:true}),validate:async(provider:Cesium.TerrainProvider)=>{
       const samples=await Cesium.sampleTerrainMostDetailed(provider,[
         Cesium.Cartographic.fromDegrees(15.7397073,50.7363626),
         Cesium.Cartographic.fromDegrees(15.3038222,50.8910033),
@@ -2030,7 +2038,7 @@ function frame(now: number) {
     }
     if (walker) {
       const p = sample(fraction);
-      walker.position = Cesium.Cartesian3.fromDegrees(p[0], p[1]);
+      setEntityPosition(walker,Cesium.Cartesian3.fromDegrees(p[0], p[1]));
     }
     if (!freeCamera && mode !== "overview") focusOnWalker(dt);
   }
@@ -2052,9 +2060,9 @@ function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"pl
   atlasUi?.setMode("playback");
   if(viewer){
     drawRoute();
-    if(startMarker)startMarker.position=Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]);
+    if(startMarker)setEntityPosition(startMarker,Cesium.Cartesian3.fromDegrees(pts[0][0],pts[0][1]));
     const end=pts.at(-1)!;
-    if(finishMarker)finishMarker.position=Cesium.Cartesian3.fromDegrees(end[0],end[1]);
+    if(finishMarker)setEntityPosition(finishMarker,Cesium.Cartesian3.fromDegrees(end[0],end[1]));
     if(!autoplay)showOverview(1);
     playing=autoplay;
   }
@@ -2079,10 +2087,18 @@ el("remove-gpx").onclick=()=>{
   }
   el("message").textContent="Usunięto wgrany GPX. Plan z mapy pozostaje dostępny.";
 };
+function setEntityPosition(entity:Cesium.Entity,position:Cesium.Cartesian3){
+ if(entity.position instanceof Cesium.ConstantPositionProperty)entity.position.setValue(position);
+ else entity.position=new Cesium.ConstantPositionProperty(position);
+}
+function setGraphicVisibility(graphic:Cesium.LabelGraphics|Cesium.PointGraphics,visible:boolean){
+ if(graphic.show instanceof Cesium.ConstantProperty)graphic.show.setValue(visible);
+ else graphic.show=new Cesium.ConstantProperty(visible);
+}
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
   searchReady:()=>searchCatalogReady,
-  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map(info=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces)})),
+  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces)})),
   viewer: () => viewer,
   terrain: () => terrainReady,
   pause: () => {
@@ -2108,11 +2124,19 @@ for (const [id, role] of [
     }
   };
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
-installPerformancePanel({viewer:()=>viewer,context:()=>({
+const performancePlaceholder=document.createElement('details');performancePlaceholder.className='performance-panel';
+performancePlaceholder.innerHTML='<summary>Sprawdź płynność mapy</summary><p role="status">Wczytywanie narzędzia…</p>';
+document.getElementById('map-settings')!.append(performancePlaceholder);
+let performanceLoading=false;
+performancePlaceholder.addEventListener('toggle',async()=>{
+ if(!performancePlaceholder.open||performanceLoading)return;performanceLoading=true;
+ try{const {installPerformancePanel}=await import('./performancePanel');const installed=installPerformancePanel({viewer:()=>viewer,context:()=>({
  layer:(el('layer') as HTMLSelectElement).value,terrain:terrainReady,
  layers:Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('#map-settings input[type="checkbox"]')].map(input=>[input.id,input.checked])),
  width:viewer?.scene.canvas.width,height:viewer?.scene.canvas.height,pixelRatio:window.devicePixelRatio,
  trails:trailRenderer?.stats()||{enabled:false,vertices:0,pending:false},
-})});
+})});installed.open();performancePlaceholder.remove();}
+ catch{performanceLoading=false;performancePlaceholder.querySelector('p')!.textContent='Nie udało się wczytać narzędzia. Zamknij i rozwiń tę sekcję ponownie.';}
+});
 requestAnimationFrame(frame);
 start();
