@@ -2,6 +2,7 @@ import * as Cesium from "cesium";
 import { icon } from "./icons";
 import { insertWaypoint } from "./waypoints.mjs";
 import { toGpx } from "./routing.mjs";
+import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
@@ -41,7 +42,7 @@ export function createPlanner(options: Options) {
   let points: Waypoint[] = [];
   let destinationSet = false;
   let pendingEnd:Waypoint|undefined;
-  let pickingRole:"start"|"end"|"via"|"append"="append";
+
   let result: any;
   let revision = 0;
   let entities: Cesium.Entity[] = [];
@@ -49,6 +50,7 @@ export function createPlanner(options: Options) {
   const key = "trailvision-plan-v5";
   function status(text: string) {
     el("plan-status").textContent = text;
+    if(enabled.checked)banner.querySelector("span")!.textContent=text;
   }
   function setPicking(on: boolean) {
     enabled.checked = on;
@@ -79,6 +81,20 @@ export function createPlanner(options: Options) {
     }
     return graphRequest;
   }
+  const mapSelection=createMapSelection({
+    prepare:loadGraph,
+    locate:(position:Cesium.Cartesian2)=>{
+      const viewer=options.viewer();if(!viewer)return;
+      const ray=viewer.camera.getPickRay(position);
+      let picked=ray&&viewer.scene.globe.pick(ray,viewer.scene);
+      if(!picked&&viewer.scene.pickPositionSupported){try{picked=viewer.scene.pickPosition(position);}catch{}}
+      if(!picked)return;
+      const c=Cesium.Cartographic.fromCartesian(picked);
+      return [Cesium.Math.toDegrees(c.longitude),Cesium.Math.toDegrees(c.latitude)];
+    },
+    add:(point:number[],role:any,current:()=>boolean)=>add(point,"Punkt na mapie",role,false,current),
+    notify:status,changed:setPicking,completed:reveal,
+  });
   function clearDrawing() {
     const viewer = options.viewer();
     if (viewer) entities.forEach((e) => viewer.entities.remove(e));
@@ -291,34 +307,30 @@ export function createPlanner(options: Options) {
     name = "Punkt na mapie",
     role: "start" | "via" | "end" | "append" = "append",
     show = true,
+    current:()=>boolean = ()=>true,
   ) {
     if (!options.viewer()) {
       status("Poczekaj na uruchomienie mapy.");
-      return;
+      return false;
     }
     if (show) reveal();
     try {
       const network = await loadGraph();
+      if(!current())return false;
       const snapped = await network.nearest(point);
+      if(!current())return false;
       const p = { ...snapped, name: name.slice(0, 100) };
       const updated=insertWaypoint({points,destinationSet,pendingEnd},p,role);
       points=updated.points;destinationSet=updated.destinationSet;pendingEnd=updated.pendingEnd;
-      await calculate();
+      void calculate();
+      return true;
     } catch (error) {
-      status(error instanceof Error ? error.message : String(error));
+      if(current())status(error instanceof Error ? error.message : String(error));
+      return false;
     }
   }
-  enabled.onchange = async () => {
-    try {
-      pickingRole="append";
-      if (enabled.checked) await loadGraph();
-      setPicking(enabled.checked);
-    } catch (error) {
-      setPicking(false);
-      status(String(error));
-    }
-  };
-  el("plan-done").onclick = () => setPicking(false);
+  enabled.onchange = () => {if(enabled.checked)void mapSelection.start("append");else mapSelection.stop();};
+  el("plan-done").onclick = () => mapSelection.stop();
   el("plan-undo").onclick = () => {
     if(pendingEnd)pendingEnd=undefined;else points.pop();
     destinationSet = points.length >= 2;
@@ -327,7 +339,7 @@ export function createPlanner(options: Options) {
   el("plan-clear").onclick = () => {
     points = [];pendingEnd=undefined;
     destinationSet = false;
-    setPicking(false);
+    mapSelection.stop();
     void calculate();
   };
   el("plan-reverse").onclick = () => {
@@ -346,7 +358,7 @@ export function createPlanner(options: Options) {
   };
   function play() {
     if (!result || !options.viewer()) {status("Poczekaj na gotowy plan albo wybierz start i cel.");return false;}
-    setPicking(false);
+    mapSelection.stop();
     options.activate(
       result.points.map((p: number[]) => [p[0], p[1], p[2] ?? 0]),
       Boolean(result.hasElevation),
@@ -404,9 +416,7 @@ export function createPlanner(options: Options) {
       status(String(error));
     }
   };
-  async function pick(role:"start"|"end"|"via"|"append"){
-    try{await loadGraph();pickingRole=role;setPicking(true);banner.querySelector('span')!.textContent=role==='start'?'Wybierz punkt startowy na mapie.':role==='end'?'Wybierz cel na mapie.':role==='via'?'Wybierz przystanek na mapie.':'Klikaj na mapie, aby dodać punkty trasy.';}catch(error){status(String(error));}
-  }
+  async function pick(role:"start"|"end"|"via"|"append"){await mapSelection.start(role);}
   for(const role of ['start','end','via'] as const){
     const input=el(`plan-${role}-input`) as HTMLInputElement,results=el(`plan-${role}-results`);
     input.addEventListener('input',()=>{
@@ -430,28 +440,8 @@ export function createPlanner(options: Options) {
     play,
     hasPoints:()=>points.length>0||Boolean(pendingEnd),
     hide:()=>{drawingVisible=false;clearDrawing();},
-    stopPicking:()=>setPicking(false),
+    stopPicking:mapSelection.stop,
     refresh:()=>{drawingVisible=true;draw();},
-    handleClick(position: Cesium.Cartesian2) {
-      if (!enabled.checked) return false;
-      const viewer = options.viewer();
-      if (viewer) {
-        const ray = viewer.camera.getPickRay(position);
-        const picked = ray && viewer.scene.globe.pick(ray, viewer.scene);
-        if (picked) {
-          const c = Cesium.Cartographic.fromCartesian(picked);
-          add(
-            [
-              Cesium.Math.toDegrees(c.longitude),
-              Cesium.Math.toDegrees(c.latitude),
-            ],
-            "Punkt na mapie",
-            pickingRole,
-            false,
-          ).then(()=>{if(pickingRole!=='append'){setPicking(false);reveal();}});
-        } else status("Kliknij powierzchnię mapy.");
-      }
-      return true;
-    },
+    handleClick:mapSelection.handle,
   };
 }

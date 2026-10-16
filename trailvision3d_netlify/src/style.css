@@ -12,3 +12,7 @@
 #gpx-filename{display:block;overflow-wrap:anywhere;color:var(--muted,#a2adae);font-size:12px;margin:8px 0}
 .route-source-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .route-source-actions button{flex:1 1 120px;font-size:12px;min-height:40px}
+
+.terrain-connection{padding:14px 0;border-bottom:1px solid #ffffff14;margin-bottom:12px}.terrain-connection>strong{font-size:11px;letter-spacing:1px}.terrain-connection p{font-size:12px;line-height:1.5;color:var(--text,#f3f0e8)}.terrain-connection small{display:block;font-size:10px;color:var(--muted,#a2adae);margin-top:10px}.terrain-connection button{width:100%;font-size:12px}
+
+#planning-banner>span{min-width:0;overflow-wrap:anywhere;line-height:1.4}#planning-banner>button{flex-shrink:0}

@@ -1,6 +1,6 @@
 {
-  "version": "5.2.1",
-  "release": "5.2.1 Atlas — spokojna mapa TEST",
+  "version": "5.3.1",
+  "release": "5.3.1 Atlas — wybieranie trasy na mapie FIX TEST",
   "date": "2026-10-16",
   "routingTests": 9,
   "searchTests": 2,
@@ -11,8 +11,12 @@
   "playbackTests": 5,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 27,
+  "totalTests": 38,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
-  "poiVisibilityTests": 2
+  "poiVisibilityTests": 2,
+  "terrainTests": 4,
+  "terrainTokenRequired": true,
+  "mapSelectionTests": 5,
+  "routingManifestTests": 2
 }
