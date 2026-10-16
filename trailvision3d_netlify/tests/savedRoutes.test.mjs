@@ -10,7 +10,7 @@ test('named plans survive a fresh store and contain points rather than route geo
 test('updating a saved route supports rename and retains its identity; new save creates a copy',()=>{
  const f=fixture(),a=f.store.save('Pierwsza',draft()),d=draft();d.points[1].name='Nowy cel';
  const b=f.store.update(a,'Nowa nazwa',d);assert.equal(b.id,a.id);assert.equal(b.revision,2);assert.equal(b.createdAt,a.createdAt);assert.equal(f.store.list().length,1);
- f.store.save('Nowa nazwa',d);assert.equal(f.store.list().length,2);f.store.remove(b);assert.equal(f.store.list().length,1);
+ f.store.save('Kopia',d);assert.equal(f.store.list().length,2);f.store.remove(b);assert.equal(f.store.list().length,1);
 });
 test('stale update/delete cannot overwrite edits from another tab or resurrect a deleted route',()=>{
  const f=fixture(),a=f.store.save('A',draft()),b=f.store.update(a,'B',draft());
@@ -37,4 +37,15 @@ test('route and point limits, names and coordinates are enforced before changing
 });
 test('dirty detection responds to waypoint edits, not later elevation statistics',()=>{
  const a=draft(),b=draft();b.stats.up=999;assert.equal(routeFingerprint(a),routeFingerprint(b));b.points.reverse();assert.notEqual(routeFingerprint(a),routeFingerprint(b));
+});
+
+test('repeated saves of the same named plan reuse the record without writing or changing revision',()=>{
+ const f=fixture(),a=f.store.save('Weekend',draft()),before=f.map.get(ROUTE_LIBRARY_KEY);
+ for(let i=0;i<8;i++){const b=f.store.save('  Weekend  ',draft());assert.equal(b.id,a.id);assert.equal(b.revision,1);}
+ assert.equal(f.store.list().length,1);assert.equal(f.map.get(ROUTE_LIBRARY_KEY),before);
+ const other=draft();other.points.reverse();f.store.save('Weekend',other);f.store.save('Kopia',draft());assert.equal(f.store.list().length,3);
+});
+test('duplicate save succeeds at the library limit and after reopening storage',()=>{
+ const f=fixture();for(let i=0;i<50;i++)f.store.save('Trasa '+i,draft());
+ const reopened=createSavedRoutes({storage:f.storage});const a=reopened.save('Trasa 0',draft());assert.equal(a.name,'Trasa 0');assert.equal(reopened.list().length,50);
 });

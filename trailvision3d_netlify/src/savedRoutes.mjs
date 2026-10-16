@@ -24,7 +24,7 @@ export function createSavedRoutes({storage,key=ROUTE_LIBRARY_KEY,id=()=>crypto.r
  function expected(routes,target){const index=routes.findIndex(r=>r.id===target.id);if(index<0)throw Error('Ta trasa została usunięta. Możesz zapisać bieżący plan jako nową trasę.');if(routes[index].revision!==target.revision)throw Error('Trasa została zmieniona w innej karcie. Otwórz ją ponownie lub zapisz bieżący plan jako nową trasę.');return index;}
  return {
   list:()=>read().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),
-  save(name,draft){const routes=read();if(routes.length>=ROUTE_LIBRARY_LIMIT)throw Error('Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.');const item=fresh(name,draft);routes.push(item);write(routes);return item;},
+  save(name,draft){const routes=read(),validatedName=title(name),validatedPoints=points(draft.points),fingerprint=routeFingerprint({points:validatedPoints});const existing=routes.find(r=>r.name===validatedName&&routeFingerprint(r)===fingerprint);if(existing)return existing;if(routes.length>=ROUTE_LIBRARY_LIMIT)throw Error('Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.');const item=fresh(name,draft);routes.push(item);write(routes);return item;},
   update(target,name,draft){const routes=read(),index=expected(routes,target),old=routes[index];const item=record({...old,name:title(name),points:draft.points,stats:draft.stats,networkVersion:draft.networkVersion,updatedAt:now(),revision:old.revision+1});routes[index]=item;write(routes);return item;},
   remove(target){const routes=read(),index=expected(routes,target);routes.splice(index,1);write(routes);},
   export(){return JSON.stringify({version:1,routes:read()},null,2);},

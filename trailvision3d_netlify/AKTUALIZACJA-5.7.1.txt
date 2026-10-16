@@ -1,0 +1,11 @@
+TRAILVISION 5.7.1 — OCHRONA PRZED POWTÓRNYM ZAPISEM
+
+1. Rozpakuj ZIP i wgraj całą jego zawartość do głównego katalogu obecnego repozytorium GitHub. Zachowaj ścieżki i pozostałe pliki. Nie wgrywaj samego ZIP-a.
+2. Cloudflare Pages: npm run build; katalog dist; VITE_CESIUM_TOKEN bez zmian.
+3. Poczekaj na wdrożenie i odśwież aplikację. Tytuł karty: 5.7.1.
+
+Paczka kumuluje poprawki do 5.7.1. Wymaga istniejących dużych danych i modeli 5.3.1 lub nowszych; nie usuwa ich i ich nie powiela.
+
+Po zapisie ten sam plan pod tą samą nazwą nie tworzy kolejnego rekordu. Przycisk pokazuje „Trasa zapisana” i jest nieaktywny. Zmień nazwę, aby świadomie zapisać kopię. Zmiana punktów pozwala zapisać nowy wariant lub zaktualizować otwartą trasę. Wcześniejsze duplikaty pozostają do ręcznego usunięcia; import kopii nadal tworzy nowe rekordy.
+
+Sprawdzenie po wdrożeniu na telefonie: zaplanuj trasę, nadaj nazwę i dotknij zapisu kilka razy — licznik powinien wzrosnąć tylko o 1. Zmień nazwę — przycisk powinien być dostępny. Wróć do poprzedniej nazwy — powinien pokazać „Trasa zapisana”.

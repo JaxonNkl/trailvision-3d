@@ -1,0 +1,12 @@
+TRAILVISION 5.7.1 — WERYFIKACJA
+
+118/118 testów automatycznych: PASS.
+Nowe scenariusze: osiem kolejnych zapisów tego samego planu daje jeden rekord bez kolejnych zapisów do pamięci; ponowne otwarcie magazynu i pełna biblioteka; szybkie wielokrotne wywołanie przycisku przez adapter UI; ponowne włączenie zapisu po zmianie nazwy i punktów oraz rozpoznanie zapisanego planu po cofnięciu edycji.
+Zmodyfikowano dotychczasowy test świadomego tworzenia kopii: kopia wymaga teraz innej nazwy, jeśli punkty są identyczne.
+
+npm run build: PASS. Integralność ZIP i zgodność z plikami źródłowymi: PASS.
+Pozostaje dotychczasowe ostrzeżenie Vite o wielkości biblioteki Cesium.
+
+Nie wykonano nowego testu w przeglądarce ani na fizycznym telefonie dla 5.7.1. Testy interfejsu używają adaptera DOM połączonego z rzeczywistym planerem. Nie mierzono FPS/RAM i nie testowano wysokości z tokenem. Testy przeglądarkowe wcześniejszego układu 5.7.0 opisano w README.
+
+Poprawka nie usuwa istniejących duplikatów ani nie zmienia importu kopii biblioteki. Porównuje nazwę po usunięciu skrajnych spacji i uporządkowane punkty planu (nazwy oraz współrzędne). Późniejsze pobranie wysokości lub statystyk nie tworzy nowego wariantu planu. Nie zapewnia transakcyjnej blokady dla równoczesnych zapisów z dwóch kart; zabezpiecza wielokrotne kliknięcia i kolejne zapisy przez aktualnie odczytany magazyn.

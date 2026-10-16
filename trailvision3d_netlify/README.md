@@ -1,7 +1,13 @@
-# TRAILVISION 5.7.0 Atlas — wygodniejsze planowanie TEST
+# TRAILVISION 5.7.1 Atlas — wygodniejsze planowanie TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Ochrona przed powtórnym zapisem — 5.7.1
+
+Po zapisaniu przycisk pokazuje „Trasa zapisana” i jest nieaktywny dla tego samego planu i nazwy. Zmiana nazwy pozwala utworzyć świadomą kopię, a zmiana punktów pozwala zapisać nowy wariant. Warstwa zapisu dodatkowo sprawdza istniejące rekordy — powtórne wywołanie nie tworzy duplikatu ani nie zmienia wcześniejszego zapisu. Działa też po odświeżeniu, bez limitu czasowego. Nie usuwa wcześniejszych kopii; import kopii zachowuje dotychczasowe działanie.
+
+Weryfikacja 5.7.1: 118 testów automatycznych i kompilacja. Nowa poprawka sprawdzona w adapterze interfejsu i pamięci; bez nowego testu na fizycznym telefonie ani w przeglądarce.
 
 ## Wygodniejsze planowanie — 5.7.0
 

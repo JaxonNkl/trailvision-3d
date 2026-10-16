@@ -52,3 +52,16 @@ test('a late library opening cannot overwrite a newer map edit',async()=>{
  await f.save();defer=true;const opening=f.row().children[2].children[0].click();await tick();f.planner.el('plan-clear').click();
  resolve({id:9,point:[15.3,50.9],distance:0});await opening;await tick();assert.equal(f.planner.stored().points.length,0);assert.match(f.ui.el('[data-status]').textContent,/przerwano/);
 });
+
+test('rapid repeated save taps create only one record and keep the saved state disabled',async()=>{
+ const f=await fixture();f.ui.el('#saved-route-name').value='Weekend';
+ for(let i=0;i<8;i++)f.ui.el('[data-save]').click();
+ assert.equal(f.ui.records().length,1);assert.equal(f.ui.el('[data-save]').disabled,true);assert.equal(f.ui.el('[data-save]').textContent,'Trasa zapisana');
+ f.ui.el('#saved-route-name').value='Kopia';f.ui.el('#saved-route-name').listeners.get('input')();assert.equal(f.ui.el('[data-save]').disabled,false);
+ f.ui.el('[data-save]').click();assert.equal(f.ui.records().length,2);
+});
+test('editing the plan enables saving again and undo recognises an existing saved plan',async()=>{
+ const f=await fixture();await f.save();assert.equal(f.ui.el('[data-save]').disabled,true);
+ await f.planner.add([15.4,50.8],'Przystanek','via');assert.equal(f.ui.el('[data-save]').disabled,false);
+ f.planner.el('plan-undo').click();await tick();assert.equal(f.ui.el('[data-save]').disabled,true);
+});

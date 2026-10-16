@@ -8,19 +8,20 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
  const name=find<HTMLInputElement>('#saved-route-name'),save=find<HTMLButtonElement>('[data-save]'),update=find<HTMLButtonElement>('[data-update]'),list=find<HTMLUListElement>('[data-list]'),status=find<HTMLElement>('[data-status]'),state=find<HTMLElement>('[data-state]'),file=find<HTMLInputElement>('[data-file]');
  // Access localStorage inside guarded calls: even its getter can throw in privacy modes.
  const library=createSavedRoutes({storage:{getItem:(key:string)=>localStorage.getItem(key),setItem:(key:string,value:string)=>localStorage.setItem(key,value)}});
- let active:any,baseline='',busy=false,opening=0,available=false;
+ let active:any,baseline='',busy=false,opening=0,available=false,records:any[]=[];
  function message(text:string){status.textContent=text;}
  function refresh(){
   name.disabled=busy;find<HTMLButtonElement>('[data-import]').disabled=busy;
-  const draft=options.draft();save.disabled=busy||!available||!draft.ready;
+  const draft=options.draft(),alreadySaved=records.some(item=>item.name===name.value.trim()&&routeFingerprint(item)===routeFingerprint(draft));save.disabled=busy||!available||!draft.ready||alreadySaved;save.textContent=alreadySaved?'Trasa zapisana':'Zapisz jako nową';
   const dirty=active&&(routeFingerprint(draft)!==baseline||name.value.trim()!==active.name);
   update.disabled=busy||!available||!active||!draft.ready||!dirty;
   state.textContent=active?`Otwarta: ${active.name}${dirty?' · niezapisane zmiany':''}`:draft.points.length?'Gotowy plan możesz zapisać pod własną nazwą.':'Zaplanuj trasę, a potem nadaj jej nazwę.';
+  if(alreadySaved)state.textContent+=' Ten plan jest już zapisany. Zmień nazwę, aby zapisać kopię.';
  }
  function render(){
   list.replaceChildren();
   try{
-   const routes=library.list();available=true;find('[data-count]').textContent=String(routes.length);
+   const routes=library.list();records=routes;available=true;find('[data-count]').textContent=String(routes.length);
    find<HTMLButtonElement>('[data-export]').disabled=busy||!routes.length;
    if(!routes.length){const empty=document.createElement('li');empty.className='saved-empty';empty.textContent='Twoje zapisane trasy pojawią się tutaj.';list.append(empty);}
    for(const item of routes){
@@ -47,6 +48,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
   refresh();
  }
  function persist(replace:boolean){
+  if(busy)return;
   try{const draft=options.draft();if(!draft.ready)throw Error('Poczekaj na wyznaczenie trasy przed zapisaniem.');const item=replace?library.update(active,name.value,draft):library.save(name.value,draft);active=item;baseline=routeFingerprint(draft);name.value=item.name;render();message(replace?'Zaktualizowano zapis trasy.':'Zapisano nową trasę na tym urządzeniu.');}
   catch(error){message(error instanceof Error?error.message:String(error));}
  }
