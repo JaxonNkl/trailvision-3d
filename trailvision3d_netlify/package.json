@@ -8,7 +8,8 @@
     "build": "npm run typecheck && node tools/verify_build.mjs && vite build && node tools/bundle_report.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "npm test && npm run build && node tools/check_built_worker.mjs"
   },
   "dependencies": {
     "cesium": "^1.133.0",
@@ -17,5 +18,8 @@
   },
   "devDependencies": {
     "vite-plugin-static-copy": "^2.3.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
