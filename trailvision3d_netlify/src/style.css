@@ -80,3 +80,12 @@
    Let the entire plan scroll, so fields, timing and actions remain reachable. */
 @media(max-height:600px){.workspace-pane.plan-pane{display:block;overflow-y:auto}.planner-shell,.planner-shell>.planner-body{display:block}.planner-scroll{overflow:visible;flex:none}.plan-summary{position:static}}
 #plan-retry{width:100%;min-height:44px;margin:8px 0}
+
+/* Public beta: feedback stays accessible without covering map controls. */
+.beta-label{color:var(--accent)}
+.atlas-region-name{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.feedback-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font-size:12px;text-decoration:none;white-space:nowrap;background:var(--surface-raised)}
+.feedback-link:hover{border-color:var(--accent);background:#303a3e}
+@media(max-width:1200px){.atlas-region-name{display:none}}
+@media(min-width:701px) and (max-width:1050px){.atlas-header{gap:12px}.atlas-region{display:flex}.feedback-link{font-size:11px;padding:10px}}
+@media(max-width:700px){.atlas-region{display:flex;grid-column:2;grid-row:1}.feedback-link{font-size:11px;padding:10px}.atlas-brand small{letter-spacing:1.3px}}
