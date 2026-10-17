@@ -1,0 +1,19 @@
+TRAILVISION 5.9.2 — WERYFIKACJA
+
+142/142 testy automatyczne: PASS. Strict TypeScript oraz npm run build: PASS. Sumy danych i kontrola odroczonych paczek/budżetu startu: PASS. Skompilowany Worker w Node: gotowość, części danych, przyciąganie, trasa Stóg 3659 m i odpowiedź błędu PASS. ZIP: integralność i zgodność źródeł/wersji sprawdzone.
+
+8 nowych testów: RPC dopasowuje równoczesne odpowiedzi i czyści timery; awaria odrzuca bieżące i przyszłe żądania; limity load/nearest/plan kończą oczekiwanie i odrzucają spóźnione odpowiedzi; błąd biznesowy nie zamyka zdrowego klienta; błędy postMessage i odczytu odpowiedzi kończą oczekiwanie; planer po awarii odtwarza klienta bez kasowania punktów; zwykłe ponowienie korzysta ze zdrowego klienta i znika po wyczyszczeniu; wielokrotne potwierdzenie usunięcia zachowuje komunikat sukcesu.
+
+Limity: load 90 s, nearest 30 s, plan 45 s. Mogą przerwać wyjątkowo wolną operację. Błąd zawieszenia/awarii badano w kontrolowanym adapterze Workera i zegara, nie przez przerwanie rzeczywistej sieci w przeglądarce.
+
+Prawdziwa lokalna przeglądarka, skompilowany dist:
+- W 5.9.1 odtworzono panel 390×500, gdzie stałe podsumowanie zostawiało tylko wąski pas formularza. Po poprawce obejrzano całą kartę wyprawy i możliwość przewinięcia do przycisków.
+- Rozmiary: 390×500, 390×844, 844×390. Zmiana kolejności, Cofnij, dodanie Samotni do Stóg Izerski → Śnieżka: 45,26 km, 3 punkty, 2 etapy.
+- Harmonogram 07:15 i 40 minut: 11 h 59 min z przerwami, dotarcie 19:14 (bez uwzględnienia podejść).
+- Zapis, pełne odświeżenie i ponowne otwarcie odtworzyły wyprawę oraz harmonogram. Końcowy zapis wariantu po pierwszym kliknięciu zwiększył licznik z 1 do 2.
+- Eksport w przeglądarce pobrał GPX: poprawny XML, 1815 punktów track, współrzędne w poprawnym zakresie.
+- Podgląd 3D uruchomiony, przycisk Pauza dostępny. Konsola bez błędów w końcowym sprawdzeniu.
+
+Nie wykonano testu fizycznego telefonu, prawdziwego dotyku/klawiatury ekranowej, słabej sieci, ograniczonego CPU, pełnej dostępności ani badań z nowymi osobami. Brak nowego porównania FPS/RAM/czasu startu. Lokalnie brak tokenu terenu: podkład Esri, bez sprawdzenia rzeczywistych wysokości. Strony nie opublikowano w tej sesji.
+
+Rozmiar mapy nie został znacząco zmniejszony: JS mapy i startu 4459916 B, największy chunk 2411852 B. Ostrzeżenie Vite >500 KB nadal jest widoczne. Dane dokładnego raportu: RAPORT-PACZEK-5.9.2.json. Protokół pozostałych prób: TESTY-BETA-5.9.2.md.

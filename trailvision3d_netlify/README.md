@@ -1,7 +1,22 @@
-# TRAILVISION 5.9.1 Atlas — podział kodu i kontrola typów TEST
+# TRAILVISION 5.9.2 Atlas — stabilizacja TEST
 
 Aplikacja Cesium z terenem 3D, modelami, trzema podkładami i planowaniem tras
 po lokalnej sieci Karkonoszy i Gór Izerskich (Polska i Czechy).
+
+## Stabilizacja — 5.9.2
+
+- Awaria, nieczytelna odpowiedź lub brak odpowiedzi Workera kończą oczekiwanie z komunikatem. Limity: 90 s na pierwsze wczytanie danych, 30 s na przyciąganie punktu i 45 s na wyznaczenie trasy. Przekroczenie limitu kończy Worker i odrzuca wszystkie jego oczekujące zadania. Zwykły błąd trasy nie zamyka zdrowego Workera.
+- Planer rozpoznaje niedostępnego klienta i przy kolejnej próbie uruchamia go od nowa. Po błędzie wyznaczania gotowego planu pojawia się „Ponów wyznaczanie trasy”, bez kasowania wybranych punktów. Nie ponawiamy automatycznie w pętli. Limity mogą przerwać także wyjątkowo wolną, lecz działającą operację.
+- Przy wysokości okna do 600 px cały plan wraz z podsumowaniem przewija się w jednym obszarze. Stałe przyciski nie zajmują już niemal całego miejsca na formularz. Zachowano normalny układ przy wyższym ekranie. Obrót/zmiana szerokości aktualizuje również opis przełącznika panelu.
+- Kolejne wywołania tego samego potwierdzenia usunięcia nie nadpisują już informacji o udanym usunięciu komunikatem błędu.
+
+142 testy automatyczne, strict TypeScript, kompilacja, raport paczek i test skompilowanego Workera: PASS. Testy awarii i limitów wykorzystują kontrolowany adapter Workera/zegara; nie są symulacją zerwania sieci w prawdziwej przeglądarce.
+
+W lokalnej przeglądarce ze skompilowanym dist sprawdzono krótkie 390×500, typowe 390×844 i poziome 844×390. Przebieg: Stóg Izerski → Samotnia → Śnieżka, 45,26 km, 3 punkty / 2 etapy; zmiana kolejności i Cofnij; zapis 07:15 i 40 min przerw; odświeżenie i ponowne otwarcie; zapis wariantu po pierwszym kliknięciu; eksport GPX (poprawny XML, 1815 punktów) oraz uruchomienie podglądu 3D. Podgląd wykorzystuje lokalnie Esri bez danych wysokości z tokenem. Konsola bez błędów w końcowym sprawdzeniu.
+
+Nie przetestowano fizycznego telefonu, prawdziwej klawiatury dotykowej, słabej sieci/ograniczonego CPU, pełnej dostępności ani 3–5 nowych użytkowników. Nie wykonano porównawczego pomiaru FPS/RAM lub czasu startu. Protokół do tych prób: TESTY-BETA-5.9.2.md. Ta wersja jest kandydatem do dalszych testów, a nie potwierdzeniem zakończenia badań beta.
+
+Podział paczek i kontrola typów z 5.9.1 pozostają. Początkowy JS: 3032 B; JS mapy ze startem: 4459916 B; największa paczka: 2411852 B. Rozmiary nie są pomiarem płynności. Ostrzeżenie Vite 500 KB pozostaje widoczne. Raport: RAPORT-PACZEK-5.9.2.json, po kompilacji dist/bundle-report.json.
 
 ## Podział kodu i kontrola typów — 5.9.1
 

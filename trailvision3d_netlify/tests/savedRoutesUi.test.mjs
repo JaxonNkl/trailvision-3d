@@ -89,3 +89,7 @@ test('duplicate confirmation creates one named copy without changing the current
  f.row().children[2].children[2].click();actions=f.row().children[2];const yes=actions.children[1];for(let i=0;i<5;i++)yes.click();
  assert.equal(f.ui.records().length,2);assert.ok(f.ui.records().some(r=>r.name==='Weekend — kopia'));assert.equal(JSON.stringify(f.planner.stored()),before);
 });
+
+test('repeated delete confirmation does not replace the successful deletion message with an error',async()=>{
+ const f=await fixture();await f.save();f.row().children[2].children[1].click();const yes=f.row().children[2].children[1];for(let i=0;i<5;i++)yes.click();assert.equal(f.ui.records().length,0);assert.match(f.ui.el('[data-status]').textContent,/Usunięto zapis/);
+});

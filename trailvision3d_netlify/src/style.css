@@ -75,3 +75,8 @@
 .saved-routes li>small{font-size:12px;line-height:1.7}.saved-routes .saved-actions button{min-height:44px}
 
 .startup{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:28px;text-align:center;background:var(--surface)}.startup-logo{color:var(--accent);font-size:18px;font-weight:700;letter-spacing:3px}.startup h1{font-size:30px}.startup p{max-width:340px;font-size:14px}.startup button{min-height:44px}
+
+/* On short screens the fixed summary left almost no room for the plan.
+   Let the entire plan scroll, so fields, timing and actions remain reachable. */
+@media(max-height:600px){.workspace-pane.plan-pane{display:block;overflow-y:auto}.planner-shell,.planner-shell>.planner-body{display:block}.planner-scroll{overflow:visible;flex:none}.plan-summary{position:static}}
+#plan-retry{width:100%;min-height:44px;margin:8px 0}

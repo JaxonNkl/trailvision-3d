@@ -62,6 +62,6 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const cleanLabels:Record<string,string>={showpeaks:'Szczyty',showhuts:'Schroniska i budowle',showlifts:'Wyciągi i koleje','osm-rocks':'Skały i formacje','osm-towns':'Miejscowości','osm-nature':'Przyroda i atrakcje',smartlabels:'Inteligentne etykiety','terrain-slope':'Nachylenie zboczy','terrain-contours':'Poziomice · 20 m','terrain-aspect':'Ekspozycja zboczy','osm-surface':'Nawierzchnia','osm-trails':'Kolorowe szlaki','osm-viewpoints':'Punkty widokowe'};
  for(const [id,label] of Object.entries(cleanLabels)){const input=el(id);const parent=input.parentElement!;parent.replaceChildren(input,document.createTextNode(label));}
  let touchStart=0;sheetToggle.addEventListener('touchstart',event=>{touchStart=event.touches[0].clientY;},{passive:true});sheetToggle.addEventListener('touchend',event=>{const dy=event.changedTouches[0].clientY-touchStart;if(Math.abs(dy)>25)sheet(dy<0);},{passive:true});
- const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',()=>{panel.classList.remove('sheet-peek','collapsed');sheetToggle.setAttribute('aria-expanded','true');});
+ const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',()=>{panel.classList.remove('sheet-peek','collapsed');sheetToggle.setAttribute('aria-expanded','true');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=mq.matches?'Zobacz mapę':'Ukryj panel';});
  setMode('plan');return {setMode};
 }

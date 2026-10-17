@@ -41,7 +41,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
     remove.onclick=()=>{
      actions.replaceChildren();const warning=document.createElement('span');warning.textContent='Usunąć zapis?';
      const yes=document.createElement('button');yes.type='button';yes.textContent='Usuń zapis';const no=document.createElement('button');no.type='button';no.textContent='Anuluj';
-     no.onclick=()=>render();yes.onclick=()=>{try{library.remove(item);if(active?.id===item.id){active=undefined;baseline='';}render();message('Usunięto zapis. Bieżący plan na mapie pozostał bez zmian.');}catch(error){message(error instanceof Error?error.message:String(error));}};
+     let removed=false;no.onclick=()=>render();yes.onclick=()=>{if(removed)return;try{library.remove(item);removed=true;if(active?.id===item.id){active=undefined;baseline='';}render();message('Usunięto zapis. Bieżący plan na mapie pozostał bez zmian.');}catch(error){message(error instanceof Error?error.message:String(error));}};
      actions.append(warning,yes,no);yes.focus();
     };
     const duplicate=document.createElement('button');duplicate.type='button';duplicate.textContent='Duplikuj';duplicate.disabled=busy;duplicate.setAttribute('aria-label',`Duplikuj trasę ${item.name}`);

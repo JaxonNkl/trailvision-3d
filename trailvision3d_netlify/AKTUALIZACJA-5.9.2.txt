@@ -1,0 +1,15 @@
+TRAILVISION 5.9.2 — STABILIZACJA
+
+1. Rozpakuj ZIP.
+2. Wgraj całą zawartość do głównego katalogu obecnego repozytorium GitHub, zachowując ścieżki i pozostałe pliki. Nie wgrywaj ZIP-a ani katalogu opakowującego pliki.
+3. Prześlij również tools, tests, tsconfig.json oraz package.json; nie tylko src.
+4. Cloudflare Pages: npm run build; katalog dist; VITE_CESIUM_TOKEN bez zmian.
+5. Po wdrożeniu odśwież aplikację. Tytuł karty powinien zawierać 5.9.2.
+
+Paczka aktualizacyjna zawiera poprawki do 5.9.2. Wymaga istniejącego pełnego repozytorium z danymi/modelami 5.3.1 lub nowszego. Nie powiela dużych danych i modeli; nie usuwaj ich.
+
+Poprawki: ograniczenie oczekiwania i odzyskiwanie planowania po awarii Workera; Ponów wyznaczanie trasy bez kasowania punktów; przewijanie całego planu na niskich ekranach; opis panelu po zmianie szerokości; zabezpieczenie powtórnego potwierdzenia usunięcia.
+
+142 testy, typecheck, build i skompilowany Worker: PASS. Przebieg planowania/zapisu/ponownego otwarcia/podglądu/GPX sprawdzono w lokalnej przeglądarce przy kilku rozmiarach okna. Fizycznego telefonu, słabej sieci i nowych użytkowników nie testowano.
+
+Do próby na własnym telefonie i z 3–5 nowymi osobami użyj TESTY-BETA-5.9.2.md. Dokument jest scenariuszem, nie gotowymi wynikami. Szczegóły wykonanych kontroli: WERYFIKACJA-5.9.2.txt.

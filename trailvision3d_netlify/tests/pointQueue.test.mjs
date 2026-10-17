@@ -39,3 +39,14 @@ test('a query entered before the place catalogue loads refreshes automatically w
  ready=true;f.doc.dispatchEvent({type:'atlas:places-ready'});const item=f.el('plan-start-results').children[0];assert.equal(item.textContent,'Stóg Izerski');assert.match(item.children[0].textContent,/Świeradów/);
  await item.click();await tick();assert.equal(f.stored().points[0].name,'Stóg Izerski');
 });
+
+test('retry recovers a terminated planning Worker without losing chosen places',async()=>{
+ let clients=0,healthy=true;
+ const f=plannerFixture({routingClient:async()=>{const first=++clients===1;return {version:'test',isAvailable:()=>!first||healthy,nearest:async point=>({id:point[0]===15.3?1:2,point:[...point],distance:0}),plan:async()=>{if(first){healthy=false;throw Error('Planowanie zostało przerwane.');}return {distance:100,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]};}};}});
+ await f.add([15.3,50.9],'Stóg','start');await f.add([15.4,50.9],'Cel','end');assert.equal(f.el('plan-retry').hidden,false);assert.equal(f.el('plan-use').disabled,true);
+ f.el('plan-retry').click();await tick();assert.equal(clients,2);assert.equal(f.el('plan-retry').hidden,true);assert.equal(f.el('plan-use').disabled,false);assert.equal(f.stored().points[0].name,'Stóg');
+});
+test('retry of a route error reuses a healthy Worker and hides the retry action on clear',async()=>{
+ let clients=0,attempts=0;const f=plannerFixture({routingClient:async()=>{clients++;return {version:'test',isAvailable:()=>true,nearest:async point=>({id:1,point:[...point],distance:0}),plan:async()=>{if(++attempts===1)throw Error('Błąd trasy');return {distance:100,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]};}};}});
+ await f.add([15.3,50.9],'A','start');await f.add([15.4,50.9],'B','end');f.el('plan-retry').click();await tick();assert.equal(clients,1);assert.equal(f.el('plan-use').disabled,false);f.el('plan-clear').click();assert.equal(f.el('plan-retry').hidden,true);
+});

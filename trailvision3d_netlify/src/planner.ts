@@ -35,6 +35,7 @@ export function createPlanner(options: Options) {
  <div class="route-field"><span class="field-dot end-dot"></span><div><label for="plan-end-input">CEL</label><input id="plan-end-input" type="search" placeholder="Dokąd chcesz dotrzeć?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-end-results" aria-expanded="false"></div><button id="pick-end" class="icon-button" aria-label="Wybierz cel na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-end-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania celu" hidden></div></div></div>
 <p id="plan-pending" class="plan-pending" role="status" hidden></p>
  <p id="plan-feedback" class="plan-feedback" role="status"></p>
+ <button id="plan-retry" class="secondary-button" hidden>Ponów wyznaczanie trasy</button>
  <div class="plan-add-actions"><button id="plan-map-pick" class="text-button">${icon('pin')} Wybierz na mapie</button><button id="plan-via-toggle" class="text-button">${icon('plus')} Dodaj przystanek</button></div>
  <div id="plan-via-field" class="via-field" hidden><label for="plan-via-input">PRZYSTANEK</label><div class="via-input-row"><input id="plan-via-input" type="search" placeholder="Schronisko, szczyt, miejscowość…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-via-results" aria-expanded="false"><button id="pick-via" class="icon-button" aria-label="Wybierz przystanek na mapie">${icon('pin')}</button></div><div id="plan-via-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania przystanku" hidden></div></div>
  <div id="plan-edit-field" class="via-field waypoint-editor" hidden><label id="plan-edit-label" for="plan-edit-input">ZMIEŃ MIEJSCE</label><div class="via-input-row"><input id="plan-edit-input" type="search" placeholder="Wyszukaj nowe miejsce…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-edit-results" aria-expanded="false"><button id="pick-edit" class="icon-button" aria-label="Wskaż nowe miejsce na mapie">${icon('pin')}</button></div><div id="plan-edit-results" class="place-results" role="listbox" aria-label="Nowe miejsce punktu trasy" hidden></div><button id="plan-edit-cancel" class="text-button">Anuluj zmianę</button></div>
@@ -70,12 +71,14 @@ export function createPlanner(options: Options) {
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
     renderTiming();
     savedRoutesUi?.refresh();
+    (el('plan-retry') as HTMLButtonElement).disabled=Boolean(count);
     el('plan-pending').textContent=count?`Dodawanie ${count>1?'wybranych miejsc':'wybranego miejsca'}… Możesz już wybrać kolejny punkt.`:'';
     (el('plan-clear') as HTMLButtonElement).disabled=!points.length&&!pendingEnd&&!count;
   });
   let cancelDrag=()=>{};
   let savedRoutesUi:ReturnType<typeof installSavedRoutes>|undefined;
 
+  let calculationFailed=false;
   let result: any;
   let profileAnalysis:any;
   let profileUi:ReturnType<typeof installRouteProfile>|undefined;
@@ -126,6 +129,7 @@ export function createPlanner(options: Options) {
     el("panel-toggle").setAttribute("aria-expanded", "true");
   }
   async function loadGraph() {
+    if(graph?.isAvailable&&!graph.isAvailable()){graph=undefined;graphRequest=undefined;}
     if (graph) return graph;
     if (!graphRequest) {
       status("Przygotowujemy szlaki do planowania. Pierwsze wczytanie może potrwać chwilę.");
@@ -263,6 +267,8 @@ export function createPlanner(options: Options) {
     } catch {}
   }
   function render() {
+    el('plan-retry').hidden=!calculationFailed||points.length<2||!destinationSet;
+    (el('plan-retry') as HTMLButtonElement).disabled=Boolean(pointQueue.pending);
     el("plan-summary").dataset.empty=String(!points.length&&!pendingEnd);
     el("plan-summary").dataset.ready=String(Boolean(result));
     const list = el("plan-points");
@@ -336,6 +342,7 @@ export function createPlanner(options: Options) {
   }
   async function calculate() {
     const current = ++revision;
+    calculationFailed=false;
     ++elevationGeneration;elevationPending=false;clearProfileMarker();
     result = undefined;profileAnalysis=undefined;
     render();
@@ -362,7 +369,7 @@ export function createPlanner(options: Options) {
       else status('Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.');
     } catch (error) {
       if (current === revision) {
-        result = undefined;profileAnalysis=undefined;
+        result = undefined;profileAnalysis=undefined;calculationFailed=true;
         render();
         status(error instanceof Error ? error.message : String(error));
       }
@@ -450,6 +457,8 @@ export function createPlanner(options: Options) {
     return true;
   }
   el("plan-use").onclick = play;
+  el('plan-retry').onclick=()=>{if(!pointQueue.pending)void calculate();};
+
   function timingChanged(){++operation;history.setSchedule(currentSchedule());renderTiming();savedRoutesUi?.refresh();save();}
   el('trip-departure').addEventListener('input',timingChanged);
   el('trip-breaks').addEventListener('input',timingChanged);
