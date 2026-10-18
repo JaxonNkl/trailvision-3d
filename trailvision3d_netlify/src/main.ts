@@ -14,7 +14,7 @@ import orientationPlaces from "./orientation-towns.json";
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
-import { regionView } from "./terrainView.mjs";
+import { regionView, openingView } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup } from "./mapStartup.mjs";
 import { installPlaybackSave } from "./playbackSave";
@@ -681,6 +681,14 @@ function refreshOrientationTowns(){
     excludeLeft:!mobile&&!panel.classList.contains("collapsed")?Math.max(0,rect.right):0,
     excludeBottom:mobile?Math.max(0,window.innerHeight-rect.top):0,excludeTop:mobile?125:100}):[]);
   for(const town of orientationEntities)town.entity.show=selected.has(town.id);
+}
+function showOpeningView(){
+  if(!viewer)return;
+  const view=openingView(matchMedia("(max-width:700px)").matches);
+  viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(view.longitude,view.latitude,view.height),
+    new Cesium.HeadingPitchRange(Cesium.Math.toRadians(view.heading),Cesium.Math.toRadians(view.pitch),view.range));
+  // Leave normal map navigation free; loading terrain must not reset this camera.
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
 }
 function showRegion(duration=1){
   if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
@@ -1838,7 +1846,7 @@ async function start() {
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
     });
-    showRegion(0);
+    showOpeningView();
     addOrientationTowns();
     addPlaces();
     const catalogStartup=Promise.all([loadOsmPoiLabels(),loadExtendedPoi()]).finally(()=>{searchCatalogReady=true;document.dispatchEvent(new Event('atlas:places-ready'));});
@@ -1860,7 +1868,7 @@ async function start() {
     mode = "overview";
     for (const n of ["drone", "hiker", "overview"])
       el(n).classList.toggle("active", n === "overview");
-    if(workspaceMode==="playback" && activeRoute!=="demo")showOverview(1.2);else showRegion(0);
+    if(workspaceMode==="playback" && activeRoute!=="demo")showOverview(1.2);
     refreshCameraButtons();
     for (const id of ["terrain-slope", "terrain-aspect", "terrain-contours"]) {
       const control = el(id) as HTMLInputElement;
