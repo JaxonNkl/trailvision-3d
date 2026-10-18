@@ -6,7 +6,7 @@ import ts from 'typescript';
 import {poiPolicy} from '../src/poiPolicy.mjs';
 const source=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 test('region overview never exposes detailed POIs, even with smart labels disabled',()=>{
- for(const smart of [true,false])for(const kind of ['nature','rocks','towns','huts'])assert.deepEqual(poiPolicy(kind,65000,smart),{distance:0,limit:0});
+ for(const smart of [true,false])for(const kind of ['peaks','nature','rocks','towns','huts'])assert.deepEqual(poiPolicy(kind,65000,smart),{distance:0,limit:0});
  assert.equal(poiPolicy('nature',5000).limit,3);assert.equal(poiPolicy('nature',5000,false).limit,6);
  assert.equal(poiPolicy('nature',NaN).limit,0);
 });
@@ -24,4 +24,34 @@ test('all loading batches create nature entities hidden before yielding or regis
  c.features=Array.from({length:181},(_,id)=>({type:'node',id,lon:15.3+id*.003,lat:50.9,tags:{name:'Obiekt '+id}}));
  await vm.runInContext('addExtendedPoi("nature", features)',c);
  assert.equal(added.length,181);assert.equal(batches,3);assert.ok(added.every(e=>e.label.fillColor==='#d5ddd7'));
+});
+
+test('hand-authored peak and hut points obey overview visibility, including non-smart mode',()=>{
+ const fn=source.slice(source.indexOf('function refreshPlaces()'),source.indexOf('for (const id of [\n  "showpeaks"'));
+ for(const smart of [true,false]){
+  const items=['peak','hut'].map(type=>({place:{type},entity:{show:true,point:{show:true},label:{show:true}}}));
+  const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:65000}},clock:{}},
+   refreshOrientationTowns(){},el:id=>({checked:id==='smartlabels'?smart:true}),poiPolicy,poiEntities:items,osmPoiEntities:[],extendedPoiEntities:[],osmGroups:{viewpoints:[]},placeWorld:()=>({}),overlaysEnabled:()=>true,
+   Cesium:{Cartesian3:{distance:()=>1000}},setGraphicVisibility:(graphic,visible)=>{graphic.show=visible;}
+  });
+  vm.runInContext(ts.transpileModule(fn,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,c);
+  vm.runInContext('refreshPlaces()',c);
+  assert.ok(items.every(x=>!x.entity.show&&!x.entity.point.show&&!x.entity.label.show));
+ }
+});
+
+test('collision-hidden labels are not toggled on and off at every refresh',()=>{
+ const fn=source.slice(source.indexOf('function refreshPlaces()'),source.indexOf('for (const id of [\n  "showpeaks"'));
+ class Property{constructor(value){this.value=value;this.changes=0;}getValue(){return this.value;}setValue(value){if(this.value!==value)this.changes++;this.value=value;}}
+ const entity=()=>({show:false,position:{getValue:()=>({})},label:{show:new Property(false),text:new Property('Test')}});
+ const a=entity(),b=entity();
+ const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:1000}},clock:{},scene:{globe:{getHeight:()=>1000}},canvas:{clientWidth:1200,clientHeight:800}},
+  refreshOrientationTowns(){},el:()=>({checked:true}),poiPolicy,poiEntities:[],osmPoiEntities:[],extendedPoiEntities:[{category:'rocks',entity:a},{category:'rocks',entity:b}],osmGroups:{viewpoints:[]},overlaysEnabled:()=>true,terrainReady:true,
+  Cesium:{Cartesian3:{distance:()=>1000,fromRadians:()=>({})},Cartographic:{fromCartesian:()=>({})},SceneTransforms:{worldToWindowCoordinates:()=>({x:600,y:400})}},
+  setGraphicVisibility:(graphic,visible)=>graphic.show.setValue(visible),objectInfo:new Map()
+ });
+ vm.runInContext(ts.transpileModule(fn,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,c);
+ vm.runInContext('refreshPlaces();refreshPlaces()',c);
+ assert.equal(a.label.show.value,true);assert.equal(a.label.show.changes,1);
+ assert.equal(b.label.show.value,false);assert.equal(b.label.show.changes,0);
 });
