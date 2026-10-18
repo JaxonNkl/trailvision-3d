@@ -1,0 +1,65 @@
+import * as Cesium from 'cesium';
+import {TRIP_BASES,TRIP_CATALOG} from './tripCatalog.mjs';
+import {selectTrips,FITNESS} from './tripChoices.mjs';
+import {elevationIndices,applyElevations,analyseRoute,formatDuration} from './routeProfile.mjs';
+import {matchingClosures} from './trailStatus.mjs';
+import {withTimeout} from './terrainLoading.mjs';
+import {loadTripConditions} from './tripConditions';
+type Options={mount:HTMLElement;viewer:()=>Cesium.Viewer;terrain:()=>boolean;preview:(points:any[])=>Promise<any>;open:(points:any[],schedule:any)=>Promise<boolean>};
+export function installTripAssistant(options:Options){
+ const root=options.mount;root.className='trip-assistant';
+ root.innerHTML=`<div class="assistant-heading"><span class="eyebrow">POMYSŁ NA DZISIAJ</span><h2>Znajdź wycieczkę dla mnie</h2><p>Wybierz bazę, czas i kondycję. Porównamy propozycje po lokalnej sieci szlaków.</p></div><form class="assistant-form"><label>Miejscowość<select name="base">${TRIP_BASES.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</select></label><label>Ile masz czasu? <select name="hours"><option value="2">2 godziny</option><option value="4">4 godziny</option><option value="6" selected>6 godzin</option><option value="8">8 godzin</option><option value="10">10 godzin</option></select></label><label>Kondycja<select name="fitness">${Object.entries(FITNESS).map(([id,x])=>`<option value="${id}" ${id==='regular'?'selected':''}>${x.name}</option>`).join('')}</select></label><label>Przerwy łącznie<select name="breaks"><option value="0">Bez doliczania</option><option value="30" selected>30 minut</option><option value="60">60 minut</option></select></label></form><p class="assistant-note">Powrót do punktu startu, czasem tą samą drogą. Czas szacujemy dla 4 km/h i 600 m podejścia/h. Kondycja ogranicza długość i podejścia; nie oznacza oceny trudności technicznej. To propozycje z danych OSM, bez audytu terenowego.</p><div class="assistant-actions"><button type="button" data-find>Znajdź propozycje</button><button type="button" data-cancel hidden>Anuluj</button></div><p data-status role="status"></p><div data-results></div>`;
+ const get=<T extends HTMLElement>(selector:string)=>root.querySelector<T>(selector)!;
+ const find=get<HTMLButtonElement>('[data-find]'),cancel=get<HTMLButtonElement>('[data-cancel]'),status=get('[data-status]'),results=get('[data-results]');
+ let generation=0,busy=false;
+ function controls(on:boolean){busy=on;find.disabled=on;cancel.hidden=!on;root.querySelectorAll<HTMLSelectElement>('select').forEach(x=>x.disabled=on);}
+ cancel.onclick=()=>{++generation;controls(false);status.textContent='Przygotowanie propozycji anulowane. Twój plan pozostaje dostępny.';};
+ root.querySelectorAll('select').forEach(input=>input.addEventListener('change',()=>{++generation;results.replaceChildren();status.textContent='Ustawienia zmienione. Wyszukaj propozycje ponownie.';}));
+ get('form').addEventListener('submit',event=>{event.preventDefault();void search();});find.onclick=()=>void search();
+ async function search(){
+  if(busy)return;if(!options.terrain()){status.textContent='Poczekaj na aktywny teren 3D — potrzebujemy wysokości do dopasowania czasu i podejść.';return;}
+  const ticket=++generation,current=()=>ticket===generation;
+  const base=get<HTMLSelectElement>('[name=base]').value,hours=Number(get<HTMLSelectElement>('[name=hours]').value),fitness=get<HTMLSelectElement>('[name=fitness]').value,breakMinutes=Number(get<HTMLSelectElement>('[name=breaks]').value);
+  results.replaceChildren();controls(true);status.textContent='Przygotowujemy trzy warianty i sprawdzamy wysokości…';
+  try{
+   const conditionsPromise=loadTripConditions();const candidates:any[]=[];let failed=0,closed=0;
+   const conditions=await conditionsPromise;if(!current())return;
+   for(const trip of TRIP_CATALOG.filter(t=>t.base===base)){
+    if(!current())return;status.textContent=`Sprawdzanie: ${trip.title}…`;
+    try{
+     const route=await options.preview(trip.points);if(!current())return;
+     const indices=elevationIndices(route,180);
+     const heights=await withTimeout(()=>Cesium.sampleTerrainMostDetailed(options.viewer().terrainProvider,indices.map((i:number)=>Cesium.Cartographic.fromDegrees(route.points[i][0],route.points[i][1]))),20000);
+     if(!current())return;
+     route.points=applyElevations(route,indices,heights.map((p:Cesium.Cartographic)=>p.height));route.hasElevation=true;
+     const analysis=analyseRoute(route);
+     const matches=conditions.status?.state==='available'?matchingClosures(route.points,conditions.status.closures):[];
+     if(matches.length){closed++;continue;}
+     candidates.push({...trip,distance:route.distance,up:analysis.up,down:analysis.down});
+    }catch{if(!current())return;failed++;}
+   }
+   const choices=selectTrips(candidates,{hours,fitness,breakMinutes});
+   status.textContent=(choices.length?`Znaleziono ${choices.length} ${choices.length===1?'propozycję':'propozycje'} w Twoim limicie.`:'Nie znaleziono wariantu mieszczącego się w wybranym czasie i kondycji. Zwiększ czas lub zmień bazę.')+(failed?` ${failed} wariantów nie udało się obliczyć. Możesz ponowić.`:'')+(closed?` Pominięto ${closed} wariantów blisko zamknięć z warstwy KPN.`:'');
+   if(!conditions.status){const note=document.createElement('p');note.className='assistant-note';note.textContent='Nie udało się sprawdzić zamknięć KPN. Dostępność propozycji nie jest potwierdzona; sprawdź oficjalne komunikaty przed wyjściem.';results.append(note);}
+   else{const note=document.createElement('p');note.className='assistant-note';note.textContent='Sprawdzono warstwę zamknięć KPN. Nie obejmuje wszystkich zarządców, całych Izerów ani oceny warunków na szlaku.';results.append(note);}
+   for(const trip of choices){
+    const card=document.createElement('article');card.className='trip-choice';
+    const badges=document.createElement('p');badges.className='trip-badges';badges.textContent=trip.badges.join(' · ');
+    const title=document.createElement('h3');title.textContent=trip.title;
+    const metrics=document.createElement('p');metrics.className='trip-choice-metrics';metrics.textContent=`${(trip.distance/1000).toFixed(1)} km · ↑ ${Math.round(trip.up)} m · ok. ${formatDuration(trip.minutes)} z przerwami`;
+    const description=document.createElement('p');description.textContent=trip.description;
+    const start=document.createElement('small');start.textContent='Start i powrót: '+trip.points[0].name+'. Dojazd nie jest wliczony.';
+    const button=document.createElement('button');button.type='button';button.textContent='Otwórz w planerze';button.setAttribute('aria-label',`Otwórz w planerze: ${trip.title}`);
+    button.onclick=async()=>{if(busy)return;const openTicket=++generation;controls(true);button.disabled=true;status.textContent='Otwieranie wybranego wariantu…';try{const ok=await options.open(trip.points,{departure:'08:00',breakMinutes});if(openTicket!==generation)return;if(ok){root.hidden=true;document.getElementById('trip-assistant-toggle')?.setAttribute('aria-expanded','false');}status.textContent=ok?'Wariant otwarty. Możesz zmieniać punkty, zapisać GPX i sprawdzić odprawę.':'Otwarcie anulowane, ponieważ plan został zmieniony.';}catch{if(openTicket===generation)status.textContent='Nie udało się otworzyć wariantu. Spróbuj ponownie.';}finally{if(openTicket===generation)controls(false);button.disabled=false;}};
+    card.append(badges,title,metrics,description,start,button);results.append(card);
+   }
+   if(choices.length>1){
+    const wrap=document.createElement('div');wrap.className='trip-comparison';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Porównanie wariantów');
+    const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent='Porównaj warianty';table.append(caption);
+    const head=document.createElement('tr');for(const label of ['Wariant','Dystans','Podejścia','Czas z przerwami']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}table.append(head);
+    for(const trip of choices){const row=document.createElement('tr');for(const text of [trip.title,(trip.distance/1000).toFixed(1)+' km',Math.round(trip.up)+' m',formatDuration(trip.minutes)]){const cell=document.createElement('td');cell.textContent=text;row.append(cell);}table.append(row);}wrap.append(table);results.append(wrap);
+   }
+  }catch{if(current())status.textContent='Nie udało się przygotować propozycji. Sprawdź połączenie i spróbuj ponownie.';}finally{if(current())controls(false);}
+ }
+ return {cancel:()=>{++generation;controls(false);},open:()=>{root.hidden=!root.hidden;}};
+}
