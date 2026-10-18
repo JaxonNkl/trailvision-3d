@@ -45,8 +45,8 @@ export function trailLevel(height,current){
  if(current==='region'&&height>=4500&&height<=22000)return 'region';
  return height>18000?'overview':height>5500?'region':'detail';
 }
-export function selectTrails(data,bbox){
- const lines=data.lines.filter(line=>intersects(line.bbox,bbox));
+export function selectTrails(data,bbox,colors){
+ const lines=data.lines.filter(line=>(!colors||colors.has(line.color))&&intersects(line.bbox,bbox));
  return {lines,vertices:lines.reduce((sum,line)=>sum+line.points.length,0)};
 }
 export function bufferedTrailBounds(box,region){

@@ -68,5 +68,5 @@ export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>v
  });
  const removeChanged=viewer.camera.changed.addEventListener(changed);
  const removeEnd=viewer.camera.moveEnd.addEventListener(changed);
- return {setEnabled:(on:boolean)=>{enabled=on;layer.setEnabled(on,on?view():undefined);},stats:layer.stats,dispose(){removeFrame();removeChanged();removeEnd();layer.dispose();}};
+ return {setColors:(colors:string[])=>layer.setColors(colors,view()),setEnabled:(on:boolean)=>{enabled=on;layer.setEnabled(on,on?view():undefined);},stats:layer.stats,dispose(){removeFrame();removeChanged();removeEnd();layer.dispose();}};
 }

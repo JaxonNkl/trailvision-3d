@@ -1,14 +1,17 @@
-import {trailLevel,bufferedTrailBounds,contains,intersects,selectTrails,TRAIL_VERTEX_BUDGET} from './trailGeometry.mjs';
+import {trailLevel,bufferedTrailBounds,contains,intersects,selectTrails,TRAIL_VERTEX_BUDGET,TRAIL_COLORS} from './trailGeometry.mjs';
 // A bounded, cancellable layer. No Entity per trail; at most one visible batch
 // and one replacement being prepared. Raw display arrays are released on OFF.
 /** @param {{manifest:any,read:Function,render:Function,notify?:(text:string)=>void,delay?:number,maxWait?:number}} options */
 export function createTrailLayer({manifest,read,render,notify=()=>{},delay=180,maxWait=1000}){
+ let colors=new Set(Object.values(TRAIL_COLORS));
+ let colorNames=Object.keys(TRAIL_COLORS);
  let enabled=false,active,loaded,timer,latest,firstScheduled=0,generation=0,request,preferred,preparing;
  function clear(){clearTimeout(timer);timer=undefined;firstScheduled=0;}
  function cancel(){generation++;request?.abort();request=undefined;preparing=undefined;}
  function release(){active?.handle.destroy();active=undefined;loaded=undefined;preferred=undefined;}
  async function update(view){
   if(!enabled||!view)return;
+  if(!colors.size){notify("Wybierz co najmniej jeden kolor szlaku.");return;}
   latest=view;
   const region=manifest.bbox;
   if(!intersects(view.bbox,region)){cancel();release();notify('Szlaki poza widocznym obszarem.');return;}
@@ -28,7 +31,7 @@ export function createTrailLayer({manifest,read,render,notify=()=>{},delay=180,m
      if(signal.aborted||current!==generation)return;
      loaded={level,data};
     }
-    selection=selectTrails(loaded.data,bbox);
+    selection=selectTrails(loaded.data,bbox,colors);
     if(selection.vertices<=TRAIL_VERTEX_BUDGET)break;
    }
    if(selection.vertices>TRAIL_VERTEX_BUDGET)throw Error('Przekroczono limit szlaków.');
@@ -61,5 +64,12 @@ export function createTrailLayer({manifest,read,render,notify=()=>{},delay=180,m
   if(!enabled){release();notify('Szlaki wyłączone · pamięć warstwy zwolniona.');return;}
   if(view)void update(view);
  }
- return {setEnabled,schedule,update,dispose(){enabled=false;clear();cancel();release();},stats:()=>({enabled,pending:Boolean(request),vertices:active?.vertices||0,level:active?.level||null,cachedLevels:loaded?1:0})};
+ function setColors(values,view=latest){
+  const next=Object.keys(TRAIL_COLORS).filter(name=>values.includes(name));
+  if(next.join()===colorNames.join())return;
+  colorNames=next;colors=new Set(next.map(name=>TRAIL_COLORS[name]));
+  clear();cancel();active?.handle.destroy();active=undefined;
+  if(enabled&&view)void update(view);
+ }
+ return {setColors,setEnabled,schedule,update,dispose(){enabled=false;clear();cancel();release();},stats:()=>({enabled,colors:[...colorNames],pending:Boolean(request),vertices:active?.vertices||0,level:active?.level||null,cachedLevels:loaded?1:0})};
 }

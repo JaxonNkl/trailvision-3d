@@ -1,6 +1,6 @@
 {
   "name": "trailvision-3d",
-  "version": "5.10.2",
+  "version": "5.11.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm test && npm run build && node tools/check_built_worker.mjs"
+    "check": "npm test && npm run build && node tools/check_built_worker.mjs && node tools/check_weather_function.mjs"
   },
   "dependencies": {
     "cesium": "^1.133.0",
@@ -17,7 +17,8 @@
     "typescript": "^5.8.0"
   },
   "devDependencies": {
-    "vite-plugin-static-copy": "^2.3.2"
+    "vite-plugin-static-copy": "^2.3.2",
+    "esbuild": "^0.25.12"
   },
   "engines": {
     "node": ">=22"

@@ -84,3 +84,24 @@ test('zooming into a broad budget fallback restores fine detail rather than reta
  const f=fixture();f.layer.setEnabled(true,{...view,height:1000});await tick();assert.equal(f.layer.stats().level,'overview');
  await f.layer.update({...local,height:1000});assert.equal(f.layer.stats().level,'detail');assert.ok(f.layer.stats().vertices<=TRAIL_VERTEX_BUDGET);f.layer.dispose();
 });
+
+test('colour multiselect renders only selected colours, reuses data and releases geometry when empty',async()=>{
+ const f=fixture();f.layer.setColors(['red']);assert.equal(f.calls.length,0);
+ f.layer.setEnabled(true,view);await tick();
+ assert.ok(f.handles[0].lines.length);assert.ok(f.handles[0].lines.every(l=>l.color==='#e53935'));
+ assert.deepEqual(f.layer.stats().colors,['red']);const reads=f.calls.length;
+ f.layer.setColors(['green','red']);await tick();
+ assert.equal(f.calls.length,reads);assert.ok(f.handles.at(-1).lines.every(l=>['#e53935','#27994a'].includes(l.color)));
+ const count=f.handles.length;f.layer.setColors([]);await tick();
+ assert.equal(f.layer.stats().vertices,0);assert.equal(f.handles.length,count);assert.equal(f.handles.at(-1).destroyed,1);
+ f.layer.setColors(['blue']);await tick();assert.ok(f.handles.at(-1).lines.every(l=>l.color==='#1976d2'));
+ assert.equal(f.calls.length,reads);f.layer.dispose();
+});
+test('changing colours cancels an older pending render and cannot flash its unwanted colours',async()=>{
+ const pending=[];const f=fixture({render:(lines)=>new Promise(resolve=>pending.push({lines,resolve}))});
+ f.layer.setEnabled(true,view);await tick();f.layer.setColors(['green']);await tick();
+ const old={shown:0,destroyed:0,show(){this.shown++;},destroy(){this.destroyed++;}};
+ pending[0].resolve(old);await tick();assert.equal(old.shown,0);assert.equal(old.destroyed,1);
+ const current={show(){},destroy(){}};assert.ok(pending[1].lines.every(l=>l.color==='#27994a'));
+ pending[1].resolve(current);await tick();assert.ok(f.layer.stats().vertices<=TRAIL_VERTEX_BUDGET);f.layer.dispose();
+});

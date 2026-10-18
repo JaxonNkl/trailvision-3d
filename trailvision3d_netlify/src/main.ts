@@ -1429,6 +1429,8 @@ const osmGroups: { [key: string]: Cesium.Entity[] } = {
   viewpoints: [],
 };
 let osmFetched = false;
+const selectedTrailColors=()=>[...document.querySelectorAll<HTMLInputElement>('[data-trail-color]:checked')].map(input=>input.dataset.trailColor!);
+document.addEventListener('trail-colors-change',()=>trailRenderer?.setColors(selectedTrailColors()));
 let trailRenderer: ReturnType<typeof createTrailRenderer> | undefined;
 let trailRendererLoading:Promise<void>|undefined;
 function gradientTexture(stops: [number, string][]): HTMLCanvasElement {
@@ -1513,6 +1515,7 @@ function showOsmGroup(group: string, show: boolean) {
       trailRendererLoading=import('./trailRenderer').then(({createTrailRenderer})=>{
         if(!viewer)return;
         trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;});
+        trailRenderer.setColors(selectedTrailColors());
         trailRenderer.setEnabled((el('osm-trails') as HTMLInputElement).checked&&overlaysEnabled());
       }).catch(()=>{el('terrain-status').textContent='Nie udało się wczytać warstwy szlaków. Wyłącz i włącz ją ponownie.';}).finally(()=>{trailRendererLoading=undefined;});
     }
@@ -1877,6 +1880,10 @@ async function start() {
     el("message").textContent = "Mapa gotowa. Przygotowywanie terenu 3D…";
     update();
     void activateTerrain();
+    const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
+      removeWeatherPaint();
+      setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
+    });
   } catch (err) {
     console.error("Uruchomienie mapy:", err);
     el("message").textContent =
