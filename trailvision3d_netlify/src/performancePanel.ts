@@ -29,7 +29,7 @@ export function installPerformancePanel(options:Options){
    // Validate again: resize or layer change may have stopped all rendering.
    if(document.hidden||frameContextKey(options.context())!==key){abort('Warunki pomiaru zmieniły się. Uruchom ponownie.');return;}
    const result=sample.finish(),memoryAfter=heap();cleanup();
-   const record={date:new Date().toISOString(),version:'5.12.0',...result,wallTimeMs:performance.now()-started,memoryBefore,memoryAfter,moved,context,endTrails:options.context().trails};
+   const record={date:new Date().toISOString(),version:'5.11.0',...result,wallTimeMs:performance.now()-started,memoryBefore,memoryAfter,moved,context,endTrails:options.context().trails};
    records.push(record);if(records.length>4)records.shift();list.replaceChildren();
    for(const r of records){const item=document.createElement('li');const trails=r.context.layers['osm-trails']&&r.context.layer!=='satellite';item.textContent=`Szlaki ${trails?'ON':'OFF'} · ${r.fps.toFixed(1)} FPS · 95% odstępów między klatkami ≤ ${r.p95ms===null?'—':r.p95ms.toFixed(1)} ms · pamięć JS: ${r.memoryAfter===null?'brak danych':(r.memoryAfter/1024**2).toFixed(1)+' MB'}${r.moved?'':' · kamera nieruchoma'}`;list.append(item);}
    download.disabled=false;status.textContent='Pomiar zakończony. Porównuj wyniki przy takim samym widoku i podobnym ruchu kamery.';
