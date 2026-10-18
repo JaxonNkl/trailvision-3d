@@ -8,10 +8,11 @@ export function selectTrips(candidates,{hours=6,fitness='regular',breakMinutes=3
  const selected=eligible.slice(0,3);
  return selected.map(c=>({...c,badges:[c.distance===Math.min(...selected.map(x=>x.distance))?'Najkrótsza':null,c.up===Math.min(...selected.map(x=>x.up))?'Najmniej podejść':null,c.highlights===Math.max(...selected.map(x=>x.highlights))?'Najwięcej punktów programu':null].filter(Boolean)}));
 }
+// https://gml.noaa.gov/grad/solcalc/solareqns.PDF
 // NOAA fractional-year approximation, sunset at a geometric solar altitude -0.833°.
 export function sunsetMinutes(date,lon,lat){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date),read=k=>Number(parts.find(p=>p.type===k)?.value);
- const y=read('year'),m=read('month'),d=read('day'),day=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/86400000),g=2*Math.PI/365*(day-1);
+ const y=read('year'),m=read('month'),d=read('day'),day=Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/86400000),g=2*Math.PI/((y%4===0&&(y%100!==0||y%400===0))?366:365)*(day-1);
  const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
  const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),rad=Math.PI/180;
  const cos=(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec))-Math.tan(lat*rad)*Math.tan(dec));if(cos<-1||cos>1)return null;

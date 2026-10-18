@@ -33,3 +33,5 @@ Weryfikacja katalogu na pełnym lokalnym grafie: 18/18 tras poprawnych, najwięk
 Trasy A → B mają osobno wskazany start i metę. Podejście do szczytu startowego, zejście ze szczytu końcowego oraz transport powrotny nie są wliczone, jeśli nie stanowią części zaplanowanego przebiegu. Bardzo długie przejścia mogą wymagać podziału na etapy; aplikacja nie rezerwuje noclegu ani transportu. Odprawa ostrzega o powrocie po zachodzie słońca.
 
 Formularz propozycji pozwala wybrać godzinę wyjścia dzisiaj; początkowo używa aktualnej godziny polskiej. Odprawa sygnalizuje, gdy ustawiona godzina na dziś już minęła. Czas i logistyka trasy A → B nie obejmują transportu powrotnego.
+
+Weryfikacja rozszerzenia: podgląd z limitem 10 h pokazuje Stóg → Szrenica i Świeradów → Szklarska. Przy 20 h i odpowiednim limicie wysiłku pojawia się Świeradów → Karpacz (~47,6 km); po otwarciu odprawa poprawnie rozpoznaje powrót następnego dnia i po zachodzie. Rozmiary 390×844 oraz 844×390 bez poziomego przewijania. Brak błędów konsoli w tej próbie. Pogoda obejmuje wszystkie z sześciu punktów źródłowych znajdujące się do 8 km od przebiegu, także przy długiej trasie.

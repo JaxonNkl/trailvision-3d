@@ -28,7 +28,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   if(!data)paragraph('Rozwiń odprawę, aby pobrać aktualne dane.');
   else if(!Array.isArray(data.weather?.places))paragraph('Pogoda chwilowo niedostępna. Nie potwierdzono warunków.');
   else{
-   const nearby=WEATHER_PLACES.map(place=>({...place,distance:Math.min(...route.points.filter((_:any,i:number)=>i%Math.max(1,Math.floor(route.points.length/500))===0).map((p:number[])=>metres(p,[place.lon,place.lat])))})).filter(p=>p.distance<=8000).sort((a,b)=>a.distance-b.distance).slice(0,3);
+   const nearby=WEATHER_PLACES.map(place=>({...place,distance:Math.min(...route.points.filter((_:any,i:number)=>i%Math.max(1,Math.floor(route.points.length/500))===0).map((p:number[])=>metres(p,[place.lon,place.lat])))})).filter(p=>p.distance<=8000).sort((a,b)=>a.distance-b.distance).slice(0,6);
    if(!nearby.length)paragraph('Brak punktu pogodowego blisko tej trasy.');
    for(const place of nearby){const row=data.weather.places.find((r:any)=>r.id===place.id);if(!row||row.kind==='unavailable'){paragraph(place.name+': brak aktualnych danych.');continue;}
     const metric=(m:any,unit:string)=>m&&Number.isFinite(m.value)&&Number.isFinite(Date.parse(m.time))&&Math.abs(Date.now()-Date.parse(m.time))<=2*3600000?`${Math.round(m.value)}${unit} · ${weatherTime(m.time)}`:'brak danych';
