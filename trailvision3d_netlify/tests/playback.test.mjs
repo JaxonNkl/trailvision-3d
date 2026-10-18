@@ -75,3 +75,9 @@ test('POI visibility updates retain a Property rather than assigning a raw boole
  const f=fixture();f.run('const graphic={};setGraphicVisibility(graphic,false);const show=graphic.show;setGraphicVisibility(graphic,true);');
  assert.equal(f.run('graphic.show===show'),true);assert.equal(f.run('graphic.show.value'),true);
 });
+
+test('manual map input releases an active flyby even when the ordinary follow camera is off',()=>{
+ const handlers=[...main.matchAll(/canvas\.addEventListener\(\s*"(?:pointerdown|wheel)",\s*(\(\) => \{[\s\S]*?\})/g)].map(match=>match[1]);
+ assert.equal(handlers.length,2);
+ for(const handler of handlers){let released=0;const context=vm.createContext({freeCamera:true,flyby:{active:()=>true},releaseCamera:()=>released++});vm.runInContext(`(${handler})();`,context);assert.equal(released,1);}
+});

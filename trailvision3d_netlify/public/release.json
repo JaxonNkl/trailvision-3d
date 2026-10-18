@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 165,
+  "totalTests": 166,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -58,6 +58,6 @@
   ],
   "trailColorTests": 2,
   "weatherTests": 7,
-  "flybyTests": 10,
+  "flybyTests": 11,
   "flybyBrowserValidated": true
 }

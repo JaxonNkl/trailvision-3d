@@ -1816,14 +1816,14 @@ async function start() {
     canvas.addEventListener(
       "pointerdown",
       () => {
-        if (!freeCamera) releaseCamera();
+        if (!freeCamera || flyby.active()) releaseCamera();
       },
       { passive: true },
     );
     canvas.addEventListener(
       "wheel",
       () => {
-        if (!freeCamera) releaseCamera();
+        if (!freeCamera || flyby.active()) releaseCamera();
       },
       { passive: true },
     );

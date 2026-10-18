@@ -20,6 +20,6 @@ Nie dodano usług Google. Podkład nadal pochodzi z Mapbox, wysokości z Cesium 
 
 ## Sprawdzenia
 
-`npm run check`: 165 testów, strict TypeScript, weryfikacja danych, build, skompilowany Worker i bundlowanie funkcji pogodowej.
+`npm run check`: 166 testów, strict TypeScript, weryfikacja danych, build, skompilowany Worker i bundlowanie funkcji pogodowej.
 
 Podgląd Cloudflare: lot demonstracyjny i plan Śnieżka → Samotnia, pauza/wznowienie, zakończenie, responsywne kontrolki przy 390×844 i 844×390. To testy okna przeglądarki, bez fizycznego telefonu i bez pomiaru FPS/RAM.
