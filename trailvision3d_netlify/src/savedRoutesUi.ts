@@ -1,6 +1,6 @@
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
 import {formatDuration} from './routeProfile.mjs';
-import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY} from './savedRoutes.mjs';
+import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY,ROUTE_LIBRARY_BACKUP_LIMIT} from './savedRoutes.mjs';
 type Draft={points:{name:string;point:number[]}[];ready:boolean;networkVersion?:string;stats?:any;schedule?:{departure:string;breakMinutes:number}};
 export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;open:(record:any)=>Promise<boolean>}){
  const shell=document.createElement('details');shell.className='saved-routes';
@@ -15,7 +15,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
  function refresh(){
   name.disabled=busy;find<HTMLButtonElement>('[data-import]').disabled=busy;
   const draft=options.draft(),alreadySaved=records.some(item=>item.name===name.value.trim()&&routeFingerprint(item)===routeFingerprint(draft));save.disabled=busy||!available||!draft.ready||alreadySaved;save.textContent=alreadySaved?'Trasa zapisana':'Zapisz jako nową';
-  const dirty=active&&(routeFingerprint(draft)!==baseline||name.value.trim()!==active.name);
+  const dirty=active&&active.kind!=='gpx'&&(routeFingerprint(draft)!==baseline||name.value.trim()!==active.name);
   update.disabled=busy||!available||!active||!draft.ready||!dirty;
   state.textContent=active?`Otwarta: ${active.name}${dirty?' · niezapisane zmiany':''}`:draft.points.length?'Gotowy plan możesz zapisać pod własną nazwą.':'Zaplanuj trasę, a potem nadaj jej nazwę.';
   if(alreadySaved)state.textContent+=' Ten plan jest już zapisany. Zmień nazwę, aby zapisać kopię.';
@@ -28,12 +28,12 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
    if(!routes.length){const empty=document.createElement('li');empty.className='saved-empty';empty.textContent='Twoje zapisane trasy pojawią się tutaj.';list.append(empty);}
    for(const item of routes){
     const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('small'),actions=document.createElement('div');
-    row.dataset.active=String(active?.id===item.id);title.textContent=item.name;const timing=tripTiming(item.stats,item.schedule.departure,item.schedule.breakMinutes),legs=item.points.length-1;detail.textContent=`${legs} ${legs===1?'etap':legs<5?'etapy':'etapów'}${Number.isFinite(item.stats.distance)?' · '+(item.stats.distance/1000).toFixed(1)+' km':''}${timing?` · ok. ${formatDuration(timing.total)} z przerwami`:''} · wyjście ${item.schedule.departure}${timing?` · dotarcie ok. ${arrivalLabel(timing)}${timing.elevated?'':' (bez podejść)'}`:''} · zapis ${new Date(item.updatedAt).toLocaleDateString('pl-PL')}`;
+    row.dataset.active=String(active?.id===item.id);title.textContent=item.name;const timing=item.kind==='gpx'?null:tripTiming(item.stats,item.schedule.departure,item.schedule.breakMinutes),legs=item.points.length-1;detail.textContent=`${item.kind==='gpx'?'Ślad GPX':legs+' '+(legs===1?'etap':legs<5?'etapy':'etapów')}${Number.isFinite(item.stats.distance)?' · '+(item.stats.distance/1000).toFixed(1)+' km':''}${timing?` · ok. ${formatDuration(timing.total)} z przerwami`:''}${item.kind==='gpx'?' · '+item.track.points.length+' punktów':' · wyjście '+item.schedule.departure}${timing?` · dotarcie ok. ${arrivalLabel(timing)}${timing.elevated?'':' (bez podejść)'}`:''} · zapis ${new Date(item.updatedAt).toLocaleDateString('pl-PL')}`;
     actions.className='saved-actions';
     const open=document.createElement('button');open.type='button';open.textContent='Otwórz';open.disabled=busy;open.setAttribute('aria-label',`Otwórz trasę ${item.name}`);
     open.onclick=async()=>{
      const ticket=++opening;busy=true;render();message(`Otwieranie: ${item.name}…`);
-     try{if(await options.open(item)&&ticket===opening){active=item;name.value=item.name;baseline=routeFingerprint(options.draft());message('Otworzono plan. Poprzedni przywrócisz przyciskiem Cofnij. Trasę przeliczamy według aktualnej sieci.');}else if(ticket===opening)message('Nie otwarto trasy — plan został zmieniony lub otwieranie przerwano.');}
+     try{if(await options.open(item)&&ticket===opening){active=item;name.value=item.name;baseline=routeFingerprint(options.draft());message(item.kind==='gpx'?'Otworzono oryginalny ślad GPX w podglądzie 3D.':'Otworzono plan. Poprzedni przywrócisz przyciskiem Cofnij. Trasę przeliczamy według aktualnej sieci.');}else if(ticket===opening)message('Nie otwarto trasy — plan został zmieniony lub otwieranie przerwano.');}
      catch(error){message(error instanceof Error?error.message:String(error));}
      finally{if(ticket===opening){busy=false;render();}}
     };
@@ -64,7 +64,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
  save.onclick=()=>persist(false);update.onclick=()=>persist(true);name.addEventListener('input',refresh);
  find<HTMLButtonElement>('[data-export]').onclick=()=>{try{const blob=new Blob([library.export()],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='TRAILVISION-moje-trasy.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Pobrano kopię. Możesz wczytać ją na innym urządzeniu.');}catch(error){message(error instanceof Error?error.message:String(error));}};
  find<HTMLButtonElement>('[data-import]').onclick=()=>file.click();
- file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;busy=true;render();try{if(chosen.size>1024*1024)throw Error('Kopia może mieć maksymalnie 1 MB.');const count=library.import(await chosen.text());message(`Wczytano ${count} zapisów jako nowe trasy.`);}catch(error){message(error instanceof Error?error.message:String(error));}finally{file.value='';busy=false;render();}};
+ file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;busy=true;render();try{if(chosen.size>ROUTE_LIBRARY_BACKUP_LIMIT)throw Error('Kopia może mieć maksymalnie 16 MB.');const count=library.import(await chosen.text());message(`Wczytano ${count} zapisów jako nowe trasy.`);}catch(error){message(error instanceof Error?error.message:String(error));}finally{file.value='';busy=false;render();}};
  const storageChanged=(event:StorageEvent)=>{if(event.key===ROUTE_LIBRARY_KEY||event.key===null){render();message('Lista zapisów zmieniła się w innej karcie. Otwartą trasę zapisz jako nową lub otwórz ponownie przed aktualizacją.');}};
  window.addEventListener('storage',storageChanged);window.addEventListener('atlas:library-changed',render);render();
  return {refresh,beginSave(){shell.open=true;shell.scrollIntoView({block:'nearest',behavior:'auto'});name.focus();},dispose(){++opening;window.removeEventListener('storage',storageChanged);window.removeEventListener('atlas:library-changed',render);shell.remove();}};

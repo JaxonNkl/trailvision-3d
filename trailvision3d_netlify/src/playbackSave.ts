@@ -1,6 +1,6 @@
 import {createSavedRoutes,ROUTE_LIBRARY_KEY} from './savedRoutes.mjs';
 import {capturePreviewDraft,findPreviewRecord,savePreviewRoute} from './playbackSaveState.mjs';
-type Draft={ready:boolean;points:{name:string;point:number[]}[];schedule?:{departure:string;breakMinutes:number};stats?:any;networkVersion?:string};
+type Draft={kind?:string;name?:string;track?:{points:number[][];hasElevation:boolean;summary:string};ready:boolean;points:{name:string;point:number[]}[];schedule?:{departure:string;breakMinutes:number};stats?:any;networkVersion?:string};
 export function installPlaybackSave(anchor:HTMLElement){
  const shell=document.createElement('div');shell.className='playback-save';shell.hidden=true;
  shell.innerHTML='<button type="button" class="secondary-button" data-preview-save>Zapisz w Moich trasach</button><p role="status" data-preview-save-status></p><small>Zapis na tym urządzeniu i dla tego adresu strony.</small>';

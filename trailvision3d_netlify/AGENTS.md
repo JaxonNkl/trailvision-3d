@@ -12,7 +12,7 @@ To aplikacja Vite + TypeScript + Cesium dla Karkonoszy i Gór Izerskich. W repoz
 - Duże dane i modele w `public/` są częścią aplikacji. Nie usuwaj ich podczas aktualizacji. Każdy publikowany plik musi mieścić się w limicie sprawdzanym przez projekt.
 - Planowanie korzysta z lokalnego grafu i Workera, bez zapytań Overpass przy każdym starcie. Zmiana regionu/grafu wymaga zgodnych manifestów i sum kontrolnych. Nie upraszczaj grafu routingu w celu przyspieszenia wyświetlania szlaków.
 - Szlaki są domyślnie wyłączone i ładowane na żądanie. Zachowaj budżety geometrii, anulowanie opóźnionych operacji i zwalnianie warstwy. Nie zastępuj tego tysiącami Entity.
-- Biblioteka tras ma format 2 i odczytuje też format 1. Zachowaj harmonogram, zgodność starszych zapisów, limit 50 planów i ochronę przed duplikatami. Nie kasuj danych biblioteki w ramach testu bezpośrednio na stronie produkcyjnej.
+- Biblioteka tras ma format 3 (plany oraz pełne ślady GPX) i odczytuje też formaty 1 i 2. Zachowaj harmonogram, zgodność starszych zapisów, limit 50 planów i ochronę przed duplikatami. Nie kasuj danych biblioteki w ramach testu bezpośrednio na stronie produkcyjnej.
 - Brak danych wysokości jest stanem nieznanym, nie zerowym przewyższeniem. Czas i godziny dotarcia są szacunkami. Nie opisuj mapy jako posiadającej teren 3D, jeśli provider wysokości nie został sprawdzony.
 
 ## Weryfikacja

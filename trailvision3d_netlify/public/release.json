@@ -1,6 +1,6 @@
 {
-  "version": "5.13.2",
-  "release": "5.13.2 Atlas — zapis trasy z podglądu 3D",
+  "version": "5.13.3",
+  "release": "5.13.3 Atlas — zapis i odtwarzanie GPX z Moich tras",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 183,
+  "totalTests": 191,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 4,
@@ -32,7 +32,7 @@
   "undoHistoryLimit": 40,
   "cardRouteTests": 3,
   "savedRoutesTests": 14,
-  "savedRoutesUiTests": 13,
+  "savedRoutesUiTests": 14,
   "savedRouteLimit": 50,
   "routeProfileTests": 9,
   "routeProfileUiTests": 3,
@@ -43,7 +43,7 @@
   "responsiveBrowserValidated": true,
   "physicalMobileValidated": false,
   "tripTimingTests": 7,
-  "routeLibrarySchema": 2,
+  "routeLibrarySchema": 3,
   "typecheckStrict": true,
   "bundleReport": "bundle-report.json",
   "workerRpcTests": 5,
@@ -62,5 +62,6 @@
   "tripBrowserValidated": true,
   "cesiumWorldImageryValidated": true,
   "mapStartupTests": 2,
-  "playbackSaveTests": 5
+  "playbackSaveTests": 5,
+  "gpxSavedRoutesTests": 7
 }
