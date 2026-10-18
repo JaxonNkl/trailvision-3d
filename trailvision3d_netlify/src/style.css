@@ -117,3 +117,5 @@
 #map-loading[hidden]{display:none}
 @media(max-width:700px){#map-loading{padding:0 24px 38dvh}}
 @media(prefers-reduced-motion:reduce){#map{transition:none}}
+
+.weather-placeholder-summary{padding:12px 14px;font-size:12px;line-height:normal}.weather-placeholder-summary>span{display:inline-block;vertical-align:middle;font-weight:600}.weather-placeholder-summary small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:4px}

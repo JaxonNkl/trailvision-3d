@@ -1055,6 +1055,7 @@ function addPlaces() {
   // rests, instead of swapping the collision winners every 500 ms during a drag.
   let labelsChangedAt = performance.now();
   let labelsDirty = true;
+  let lastLabelSelection = 0;
   let labelCamera: Cesium.Cartesian3 | undefined;
   let labelDirection: Cesium.Cartesian3 | undefined;
   let labelUp: Cesium.Cartesian3 | undefined;
@@ -1069,8 +1070,9 @@ function addPlaces() {
       labelUp=Cesium.Cartesian3.clone(viewer.camera.upWC);
       labelsChangedAt=now;labelsDirty=true;
     }
-    if(!labelsDirty || now-labelsChangedAt<200)return;
-    labelsDirty=false;
+    const following=workspaceMode==="playback" && playing && !freeCamera;
+    if(!labelsDirty || (now-labelsChangedAt<200 && (!following || now-lastLabelSelection<1000)))return;
+    labelsDirty=false;lastLabelSelection=now;
     refreshPlaces();
   });
   viewer.scene.globe.tileLoadProgressEvent.addEventListener((count:number)=>{
@@ -2112,6 +2114,10 @@ for (const [id, role] of [
     }
   };
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
+// Reserve the weather card before its deferred module arrives: no panel jump.
+const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
+weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';
+document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
 let tripAssistant:ReturnType<typeof import('./tripAssistant')['installTripAssistant']>|undefined;
 let assistantLoading=false;
 el('trip-assistant-toggle').onclick=async()=>{
