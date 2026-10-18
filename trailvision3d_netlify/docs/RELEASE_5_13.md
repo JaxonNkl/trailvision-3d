@@ -28,6 +28,8 @@ Usunięto Mapbox i odwołania do jego tokenu, logo oraz adresów kafli. Przywró
 
 ## Weryfikacja
 
-Weryfikacja katalogu na pełnym lokalnym grafie: 18/18 tras poprawnych, największe dopasowanie punktu 22 m. Pełny check obejmuje testy, strict TypeScript, dane, build, Workera oraz bundlowanie obu funkcji Pages. Szczegóły testów przeglądarkowych w opisie PR po ich wykonaniu. Bez deklaracji FPS, testu fizycznego telefonu ani audytu terenowego.
+Weryfikacja katalogu na pełnym lokalnym grafie: 18/18 tras poprawnych, największe dopasowanie punktu 22 m. Pełny check obejmuje testy, strict TypeScript, dane, build, Workera oraz bundlowanie obu funkcji Pages. Podgląd Cloudflare: propozycje Karpacza, wariant Stóg Izerski → Szrenica i Świeradów → Szklarska, otwarcie w edytowalnym planerze, odprawa z pomiarami/prognozami i odpowiedzią KPN, teren 3D i zdjęcia Cesium; rozmiar 390×844 bez poziomego przewijania. Dalsze szczegóły w opisie PR. Bez deklaracji FPS, testu fizycznego telefonu ani audytu terenowego.
 
 Trasy A → B mają osobno wskazany start i metę. Podejście do szczytu startowego, zejście ze szczytu końcowego oraz transport powrotny nie są wliczone, jeśli nie stanowią części zaplanowanego przebiegu. Bardzo długie przejścia mogą wymagać podziału na etapy; aplikacja nie rezerwuje noclegu ani transportu. Odprawa ostrzega o powrocie po zachodzie słońca.
+
+Formularz propozycji pozwala wybrać godzinę wyjścia dzisiaj; początkowo używa aktualnej godziny polskiej. Odprawa sygnalizuje, gdy ustawiona godzina na dziś już minęła. Czas i logistyka trasy A → B nie obejmują transportu powrotnego.

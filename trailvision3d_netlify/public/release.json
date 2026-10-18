@@ -59,6 +59,6 @@
   "weatherTests": 7,
   "tripAssistantTests": 21,
   "tripCatalogRoutes": 18,
-  "tripBrowserValidated": false,
-  "cesiumWorldImageryValidated": false
+  "tripBrowserValidated": true,
+  "cesiumWorldImageryValidated": true
 }

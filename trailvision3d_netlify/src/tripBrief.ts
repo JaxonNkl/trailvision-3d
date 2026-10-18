@@ -17,6 +17,8 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   body.replaceChildren();const timing=tripTiming(route,schedule.departure,schedule.breakMinutes),analysis=analyseRoute(route),point=route.points[Math.floor(route.points.length/2)];
   heading('Plan na dziś');paragraph(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'full'}).format(new Date()));
   paragraph(`${(route.distance/1000).toFixed(1)} km · podejścia ${Number.isFinite(route.up)?Math.round(route.up)+' m':'nieznane'} · czas z przerwami ok. ${formatDuration(timing?.total)}`);
+  const nowClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+  if(timing?.validDeparture&&schedule.departure<nowClock)paragraph('Podana godzina wyjścia na dziś już minęła. Ustaw właściwą godzinę przed oceną powrotu i zapasu światła.');
   paragraph(`Wyjście ${schedule.departure} · powrót około ${arrivalLabel(timing)}. Szacunek nie uwzględnia pogody, oblodzenia ani utrudnień.`);
   const sunset=sunsetMinutes(new Date(),point[0],point[1]);paragraph('Zachód słońca: '+(sunset===null?'brak danych':clockLabel(sunset)+' (orientacyjnie)'));paragraph(daylightAdvice(timing,sunset));
   heading('Przebieg i wysiłek');

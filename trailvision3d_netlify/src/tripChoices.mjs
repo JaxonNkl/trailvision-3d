@@ -2,7 +2,7 @@ export const FITNESS={occasional:{name:'Chodzę okazjonalnie',distance:12000,up:
 export function selectTrips(candidates,{hours=6,fitness='regular',breakMinutes=30}={}){
  if(!Number.isFinite(hours)||hours<1||hours>20||!FITNESS[fitness]||!Number.isFinite(breakMinutes)||breakMinutes<0||breakMinutes>180)throw Error('Sprawdź czas, kondycję i przerwy.');
  const limit=FITNESS[fitness];
- const ranked=candidates.map(c=>({...c,minutes:Number.isFinite(c.up)?Math.ceil((c.distance/4000+c.up/600)*60)+breakMinutes:null}));
+ const ranked=candidates.map(c=>({...c,minutes:Number.isFinite(c.up)?Math.max(1,Math.round((c.distance/4000+c.up/600)*60))+breakMinutes:null}));
  const eligible=ranked.filter(c=>Number.isFinite(c.distance)&&c.distance>0&&Number.isFinite(c.up)&&c.up>=0&&c.minutes!==null&&c.minutes<=hours*60&&c.distance<=limit.distance&&c.up<=limit.up);
  eligible.sort((a,b)=>b.highlights-a.highlights||a.minutes-b.minutes);
  const selected=eligible.slice(0,3);
