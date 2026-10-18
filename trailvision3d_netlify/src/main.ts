@@ -29,6 +29,7 @@ let activeRoute: "demo" | "gpx" | "plan" | null = "demo";
 let importedGpx: { points: Pt[]; elevation: boolean; name: string; summary: string } | undefined;
 let importRevision = 0;
 const app = document.querySelector<HTMLDivElement>("#app")!;
+app.dataset.engineReadyMs=String(Math.round(performance.now()));
 app.innerHTML = `<div id="map" class="map-preparing"></div><div id="map-loading" role="status">Przygotowujemy widok gór…</div><button id="panel-toggle" type="button" aria-expanded="true">Ukryj panel</button><div class="top"><div class="logo">▲ TRAILVISION <span>3D</span></div><div class="sub">KARKONOSZE · RELEASE 5.0</div></div><section class="panel"><div class="eyebrow" id="route-kind">TRASA DEMONSTRACYJNA</div><h1 id="route-name">Grań Karkonoszy</h1><p id="route-summary">Ślad GPX · profil wysokości · symulacja 3D</p><div class="stats"><div><strong id="km">0.00</strong><small>km / <span id="total">—</span></small></div><div><strong id="alt">—</strong><small>m n.p.m.</small></div><div><strong id="pct">0%</strong><small>postęp</small></div></div><div class="route-controls"><label for="gpxfile">Własna trasa GPX</label><input id="gpxfile" type="file" hidden accept=".gpx,application/gpx+xml,application/xml,text/xml"/><button id="gpx-choose" type="button">Wybierz plik GPX</button><span id="gpx-filename" role="status">Nie wybrano pliku</span><div class="route-source-actions"><button id="use-plan" type="button">Odtwórz plan z mapy</button><button id="use-gpx" type="button" disabled>Odtwórz wgrany GPX</button><button id="remove-gpx" type="button" disabled>Usuń GPX</button></div><label class="poi-toggle"><input id="showslope" type="checkbox"/> Kolory nachylenia trasy</label><span class="poi-note">Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.</span></div><div class="profile-heading"><span>PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca</span><span id="profilepoint">—</span></div><canvas id="profile" height="110" title="Kliknij punkt profilu, aby przesunąć turystę"></canvas><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Postęp trasy"/><div class="actions"><button id="play">▶ Odtwórz</button><button id="reset">↺ Reset</button><button id="drone" class="active">Dron</button><button id="hiker">Turysta</button><button id="overview">Cała trasa</button><button id="freecam">🖱 Wolna kamera</button><button id="follow">◎ Śledź turystę</button></div><div class="layer-controls"><label for="layer">Podkład mapy</label><select id="layer"><option value="hybrid">🛰 Hybryda OSM + Satelita</option><option value="satellite">🛰 Satelita</option><option value="map">🗺 Mapa OSM</option></select></div><div class="terrain-connection"><strong>TEREN 3D</strong><p id="terrain-connection-status" role="status">Przygotowywanie terenu…</p><button id="terrain-retry" type="button" disabled>Ponów wczytywanie terenu</button><small>Rzeczywista rzeźba gór · skala wysokości 1:1</small></div><div class="terrain-controls"><label>Warstwy terenowe · niezależne</label><label class="poi-toggle"><input id="terrain-slope" type="checkbox"/> 🌡 Nachylenie zboczy</label><label class="poi-toggle"><input id="terrain-contours" type="checkbox"/> ≋ Poziomice (20 m)</label><label class="poi-toggle"><input id="terrain-aspect" type="checkbox"/> 🧭 Ekspozycja zboczy</label><label class="poi-toggle"><input id="osm-surface" type="checkbox"/> 🪨 Typ nawierzchni</label><label class="poi-toggle"><input id="osm-trails" type="checkbox"/> 🥾 Oznaczenia szlaków</label><label class="poi-toggle"><input id="osm-viewpoints" type="checkbox"/> 👁 Punkty widokowe</label><span class="poi-note" id="terrain-status">Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.</span></div><div class="poi-controls"><label>Oznaczenia 3D</label><label class="poi-toggle"><input id="showpeaks" type="checkbox" checked/> ⛰ Szczyty</label><label class="poi-toggle"><input id="showhuts" type="checkbox" checked/> ⌂ Schroniska i budowle</label><label class="poi-toggle"><input id="showlifts" type="checkbox" checked/> 🚡 Wyciągi i koleje</label><label class="poi-toggle"><input id="osm-rocks" type="checkbox" checked/> 🪨 Skały i formacje</label><label class="poi-toggle"><input id="osm-towns" type="checkbox" checked/> 🏘 Miejscowości</label><label class="poi-toggle"><input id="osm-nature" type="checkbox" checked/> 🌲 Przyroda i obiekty szlakowe</label><label class="poi-toggle"><input id="smartlabels" type="checkbox" checked/> ✨ Inteligentne etykiety</label><div class="poi-note" id="osm-poi-status" role="status">Lokalny katalog OSM: wczytywanie…</div><button id="osm-retry" type="button" style="width:100%;margin-top:6px">↻ Ponów odczyt lokalnego katalogu</button><span class="poi-note">Model 3D: obserwatorium na Śnieżce. Schroniska i pozostałe obiekty są oznaczone punktami i nazwami.</span></div><div class="cinematic-controls"><label for="cinematic">Kamera 2.0</label><select id="cinematic"><option value="cinematic">🎬 Filmowa (płynna)</option><option value="direct">⚡ Bezpośrednia</option></select><label for="smooth">Płynność</label><input id="smooth" type="range" min="1" max="10" value="7" aria-label="Płynność kamery"/><span id="smoothvalue">7/10</span></div><div class="speed-controls"><label for="speed">Prędkość animacji</label><select id="speed" aria-label="Prędkość animacji"><option value="1">×1 — spokojnie</option><option value="2">×2</option><option value="4">×4</option><option value="10">×10</option></select><span id="remaining">Cała trasa: 30 min</span></div><div id="terrain-health" class="health" role="status">Sprawdzanie terenu…</div><div class="hint" role="status" id="message">Wczytywanie terenu…</div></section><div class="credit">Cesium · zdjęcia: Cesium World Imagery · teren: Cesium ion · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a> · wymagany internet dla podkładów</div>`;
 const el = (id: string) => document.getElementById(id)!;
 function section(title: string, selectors: string[], open = false) {
@@ -527,7 +528,9 @@ async function loadOsmPoiLabels() {
   try {
     const data = { elements: await loadLocalOsm("huts") };
     const seen = new Set<string>();
+    let batch=0;
     for (const f of data.elements || []) {
+      if(++batch % 40 === 0)await new Promise(resolve=>setTimeout(resolve,0));
       const t = f.tags || {};
       const name = String(t["name:pl"] || t.name || t["name:cs"] || "").trim();
       if (!name) continue;
@@ -1018,6 +1021,7 @@ function addPlaces() {
     if (place.name === "Obserwatorium na Śnieżce") {
       model = viewer.entities.add({
         name: place.name,
+        show:false,
         position: Cesium.Cartesian3.fromDegrees(place.lon, place.lat),
         // Nowa rekonstrukcja obserwatorium: standardowy glTF Y-up, skala w metrach.
         // Korekta azymutu w stopniach, gdy porównamy obrys z satelitą.
@@ -1849,7 +1853,10 @@ async function start() {
     showOpeningView();
     addOrientationTowns();
     addPlaces();
-    const catalogStartup=Promise.all([loadOsmPoiLabels(),loadExtendedPoi()]).finally(()=>{searchCatalogReady=true;document.dispatchEvent(new Event('atlas:places-ready'));});
+    const loadCatalog=()=>void Promise.allSettled([loadOsmPoiLabels(),loadExtendedPoi()]).then(()=>{
+      searchCatalogReady=true;app.dataset.catalogReadyMs=String(Math.round(performance.now()));
+      document.dispatchEvent(new Event('atlas:places-ready'));
+    });
     el("terrain-status").textContent="Szlaki i punkty widokowe wczytujemy po włączeniu warstwy.";
     walker = viewer.entities.add({
       name: "Turysta",
@@ -1879,14 +1886,21 @@ async function start() {
     el("message").textContent = "Mapa gotowa. Przygotowywanie terenu 3D…";
     update();
     // The panel is usable immediately; reveal the map after its first settled frame.
-    const startup=createMapStartup({now:()=>performance.now()});
+    const startup=createMapStartup({now:()=>performance.now(),afterReveal:()=>{
+      // Let the first visible map paint before competing for bandwidth/CPU.
+      setTimeout(()=>{
+        if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});
+        else loadCatalog();
+      },250);
+    }});
     let resourcesSettled=false;
-    void Promise.allSettled([imageryStartup,catalogStartup,activateTerrain()]).then(()=>{resourcesSettled=true;});
+    void Promise.allSettled([imageryStartup,activateTerrain()]).then(()=>{resourcesSettled=true;});
     const removeStartup=viewer.scene.postRender.addEventListener(()=>{
       if(!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded}))return;
       refreshPlaces();
       el("map").classList.remove("map-preparing");
       el("map-loading").hidden=true;
+      app.dataset.mapReadyMs=String(Math.round(performance.now()));
       removeStartup();
     });
     const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
