@@ -4,3 +4,56 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a{transition:none!important}.button:hover{transform:none}}
 
 .hero-art{overflow:hidden}
+
+/* Homepage journey: one photographic layer, independent of the map engine. */
+.mountain-home{isolation:isolate;background:#111c1b}
+.mountain-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#182721}
+.mountain-photo{position:absolute;left:-10%;top:-8%;width:125%;height:140%;max-width:none;object-fit:cover;object-position:60% 48%;filter:blur(1.6px);transform-origin:35% 60%;will-change:transform}
+.mountain-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,19,.88) 0%,rgba(10,21,20,.58) 43%,rgba(10,21,20,.18) 100%),linear-gradient(0deg,rgba(9,20,19,.7),transparent 55%,rgba(9,20,19,.14));}
+.mountain-home .site-header{position:relative;border-color:#ffffff30}
+.mountain-home .site-header nav>a:not(.button){color:#e1e7e0}
+.mountain-home .site-header .button{background:#15231fe6}
+.mountain-home .hero{min-height:min(790px,calc(100svh - 104px));grid-template-columns:1.1fr 1fr;gap:60px}
+.mountain-home .hero-copy{padding-block:80px}
+.mountain-home .hero h1{font-size:clamp(62px,6.4vw,94px);text-shadow:0 3px 35px #09161355}
+.mountain-home .hero-lead{color:#e0e6df;text-shadow:0 2px 15px #091613;max-width:455px}
+.mountain-home .hero-note{color:#c5d3c8}
+.summit-note{margin:0;align-self:end;padding:0 0 86px 35px}
+.summit-note figcaption{border-left:1px solid #e1eed469;padding-left:25px}
+.summit-note .eyebrow{display:block;color:#e8eee1;font-size:9px;letter-spacing:2.2px}
+.summit-note strong{display:block;font-size:clamp(29px,3vw,42px);line-height:1.15;font-weight:450;letter-spacing:-1.5px;text-shadow:0 2px 24px #071b16}
+.summit-location{display:block;font-size:11px;color:#d7e1d3;margin-top:19px}
+.descent-link{display:inline-flex;align-items:center;gap:30px;font-size:11px;letter-spacing:.2px;color:var(--accent);margin-top:32px;padding:10px 0}
+.descent-link span{font-size:22px}
+.mountain-home .feature-strip{padding:34px;border:1px solid #e1eed42e;border-radius:14px;background:#14211ee8;gap:32px}
+.mountain-home .section-heading{padding:22px 26px;border-radius:12px;background:#13201de8}
+.mountain-home .region-card,.mountain-home .trip-card{background:#16241ef5;border-color:#d5e6cd33}
+.mountain-home .gpx-callout{padding:45px;border:1px solid #d5e6cd33;border-radius:14px;background:#14231ff2}
+.mountain-home .faq{gap:50px}
+.mountain-home .faq>div{background:#13201df2;padding:25px;border-radius:14px}
+.mountain-home .site-footer{background:#13201df5;border:1px solid #d5e6cd33;border-bottom:0;border-radius:14px 14px 0 0;padding:35px;margin-top:15px}
+.photo-credit{grid-column:1/-1;color:#adbbb3;font-size:10px;line-height:1.8;margin:0;border-top:1px solid var(--line);padding-top:18px}
+.photo-credit a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1050px){.mountain-home .hero{gap:20px}.summit-note{padding-left:0}.mountain-home .hero h1{font-size:66px}.mountain-home .feature-strip{gap:20px;padding:25px}}
+@media(max-width:700px){
+ .mountain-photo{left:-30%;top:-6%;width:180%;height:125%;object-position:63% center;filter:blur(1px)}
+ .mountain-shade{background:linear-gradient(90deg,#0a1915dd,#0a19156b),linear-gradient(0deg,#0a1915bb,transparent 60%)}
+ .mountain-home .site-header{background:transparent}
+ .mountain-home .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:calc(100svh - 105px);padding-bottom:30px}
+ .mountain-home .hero-copy{padding:44px 0 25px}
+ .mountain-home .hero h1{font-size:clamp(50px,13vw,70px)}
+ .mountain-home .hero-lead{font-size:14px;max-width:360px}
+ .summit-note{align-self:stretch;padding:16px 0 0}
+ .summit-note figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:0;border-top:1px solid #e1eed450;padding:15px 0 0}
+ .summit-note .eyebrow,.summit-note strong{display:none}
+ .summit-location{font-size:10px;margin:0}
+ .descent-link{margin:0;gap:12px;font-size:10px}
+ .mountain-home .feature-strip{padding:24px;gap:24px}
+ .mountain-home .section-heading{padding:22px;align-items:stretch}
+ .mountain-home .gpx-callout{padding:28px 24px}
+ .mountain-home .faq{gap:12px}
+ .mountain-home .faq>div{padding:22px}
+ .mountain-home .site-footer{padding:26px 22px}
+ .photo-credit{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.mountain-photo{transform:none!important;will-change:auto}}
