@@ -1,6 +1,6 @@
 {
-  "version": "5.13.1",
-  "release": "5.13.1 Atlas — płynniejszy start mapy",
+  "version": "5.13.2",
+  "release": "5.13.2 Atlas — zapis trasy z podglądu 3D",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 177,
+  "totalTests": 183,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 4,
@@ -32,7 +32,7 @@
   "undoHistoryLimit": 40,
   "cardRouteTests": 3,
   "savedRoutesTests": 14,
-  "savedRoutesUiTests": 12,
+  "savedRoutesUiTests": 13,
   "savedRouteLimit": 50,
   "routeProfileTests": 9,
   "routeProfileUiTests": 3,
@@ -61,5 +61,6 @@
   "tripCatalogRoutes": 18,
   "tripBrowserValidated": true,
   "cesiumWorldImageryValidated": true,
-  "mapStartupTests": 2
+  "mapStartupTests": 2,
+  "playbackSaveTests": 5
 }
