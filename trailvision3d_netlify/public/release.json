@@ -1,7 +1,7 @@
 {
-  "version": "5.9.2",
-  "release": "5.9.2 Atlas — stabilizacja TEST",
-  "date": "2026-10-17",
+  "version": "5.10.0",
+  "release": "5.10.0 Atlas — publiczna beta PWA",
+  "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
   "browserValidated": true,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 142,
+  "totalTests": 143,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -46,5 +46,7 @@
   "routeLibrarySchema": 2,
   "typecheckStrict": true,
   "bundleReport": "bundle-report.json",
-  "workerRpcTests": 5
+  "workerRpcTests": 5,
+  "pwaManifest": true,
+  "pwaPhysicalInstallValidated": false
 }

@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "TRAILVISION — atlas górski",
+  "short_name": "TRAILVISION",
+  "description": "Planowanie tras i atlas 3D Karkonoszy oraz Gór Izerskich. Wymaga internetu.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#191e21",
+  "theme_color": "#191e21",
+  "categories": ["navigation", "travel"],
+  "icons": [
+    {"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
