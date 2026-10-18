@@ -18,6 +18,7 @@ import { regionView } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup } from "./mapStartup.mjs";
 import { installPlaybackSave } from "./playbackSave";
+import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
@@ -2039,7 +2040,7 @@ profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
   activeRoute=source;pts=points;routeElevationAvailable=elevation;
-  playbackSave.setDraft(source==="plan"?planner.savedDraft():undefined);
+  playbackSave.setDraft(source==="plan"?planner.savedDraft():createGpxPreviewDraft(points,elevation,name,summary));
   playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
   el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
@@ -2069,6 +2070,7 @@ el("remove-gpx").onclick=()=>{
   el("gpx-filename").textContent="Nie wybrano pliku";
   (el("use-gpx") as HTMLButtonElement).disabled=true;(el("remove-gpx") as HTMLButtonElement).disabled=true;
   if(activeRoute==="gpx"){
+    playbackSave.setDraft(undefined);
     playing=false;fraction=0;activeRoute=null;routeElevationAvailable=false;pts=[];distances=[];total=0;
     if(viewer){viewer.camera.cancelFlight();releaseCamera();drawRoute();for(const entity of [startMarker,finishMarker,walker])if(entity)entity.show=false;}
     el("route-name").textContent="Wybierz trasę";el("route-kind").textContent="BRAK AKTYWNEJ TRASY";
@@ -2088,6 +2090,15 @@ function setGraphicVisibility(graphic:Cesium.LabelGraphics|Cesium.PointGraphics,
 }
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
+  openGpx:(record:any)=>{
+    const points=record.track.points.map((p:number[])=>[...p]) as Pt[];
+    ++importRevision;
+    importedGpx={points,elevation:record.track.hasElevation,name:record.name,summary:record.track.summary};
+    (el('gpxfile') as HTMLInputElement).value='';
+    el('gpx-filename').textContent=record.name+' · zapisany GPX';
+    for(const id of ['use-gpx','remove-gpx'])(el(id) as HTMLButtonElement).disabled=false;
+    selectPlaybackRoute(points,importedGpx.elevation,'gpx',record.name,importedGpx.summary,false);
+  },
   changed:()=>document.dispatchEvent(new Event("atlas:plan-changed")),
   searchReady:()=>searchCatalogReady,
   search:query=>searchPlaces([...new Set(objectInfo.values())],query).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces)})),

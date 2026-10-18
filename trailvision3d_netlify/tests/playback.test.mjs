@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
 import ts from 'typescript';
+import {createGpxPreviewDraft} from '../src/playbackSaveState.mjs';
 // Exercise production handlers with a small DOM/Cesium adapter; this is not a browser test.
 const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const planner=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8');
 function fixture(){
  const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,click(){this.clicked=true;}});return elements.get(id);};
- const context=vm.createContext({el,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
+ const context=vm.createContext({el,createGpxPreviewDraft,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
  const handlers=main.slice(main.indexOf('function selectPlaybackRoute('),main.indexOf('let atlasUi: ReturnType'));
  const play=planner.slice(planner.indexOf('  function play() {'),planner.indexOf('  el("plan-use").onclick = play;'));
  vm.runInContext(ts.transpileModule(`
@@ -37,7 +38,7 @@ test('map plan replaces imported GPX in simulation and GPX remains selectable',(
  assert.equal(f.run('playing'),true);assert.equal(f.run('workspaceMode'),'playback');
  assert.equal(f.run('hidden'),1);
  assert.equal(f.run('previewSavedDraft===previewDraft'),true);
- f.el('use-gpx').onclick();assert.equal(f.run('previewSavedDraft'),undefined);assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
+ f.el('use-gpx').onclick();assert.equal(f.run('previewSavedDraft.kind'),'gpx');assert.equal(f.run('previewSavedDraft.track.points[0][0]'),1);assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
  assert.equal(f.el('route-kind').textContent,'TWOJA TRASA GPX');
 });
 test('removing active GPX stops animation, clears points, disables playback and permits reimport',()=>{

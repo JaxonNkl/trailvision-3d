@@ -53,7 +53,7 @@ test('duplicate save succeeds at the library limit and after reopening storage',
 test('schedule survives fresh reads, updates, export and import; old version one records receive defaults',()=>{
  const f=fixture(),d={...draft(),schedule:{departure:'23:30',breakMinutes:45}},a=f.store.save('Nocna',d);
  assert.deepEqual(createSavedRoutes({storage:f.storage}).list()[0].schedule,d.schedule);
- const backup=f.store.export();assert.equal(JSON.parse(backup).version,2);f.store.import(backup);assert.deepEqual(f.store.list()[1].schedule,d.schedule);
+ const backup=f.store.export();assert.equal(JSON.parse(backup).version,3);f.store.import(backup);assert.deepEqual(f.store.list()[1].schedule,d.schedule);
  const b=f.store.update(a,'Nocna',{...d,schedule:{departure:'06:15',breakMinutes:0}});assert.equal(b.schedule.departure,'06:15');
  const legacy={version:1,routes:[{...b}]};delete legacy.routes[0].schedule;assert.deepEqual(parseRouteLibrary(JSON.stringify(legacy))[0].schedule,{departure:'08:00',breakMinutes:0});
 });

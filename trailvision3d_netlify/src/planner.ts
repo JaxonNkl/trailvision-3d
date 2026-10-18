@@ -15,6 +15,7 @@ import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
+  openGpx?:(record:any)=>void;
   searchReady?:()=>boolean;
   changed?:()=>void;
   viewer: () => Cesium.Viewer | undefined;
@@ -548,6 +549,7 @@ export function createPlanner(options: Options) {
     mount:el('my-routes-mount'),
     draft:savedDraft,
     open:async(record:any)=>{
+      if(record.kind==='gpx'){if(!options.openGpx)throw Error('Podgląd GPX jest niedostępny.');options.openGpx(record);return true;}
       pointQueue.cancel();pendingLabels.clear();const ticket=++operation;mapSelection.stop();closeEditor();reveal();
       try{
         const schedule=normaliseSchedule(record.schedule);

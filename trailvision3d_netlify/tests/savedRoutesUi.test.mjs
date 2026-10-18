@@ -1,7 +1,7 @@
 import {tripTiming,arrivalLabel} from '../src/tripTiming.mjs';
 import {formatDuration} from '../src/routeProfile.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';import ts from 'typescript';
-import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY} from '../src/savedRoutes.mjs';
+import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY,ROUTE_LIBRARY_BACKUP_LIMIT} from '../src/savedRoutes.mjs';
 import {plannerFixture,tick} from './plannerFixture.mjs';
 function uiFixture(options,{storage=new Map()}={}){
  const elements=new Map(),events=new Map();let blob,writeError=false,seq=0;
@@ -13,7 +13,7 @@ function uiFixture(options,{storage=new Map()}={}){
  }
  const doc={createElement:()=>new Element()};
  const localStorage={getItem:k=>storage.get(k)??null,setItem(k,v){if(writeError)throw Error('quota');storage.set(k,v);}};
- const ctx=vm.createContext({document:doc,options,tripTiming,arrivalLabel,formatDuration,createSavedRoutes:args=>createSavedRoutes({...args,id:()=>`route-${++seq}`}),routeFingerprint,ROUTE_LIBRARY_KEY,localStorage,window:{addEventListener:(k,fn)=>events.set(k,fn),removeEventListener:k=>events.delete(k)},Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout});
+ const ctx=vm.createContext({document:doc,options,tripTiming,arrivalLabel,formatDuration,createSavedRoutes:args=>createSavedRoutes({...args,id:()=>`route-${++seq}`}),routeFingerprint,ROUTE_LIBRARY_KEY,ROUTE_LIBRARY_BACKUP_LIMIT,localStorage,window:{addEventListener:(k,fn)=>events.set(k,fn),removeEventListener:k=>events.delete(k)},Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout});
  const source=fs.readFileSync(new URL('../src/savedRoutesUi.ts',import.meta.url),'utf8').replace(/^import.*;\n/gm,'').replace('export function installSavedRoutes','function installSavedRoutes');
  const ui=vm.runInContext(ts.transpileModule(source+'\ninstallSavedRoutes(options);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,ctx);
  return {ui,el:key=>elements.get(key),storage,records:()=>JSON.parse(storage.get(ROUTE_LIBRARY_KEY)||'{"routes":[]}').routes,blob:()=>blob,failWrites:()=>{writeError=true;},events};
@@ -100,4 +100,12 @@ test('a route saved from 3D refreshes the library count and list in the same tab
  library.save('Z podglądu 3D',{points:[{name:'Stóg',point:[15.3,50.9]},{name:'Szrenica',point:[15.5,50.8]}],schedule:{departure:'08:00',breakMinutes:30}});
  f.events.get('atlas:library-changed')();
  assert.equal(f.el('[data-count]').textContent,'1');assert.equal(f.el('[data-list]').children[0].children[0].textContent,'Z podglądu 3D');
+});
+
+test('saved GPX opens as a track, keeps the map plan and cannot overwrite its geometry with planner points',async()=>{
+ const f=uiFixture({mount:{append(){}},draft:()=>({points:[],ready:false}),open:async()=>true});
+ const library=createSavedRoutes({storage:{getItem:k=>f.storage.get(k)??null,setItem:(k,v)=>f.storage.set(k,v)},id:()=> 'gpx'});
+ library.save('Plik GPX',{kind:'gpx',points:[{name:'Start',point:[15,50]},{name:'Meta',point:[15.1,50.1]}],track:{points:[[15,50,1000],[15.05,50.08,1100],[15.1,50.1,1050]],hasElevation:true,summary:'GPX'}});
+ f.events.get('atlas:library-changed')();const row=f.el('[data-list]').children[0];assert.match(row.children[1].textContent,/Ślad GPX/);assert.doesNotMatch(row.children[1].textContent,/wyjście/);
+ await row.children[2].children[0].click();assert.equal(f.el('[data-update]').disabled,true);assert.match(f.el('[data-status]').textContent,/oryginalny ślad GPX/);
 });
