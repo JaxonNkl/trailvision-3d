@@ -15,6 +15,7 @@ function fixture(){
  let activeRoute="gpx", importedGpx={points:[[1,2,3],[2,3,4]],elevation:true,name:"GPX",summary:"GPX"}, importRevision=0;
  let pts=importedGpx.points, routeElevationAvailable=true,playing=false,fraction=0,mode="overview",freeCamera=false,distances=[],total=100;
  let draws=0,updates=0,hidden=0,workspaceMode="plan";
+ const flyby={cancel(){}};
  const viewer={camera:{cancelFlight(){},lookAtTransform(){}}};
  const startMarker={},finishMarker={},walker={};
  function drawRoute(){draws++;}function recomputeDistances(){}function clearCameraSmoothing(){}function refreshCameraButtons(){}function update(){updates++;}function showOverview(){}function releaseCamera(){}

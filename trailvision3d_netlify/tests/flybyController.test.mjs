@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';import ts from 'typescript';import * as Cesium from 'cesium';
+import {makeFlightPath,liftFlightPath,flightPose,easeFlight} from '../src/flybyPath.mjs';
+const source=fs.readFileSync(new URL('../src/flyby.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace('export function','function');
+function fixture({terrain=true,sample=async(_provider,points)=>points.map(p=>({...p,height:1200}))}={}){
+ const states=[],progress=[],views=[];
+ const viewer={terrainProvider:{},scene:{globe:{tilesLoaded:true,getHeight:()=>1400}},camera:{cancelFlight(){},lookAtTransform(){},flyTo(options){options.complete();},setView(options){views.push(options.destination.clone());}}};
+ const context=vm.createContext({Cesium:{...Cesium,sampleTerrainMostDetailed:sample},makeFlightPath,liftFlightPath,flightPose,easeFlight,setTimeout,clearTimeout,performance,Error,options:{viewer:()=>viewer,terrain:()=>terrain,state:(s,m)=>states.push([s,m]),progress:(f,s)=>progress.push([f,s])}});
+ const controller=vm.runInContext(ts.transpileModule(source+'\ncreateFlyby(options)',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+ return {controller,states,progress,views};
+}
+const route=[[15.7,50.7,0],[15.72,50.71,0]];
+test('flight pauses, resumes, reaches the end, and releases camera state',async()=>{const f=fixture();await f.controller.start(route);assert.equal(f.controller.state(),'playing');f.controller.tick(.1);const count=f.progress.length;f.controller.pause();f.controller.tick(.1);assert.equal(f.progress.length,count);f.controller.toggle();for(let i=0;i<1100;i++)f.controller.tick(.1);assert.equal(f.controller.state(),'idle');assert.equal(f.progress.at(-1)[0],1);assert.ok(f.views.every(v=>Cesium.Cartographic.fromCartesian(v).height>=1600-1e-6));});
+test('cancelled preparation never starts a stale flight',async()=>{let resolve;const f=fixture({sample:()=>new Promise(r=>resolve=r)});const pending=f.controller.start(route);assert.equal(f.controller.state(),'preparing');f.controller.cancel();resolve([]);await pending;assert.equal(f.controller.active(),false);assert.equal(f.views.length,0);assert.equal(f.progress.length,0);});
+test('terrain failures restore idle controls and no terrain means no flight',async()=>{const f=fixture({sample:async()=>{throw Error('offline');}});await f.controller.start(route);assert.equal(f.controller.state(),'idle');assert.match(f.states.at(-1)[1],/offline/);const absent=fixture({terrain:false});await absent.controller.start(route);assert.equal(absent.controller.active(),false);assert.match(absent.states.at(-1)[1],/terenu 3D/);});
+test('new flight supersedes a pending terrain request',async()=>{let resolve,calls=0;const f=fixture({sample:async(_p,points)=>{if(!calls++)await new Promise(r=>resolve=r);return points.map(p=>({...p,height:1200}));}});const old=f.controller.start(route);await f.controller.start(route);assert.equal(f.controller.state(),'playing');resolve();await old;assert.equal(f.controller.state(),'playing');f.controller.cancel();});
