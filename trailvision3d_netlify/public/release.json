@@ -1,6 +1,6 @@
 {
-  "version": "5.13.0",
-  "release": "5.13.0 Atlas — wycieczki, porównanie i odprawa",
+  "version": "5.13.1",
+  "release": "5.13.1 Atlas — płynniejszy start mapy",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,10 +11,10 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 173,
+  "totalTests": 177,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
-  "poiVisibilityTests": 2,
+  "poiVisibilityTests": 4,
   "terrainTests": 4,
   "terrainTokenRequired": true,
   "mapSelectionTests": 5,
@@ -60,5 +60,6 @@
   "tripAssistantTests": 21,
   "tripCatalogRoutes": 18,
   "tripBrowserValidated": true,
-  "cesiumWorldImageryValidated": true
+  "cesiumWorldImageryValidated": true,
+  "mapStartupTests": 2
 }
