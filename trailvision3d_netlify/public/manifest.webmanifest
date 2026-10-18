@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "TRAILVISION — atlas górski",
-  "short_name": "TRAILVISION",
+  "name": "TRAILVISION — test Mapbox",
+  "short_name": "TV Mapbox",
   "description": "Planowanie tras i atlas 3D Karkonoszy oraz Gór Izerskich. Wymaga internetu.",
   "lang": "pl",
   "start_url": "/",
