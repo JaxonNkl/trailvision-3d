@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 168,
+  "totalTests": 173,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -57,8 +57,8 @@
   ],
   "trailColorTests": 2,
   "weatherTests": 7,
-  "tripAssistantTests": 16,
-  "tripCatalogRoutes": 9,
+  "tripAssistantTests": 21,
+  "tripCatalogRoutes": 18,
   "tripBrowserValidated": false,
   "cesiumWorldImageryValidated": false
 }

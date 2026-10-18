@@ -48,7 +48,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   paragraph('Dopasowanie orientacyjne w promieniu 80 m. Warstwa KPN nie obejmuje wszystkich zarządców i całych Izerów. Informacje nie służą do automatycznego omijania zamknięć.');
   link('Komunikat i mapa zamknięć KPN',KPN_STATUS_URL);link('Ograniczenia po stronie czeskiej · KRNAP','https://www.krnap.cz/aktuality/aktualni-omezeni-na-cestach/');link('Komunikaty Nadleśnictwa Świeradów','https://swieradow.wroclaw.lasy.gov.pl/aktualnosci');link('Ostrzeżenia IMGW','https://meteo.imgw.pl/');
  }
- async function load(force=false){if(busy||mount.hidden)return;busy=true;refresh.disabled=true;status.textContent='Sprawdzanie pogody i zamknięć…';try{data=await loadTripConditions(force);render();status.textContent='Sprawdzono '+weatherTime(new Date(data.checkedAt).toISOString())+'. Brakujące dane oznaczono w odprawie.';}finally{busy=false;refresh.disabled=false;}}
+ async function load(force=false){if(busy||mount.hidden||!details.getClientRects().length)return;busy=true;refresh.disabled=true;status.textContent='Sprawdzanie pogody i zamknięć…';try{data=await loadTripConditions(force);render();status.textContent='Sprawdzono '+weatherTime(new Date(data.checkedAt).toISOString())+'. Brakujące dane oznaczono w odprawie.';}finally{busy=false;refresh.disabled=false;}}
  details.addEventListener('toggle',()=>{if(details.open)void load();});refresh.onclick=()=>void load(true);
  const timer=setInterval(()=>{if(details.open&&!document.hidden&&!mount.hidden)void load(true);},300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&details.open)void load();});

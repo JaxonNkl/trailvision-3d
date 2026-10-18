@@ -15,3 +15,21 @@ export const TRIP_CATALOG=[
  {id:'swieradow-stog',base:'swieradow',title:'Stóg Izerski pieszo',description:'Podejście z centrum bez korzystania z gondoli; powrót do startu.',highlights:2,points:[swieradow,stog,swieradow]},
  {id:'swieradow-smrek',base:'swieradow',title:'Stóg Izerski i Smrek',description:'Dłuższy wariant przez granicę polsko-czeską. Powrót przez Stóg Izerski.',highlights:3,points:[swieradow,stog,smrek,stog,swieradow]},
 ];
+
+const odrodzenie=p('Odrodzenie',15.6395908,50.7634073),slonecznik=p('Słonecznik',15.6833737,50.7595345),orle=p('Orle',15.3833639,50.8148979);
+export const REGIONAL_TRIPS=[
+ {id:'regional-stog-szrenica',base:'swieradow',title:'Stóg Izerski → Szrenica',description:'Przez Izery, Orle i Halę Szrenicką. Start i meta na szczytach: dojście na Stóg oraz zejście ze Szrenicy nie są wliczone.',highlights:4,points:[stog,orle,hala,szrenica]},
+ {id:'regional-swieradow-szklarska',base:'swieradow',title:'Świeradów → Szklarska przez Stóg',description:'Długi wariant z centrum do centrum przez Stóg Izerski i Orle. Potrzebny osobny plan powrotu do Świeradowa.',highlights:4,points:[swieradow,stog,orle,szklarska]},
+ {id:'regional-swieradow-karpacz',base:'swieradow',title:'Świeradów → Karpacz przez Szrenicę',description:'Bardzo długa trasa przez Izery i grań Karkonoszy. Meta przy Wang w górnym Karpaczu; rozważ podział na etapy.',highlights:6,points:[swieradow,stog,orle,szrenica,odrodzenie,slonecznik,wang]},
+ {id:'regional-szklarska-swieradow',base:'szklarska',title:'Szklarska → Świeradów przez Izery',description:'Przez Orle i Stóg Izerski, z zakończeniem w centrum Świeradowa-Zdroju.',highlights:4,points:[szklarska,orle,stog,swieradow]},
+ {id:'regional-szklarska-karpacz',base:'szklarska',title:'Szklarska → Karpacz przez grań',description:'Przez Szrenicę, Odrodzenie i Słonecznik do Wang. Długi wariant wymagający zaplanowania powrotu.',highlights:5,points:[szklarska,szrenica,odrodzenie,slonecznik,wang]},
+ {id:'regional-szrenica-sniezka',base:'szklarska',title:'Szrenica → Śnieżka',description:'Przez główną grań i Odrodzenie. Start i meta na szczytach: podejście na Szrenicę i zejście ze Śnieżki nie są wliczone.',highlights:5,points:[szrenica,odrodzenie,slonecznik,sniezka]},
+ {id:'regional-karpacz-szklarska',base:'karpacz',title:'Karpacz → Szklarska przez Szrenicę',description:'Z Wang przez Słonecznik, Odrodzenie i Szrenicę do centrum Szklarskiej Poręby.',highlights:5,points:[wang,slonecznik,odrodzenie,szrenica,szklarska]},
+ {id:'regional-karpacz-swieradow',base:'karpacz',title:'Karpacz → Świeradów przez Izery',description:'Bardzo długie przejście od Wang przez Szrenicę, Orle i Stóg. Rozważ podział na etapy; transport powrotny poza planem.',highlights:6,points:[wang,slonecznik,odrodzenie,szrenica,orle,stog,swieradow]},
+ {id:'regional-sniezka-szrenica',base:'karpacz',title:'Śnieżka → Szrenica',description:'Przejście granią przez Słonecznik i Odrodzenie. Podejście na Śnieżkę i zejście ze Szrenicy nie są wliczone.',highlights:5,points:[sniezka,slonecznik,odrodzenie,szrenica]},
+];
+export function tripCandidates(base,hours,type='any'){
+ const local=type==='oneway'?[]:TRIP_CATALOG.filter(t=>t.base===base);
+ const regional=type==='return'||hours<10?[]:REGIONAL_TRIPS.filter(t=>t.base===base).map(t=>({...t,oneWay:true}));
+ return [...local,...regional];
+}

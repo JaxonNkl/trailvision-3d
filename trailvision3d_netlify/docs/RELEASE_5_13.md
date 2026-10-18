@@ -2,7 +2,7 @@
 
 ## Przebieg
 
-W planerze wybierz „Znajdź wycieczkę dla mnie”, bazę (Karpacz, Szklarska Poręba lub Świeradów-Zdrój), czas, kondycję i przerwy. Dla każdej bazy są trzy proponowane itineraria. Wszystkie wracają do punktu startu, część tą samą drogą. Dojazd nie jest wliczony. Karpacz rozpoczyna się przy Wang — nazwa dokładnego startu jest na karcie.
+W planerze wybierz „Znajdź wycieczkę dla mnie”, bazę (Karpacz, Szklarska Poręba lub Świeradów-Zdrój), czas, kondycję i przerwy. Dla każdej bazy są trzy propozycje powrotu i trzy regionalne warianty A → B. Od 10 godzin wyszukiwarka uwzględnia także przejścia między miejscowościami/szczytami; dostępne limity do 20 godzin. Można ograniczyć wybór do powrotu albo A → B. Część powrotów odbywa się tą samą drogą. Dojazd nie jest wliczony. Karpacz rozpoczyna się przy Wang — nazwa dokładnego startu jest na karcie.
 
 Aplikacja oblicza rzeczywisty przebieg po lokalnej sieci OSM przez istniejącego Workera, a następnie próbuje pobrać wysokości (do 180 próbek na propozycję). Pokazuje do trzech wariantów mieszczących się w czasie i limitach wysiłku; przy braku dopasowania nie przedstawia dłuższego wariantu jako mieszczącego się w limicie. Brak wysokości wyklucza propozycję z dopasowania zamiast oznaczać zerowe podejścia.
 
@@ -28,4 +28,6 @@ Usunięto Mapbox i odwołania do jego tokenu, logo oraz adresów kafli. Przywró
 
 ## Weryfikacja
 
-Weryfikacja katalogu na pełnym lokalnym grafie: 9/9 tras poprawnych, największe dopasowanie punktu 22 m. Pełny check obejmuje testy, strict TypeScript, dane, build, Workera oraz bundlowanie obu funkcji Pages. Szczegóły testów przeglądarkowych w opisie PR po ich wykonaniu. Bez deklaracji FPS, testu fizycznego telefonu ani audytu terenowego.
+Weryfikacja katalogu na pełnym lokalnym grafie: 18/18 tras poprawnych, największe dopasowanie punktu 22 m. Pełny check obejmuje testy, strict TypeScript, dane, build, Workera oraz bundlowanie obu funkcji Pages. Szczegóły testów przeglądarkowych w opisie PR po ich wykonaniu. Bez deklaracji FPS, testu fizycznego telefonu ani audytu terenowego.
+
+Trasy A → B mają osobno wskazany start i metę. Podejście do szczytu startowego, zejście ze szczytu końcowego oraz transport powrotny nie są wliczone, jeśli nie stanowią części zaplanowanego przebiegu. Bardzo długie przejścia mogą wymagać podziału na etapy; aplikacja nie rezerwuje noclegu ani transportu. Odprawa ostrzega o powrocie po zachodzie słońca.
