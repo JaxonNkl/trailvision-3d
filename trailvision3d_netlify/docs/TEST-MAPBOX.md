@@ -1,6 +1,6 @@
 # Test Mapbox Satellite — bez zmiany produkcji
 
-Gałąź: `test/mapbox-satellite`, baza: główna wersja 5.10.0. Nie zawiera eksperymentu GUGiK/ČÚZK. Produkcja pozostaje na `main`.
+Historia testu: gałąź `test/mapbox-satellite`, baza 5.10.0, bez eksperymentu GUGiK/ČÚZK. Po akceptacji wyglądu przygotowano wydanie 5.10.1 do scalenia z `main`; konfigurację produkcji opisuje `WYDANIE-5.10.1.md`.
 
 ## Konfiguracja Cloudflare Pages
 

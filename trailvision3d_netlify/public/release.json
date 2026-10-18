@@ -1,17 +1,17 @@
 {
-  "version": "5.10.0",
-  "release": "5.10.0 Atlas — publiczna beta PWA",
+  "version": "5.10.1",
+  "release": "5.10.1 Atlas — Mapbox Satellite",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
   "browserValidated": true,
   "visualBoardIsIllustration": true,
-  "terrainValidated": false,
+  "terrainValidated": true,
   "waypointTests": 6,
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 143,
+  "totalTests": 146,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -48,5 +48,6 @@
   "bundleReport": "bundle-report.json",
   "workerRpcTests": 5,
   "pwaManifest": true,
-  "pwaPhysicalInstallValidated": false
+  "pwaPhysicalInstallValidated": false,
+  "mapboxImageryValidated": true
 }
