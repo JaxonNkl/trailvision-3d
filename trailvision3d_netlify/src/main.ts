@@ -1801,6 +1801,16 @@ async function start() {
       tilingScheme:new Cesium.WebMercatorTilingScheme(),rectangle:imageryRectangle,
       minimumLevel:6,maximumLevel:20,credit:new Cesium.Credit('<a href="https://www.cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx" target="_blank" rel="noopener">Ortofoto ČR — ČÚZK, 2024–2025 · CC BY 4.0</a>',true)
     });
+    // The Czech WMTS returns HTTP 400/404 for uncached tiles outside its
+    // national imagery footprint. Keep those transparent over Polish imagery;
+    // network/authorization/server failures still reach the error handler.
+    const emptyCzechTile=document.createElement('canvas');emptyCzechTile.width=emptyCzechTile.height=256;
+    const requestCzech=czech.requestImage.bind(czech);
+    czech.requestImage=(...args)=>requestCzech(...args)?.catch((error:unknown)=>{
+      const code=(error as {statusCode?:number})?.statusCode;
+      if(code===400||code===404)return emptyCzechTile;
+      throw error;
+    });
     orthophotoLayers=[polish,czech].map(provider=>new Cesium.ImageryLayer(provider));
     for(const [provider,name] of [[polish,'Geoportal'],[czech,'ČÚZK']] as const){
       provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{

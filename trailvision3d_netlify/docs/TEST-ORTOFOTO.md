@@ -9,6 +9,7 @@ Gałąź: `test/geoportal-imagery`. Nie scalać przed oceną zdjęć i usług. G
 - Brak pobierania obrazowania Bing/ion i brak fallbacku Esri. Teren Cesium World Terrain i jego token pozostają bez zmian — ten test nie usuwa zależności licencyjnej terenu.
 - Zdjęcia ograniczono do prostokąta 14.7–16.3 E, 50.3–51.3 N. Poza nim neutralne tło; dostępna pozostaje Mapa OSM. Neutralna warstwa bazowa zapobiega rozciąganiu ostatnich kafelków na globie.
 - Tryby zdjęciowe przełączają obie ortofotomapy razem. Mapę OSM można wybrać osobno. Daty, kolory i lokalny zasięg zdjęć mogą się różnić przy granicy.
+- ČÚZK zwraca HTTP 400/404 również dla brakujących kafelków poza pokryciem kraju. W takim przypadku czeski kafelek jest przezroczysty, pozostawiając polski podkład. Błędy sieci, autoryzacji i serwera nie są w ten sposób ukrywane.
 - Błędy źródeł są sygnalizowane w ustawieniach warstw; brak przełączenia na innego dostawcę o niepotwierdzonych warunkach. Nie pobieramy archiwum map i nie dodajemy proxy ani cache offline.
 - Oznaczenie TEST ORTO w nagłówku, tytule i nazwie PWA. Meta robots noindex,nofollow dla podglądu. Zapisane trasy pod innym adresem Cloudflare nie są wspólne z produkcją.
 
