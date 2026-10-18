@@ -1,6 +1,6 @@
 {
-  "version": "5.10.2",
-  "release": "5.10.2 Atlas — model 3D tylko na Śnieżce",
+  "version": "5.11.0",
+  "release": "5.11.0 Atlas — kolory szlaków i pogoda",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 146,
+  "totalTests": 155,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -20,7 +20,7 @@
   "mapSelectionTests": 5,
   "routingManifestTests": 2,
   "waypointControlTests": 2,
-  "trailLayerTests": 14,
+  "trailLayerTests": 16,
   "trailSourceVertices": 147877,
   "trailOverviewVertices": 6499,
   "trailDisplayVertexBudget": 12000,
@@ -49,5 +49,13 @@
   "workerRpcTests": 5,
   "pwaManifest": true,
   "pwaPhysicalInstallValidated": false,
-  "mapboxImageryValidated": true
+  "mapboxImageryValidated": true,
+  "weatherBrowserValidated": true,
+  "weatherPlaces": 6,
+  "weatherSources": [
+    "IMGW-PIB",
+    "MET Norway"
+  ],
+  "trailColorTests": 2,
+  "weatherTests": 7
 }

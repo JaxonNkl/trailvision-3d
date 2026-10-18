@@ -1,5 +1,6 @@
 import { icon } from './icons';
 import { initInstallUi } from './install';
+import { installTrailColorUi } from './trailColorUi';
 type Mode='discover'|'plan'|'playback';
 export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;pause:()=>void;stopPicking:()=>void;fit:()=>void;overview:()=>void;onMode:(mode:Mode)=>void}){
  const el=(id:string)=>document.getElementById(id)!;
@@ -31,6 +32,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  advanced.append(el('terrain-connection-status').parentElement!,layerSection.querySelector('.terrain-controls')!,layerSection.querySelector('.poi-controls')!);
  const legend=layerSection.querySelector('.map-legend')!;basic.append(legend);
  const trails=basic.querySelector<HTMLInputElement>('#osm-trails')!;
+ installTrailColorUi(trails);
  const showLegend=()=>{(legend as HTMLElement).hidden=!trails.checked;};trails.addEventListener('change',showLegend);showLegend();
  const summary=layerSection.querySelector('summary')!;layerSection.replaceChildren(summary,basic,advanced);
  const health=el('terrain-health');health.classList.add('map-health');document.querySelector('#app')!.append(health);
