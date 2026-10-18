@@ -66,6 +66,6 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
  find<HTMLButtonElement>('[data-import]').onclick=()=>file.click();
  file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;busy=true;render();try{if(chosen.size>1024*1024)throw Error('Kopia może mieć maksymalnie 1 MB.');const count=library.import(await chosen.text());message(`Wczytano ${count} zapisów jako nowe trasy.`);}catch(error){message(error instanceof Error?error.message:String(error));}finally{file.value='';busy=false;render();}};
  const storageChanged=(event:StorageEvent)=>{if(event.key===ROUTE_LIBRARY_KEY||event.key===null){render();message('Lista zapisów zmieniła się w innej karcie. Otwartą trasę zapisz jako nową lub otwórz ponownie przed aktualizacją.');}};
- window.addEventListener('storage',storageChanged);render();
- return {refresh,beginSave(){shell.open=true;shell.scrollIntoView({block:'nearest',behavior:'auto'});name.focus();},dispose(){++opening;window.removeEventListener('storage',storageChanged);shell.remove();}};
+ window.addEventListener('storage',storageChanged);window.addEventListener('atlas:library-changed',render);render();
+ return {refresh,beginSave(){shell.open=true;shell.scrollIntoView({block:'nearest',behavior:'auto'});name.focus();},dispose(){++opening;window.removeEventListener('storage',storageChanged);window.removeEventListener('atlas:library-changed',render);shell.remove();}};
 }

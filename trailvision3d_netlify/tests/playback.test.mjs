@@ -24,7 +24,9 @@ function fixture(){
  const mapSelection={stop(){}};function setPicking(){}function clearDrawing(){hidden++;}function status(){}
  const options={viewer:()=>viewer,activate:(points,elevation)=>selectPlaybackRoute(points,elevation,"plan","Zaplanowana trasa","Plan",true)};
  ${play}
- const planner={play,hasPoints:()=>true};
+ const previewDraft={ready:true,points:[]};let previewSavedDraft;
+ const playbackSave={setDraft(draft){previewSavedDraft=draft;}};
+ const planner={play,hasPoints:()=>true,savedDraft:()=>previewDraft};
  ${handlers}
  `,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText,context);
  return {context,el,run:code=>vm.runInContext(code,context)};
@@ -34,7 +36,8 @@ test('map plan replaces imported GPX in simulation and GPX remains selectable',(
  assert.equal(f.run('activeRoute'),'plan');assert.equal(f.run('pts[0][0]'),15.7);
  assert.equal(f.run('playing'),true);assert.equal(f.run('workspaceMode'),'playback');
  assert.equal(f.run('hidden'),1);
- f.el('use-gpx').onclick();assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
+ assert.equal(f.run('previewSavedDraft===previewDraft'),true);
+ f.el('use-gpx').onclick();assert.equal(f.run('previewSavedDraft'),undefined);assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
  assert.equal(f.el('route-kind').textContent,'TWOJA TRASA GPX');
 });
 test('removing active GPX stops animation, clears points, disables playback and permits reimport',()=>{
@@ -74,3 +77,4 @@ test('POI visibility updates retain a Property rather than assigning a raw boole
  const f=fixture();f.run('const graphic={};setGraphicVisibility(graphic,false);const show=graphic.show;setGraphicVisibility(graphic,true);');
  assert.equal(f.run('graphic.show===show'),true);assert.equal(f.run('graphic.show.value'),true);
 });
+

@@ -119,3 +119,5 @@
 @media(prefers-reduced-motion:reduce){#map{transition:none}}
 
 .weather-placeholder-summary{padding:12px 14px;font-size:12px;line-height:normal}.weather-placeholder-summary>span{display:inline-block;vertical-align:middle;font-weight:600}.weather-placeholder-summary small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:4px}
+
+.playback-save{margin:12px 0 18px}.playback-save>button{width:100%;min-height:44px}.playback-save>p{font-size:12px;line-height:1.5;margin:8px 0;color:var(--accent)}.playback-save>p:empty{display:none}.playback-save>small{display:block;margin-top:8px;font-size:10px;line-height:1.5;color:var(--muted)}
