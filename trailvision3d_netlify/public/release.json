@@ -1,6 +1,6 @@
 {
-  "version": "5.13.3",
-  "release": "5.13.3 Atlas — zapis i odtwarzanie GPX z Moich tras",
+  "version": "5.14.0",
+  "release": "5.14.0 Atlas — katalog tras i publiczne strony",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 191,
+  "totalTests": 196,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 4,
@@ -63,5 +63,8 @@
   "cesiumWorldImageryValidated": true,
   "mapStartupTests": 2,
   "playbackSaveTests": 5,
-  "gpxSavedRoutesTests": 7
+  "gpxSavedRoutesTests": 7,
+  "seoTests": 5,
+  "publicPageCount": 16,
+  "staticPublicPages": true
 }

@@ -30,6 +30,14 @@ Nie wyłączaj kontroli typów ani ostrzeżeń o rozmiarach, aby uzyskać zielon
 
 ## Wydania i raportowanie
 
-Aktualizuj wersję produktu tylko przy rzeczywistym wydaniu: `package.json`, `package-lock.json`, `public/release.json`, tytuł `index.html` i wersję raportu w `src/performancePanel.ts`. Liczby testów i flagi weryfikacji mają odpowiadać wykonanym sprawdzeniom.
+Aktualizuj wersję produktu tylko przy rzeczywistym wydaniu: `package.json`, `package-lock.json`, `public/release.json`, tytuł aplikacji `mapa/index.html` (strona główna `index.html` ma tytuł SEO bez numeru wydania) i wersję raportu w `src/performancePanel.ts`. Liczby testów i flagi weryfikacji mają odpowiadać wykonanym sprawdzeniom.
 
 Używaj Git/PR do przeglądu zmian; ZIP twórz na żądanie lub jako uzgodniony sposób dostarczenia. W opisie podaj problem, zmianę, sprawdzenia oraz materialne ograniczenia. Do użytkownika pisz krótko po polsku i jasno oddziel przygotowane pliki od zmian wysłanych na GitHub lub wdrożonych.
+
+## Publiczne strony i SEO
+
+- Strona główna i katalog są statycznym HTML; silnik Cesium ładuje się dopiero w `/mapa/`. Nie przenoś go do zależności strony głównej.
+- `site/render.mjs` i `site/catalog.mjs` są źródłem 16 stron. Po zmianie strony głównej uruchom `node tools/build_site.mjs --source-home`. Build generuje pełny katalog, sitemap, robots i 404.
+- Dystanse w `site/routes.json` obliczono na grafie z lokalnych danych. Po zmianie grafu/katalogu przelicz `node tools/prepare_site_routes.mjs`. Nie wymyślaj przewyższeń, czasu, audytu terenowego ani statusu otwarcia.
+- Zachowaj id PWA `/`, scope `/` i klucz zapisów lokalnych przy zmianie ścieżki startowej. Starsze adresy pages.dev pozostają dostępne ze względu na dane przypisane do origin.
+- `tools/check_site.mjs` sprawdza zbudowane strony i budżety. Search Console i rzeczywista indeksacja to osobna weryfikacja, nie wynik testów Node.

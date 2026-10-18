@@ -10,7 +10,7 @@ function closure(key,seen=new Set()){
 const measure=file=>{const bytes=readFileSync(base+file);return {file,bytes:bytes.length,gzipBytes:gzipSync(bytes).length};};
 const files=keys=>[...new Set([...keys].map(key=>manifest[key].file))].map(measure);
 const sum=items=>({files:items.map(item=>item.file),bytes:items.reduce((n,i)=>n+i.bytes,0),gzipBytes:items.reduce((n,i)=>n+i.gzipBytes,0)});
-const shell=closure('index.html'),appKey=(manifest['index.html'].dynamicImports||[]).find(key=>manifest[key]?.name==='main');
+const shell=closure('mapa/index.html'),appKey=(manifest['mapa/index.html'].dynamicImports||[]).find(key=>manifest[key]?.name==='main');
 if(!appKey)throw Error('Main application must remain a deferred module');
 const map=new Set([...shell,...closure(appKey)]);
 for(const key of map)if(/src\/(?:trailRenderer|performancePanel)\.ts$/.test(key))throw Error('Optional UI must not be a static map dependency: '+key);
