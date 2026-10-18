@@ -16,6 +16,7 @@ import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
   searchReady?:()=>boolean;
+  changed?:()=>void;
   viewer: () => Cesium.Viewer | undefined;
   terrain: () => boolean;
   activate: (points: number[][], hasElevation: boolean) => void;
@@ -29,7 +30,7 @@ export function createPlanner(options: Options) {
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
  <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>Karkonosze i Góry Izerskie · Polska i Czechy.</p></div>
 <p class="plan-intro">Wpisz start i cel lub wskaż je na mapie.</p>
- <div id="my-routes-mount"></div>
+ <button id="trip-assistant-toggle" class="trip-assistant-entry" type="button" aria-expanded="false">Znajdź wycieczkę dla mnie <span>Czas, kondycja i porównanie wariantów</span></button><section id="trip-assistant-mount" aria-label="Propozycje wycieczek" hidden></section><div id="my-routes-mount"></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>
  <button id="plan-reverse" class="swap-button icon-button" aria-label="Zamień start i cel" title="Zamień start i cel">${icon('swap')}</button>
  <div class="route-field"><span class="field-dot end-dot"></span><div><label for="plan-end-input">CEL</label><input id="plan-end-input" type="search" placeholder="Dokąd chcesz dotrzeć?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-end-results" aria-expanded="false"></div><button id="pick-end" class="icon-button" aria-label="Wybierz cel na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-end-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania celu" hidden></div></div></div>
@@ -43,7 +44,7 @@ export function createPlanner(options: Options) {
  <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
  <section id="plan-trip" class="trip-card" aria-label="Podsumowanie wyprawy" hidden><div class="trip-card-heading"><span class="eyebrow">TWOJA WYPRAWA</span><strong id="trip-endpoints"></strong></div><div class="trip-highlights"><span>Czas z przerwami<strong id="trip-duration">—</strong></span><span>Dotarcie około<strong id="trip-arrival">—</strong></span></div><p id="trip-note"></p><details class="trip-settings"><summary>Godzina wyjścia i przerwy</summary><div class="trip-inputs"><label for="trip-departure">Wyjście<input id="trip-departure" type="time" value="08:00" required></label><label for="trip-breaks">Przerwy łącznie (min)<input id="trip-breaks" type="number" min="0" max="1440" step="1" inputmode="numeric" value="0" required></label></div><p>Godziny lokalne. Przerwy doliczamy do całej wyprawy, bez przypisywania do etapów.</p></details><p id="trip-validation" role="status"></p></section>
- <div id="plan-profile-mount"></div>
+ <div id="plan-profile-mount"></div><section id="trip-brief-mount" aria-label="Odprawa przed wyjściem" hidden></section>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
  <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
@@ -69,7 +70,7 @@ export function createPlanner(options: Options) {
     (el('plan-use') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
-    renderTiming();
+    renderTiming();options.changed?.();
     savedRoutesUi?.refresh();
     (el('plan-retry') as HTMLButtonElement).disabled=Boolean(count);
     el('plan-pending').textContent=count?`Dodawanie ${count>1?'wybranych miejsc':'wybranego miejsca'}… Możesz już wybrać kolejny punkt.`:'';
@@ -338,7 +339,7 @@ export function createPlanner(options: Options) {
       : "";
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
     renderTiming();
-    draw();savedRoutesUi?.refresh();profileUi?.update(result,profileAnalysis,points.map(p=>p.name));
+    draw();savedRoutesUi?.refresh();profileUi?.update(result,profileAnalysis,points.map(p=>p.name));options.changed?.();
   }
   async function calculate() {
     const current = ++revision;
@@ -459,7 +460,7 @@ export function createPlanner(options: Options) {
   el("plan-use").onclick = play;
   el('plan-retry').onclick=()=>{if(!pointQueue.pending)void calculate();};
 
-  function timingChanged(){++operation;history.setSchedule(currentSchedule());renderTiming();savedRoutesUi?.refresh();save();}
+  function timingChanged(){++operation;history.setSchedule(currentSchedule());renderTiming();savedRoutesUi?.refresh();save();options.changed?.();}
   el('trip-departure').addEventListener('input',timingChanged);
   el('trip-breaks').addEventListener('input',timingChanged);
   el('plan-save').onclick=()=>{if(result&&!pointQueue.pending)savedRoutesUi?.beginSave();};
@@ -563,7 +564,22 @@ export function createPlanner(options: Options) {
     },
   });
   render();
+  async function previewTrip(waypoints:{point:number[];name:string}[]){
+    const network=await loadGraph();const snapped=[];
+    for(const waypoint of waypoints)snapped.push(await network.nearest(waypoint.point));
+    return network.plan(snapped.map(p=>p.id));
+  }
+  async function openTrip(waypoints:{point:number[];name:string}[],schedule:any){
+    if(pointQueue.pending)return false;
+    const ticket=++operation,network=await loadGraph(),snapped:Waypoint[]=[];
+    for(const waypoint of waypoints){const p=await network.nearest(waypoint.point);if(ticket!==operation)return false;snapped.push({...p,name:waypoint.name});}
+    if(ticket!==operation)return false;
+    reveal();if(!commitPlan({points:snapped,destinationSet:true,pendingEnd:undefined,schedule:normaliseSchedule(schedule)}))void calculate();
+    fitAfterRevision=revision;return true;
+  }
   return {
+    previewTrip,openTrip,
+    snapshot:()=>({route:result,points:points.map(p=>({point:p.point,name:p.name})),schedule:currentSchedule(),pending:Boolean(pointQueue.pending)}),
     add,
     fit,
     play,

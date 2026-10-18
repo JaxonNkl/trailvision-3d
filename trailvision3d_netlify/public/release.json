@@ -1,6 +1,6 @@
 {
-  "version": "5.11.0",
-  "release": "5.11.0 Atlas — kolory szlaków i pogoda",
+  "version": "5.13.0",
+  "release": "5.13.0 Atlas — wycieczki, porównanie i odprawa",
   "date": "2026-10-18",
   "routingTests": 9,
   "searchTests": 3,
@@ -11,7 +11,7 @@
   "playbackTests": 7,
   "townLabelTests": 3,
   "routingServiceTests": 3,
-  "totalTests": 155,
+  "totalTests": 173,
   "graphNodes": 588693,
   "graphDirectedLinks": 1221088,
   "poiVisibilityTests": 2,
@@ -49,7 +49,6 @@
   "workerRpcTests": 5,
   "pwaManifest": true,
   "pwaPhysicalInstallValidated": false,
-  "mapboxImageryValidated": true,
   "weatherBrowserValidated": true,
   "weatherPlaces": 6,
   "weatherSources": [
@@ -57,5 +56,9 @@
     "MET Norway"
   ],
   "trailColorTests": 2,
-  "weatherTests": 7
+  "weatherTests": 7,
+  "tripAssistantTests": 21,
+  "tripCatalogRoutes": 18,
+  "tripBrowserValidated": true,
+  "cesiumWorldImageryValidated": true
 }
