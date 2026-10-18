@@ -2033,7 +2033,7 @@ el("reset").onclick = () => {
 };
 for (const m of ["drone", "hiker", "overview"] as const) {
   el(m).onclick = () => {
-  flyby.cancel();
+    flyby.cancel();
     if (!viewer) return;
     viewer.camera.cancelFlight();
     mode = m;

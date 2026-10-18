@@ -22,7 +22,7 @@ export function makeFlightPath(points) {
     const count = clamp(Math.ceil(length / 100) + 1, 32, 320), poses = [];
     for (let i = 0; i < count; i++) {
         const d = length * i / (count - 1), p = smooth(d), before = smooth(d - 220), after = smooth(d + 220), cos = Math.cos(p[1] * RAD), east = (after[0] - before[0]) * cos, north = after[1] - before[1], norm = Math.hypot(east, north) || 1;
-        poses.push({ camera: [p[0] - east / norm * 450 / (111320 * cos), p[1] - north / norm * 450 / 111320], target: smooth(d + 180) });
+        poses.push({ camera: [p[0] - east / norm * 650 / (111320 * cos), p[1] - north / norm * 650 / 111320], target: smooth(d + 300) });
     }
     return { poses, length, duration: clamp(length / 180, 25, 100) };
 }
