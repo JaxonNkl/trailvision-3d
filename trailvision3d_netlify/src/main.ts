@@ -2161,5 +2161,14 @@ performancePlaceholder.addEventListener('toggle',async()=>{
  catch{performanceLoading=false;performancePlaceholder.querySelector('p')!.textContent='Nie udało się wczytać narzędzia. Zamknij i rozwiń tę sekcję ponownie.';}
 });
 requestAnimationFrame(frame);
-start();
+void start().then(async()=>{
+ const id=new URLSearchParams(location.search).get('trasa');if(!id||!viewer)return;
+ const initialPoints=JSON.stringify(planner.snapshot().points);
+ try{
+  const {resolveTripEntry}=await import('./routeEntry.mjs');const trip=resolveTripEntry(location.search);if(!trip||JSON.stringify(planner.snapshot().points)!==initialPoints)return;
+  el('plan-feedback').textContent='Otwieranie propozycji: '+trip.title+'…';
+  const opened=await planner.openTrip(trip.points,{departure:'08:00',breakMinutes:30});
+  el('plan-feedback').textContent=opened?'Propozycja otwarta. Dopasuj godzinę wyjścia i punkty do siebie.':'Otwarcie przerwano, ponieważ plan został zmieniony.';
+ }catch{el('plan-feedback').textContent='Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.';}
+});
 

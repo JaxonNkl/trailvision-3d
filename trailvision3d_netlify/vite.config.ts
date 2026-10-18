@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
+import { sitePages } from "./site/render.mjs";
 export default defineConfig({
+  appType: "mpa",
   build: {
     manifest: true,
     rollupOptions: {
-      input: { main: "index.html", modelPreview: "model-preview.html" },
+      input: { main: "index.html", map: "mapa/index.html", modelPreview: "model-preview.html" },
       output: {
         // Keep pure shader strings and math/geometry separate from the engine.
         // Avoid splitting interdependent Scene/Renderer classes across chunks.
@@ -22,6 +24,20 @@ export default defineConfig({
   },
   define: { CESIUM_BASE_URL: JSON.stringify("/cesiumStatic") },
   plugins: [
+    {
+      name: "public-atlas-pages",
+      configureServer(server) {
+        const pages = sitePages();
+        server.middlewares.use((request, response, next) => {
+          const url = "url" in request && typeof request.url === "string" ? request.url : "/";
+          const path = new URL(url, "http://localhost").pathname;
+          const html = pages.get(path);
+          if (path === "/" || !html) return next();
+          response.setHeader("Content-Type", "text/html; charset=utf-8");
+          response.end(html);
+        });
+      },
+    },
     viteStaticCopy({
       targets: [
         {
