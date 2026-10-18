@@ -14,7 +14,7 @@ import orientationPlaces from "./orientation-towns.json";
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain } from "./terrainLoading.mjs";
-import { mapboxImageryConfig } from "./mapboxImagery.mjs";
+import { mapboxImageryConfig, mapboxTokenStatus } from "./mapboxImagery.mjs";
 import { regionView } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
@@ -1817,7 +1817,12 @@ async function start() {
         }
       });
     }else{
-      imageryStatus.textContent="Test Mapbox czeka na konfigurację VITE_MAPBOX_TOKEN (publiczny token pk.…). Teraz wyświetlamy OSM.";
+      const tokenStatus=mapboxTokenStatus(import.meta.env.VITE_MAPBOX_TOKEN);
+      imageryStatus.textContent=tokenStatus==="missing"
+        ? "Kompilacja nie otrzymała VITE_MAPBOX_TOKEN. Zapisz zmienną w Cloudflare Preview i ponów wdrożenie. Teraz wyświetlamy OSM."
+        : tokenStatus==="secret"
+          ? "Zapisano tajny token zamiast publicznego. W VITE_MAPBOX_TOKEN ustaw token Mapbox zaczynający się od pk. i ponów wdrożenie. Teraz wyświetlamy OSM."
+          : "VITE_MAPBOX_TOKEN jest dostępny, ale ma niewłaściwy format. Skopiuj z Mapbox całą wartość publicznego tokenu pk.…, bez cudzysłowów, i ponów wdrożenie. Teraz wyświetlamy OSM.";
       const select=el("layer") as HTMLSelectElement;select.value="map";
       for(const option of select.options)if(option.value!=="map")option.disabled=true;
     }

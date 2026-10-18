@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mapboxImageryConfig } from '../src/mapboxImagery.mjs';
+import { mapboxImageryConfig, mapboxTokenStatus } from '../src/mapboxImagery.mjs';
+
+test('configuration diagnostics distinguish absent and invalid values without returning credentials', () => {
+  for (const [value, expected] of [[undefined,'missing'],[' ','missing'],['sk.test','secret'],['"pk.test"','invalid'],['pk.test','public']]) {
+    assert.equal(mapboxTokenStatus(value), expected);
+  }
+});
 
 test('missing or secret Mapbox credentials never produce tile requests', () => {
   for (const token of [undefined, '', '  ', 'sk.test', 'invalid']) {
