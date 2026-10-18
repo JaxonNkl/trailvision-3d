@@ -20,7 +20,7 @@
   "mapSelectionTests": 5,
   "routingManifestTests": 2,
   "waypointControlTests": 2,
-  "trailLayerTests": 14,
+  "trailLayerTests": 16,
   "trailSourceVertices": 147877,
   "trailOverviewVertices": 6499,
   "trailDisplayVertexBudget": 12000,
@@ -50,10 +50,12 @@
   "pwaManifest": true,
   "pwaPhysicalInstallValidated": false,
   "mapboxImageryValidated": true,
-  "weatherBrowserValidated": false,
+  "weatherBrowserValidated": true,
   "weatherPlaces": 6,
   "weatherSources": [
     "IMGW-PIB",
     "MET Norway"
-  ]
+  ],
+  "trailColorTests": 2,
+  "weatherTests": 7
 }

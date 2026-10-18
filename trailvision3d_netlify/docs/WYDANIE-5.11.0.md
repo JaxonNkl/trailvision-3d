@@ -33,3 +33,7 @@ Nowość: `functions/api/weather.js` oraz `server/weatherService.mjs` są kompil
 - https://www.eumetsat.int/what-we-monitor/land
 
 W interfejsie wskazano źródła oraz przetworzenie (przeliczenie jednostek i wybór terminów). Pogoda nie jest systemem ostrzegania ani potwierdzeniem bezpieczeństwa trasy.
+
+## Weryfikacja wersji testowej
+
+155 testów, kontrola typów i bundlowanie obu Workerów/funkcji przeszły. W Cloudflare Preview potwierdzono sześć kart z rzeczywistymi danymi (4 pomiary IMGW, 2 prognozy MET Norway), odświeżanie, czerwony + zielony, pojedynczy czerwony oraz pusty wybór. Wyłączenie i ponowne włączenie warstwy zachowuje wybór kolorów. Sprawdzono układ desktop, 390×844 i 844×390; nie jest to test fizycznego telefonu. Bez błędów konsoli w tej próbie. Nie wykonano pomiaru FPS/RAM.
