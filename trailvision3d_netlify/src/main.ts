@@ -17,6 +17,7 @@ import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup } from "./mapStartup.mjs";
+import { installPlaybackSave } from "./playbackSave";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
 
 type Pt = [number, number, number];
@@ -2038,6 +2039,7 @@ profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
   activeRoute=source;pts=points;routeElevationAvailable=elevation;
+  playbackSave.setDraft(source==="plan"?planner.savedDraft():undefined);
   playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
   el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
@@ -2114,6 +2116,7 @@ for (const [id, role] of [
     }
   };
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
+const playbackSave=installPlaybackSave(el('route-summary'));
 // Reserve the weather card before its deferred module arrives: no panel jump.
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';

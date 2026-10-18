@@ -93,3 +93,11 @@ test('duplicate confirmation creates one named copy without changing the current
 test('repeated delete confirmation does not replace the successful deletion message with an error',async()=>{
  const f=await fixture();await f.save();f.row().children[2].children[1].click();const yes=f.row().children[2].children[1];for(let i=0;i<5;i++)yes.click();assert.equal(f.ui.records().length,0);assert.match(f.ui.el('[data-status]').textContent,/Usunięto zapis/);
 });
+
+test('a route saved from 3D refreshes the library count and list in the same tab',()=>{
+ const f=uiFixture({mount:{append(){}},draft:()=>({points:[],ready:false}),open:async()=>false});
+ const library=createSavedRoutes({storage:{getItem:k=>f.storage.get(k)??null,setItem:(k,v)=>f.storage.set(k,v)},id:()=> 'preview-route'});
+ library.save('Z podglądu 3D',{points:[{name:'Stóg',point:[15.3,50.9]},{name:'Szrenica',point:[15.5,50.8]}],schedule:{departure:'08:00',breakMinutes:30}});
+ f.events.get('atlas:library-changed')();
+ assert.equal(f.el('[data-count]').textContent,'1');assert.equal(f.el('[data-list]').children[0].children[0].textContent,'Z podglądu 3D');
+});

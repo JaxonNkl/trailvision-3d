@@ -543,9 +543,10 @@ export function createPlanner(options: Options) {
       if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
     },
   });
+  const savedDraft=()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
-    draft:()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined}),
+    draft:savedDraft,
     open:async(record:any)=>{
       pointQueue.cancel();pendingLabels.clear();const ticket=++operation;mapSelection.stop();closeEditor();reveal();
       try{
@@ -578,7 +579,7 @@ export function createPlanner(options: Options) {
     fitAfterRevision=revision;return true;
   }
   return {
-    previewTrip,openTrip,
+    previewTrip,openTrip,savedDraft,
     snapshot:()=>({route:result,points:points.map(p=>({point:p.point,name:p.name})),schedule:currentSchedule(),pending:Boolean(pointQueue.pending)}),
     add,
     fit,
