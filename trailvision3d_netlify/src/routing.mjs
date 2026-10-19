@@ -58,6 +58,18 @@ export class WalkingGraph {
       if (!this.grid.has(k)) this.grid.set(k, []);
       this.grid.get(k).push(i);
     }
+    // Union-find over links (treated as undirected) so that snapping can
+    // prefer the main connected network instead of tiny disconnected fragments.
+    const parent = new Int32Array(this.nodes.length);
+    const sizes = new Uint32Array(this.nodes.length).fill(1);
+    for (let i = 0; i < parent.length; i++) parent[i] = i;
+    const find = (x) => {
+      while (parent[x] !== x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+      }
+      return x;
+    };
     for (const [a, b] of data.links) {
       if (
         !Number.isInteger(a) ||
@@ -67,8 +79,30 @@ export class WalkingGraph {
       )
         throw Error("Nieprawidłowe połączenie sieci.");
       const d = metres(this.nodes[a], this.nodes[b]);
-      if (d > 0) this.adj[a].push([b, d]);
+      if (d > 0) {
+        this.adj[a].push([b, d]);
+        let ra = find(a), rb = find(b);
+        if (ra !== rb) {
+          if (sizes[ra] < sizes[rb]) [ra, rb] = [rb, ra];
+          parent[rb] = ra;
+          sizes[ra] += sizes[rb];
+        }
+      }
     }
+    // Reuse the parent array instead of retaining another per-node array.
+    this.component = parent;
+    for (let i = 0; i < parent.length; i++) {
+      const root = find(i);
+      this.component[i] = root;
+    }
+    let main = -1,
+      mainSize = 0;
+    for (let root = 0; root < parent.length; root++)
+      if (parent[root] === root && sizes[root] > mainSize) {
+        main = root;
+        mainSize = sizes[root];
+      }
+    this.mainComponent = main;
   }
   cell(p) {
     return `${Math.floor(p[0] / 0.005)},${Math.floor(p[1] / 0.005)}`;
@@ -81,8 +115,14 @@ export class WalkingGraph {
       throw Error("Punkt jest poza lokalnym obszarem Karkonoszy i Izerów.");
     const x = Math.floor(p[0] / 0.005),
       y = Math.floor(p[1] / 0.005);
+    // Prefer the nearest node of the main network. A click that lands next to
+    // a tiny disconnected fragment would otherwise fail with "no connection"
+    // although a routable trail is within reach. Fall back to the nearest node
+    // of any component only when no main-network node is within range.
     let best = -1,
-      distance = maxDistance;
+      distance = maxDistance,
+      bestMain = -1,
+      distanceMain = maxDistance;
     for (let dx = -1; dx <= 1; dx++)
       for (let dy = -1; dy <= 1; dy++)
         for (const id of this.grid.get(`${x + dx},${y + dy}`) || []) {
@@ -91,11 +131,19 @@ export class WalkingGraph {
             best = id;
             distance = d;
           }
+          if (d < distanceMain && this.component[id] === this.mainComponent) {
+            bestMain = id;
+            distanceMain = d;
+          }
         }
     if (best < 0)
       throw Error(
         "Brak dostępnego szlaku w promieniu 250 m. Wybierz punkt bliżej szlaku.",
       );
+    if (bestMain >= 0) {
+      best = bestMain;
+      distance = distanceMain;
+    }
     return { id: best, point: this.nodes[best], distance };
   }
   route(start, end) {

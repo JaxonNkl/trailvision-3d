@@ -16,11 +16,42 @@ export function applyElevations(route,indices,heights){
  }
  return points;
 }
-export function analyseRoute(route){
+// Distance-windowed moving average. Raw GPS/barometer heights carry vertical
+// noise; summing every positive step inflates ascent several times over.
+export function smoothHeights(points,distances,window=50){
+ if(!Number.isFinite(window)||window<=0)throw Error('Nieprawidłowe okno wygładzania wysokości.');
+ const n=points.length,out=new Array(n),prefix=new Float64Array(n+1);
+ const length=distances.at(-1)||0;
+ for(let i=0;i<n;i++)prefix[i+1]=prefix[i]+points[i][2];
+ let lo=0,hi=0;
+ for(let i=0;i<n;i++){
+  // Taper the window at both ends. A full 50 m window would flatten a
+  // short climb into one average and lose its real elevation change.
+  const radius=Math.min(window/2,distances[i],length-distances[i]);
+  while(distances[i]-distances[lo]>radius)lo++;
+  if(hi<i)hi=i;
+  while(hi+1<n&&distances[hi+1]-distances[i]<=radius)hi++;
+  out[i]=(prefix[hi+1]-prefix[lo])/(hi-lo+1);
+ }
+ return out;
+}
+// Ascent/descent with hysteresis: a change only counts once it exceeds the threshold.
+export function climb(heights,from,to,threshold=2){
+ if(!Number.isFinite(threshold)||threshold<0)throw Error('Nieprawidłowy próg zmiany wysokości.');
+ let up=0,down=0,ref=heights[from];
+ for(let i=from+1;i<=to;i++){const d=heights[i]-ref;if(d>=threshold){up+=d;ref=heights[i];}else if(d<=-threshold){down-=d;ref=heights[i];}}
+ return {up,down};
+}
+/** @param {any} route @param {{smooth?:boolean,window?:number,threshold?:number}} [options] */
+export function analyseRoute(route,options={}){
  const points=route.points,distances=routeDistances(points),elevated=Boolean(route.hasElevation)&&points.length>0&&points.every(p=>Number.isFinite(p[2]));
+ const smooth=Boolean(options.smooth)&&elevated?smoothHeights(points,distances,options.window??50):null;
  function summary(from,to){
   let up=0,down=0,min=Infinity,max=-Infinity;
-  if(elevated)for(let i=from;i<=to;i++){const height=points[i][2];min=Math.min(min,height);max=Math.max(max,height);if(i>from){const diff=height-points[i-1][2];if(diff>0)up+=diff;else down-=diff;}}
+  if(elevated){
+   for(let i=from;i<=to;i++){const height=points[i][2];min=Math.min(min,height);max=Math.max(max,height);if(!smooth&&i>from){const diff=height-points[i-1][2];if(diff>0)up+=diff;else down-=diff;}}
+   if(smooth)({up,down}=climb(smooth,from,to,options.threshold??2));
+  }
   const distance=(distances[to]||0)-(distances[from]||0);
   return {distance,up:elevated?up:null,down:elevated?down:null,min:elevated?min:null,max:elevated?max:null,minutes:(distance/4000+(elevated?up/600:0))*60};
  }
