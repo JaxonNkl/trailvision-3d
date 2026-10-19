@@ -2,13 +2,15 @@
 
 ## Sprawdzenia automatyczne
 
-`npm run check`: 240/240 testów, strict TypeScript, kontrola źródeł regionalnych, build, SEO, zbudowany Worker oraz funkcje Pages przeszły. `node tools/check_built_worker.mjs --tamper`: uszkodzone dane odrzucone. Zachowano ostrzeżenia Vite o dużych fragmentach Cesium. JS mapy nadal ma około 4,48 MB; ta zmiana nie usuwa kosztu pobierania silnika.
+`npm run check`: 241/241 testów, strict TypeScript, kontrola źródeł regionalnych, build, SEO, zbudowany Worker oraz funkcje Pages przeszły. `node tools/check_built_worker.mjs --tamper`: uszkodzone dane odrzucone. Zachowano ostrzeżenia Vite o dużych fragmentach Cesium. JS mapy nadal ma około 4,48 MB; ta zmiana nie usuwa kosztu pobierania silnika.
 
 Test pełnego grafu sprawdza każdą współrzędną i każdą skierowaną krawędź względem źródłowych JSON. Nie uproszczono grafu routingu. Testy obejmują też awarię pamięci podręcznej, niewłaściwe wersje/sumy, wyłączenie warstwy podczas pobierania i zatrzymanie pętli odtwarzania.
 
 Dodatkowo odtworzono czyste budowanie przy wyłączonych automatycznych hookach npm (`--ignore-scripts`): brak wygenerowanych manifestów powodował TS2307. Przygotowanie danych jest teraz jawnym krokiem skryptów dev/test/typecheck. Budowanie w tym trybie po usunięciu obu manifestów zakończyło się powodzeniem.
 
 Dodatkowo odtworzono błąd starszego kompilatora esbuild 0.17.19: `Expected ";" but found "with"` w module wersji importowanym pośrednio przez funkcję statusu szlaków. Czystą geometrię przeniesiono do geoDistance.mjs; funkcje nie importują UI ani grafu. Kontrola bundlowania sprawdza tę granicę zależności.
+
+Podgląd Cloudflare ujawnił dodatkową kompresję zasobów .gz: po rozpakowaniu transportu fetch nadal zwracał zawartość oryginalnego pliku gzip. Loader obsługuje teraz oba warianty, ogranicza rozpakowanie do rozmiaru z manifestu i sprawdza końcowy SHA-256 przed zapisaniem w cache. Dodano regresję dla kompresji CDN, przekroczenia rozmiaru i uszkodzonych danych.
 
 ## Osobny proces Node — graf
 

@@ -6,7 +6,7 @@ import {GRAPH_ARRAYS,GRAPH_FORMAT,compactGraph,validateCompactGraph} from '../sr
 import {loadBinaryRouting,sha256} from '../src/binaryRouting.mjs';
 import {createBinaryCache} from '../src/binaryCache.mjs';
 import {encodeGraphArray,decodeGraphArray} from '../src/graphEncoding.mjs';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,gzipSync} from 'node:zlib';
 import {readRegionalGraph} from './data.mjs';
 const source=()=>({version:'fixture',bbox:[15,50,16,51],nodes:[[15.5,50.5],[15.501,50.5],[15.502,50.5],[15.55,50.55]],links:[[0,1],[1,0],[1,2]]});
 async function fixture(){
@@ -48,6 +48,15 @@ test('corrupt cache is replaced only with a hash-verified response',async()=>{
  const data=await loadBinaryRouting(async name=>{reads++;return f.files.get(name).slice(0);},f.manifest,f.index,cache);
  assert.equal(reads,4);assert.deepEqual(new WalkingGraph(data).route(0,2),[0,1,2]);
  await assert.rejects(()=>loadBinaryRouting(async name=>new ArrayBuffer(f.files.get(name).byteLength),f.manifest,f.index),/niekompletne|nieaktualne/);
+});
+test('CDN gzip payloads are decoded, size-limited, verified and cached as raw arrays',async()=>{
+ const f=await fixture(),stored=new Map(),cache={get:k=>stored.get(k),put:(k,v)=>stored.set(k,v),delete:k=>stored.delete(k)};
+ const compress=bytes=>{const b=gzipSync(new Uint8Array(bytes));return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);};
+ const data=await loadBinaryRouting(async name=>compress(f.files.get(name)),f.manifest,f.index,cache);
+ assert.deepEqual(new WalkingGraph(data).route(0,2),[0,1,2]);
+ for(const key of ['coordinates','offsets','targets','component'])assert.equal(stored.get(f.manifest.arrays[key].hash).byteLength,f.manifest.arrays[key].bytes);
+ await assert.rejects(()=>loadBinaryRouting(async()=>compress(new ArrayBuffer(4096)),f.manifest,f.index),/przekraczają/);
+ await assert.rejects(()=>loadBinaryRouting(async name=>compress(new ArrayBuffer(f.files.get(name).byteLength)),f.manifest,f.index),/niekompletne|nieaktualne/);
 });
 test('storage refusal and quota errors do not prevent network routing',async()=>{
  const f=await fixture(),fail=()=>{throw Error('QuotaExceededError');};
