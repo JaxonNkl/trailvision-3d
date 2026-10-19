@@ -14,7 +14,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
  const link=(text:string,url:string)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;body.append(a);};
  function render(){
   const {route,schedule,pending}=snapshot();mount.hidden=!route||pending;if(!route||pending)return;
-  body.replaceChildren();const timing=tripTiming(route,schedule.departure,schedule.breakMinutes),analysis=analyseRoute(route),point=route.points[Math.floor(route.points.length/2)];
+  body.replaceChildren();const timing=tripTiming(route,schedule.departure,schedule.breakMinutes,schedule.pace),analysis=analyseRoute(route),point=route.points[Math.floor(route.points.length/2)];
   heading('Plan na dziś');paragraph(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'full'}).format(new Date()));
   paragraph(`${(route.distance/1000).toFixed(1)} km · podejścia ${Number.isFinite(route.up)?Math.round(route.up)+' m':'nieznane'} · czas z przerwami ok. ${formatDuration(timing?.total)}`);
   const nowClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());

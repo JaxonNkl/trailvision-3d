@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {tripTiming,arrivalLabel} from '../src/tripTiming.mjs';
 import {plannerFixture,tick} from './plannerFixture.mjs';
 test('trip arrival includes walking, ascent and one total break budget',()=>{
- const timing=tripTiming({distance:12000,up:600},'08:30',45);
+ const timing=tripTiming({distance:12000,up:600,down:0},'08:30',45);
  assert.equal(timing.walking,240);assert.equal(timing.total,285);assert.equal(arrivalLabel(timing),'13:15');assert.equal(timing.elevated,true);
 });
 test('clock rollover identifies the next day and multi-day trips',()=>{
@@ -11,7 +11,7 @@ test('clock rollover identifies the next day and multi-day trips',()=>{
 });
 test('missing heights stay explicit while zero ascent remains known',()=>{
  assert.equal(tripTiming({distance:4000},'08:00',0).elevated,false);
- assert.equal(tripTiming({distance:4000,up:0},'08:00',0).elevated,true);
+ assert.equal(tripTiming({distance:4000,up:0,down:0},'08:00',0).elevated,true);
  assert.equal(tripTiming({distance:4000,up:NaN},'08:00',0).walking,60);
 });
 test('invalid clock or breaks cannot produce a misleading arrival',()=>{
