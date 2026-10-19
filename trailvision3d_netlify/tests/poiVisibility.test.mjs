@@ -30,7 +30,7 @@ test('hand-authored peak and hut points obey overview visibility, including non-
  const fn=source.slice(source.indexOf('function refreshPlaces()'),source.indexOf('for (const id of [\n  "showpeaks"'));
  for(const smart of [true,false]){
   const items=['peak','hut'].map(type=>({place:{type},entity:{show:true,point:{show:true},label:{show:true}}}));
-  const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:65000}},clock:{}},
+  const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:65000}},clock:{},scene:{requestRender(){}}},
    refreshOrientationTowns(){},el:id=>({checked:id==='smartlabels'?smart:true}),poiPolicy,poiEntities:items,osmPoiEntities:[],extendedPoiEntities:[],osmGroups:{viewpoints:[]},placeWorld:()=>({}),overlaysEnabled:()=>true,
    Cesium:{Cartesian3:{distance:()=>1000}},setGraphicVisibility:(graphic,visible)=>{graphic.show=visible;}
   });
@@ -45,7 +45,7 @@ test('collision-hidden labels are not toggled on and off at every refresh',()=>{
  class Property{constructor(value){this.value=value;this.changes=0;}getValue(){return this.value;}setValue(value){if(this.value!==value)this.changes++;this.value=value;}}
  const entity=()=>({show:false,position:{getValue:()=>({})},label:{show:new Property(false),text:new Property('Test')}});
  const a=entity(),b=entity();
- const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:1000}},clock:{},scene:{globe:{getHeight:()=>1000}},canvas:{clientWidth:1200,clientHeight:800}},
+ const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:1000}},clock:{},scene:{requestRender(){},globe:{getHeight:()=>1000}},canvas:{clientWidth:1200,clientHeight:800}},
   refreshOrientationTowns(){},el:()=>({checked:true}),poiPolicy,poiEntities:[],osmPoiEntities:[],extendedPoiEntities:[{category:'rocks',entity:a},{category:'rocks',entity:b}],osmGroups:{viewpoints:[]},overlaysEnabled:()=>true,terrainReady:true,
   Cesium:{Cartesian3:{distance:()=>1000,fromRadians:()=>({})},Cartographic:{fromCartesian:()=>({})},SceneTransforms:{worldToWindowCoordinates:()=>({x:600,y:400})}},
   setGraphicVisibility:(graphic,visible)=>graphic.show.setValue(visible),objectInfo:new Map()

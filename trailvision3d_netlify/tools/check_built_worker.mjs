@@ -12,8 +12,9 @@ assert.ok(bundle,'Build the app first');
 const boot=`
 const {parentPort}=await import('node:worker_threads');
 const {readFile}=await import('node:fs/promises');
+const {gunzipSync}=await import('node:zlib');
 globalThis.self={postMessage:data=>parentPort.postMessage(data)};
-globalThis.fetch=async url=>{const content=await readFile(${JSON.stringify(root+'/dist')}+url.split('?')[0]);if(${JSON.stringify(corrupt)}&&url.includes('nodes-001'))content[0]=0;return {ok:true,json:async()=>JSON.parse(content.toString()),arrayBuffer:async()=>content.buffer.slice(content.byteOffset,content.byteOffset+content.byteLength)};};
+globalThis.fetch=async url=>{let content=await readFile(${JSON.stringify(root+'/dist')}+url.split('?')[0]);if(url.endsWith('.gz'))content=gunzipSync(content);if(${JSON.stringify(corrupt)}&&url.includes('routing-csr-coordinates-'))content[0]^=255;return {ok:true,json:async()=>JSON.parse(content.toString()),arrayBuffer:async()=>content.buffer.slice(content.byteOffset,content.byteOffset+content.byteLength)};};
 await import(${JSON.stringify(pathToFileURL(root+'/dist/assets/'+bundle).href)});
 parentPort.on('message',data=>self.onmessage({data}));
 parentPort.postMessage({ready:true});
@@ -32,6 +33,6 @@ try{
  const plan=await receive(4,{id:4,method:'plan',args:[[a.result.id,b.result.id]]});
  assert.ok(plan.result.distance>3000&&plan.result.distance<5000);
  const bad=await receive(5,{id:5,method:'nearest',args:[[14,50]]});assert.match(bad.error,/poza/);
- console.log('Built worker: ready, chunk loading, snapping, Stóg route '+Math.round(plan.result.distance)+' m, error reply — OK');
+ console.log('Built worker: ready, compact binary graph, snapping, Stóg route '+Math.round(plan.result.distance)+' m, error reply — OK');
  }
 }finally{await worker.terminate();}

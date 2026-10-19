@@ -66,7 +66,7 @@ test('component labels do not change directed walking restrictions',()=>{
 
 test('Worker service snapping and planning use the same connected network',async()=>{
   const template=graph();
-  const data={version:'test',bbox:template.bbox,nodes:template.nodes,links:[[0,1],[1,2],[3,4]]};
+  const data={version:'test',bbox:template.bbox,nodes:Array.from({length:template.nodeCount},(_,i)=>template.point(i)),links:[[0,1],[1,2],[3,4]]};
   const service=createRoutingService(async()=>data);
   const nearest=await service({id:1,method:'nearest',args:[[15.50051,50.50139]]});
   assert.equal(nearest.error,undefined);

@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runtimeDataHeaders} from '../tools/runtime_data_headers.mjs';
+test('local gzip headers apply only to encoded graph assets in dev and preview',()=>{
+ const plugin=runtimeDataHeaders();
+ for(const configure of [plugin.configureServer,plugin.configurePreviewServer]){
+  let middleware;configure({middlewares:{use:fn=>{middleware=fn;}}});
+  for(const url of ['/data/routing-csr-coordinates-123456789abc.bin.gz','/data/routing-csr-targets-123456789abc.bin.gz?x=1','/assets/main.js','/data/routing-nodes-001.json']){
+   const headers=new Map();let next=false;middleware({url},{setHeader:(name,value)=>headers.set(name,value)},()=>{next=true;});
+   assert.equal(next,true);assert.equal(headers.get('Content-Encoding'),url.includes('.bin.gz')?'gzip':undefined);
+  }
+ }
+});
+test('Cloudflare keeps compression scoped and sets a minimal policy compatible with map workers',()=>{
+ const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
+ assert.match(headers,/\/data\/routing-csr-\*\.bin\.gz\n  Content-Type: application\/octet-stream\n  Content-Encoding: gzip/);
+ assert.match(headers,/Referrer-Policy: strict-origin-when-cross-origin/);assert.match(headers,/X-Content-Type-Options: nosniff/);
+ assert.match(headers,/Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'/);
+});

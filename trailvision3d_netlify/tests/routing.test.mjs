@@ -62,7 +62,7 @@ test("regional graph produces a connected mountain route and round trip", () => 
   const route = g.plan([a.id, b.id]);
   assert.ok(route.distance > 700 && route.distance < 5000);
   for (let i = 1; i < route.ids.length; i++)
-    assert.ok(g.adj[route.ids[i - 1]].some(([id]) => id === route.ids[i]));
+    assert.ok(g.hasEdge(route.ids[i-1],route.ids[i]));
   assert.ok(g.plan([a.id, b.id, a.id]).distance >= route.distance * 1.9);
   console.log(
     "Dom Śląski → obserwatorium:",
@@ -102,8 +102,8 @@ test("known OSM foot=no segments are excluded from the regional network", () => 
       const x = index.get(key(a)),
         y = index.get(key(b));
       if (x !== undefined && y !== undefined) {
-        assert.ok(!g.adj[x].some(([id]) => id === y));
-        assert.ok(!g.adj[y].some(([id]) => id === x));
+        assert.ok(!g.hasEdge(x,y));
+        assert.ok(!g.hasEdge(y,x));
         checked++;
       }
     }
@@ -124,7 +124,7 @@ test('Izery network connects Swieradow, Stog Izerski, Smrk, Jizerka and the exis
  ]){
   const end=g.nearest(p),route=g.plan([start.id,end.id]);
   assert.ok(route.distance>min&&route.distance<max,name);
-  for(let i=1;i<route.ids.length;i++)assert.ok(g.adj[route.ids[i-1]].some(([n])=>n===route.ids[i]));
+  for(let i=1;i<route.ids.length;i++)assert.ok(g.hasEdge(route.ids[i-1],route.ids[i]));
   console.log('Świeradów-Zdrój → '+name+': '+Math.round(route.distance)+' m');
  }
 });

@@ -1,3 +1,4 @@
+import {runtimeDataHeaders} from './tools/runtime_data_headers.mjs';
 import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import { sitePages } from "./site/render.mjs";
@@ -23,7 +24,7 @@ export default defineConfig({
     },
   },
   define: { CESIUM_BASE_URL: JSON.stringify("/cesiumStatic") },
-  plugins: [
+  plugins: [runtimeDataHeaders(),
     {
       name: "public-atlas-pages",
       configureServer(server) {
