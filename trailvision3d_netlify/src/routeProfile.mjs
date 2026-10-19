@@ -1,4 +1,4 @@
-import {metres} from './routing.mjs';
+import {metres} from './geoDistance.mjs';
 export function routeDistances(points){const distances=[0];for(let i=1;i<points.length;i++)distances.push(distances[i-1]+metres(points[i-1],points[i]));return points.length?distances:[];}
 export function elevationIndices(route,limit=1200){
  const distances=routeDistances(route.points),count=distances.length;if(!count)return [];

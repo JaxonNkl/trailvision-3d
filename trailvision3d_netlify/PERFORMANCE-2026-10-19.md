@@ -8,6 +8,8 @@ Test pełnego grafu sprawdza każdą współrzędną i każdą skierowaną kraw�
 
 Dodatkowo odtworzono czyste budowanie przy wyłączonych automatycznych hookach npm (`--ignore-scripts`): brak wygenerowanych manifestów powodował TS2307. Przygotowanie danych jest teraz jawnym krokiem skryptów dev/test/typecheck. Budowanie w tym trybie po usunięciu obu manifestów zakończyło się powodzeniem.
 
+Dodatkowo odtworzono błąd starszego kompilatora esbuild 0.17.19: `Expected ";" but found "with"` w module wersji importowanym pośrednio przez funkcję statusu szlaków. Czystą geometrię przeniesiono do geoDistance.mjs; funkcje nie importują UI ani grafu. Kontrola bundlowania sprawdza tę granicę zależności.
+
 ## Osobny proces Node — graf
 
 Porównanie wcześniejszej implementacji z PR20 ae5ef58 i nowego loadera, ten sam komputer i trasa Stóg Izerski → Sowia Przełęcz. Każdy wariant w osobnym procesie; po załadowaniu wymuszono GC. Liczono zachowaną stertę JS i ArrayBuffers, nie cały RAM, RSS, aplikację ani GPU.

@@ -1,6 +1,6 @@
 import {GRAPH_FORMAT,GRAPH_ARRAYS,validateCompactGraph} from './compactGraph.mjs';
 import {decodeGraphArray,encodedArrayBytes} from './graphEncoding.mjs';
-import {metres} from './routing.mjs';
+import {metres} from './geoDistance.mjs';
 
 export function validateBinaryManifest(manifest,index){
  const fail=()=>{throw Error('Sieć tras jest niezgodna z obszarem aplikacji. Odśwież stronę.');};

@@ -1,4 +1,4 @@
-import {metres} from './routing.mjs';
+import {metres} from './geoDistance.mjs';
 export const KPN_STATUS_URL='https://kpn.gov.pl/komunikat-turystyczny';
 export const KPN_LAYER='https://arcgis.kpnmab.pl/arcgis/rest/services/Turystyka/Szlaki_zamkni%C4%99te_i_obej%C5%9Bcia/FeatureServer/0/query';
 export function normaliseClosures(body){

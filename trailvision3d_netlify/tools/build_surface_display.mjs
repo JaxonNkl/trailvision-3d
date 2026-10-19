@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,existsSync,readdirSync,unlinkSync} from 'node
 import {createHash} from 'node:crypto';
 import {surfaceColor,surfaceOverview} from '../src/surfaceGeometry.mjs';
 import {simplifyTrail,trailBounds,TRAIL_VERTEX_BUDGET} from '../src/trailGeometry.mjs';
-import {metres} from '../src/routing.mjs';
+import {metres} from '../src/geoDistance.mjs';
 const base=new URL('../public/data/',import.meta.url),sourceBytes=readFileSync(new URL('surface.json',base)),source=JSON.parse(sourceBytes);
 const hash=b=>createHash('sha256').update(b).digest('hex'),sourceHashes={'surface.json':hash(sourceBytes)};
 for(const file of source.files||[])sourceHashes[file]=hash(readFileSync(new URL(file,base)));
