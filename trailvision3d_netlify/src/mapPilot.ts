@@ -1,9 +1,9 @@
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import './mapPilot.css';
-import {decodePilotHeights,validatePilotRegion,samplePilotHeight,summarizePilotFrames} from './mapPilotData.mjs';
+import {decodePilotHeights,validatePilotRegion,samplePilotHeight,summarizePilotFrames,pilotGeometricError} from './mapPilotData.mjs';
 
-type PilotRegion={id:string;name:string;bbox:number[];focus:number[];heading:number;range:number;gridSize:number;maxImageLevel:number;tileSize:number;areaKm2:number;interpolatedGapCells:number;gridCells:number;totalBytes:number;files:{path:string;bytes:number;sha256:string}[]};
+type PilotRegion={id:string;name:string;assetRoot?:string;baseline?:PilotRegion;imagerySize?:number;bbox:number[];focus:number[];heading:number;range:number;gridSize:number;maxImageLevel:number;tileSize:number;areaKm2:number;interpolatedGapCells:number;gridCells:number;totalBytes:number;files:{path:string;bytes:number;sha256:string}[]};
 type Manifest={version:number;preparedAt:string;regions:PilotRegion[]};
 const el=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const status=el('pilot-status'),results=el('pilot-results'),regionSelect=el<HTMLSelectElement>('pilot-region'),quality=el<HTMLSelectElement>('pilot-quality'),terrain=el<HTMLSelectElement>('pilot-terrain');
@@ -26,14 +26,16 @@ function createViewer(provider:Cesium.TerrainProvider){
 function enableControls(enabled:boolean){for(const control of controls)control.disabled=!enabled;}
 function camera(top=false){
   const mobile=matchMedia('(max-width:700px)').matches;
+  if(!viewer||viewer.isDestroyed()||!current)return;
   const height=terrain.value==='flat'?0:samplePilotHeight(heights,current.gridSize,current.bbox,...current.focus);
-  viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(current.focus[0],current.focus[1],height),new Cesium.HeadingPitchRange(Cesium.Math.toRadians(current.heading),Cesium.Math.toRadians(top?-89:mobile?-43:-30),current.range*(mobile?1.2:1)));
+  viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(current.focus[0],current.focus[1],height),new Cesium.HeadingPitchRange(Cesium.Math.toRadians(current.heading),Cesium.Math.toRadians(top?-89:mobile?-38:-25),current.range*(mobile?1.2:1)));
   viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);viewer.scene.requestRender();
 }
 function terrainProvider(region:PilotRegion,data:Int16Array){
   const rectangle=Cesium.Rectangle.fromDegrees(...region.bbox as [number,number,number,number]);
   const scheme=new Cesium.GeographicTilingScheme({rectangle,numberOfLevelZeroTilesX:1,numberOfLevelZeroTilesY:1});
-  const size=quality.value==='light'?33:65,maxLevel=quality.value==='light'?1:2;
+  const size=quality.value==='light'?33:region.gridSize===1025?129:65;
+  const maxLevel=quality.value==='light'?1:Math.log2((region.gridSize-1)/(size-1));
   const sample=(x:number,y:number,level:number)=>{
     const tile=scheme.tileXYToRectangle(x,y,level),buffer=new Float32Array(size**2);
     for(let row=0;row<size;row++)for(let col=0;col<size;col++)buffer[row*size+col]=samplePilotHeight(data,region.gridSize,region.bbox,Cesium.Math.toDegrees(Cesium.Math.lerp(tile.west,tile.east,col/(size-1))),Cesium.Math.toDegrees(Cesium.Math.lerp(tile.north,tile.south,row/(size-1))));
@@ -46,19 +48,23 @@ function terrainProvider(region:PilotRegion,data:Int16Array){
   const width=(region.bbox[2]-region.bbox[0])*111320*Math.cos(Cesium.Math.toRadians(region.focus[1]));
   // This finite raster defines the displayed surface. At its final LOD there
   // is no further geometric detail to load; prevent endless child upsampling.
-  provider.getLevelMaximumGeometricError=(level)=>level>=maxLevel?0:width/(size-1)/2**level;
+  provider.getLevelMaximumGeometricError=(level)=>pilotGeometricError(width,size,level,maxLevel);
   return provider;
 }
-async function loadRegion(){
+async function loadRegion(preserveCamera=false){
   const run=++revision;ready=false;enableControls(false);status.textContent='Przygotowywanie wycinka zdjęć i terenu…';
+  const previousCamera=preserveCamera&&viewer&&!viewer.isDestroyed()?{position:viewer.camera.position.clone(),direction:viewer.camera.direction.clone(),up:viewer.camera.up.clone()}:undefined;
   try{
-    const chosen=manifest.regions.find(r=>r.id===regionSelect.value);if(!chosen)throw Error('Nieznany obszar');
+    const region=manifest.regions.find(r=>r.id===regionSelect.value);if(!region)throw Error('Nieznany obszar');
+    const hdOption=quality.querySelector<HTMLOptionElement>('option[value="detail"]')!;hdOption.disabled=!region.baseline;
+    if(!region.baseline&&quality.value==='detail')quality.value='baseline';
+    const chosen=quality.value!=='detail'&&region.baseline?region.baseline:region;
     const entry=chosen.files.find(f=>f.path.endsWith('/height-dm.bin'));if(!entry)throw Error('Brak metadanych wysokości');
     const response=await fetch('/'+entry.path);if(!response.ok)throw Error('Nie pobrano terenu');
     const buffer=await response.arrayBuffer();
     const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),b=>b.toString(16).padStart(2,'0')).join('');
     if(digest!==entry.sha256)throw Error('Plik terenu ma inną wersję niż metadane');
-    const decoded=decodePilotHeights(buffer);validatePilotRegion(chosen,decoded);
+    const decoded=decodePilotHeights(buffer,chosen.gridSize);validatePilotRegion(chosen,decoded);
     if(run!==revision)return;
     current=chosen;heights=decoded;tileErrors=0;
     regionalTerrain=terrainProvider(current,heights);
@@ -67,13 +73,13 @@ async function loadRegion(){
     viewer=createViewer(terrain.value==='3d'?regionalTerrain:new Cesium.EllipsoidTerrainProvider());
     const rectangle=Cesium.Rectangle.fromDegrees(...current.bbox as [number,number,number,number]);
     viewer.scene.globe.cartographicLimitRectangle=rectangle;
-    const provider=new Cesium.UrlTemplateImageryProvider({url:`/pilot-data/${current.id}/ortho/{z}/{y}/{x}.webp`,rectangle,tilingScheme:new Cesium.GeographicTilingScheme({rectangle,numberOfLevelZeroTilesX:1,numberOfLevelZeroTilesY:1}),tileWidth:current.tileSize,tileHeight:current.tileSize,maximumLevel:quality.value==='light'?1:current.maxImageLevel,credit:'Zdjęcia: GUGiK / PZGiK · wycinek przetworzony na potrzeby pilota'});
+    const provider=new Cesium.UrlTemplateImageryProvider({url:`/${current.assetRoot??'pilot-data/'+current.id}/ortho/{z}/{y}/{x}.webp`,rectangle,tilingScheme:new Cesium.GeographicTilingScheme({rectangle,numberOfLevelZeroTilesX:1,numberOfLevelZeroTilesY:1}),tileWidth:current.tileSize,tileHeight:current.tileSize,maximumLevel:quality.value==='light'?1:current.maxImageLevel,credit:'Zdjęcia: GUGiK / PZGiK · wycinek przetworzony na potrzeby pilota'});
     provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{error.retry=false;tileErrors++;status.textContent='Nie pobrano części zdjęć. Odśwież podgląd; wynik pomiaru będzie oznaczony błędem.';});
     viewer.imageryLayers.addImageryProvider(provider);
     viewer.scene.globe.maximumScreenSpaceError=quality.value==='light'?3:2;
     viewer.resolutionScale=quality.value==='light'?.8:1;
-    el('pilot-source').textContent=`Ortofotomapa i NMT: GUGiK / PZGiK · ${current.areaKm2} km². Przygotowano ${new Date(manifest.preparedAt).toLocaleDateString('pl-PL')}. Teren 257 × 257 próbek; interpolowano ${current.interpolatedGapCells} pojedynczych braków z ${current.gridCells} komórek. Wysokości przeliczono oficjalną siatką geoidy GUGiK. To wizualizacja, bez dokładności geodezyjnej.`;
-    camera();
+    el('pilot-source').textContent=`Ortofotomapa i NMT: GUGiK / PZGiK · ${current.areaKm2} km². Tekstura ${current.imagerySize} × ${current.imagerySize}; teren ${current.gridSize} × ${current.gridSize} próbek. Przygotowano ${new Date(manifest.preparedAt).toLocaleDateString('pl-PL')}. Interpolowano ${current.interpolatedGapCells} braków z ${current.gridCells} komórek. Wysokości przeliczono siatką geoidy GUGiK. To wizualizacja, bez dokładności geodezyjnej.`;
+    if(previousCamera){viewer.camera.setView({destination:previousCamera.position,orientation:{direction:previousCamera.direction,up:previousCamera.up}});}else camera();
     let quietSince=performance.now();const start=performance.now();
     let pendingTiles=0;viewer.scene.globe.tileLoadProgressEvent.addEventListener((count:number)=>{pendingTiles=count;});
     // Readiness is checked outside postRender: a render-on-demand scene can
@@ -85,7 +91,7 @@ async function loadRegion(){
       if(!viewer.scene.globe.tilesLoaded)quietSince=performance.now();
       if(performance.now()-quietSince<350){viewer.scene.requestRender();frameId=requestAnimationFrame(checkReady);return;}
       ready=true;lastReady=performance.now()-start;
-      status.textContent=`${current.name} · ${terrain.value==='3d'?'teren 3D':'płaski podkład'} · gotowe${tileErrors?' z błędami zdjęć':''}.`;
+      status.textContent=`${current.name} · ${current.gridSize===1025?'HD':quality.value==='light'?'oszczędny':'dane pilota 1'} · ${terrain.value==='3d'?'teren 3D':'płaski podkład'} · gotowe${tileErrors?' z błędami zdjęć':''}.`;
       results.textContent=`Gotowość wycinka: ${(lastReady/1000).toFixed(2)} s od zmiany ustawień. Ta sesja strony: ${(performance.now()/1000).toFixed(2)} s od nawigacji; moduł uruchomiono po ${(pageStarted/1000).toFixed(2)} s. Cache i sieć wpływają na wynik.`;
       enableControls(true);
     };
@@ -109,8 +115,8 @@ function benchmark(){
     viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);viewer.camera.setView({destination:previousCamera.position,orientation:{direction:previousCamera.direction,up:previousCamera.up}});viewer.scene.requestRender();enableControls(true);
     try{
       const summary=summarizePilotFrames(intervals);
-      const report={at:new Date().toISOString(),region:current.id,quality:quality.value,terrain:terrain.value,viewport:[innerWidth,innerHeight],canvas:[viewer.canvas.clientWidth,viewer.canvas.clientHeight],drawingBuffer:[viewer.canvas.width,viewer.canvas.height],dpr:devicePixelRatio,resolutionScale:viewer.resolutionScale,durationMs:Math.round(performance.now()-start),...summary,longTasksSupported:!!observer,longTasks:longTasks.length,longestTaskMs:longTasks.length?Math.round(Math.max(...longTasks)):null,readyMs:Math.round(lastReady),tileErrorsBefore:beforeErrors,tileErrorsAfter:tileErrors,valid:!invalid&&tileErrors===0,memory:memory(),browser:navigator.userAgent,resources:performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.startsWith('/pilot-data/')).map(r=>{const e=r as PerformanceResourceTiming;return {path:new URL(r.name).pathname,transferBytes:e.transferSize,bodyBytes:e.encodedBodySize,durationMs:Math.round(e.duration)};}),note:'Local browser session, not a controlled comparison with production. Resource entries include this session and cache; 0 transfer may mean cache. JS heap excludes GPU/process memory.'};
-      sessionReports.push(report);results.textContent=report.valid?`${summary.fps} kl./s · 95% odstępów ≤ ${summary.p95Ms} ms · ${summary.over50Ms} przerw ponad 50 ms. ${observer?longTasks.length+' długich zadań.':'Pomiar długich zadań niedostępny.'}`:'Pomiar nieważny: karta utraciła widoczność lub wystąpił błąd zdjęć. Powtórz próbę.';
+      const report={at:new Date().toISOString(),region:current.id,gridSize:current.gridSize,imagerySize:current.imagerySize,assetRoot:current.assetRoot,quality:quality.value,terrain:terrain.value,viewport:[innerWidth,innerHeight],canvas:[viewer.canvas.clientWidth,viewer.canvas.clientHeight],drawingBuffer:[viewer.canvas.width,viewer.canvas.height],dpr:devicePixelRatio,resolutionScale:viewer.resolutionScale,durationMs:Math.round(performance.now()-start),...summary,longTasksSupported:!!observer,longTasks:longTasks.length,longestTaskMs:longTasks.length?Math.round(Math.max(...longTasks)):null,readyMs:Math.round(lastReady),tileErrorsBefore:beforeErrors,tileErrorsAfter:tileErrors,valid:!invalid&&tileErrors===0,memory:memory(),browser:navigator.userAgent,resources:performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.startsWith('/pilot-data/')||new URL(r.name).pathname.startsWith('/pilot-data-v2/')).map(r=>{const e=r as PerformanceResourceTiming;return {path:new URL(r.name).pathname,transferBytes:e.transferSize,bodyBytes:e.encodedBodySize,durationMs:Math.round(e.duration)};}),note:'Local browser session, not a controlled comparison with production. Resource entries include this session and cache; 0 transfer may mean cache. JS heap excludes GPU/process memory.'};
+      sessionReports.push(report);results.textContent=report.valid?`${summary.fps} kl./s · 95% odstępów ≤ ${summary.p95Ms} ms · przerwy ponad 50 ms: ${summary.over50Ms}. ${observer?'Długie zadania: '+longTasks.length+'.':'Pomiar długich zadań niedostępny.'}`:'Pomiar nieważny: zmieniono widoczność karty, rozmiar okna lub wystąpił błąd zdjęć. Powtórz próbę.';
       el('pilot-download').hidden=false;
     }catch{results.textContent='Za mało wyrenderowanych klatek. Powtórz próbę przy widocznej karcie.';}
     status.textContent=`${current.name} · test zakończony.`;
@@ -124,12 +130,13 @@ function benchmark(){
 }
 el('pilot-view').onclick=()=>camera();el('pilot-top').onclick=()=>camera(true);
 el('pilot-benchmark').onclick=benchmark;
-regionSelect.onchange=()=>void loadRegion();quality.onchange=()=>void loadRegion();terrain.onchange=()=>void loadRegion();
+regionSelect.onchange=()=>void loadRegion();quality.onchange=()=>void loadRegion(true);terrain.onchange=()=>void loadRegion();
 el('pilot-download').onclick=()=>{if(downloadUrl)URL.revokeObjectURL(downloadUrl);downloadUrl=URL.createObjectURL(new Blob([JSON.stringify({preparedAt:manifest.preparedAt,reports:sessionReports},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=downloadUrl;a.download='trailvision-pilot-pomiary.json';a.click();};
 window.addEventListener('pagehide',()=>{revision++;cancelAnimationFrame(frameId);if(viewer&&!viewer.isDestroyed())viewer.destroy();if(downloadUrl)URL.revokeObjectURL(downloadUrl);});
 (async()=>{
   try{
-    const response=await fetch('/pilot-data/manifest.json');if(!response.ok)throw Error('Nie pobrano metadanych pilota');manifest=await response.json();if(manifest.version!==1||manifest.regions.length!==2)throw Error('Niezgodna wersja pilota');
+    const response=await fetch('/pilot-data-v2/manifest.json');if(!response.ok)throw Error('Nie pobrano metadanych pilota');manifest=await response.json();if(manifest.version!==2||manifest.regions.length!==2)throw Error('Niezgodna wersja pilota');
+    if(matchMedia('(max-width:700px)').matches)quality.value='light';
     await loadRegion();
   }catch(error){status.textContent='Nie uruchomiono podglądu: '+String(error);}
 })();

@@ -3,15 +3,21 @@
 export function validatePilotRegion(region, heights) {
   const {bbox,gridSize,maxImageLevel}=region;
   if(!Array.isArray(bbox)||bbox.length!==4||!bbox.every(Number.isFinite)||bbox[0]>=bbox[2]||bbox[1]>=bbox[3])throw Error('Nieprawidłowy zasięg pilota');
-  if(gridSize!==257||maxImageLevel!==2||heights.length!==gridSize**2)throw Error('Niepełna paczka terenu pilota');
+  if(![257,1025].includes(gridSize)||![2,3].includes(maxImageLevel)||heights.length!==gridSize**2)throw Error('Niepełna paczka terenu pilota');
   if(!heights.every(h=>Number.isFinite(h)&&h>5000&&h<30000))throw Error('Brak prawidłowych wysokości w paczce');
   return region;
 }
-export function decodePilotHeights(buffer) {
-  if(buffer.byteLength!==257*257*2)throw Error('Niepełny plik wysokości');
-  const view=new DataView(buffer),out=new Int16Array(257**2);
+export function decodePilotHeights(buffer,size=257) {
+  if(![257,1025].includes(size)||buffer.byteLength!==size*size*2)throw Error('Niepełny plik wysokości');
+  const view=new DataView(buffer),out=new Int16Array(size**2);
   for(let i=0;i<out.length;i++)out[i]=view.getInt16(i*2,true);
   return out;
+}
+export function pilotGeometricError(width,size,level,maxLevel){
+  // Exact zero becomes Infinity in Cesium imagery selection; its integer cast
+  // then returns level zero. A tiny finite error stops terrain refinement while
+  // preserving selection of the highest available imagery at the final LOD.
+  return level>=maxLevel?1e-6:width/(size-1)/2**level;
 }
 export function samplePilotHeight(heights,size,bbox,longitude,latitude) {
   if(!Number.isFinite(longitude)||!Number.isFinite(latitude))throw Error('Nieprawidłowa pozycja');

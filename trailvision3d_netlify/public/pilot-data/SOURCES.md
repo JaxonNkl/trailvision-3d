@@ -32,3 +32,11 @@ CesiumJS: Apache-2.0, https://github.com/CesiumGS/cesium/blob/main/LICENSE.md . 
 Narzędzia offline: Rasterio (BSD-3-Clause), GDAL (MIT/X), NumPy (BSD-3-Clause), pyproj i PROJ (MIT), Pillow (HPND). Narzędzia i ich zależności nie są dołączane do pakietu przeglądarkowego; siatka danych ma odrębne warunki opisane wyżej. Odtworzenie: tools/prepare_map_pilot.py. Nie dodawać dużych źródłowych GeoTIFF, środowiska Python ani zależności do repozytorium.
 
 EOX 2016, Copernicus DEM, TPN i słowackie ortofoto nie są częścią tych paczek. Brak pokrycia poza wycinkami jest celowy. Brak danych nie uruchamia automatycznie dostawcy o niepotwierdzonych uprawnieniach.
+
+## Pilot 2 — Śnieżne Kotły HD
+
+Oddzielna paczka `pilot-data-v2/` obejmuje ten sam zasięg Śnieżnych Kotłów co pierwsza próba. Ortofotomapę złożono wcześniej z natywnych kafelków oficjalnego GUGiK WMTS StandardResolution, EPSG:2180:14. Puste lub odrzucone kafelki uzupełniano tą samą ortofotomapą przez WCS, z odrębnymi metadanymi pochodzenia. Zapisano adresy i sumy kontrolne każdego wejściowego kafelka; rastry zreprojektowano/próbkowano do tekstury 8192 × 8192 i piramidy WebP. To nowo pobrane szczegóły ze źródła, a nie powiększony raster 2048 × 2048 poprzedniej próby. Rozmiar piksela wynikowego nie oznacza dokładności ani potwierdzonej rozdzielczości pierwotnego nalotu. Wysokości NMT pobrano przez WCS jako 1025 × 1025 próbek i przeliczono tą samą oficjalną siatką geoidy. Roczników źródeł nadal nie potwierdzono.
+
+Źródło WMTS: https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution . Prawa źródłowych danych GUGiK i wymagane oznaczenia pozostają takie jak opisane wyżej. Przeglądarka użytkownika nie odpytuje WMTS/WCS: używa przygotowanych, lokalnie serwowanych plików. Paczki budowania w `pilot-sources/hd-v2` są weryfikowane po sumach kontrolnych i rozpakowywane do publicznych zasobów przez narzędzia Node bez kluczy API i pobierania danych zewnętrznych podczas wdrożenia.
+
+Giewont pozostaje w rozdzielczości danych pilota 1. Przełącznik „Dane pilota 1” dla Kotłów zachowuje dawny raster i siatkę, lecz korzysta z poprawionej obsługi LOD: naprawiono błąd, w którym zerowy błąd geometryczny na końcowym poziomie powodował wybór najniższego poziomu tekstury przez Cesium. Oba warianty można porównać w tym samym ustawieniu kamery. Tekstury i dane Google nie są używane.

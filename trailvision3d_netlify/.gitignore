@@ -8,3 +8,6 @@ dist/
 .env.*
 !.env.example
 *.log
+
+# Generated from the checked-in, verified pilot-sources/hd-v2 packs.
+public/pilot-data-v2/

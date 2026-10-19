@@ -1,0 +1,496 @@
+{
+  "version": 2,
+  "packs": [
+    {
+      "file": "part-00.tvpack.gz",
+      "bytes": 2958571,
+      "sha256": "ad62f80264976e2d1f2d94a5d181ad41ceb4d824db3b48df970f8e24b739c4f0",
+      "unpackedBytes": 3815510,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/height-dm.bin",
+          "bytes": 2101250,
+          "sha256": "3a31cceddd512520eafb9ada760d7a3280faaf15ff992f1b4c9f42d0c131621b"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/0/0/0.webp",
+          "bytes": 428496,
+          "sha256": "a0808472b2fece6e7563ac90c08a6349194f8e801a24f0dcf60d67f8757a3692"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/1/0/0.webp",
+          "bytes": 435284,
+          "sha256": "a033034f18ab4732a0904f73c1e0dc660c151149a620ab43fba124c7859e4465"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/1/0/1.webp",
+          "bytes": 478198,
+          "sha256": "6d31b10254a4a1f45cd68e71ae5fd894f59be2118dd17d77cb2f8417edc0bab3"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/1/1/0.webp",
+          "bytes": 371580,
+          "sha256": "968dd3f6426d6b8fc2afb48fd270f0e73e3b395b5a11afb0dbe3532bbfc11560"
+        }
+      ]
+    },
+    {
+      "file": "part-01.tvpack.gz",
+      "bytes": 3906314,
+      "sha256": "fe59c2749adb2e2a0e7ff08efce1b501cb642e645def17ce221e3b4f278968ff",
+      "unpackedBytes": 3905696,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/ortho/1/1/1.webp",
+          "bytes": 413002,
+          "sha256": "0e8d48a85f4f35efc39b74a1ef5ea535030b0d126adbf8e3fffea9b3bea37f87"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/0/0.webp",
+          "bytes": 361504,
+          "sha256": "75c5b4cffbc83f52bac12bc97dd467ff210683f534d2707922e99f661396a3a0"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/0/1.webp",
+          "bytes": 355062,
+          "sha256": "345d67206c360409fbc141ab24d1d0f59e05ea3476ab88f63aee078d9c750dda"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/0/2.webp",
+          "bytes": 351906,
+          "sha256": "ec1f97368050c84c84e73f8d24778a6c1196b9b385bf9ae5e4b1d00a775a7a2c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/0/3.webp",
+          "bytes": 381972,
+          "sha256": "e7dde25faa3c59e3a62ab6649cf471b9c4522c474f3bd68afe83366c329ded3c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/1/0.webp",
+          "bytes": 376842,
+          "sha256": "3a1a3f0b1f8ffc6e8b292ec002d7045b06a498ce840d45a9cd3702f0ca868e88"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/1/1.webp",
+          "bytes": 342414,
+          "sha256": "475bf1271dcf34659744112a861c3006fb53d85201a1e4d6b38ba94c7c61499c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/1/2.webp",
+          "bytes": 339324,
+          "sha256": "f75ec78d13863e3cd4f384448a3510bdd25f0fe3bfb85dcb9aaff853a2f7a19b"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/1/3.webp",
+          "bytes": 342804,
+          "sha256": "43186f3793632cecae7a2a3d83b62c60fb27be76441e4d45fe1d8c71c9dbc95c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/2/0.webp",
+          "bytes": 406530,
+          "sha256": "a605cdb793cf848498080402b7a99c789fa15268d9c30a3be25c5e416f5b4130"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/2/1.webp",
+          "bytes": 232798,
+          "sha256": "624a69dce26aba45336c18b7d4208e911c63d46c065366d13ce99b17f7778c9d"
+        }
+      ]
+    },
+    {
+      "file": "part-02.tvpack.gz",
+      "bytes": 3759544,
+      "sha256": "f14f65b5245106b8ee059d9cdfb36feac170f227e8c44e106a865b65936de605",
+      "unpackedBytes": 3759175,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/2/2.webp",
+          "bytes": 354826,
+          "sha256": "18c84178a39c1f47f44270018cbd3f9725f073cbee65592962babde2aea4cd6d"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/2/3.webp",
+          "bytes": 351482,
+          "sha256": "148841a6fc2342aef16c3ee7783dc92ec8651774cfe905c4b27c362c902ffd8f"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/3/0.webp",
+          "bytes": 361180,
+          "sha256": "086f63fa1f60dcf35ebd9e6075f66638478bdab53d237b49b9b231636819dd2c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/3/1.webp",
+          "bytes": 295084,
+          "sha256": "883f3e4dcd9f36ba0989ca18adff69c6f1e8f9a296a1fcba3148ea96dfa968ca"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/3/2.webp",
+          "bytes": 312324,
+          "sha256": "7725e77635d53e7e5db7c584c152e379c52963bbed10d43492839428528a4bd2"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/2/3/3.webp",
+          "bytes": 387690,
+          "sha256": "4084ea9ee3bd5bcccd1d1bd4a763200149760f3b099b1ebbe5a28a8343283e84"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/0.webp",
+          "bytes": 218960,
+          "sha256": "eeeaec26630cf7f53226072318c3d866453c6d1418987c899d931ad203899bd2"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/1.webp",
+          "bytes": 204304,
+          "sha256": "219623ec86dbbce668ecc26d5c5fab2f05527e17c58fa9e9cac0d39e71c8f289"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/2.webp",
+          "bytes": 199294,
+          "sha256": "1dd033773672d8718325e48a4960a762360313806b0fb888af4190a595ea0d18"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/3.webp",
+          "bytes": 206506,
+          "sha256": "bb4402ff5a85896db4b95f9cbbfff9db7b6402723039b8f9450ac85c1adb8ec9"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/4.webp",
+          "bytes": 207004,
+          "sha256": "38770ba37bd9fb4f14038c4b24862b0a4231d011094225b67fbb3a540a642705"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/5.webp",
+          "bytes": 210838,
+          "sha256": "583b08a0b0e7ff80d58362a1e3fcf03542dd7167d5b4e4e051c76c9651f04c93"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/6.webp",
+          "bytes": 224210,
+          "sha256": "6d6a518773c18581d824a5bb4fde1adbaa627e8153c50156e64237eb70502095"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/0/7.webp",
+          "bytes": 223518,
+          "sha256": "b7d42c9e5dcf5134c60ccf75f0ad2325274002d3b501c9f3c1651ca7b5697c14"
+        }
+      ]
+    },
+    {
+      "file": "part-03.tvpack.gz",
+      "bytes": 3995366,
+      "sha256": "8f492c237c655a678fd331d2542d79db7639c9d388505e0a2a577d88fcb6230b",
+      "unpackedBytes": 3995272,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/0.webp",
+          "bytes": 249816,
+          "sha256": "95678ecf3645ee87cbc43952893da7be1384406f27029b94a019f8c6b3a18d1c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/1.webp",
+          "bytes": 160882,
+          "sha256": "b71479fefffe97081b333d0d9fc8a6df46e4334331ab74e4a0f9778f9f9d6ea5"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/2.webp",
+          "bytes": 207190,
+          "sha256": "11832bcc896fa246bfd9a5cd764763309ce2e3d72460d874cd7e3bcf89dcfa29"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/3.webp",
+          "bytes": 211994,
+          "sha256": "71c473494fb680934b1954e239bb52fc702296f4f91fa5f3b35de2840af5a382"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/4.webp",
+          "bytes": 197732,
+          "sha256": "1ce4c41d8ea08f15f8d253640a3cdf4372fce2d43beaf479f1b139750aa7ec5c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/5.webp",
+          "bytes": 216360,
+          "sha256": "285bd02cfc5b38674a86efd5d1b8db84ed2f9f3cd5789dafac7cc215b04f37b5"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/6.webp",
+          "bytes": 200226,
+          "sha256": "c8b2fb945160de5c859039999af6cfb96eafb38622888a6ce517eadaa4cf271b"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/1/7.webp",
+          "bytes": 219334,
+          "sha256": "5f6ee8f97258a8417b94e2ca80a2e69054df375af32d3f0a8ec89ab7245027a1"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/0.webp",
+          "bytes": 246656,
+          "sha256": "df2c7cb3c61008e8bc89aa214bc63545c6ca1a66f09c53128850e2a0dcb2b8a2"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/1.webp",
+          "bytes": 198854,
+          "sha256": "7051cc054ebb09f1382e4f16ed16c3880d187a63e563b12034424591de3d59f9"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/2.webp",
+          "bytes": 217370,
+          "sha256": "61a4a375268b5f6408f964904a5bbc8d525f6a3e9c8e8a425e3e5c5257d72d5d"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/3.webp",
+          "bytes": 192626,
+          "sha256": "9f240c9c8e270f3636aafa8af5039787912cdd1a8c2d07a647e142d2315f2984"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/4.webp",
+          "bytes": 181912,
+          "sha256": "142a5caf4dd9e02f0fadb57ebd52dc816e6d3e60a5402a4c21d4601c0e69db64"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/5.webp",
+          "bytes": 206868,
+          "sha256": "07dbe0a4fe41234dba4a2ae96a52d5c703af37d361cbb3180a96b2686ff42ccf"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/6.webp",
+          "bytes": 189954,
+          "sha256": "fb143e9e07c272bb2a9be12f0d4e58c9565980030f8d75c70e589792326ff932"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/2/7.webp",
+          "bytes": 206290,
+          "sha256": "87bd79efa6bc3309ce22a6d7484831fd71ff76697149652afd90775f536ee98b"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/0.webp",
+          "bytes": 238892,
+          "sha256": "6bfdb07264d041cebc436ec76d8c44f40475ea2885782b824bf2c25630b6c795"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/1.webp",
+          "bytes": 235948,
+          "sha256": "7f621ee2680f6c9c11515c4835e848646654e256ce28c6d8fe816ad2c3988771"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/2.webp",
+          "bytes": 213718,
+          "sha256": "4d274ccc2c5fd875da78f3b8b8065df2c15523346f0c2023997b6d3418aa6c2a"
+        }
+      ]
+    },
+    {
+      "file": "part-04.tvpack.gz",
+      "bytes": 3964133,
+      "sha256": "25744d575f645c3c9a28b7ad1daff2010057e27c1d09f034a366dfabb85b2bdf",
+      "unpackedBytes": 3964067,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/3.webp",
+          "bytes": 205308,
+          "sha256": "068d7729d9b0cb0c37a9c929c924504aa4cbd1d2005f85bed96457d0b8c61a8a"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/4.webp",
+          "bytes": 181382,
+          "sha256": "ff229074ff47e9e6eaa44402a5a941dc1d9f5f8356683a3d333a992778b21552"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/5.webp",
+          "bytes": 201526,
+          "sha256": "1669b0f13b45be7947e77045da467eec50ac91509aeedf0dcea7b359099723a8"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/6.webp",
+          "bytes": 205318,
+          "sha256": "c05c42e1440eb5e48fcbaa275487293c2cc4ae424c89fd8ad691fe794ab8adec"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/3/7.webp",
+          "bytes": 217566,
+          "sha256": "9a79383c12f8bbce8fab9c0c7748308ea8a9f810aa21e81d28ca73057835a8e8"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/0.webp",
+          "bytes": 249102,
+          "sha256": "eada586f2f856435a4d97b0af4b54d8c1ad1e8b979ec4ce0b93c31c296b6a909"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/1.webp",
+          "bytes": 264444,
+          "sha256": "9af62035f881b4feac5cb8b191d1fad1b3ecdc6c560d79e6d15da05ea17c72c7"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/2.webp",
+          "bytes": 221382,
+          "sha256": "03e20c8eee2d284258f4ffdee345649bc4ac256ad568cf47c966cbfc422ef3e9"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/3.webp",
+          "bytes": 132276,
+          "sha256": "389b92906e316fc0ccf1319fa6300d1277691fbec19274657c595b3df08eb14b"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/4.webp",
+          "bytes": 226424,
+          "sha256": "b433335ad9dc6229db5e94cb0b87ab46c04655cbd9f78b42f16687d7c2572444"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/5.webp",
+          "bytes": 222728,
+          "sha256": "5650d9af4bca243f44388916fe667ca15e3aec38a273703058b49aa2c312f2f5"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/6.webp",
+          "bytes": 194512,
+          "sha256": "7b95f0dfef1b0d0f18d78a1e672a44b9ec92e5ce05184e5020a018a90361d932"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/4/7.webp",
+          "bytes": 232786,
+          "sha256": "5691cd4f32a19e6bda70ba3252d37b4b9e815c633063989f13686ee8a827423d"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/0.webp",
+          "bytes": 278094,
+          "sha256": "1cce9eccd61bf864179b2f77210aa6933a1258b3efbd1fd5ff35cad8bc3d9067"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/1.webp",
+          "bytes": 259268,
+          "sha256": "9208336b8f584b0d81017843903b1a691f613aa264de40d51d2e37cafdbe0be7"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/2.webp",
+          "bytes": 172590,
+          "sha256": "b2bf6f680e48ddc8757311eace8fe1c9a0fb3bb040a553c865af1f7ba862cc09"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/3.webp",
+          "bytes": 83362,
+          "sha256": "20a40daf43363760c714c88fc1eed44cd8c8e55f043b5effcbf0e587239e1b0e"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/4.webp",
+          "bytes": 189558,
+          "sha256": "a71a4e853e72ed520dc053ab55da366a1ac7d4da4e801feb675dd14e38175962"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/5.webp",
+          "bytes": 223792,
+          "sha256": "6dc1f51d5df49bf8c461004d88c2dc513d7526b00d22030b9118cbdc95534992"
+        }
+      ]
+    },
+    {
+      "file": "part-05.tvpack.gz",
+      "bytes": 3978035,
+      "sha256": "36bf1440ce4f3aba22888d6af7124969cf53b98bcf05d51d355f4a96ac18f9d3",
+      "unpackedBytes": 3978045,
+      "files": [
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/6.webp",
+          "bytes": 189312,
+          "sha256": "4cf5e9749288cd6f907dd0f349f7105328e4e94317ce8c003735aa7002ff9de8"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/5/7.webp",
+          "bytes": 233182,
+          "sha256": "cd4f63ce4e2404fc4cbc8c7e8fa9b69b0d124b11936eae073f4d9ab83f93cec6"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/0.webp",
+          "bytes": 270038,
+          "sha256": "3a25c2d0f5d2f39347531ec108a66f4434701edf39bba69ed775e57e26b05a91"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/1.webp",
+          "bytes": 228138,
+          "sha256": "fec16cf218790ecd6cf3d93feb199cc4d5c28820c67ca4738884268c7293eca9"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/2.webp",
+          "bytes": 171474,
+          "sha256": "bfda1417e3c1e147a0ea1f7c954ec3185ef03627c86e5012c6e69de5cc51a5c8"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/3.webp",
+          "bytes": 189076,
+          "sha256": "c1ed85c3542f9c8486aea6597f35c1fda9ae91594e214f327a123c0440a1a272"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/4.webp",
+          "bytes": 110052,
+          "sha256": "bfcb58b97e70d67f564f74c7d3400e7b19bb556a04874cbc02e5403ab7e39e9a"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/5.webp",
+          "bytes": 238976,
+          "sha256": "929c78ea8f11249dea3d2a494ae4ed807849751669dbba4051cde51056a15e1a"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/6.webp",
+          "bytes": 225956,
+          "sha256": "a587a04d56f0243844b28906d549d396bea9c05fbb3c601e129c1596671747e8"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/6/7.webp",
+          "bytes": 265592,
+          "sha256": "487bf2d84aa5688259c7b55d48b0563f5bd1d2141a78ab3af16619c6d813c1e9"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/0.webp",
+          "bytes": 219856,
+          "sha256": "e1db5d1f67a1d2e3ab98c6721d9fa2d47f65c37f2cc82e8c2fdb9bb49f4b2277"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/1.webp",
+          "bytes": 223046,
+          "sha256": "0a4e410ee0aef3e20b73d81470a811cb0b7d1067326b7943eaf7cfc5c96ba90c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/2.webp",
+          "bytes": 234502,
+          "sha256": "8798fab8dcb07a80a950e88da30115cf8a052ae4ce259964a5bd56ff6a2013c7"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/3.webp",
+          "bytes": 165644,
+          "sha256": "225543cf8a975a9c48d9e3a774e9706c514273f14ee7bc7b14ffab4802f0486c"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/4.webp",
+          "bytes": 148824,
+          "sha256": "496f05822c00fea6cc2f05ed8502b1c8a15e777f8e0577c30c1b498dd9f1d3d2"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/5.webp",
+          "bytes": 333502,
+          "sha256": "d0993c1e8f246ce0c541c211d3cbbbba5dda50dde6b4ef9ce1f551b831e3267d"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/6.webp",
+          "bytes": 288738,
+          "sha256": "e4d20ce33d39006dfead67c290527c1dc4801f206d48b6c04d1490d61d54f46a"
+        },
+        {
+          "path": "pilot-data-v2/kotly/ortho/3/7/7.webp",
+          "bytes": 239626,
+          "sha256": "dfc05d45b129e5b5c8775b4c5c9463daca6285465be272e8dc8922584fd9c716"
+        }
+      ]
+    },
+    {
+      "file": "part-06.tvpack.gz",
+      "bytes": 22621,
+      "sha256": "85e500d38587ddbb9553e1bd7a64c8313df4d0fdd9ddbcbdb73c03db8e608a8f",
+      "unpackedBytes": 149239,
+      "files": [
+        {
+          "path": "pilot-data-v2/manifest.json",
+          "bytes": 149100,
+          "sha256": "d7d8aa77f7ce654a0a9cea987926d6eb8e535541b0a6d560a4ec4899443d758e"
+        }
+      ]
+    }
+  ]
+}
