@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {fileURLToPath} from 'node:url';
+const root=new URL('../',import.meta.url),folder=new URL('elevation-sources/',root);
+const manifest=JSON.parse(fs.readFileSync(new URL('index.json',folder),'utf8'));
+const index=JSON.parse(fs.readFileSync(new URL('public/data/routing.json',root),'utf8'));
+const binary=JSON.parse(fs.readFileSync(new URL('public/data/routing-binary.json',root),'utf8'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+if(manifest.format!=='node-elevation-v1'||manifest.version!==index.version||manifest.nodeCount!==binary.nodeCount||JSON.stringify(manifest.bbox)!==JSON.stringify(index.bbox)||JSON.stringify(manifest.sourceHashes)!==JSON.stringify(index.fileHashes)||manifest.bytes!==manifest.nodeCount*4)throw Error('Elevation sources do not match the graph');
+if(!/^routing-csr-elevation-[a-f0-9]{12}\.bin\.gz$/.test(manifest.file)||manifest.bytes>25*1024**2)throw Error('Invalid elevation asset');
+const encoded=manifest.parts.map(part=>{
+ if(!/^part-\d{2}\.b64$/.test(part.file))throw Error('Invalid elevation part');
+ const bytes=fs.readFileSync(new URL(part.file,folder));if(hash(bytes)!==part.sha256)throw Error('Elevation part checksum mismatch');return bytes.toString().trim();
+}).join('');
+const packed=Buffer.from(encoded,'base64');
+if(packed.length!==manifest.gzipBytes||hash(packed)!==manifest.gzipHash)throw Error('Invalid packed elevations');
+const raw=gunzipSync(packed,{maxOutputLength:manifest.bytes});
+if(raw.length!==manifest.bytes||hash(raw)!==manifest.hash)throw Error('Invalid unpacked elevations');
+fs.writeFileSync(new URL('public/data/'+manifest.file,root),packed);
+const {parts,...runtime}=manifest;
+fs.writeFileSync(new URL('public/data/routing-elevations.json',root),JSON.stringify(runtime,null,2)+'\n');
+console.log(`Graph elevations prepared: ${manifest.nodeCount} nodes, ${packed.length} compressed bytes`);

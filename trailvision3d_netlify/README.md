@@ -40,3 +40,14 @@ Publiczne strony powstają z `site/render.mjs` i `site/catalog.mjs`. Cesium ład
 ## Pozostałe prace
 
 Stan punktów z przeglądu kodu: `AUDYT-TECHNICZNY.md`. Pełne mapy offline, wysokości zapisane w grafie, nowy dostawca podkładu, konta i synchronizacja nie są częścią tej zmiany. Pilot nowych map jest odłożony i pozostaje osobną gałęzią.
+
+
+## Wysokości sieci tras — gałąź testowa
+
+Dla wszystkich 588 693 węzłów przygotowano fizyczne wysokości EGM2008 z Copernicus GLO-30 Public (DSM, wydanie 2021). Profil jest szacunkiem powierzchni wraz z roślinnością/zabudową. Rozdzielczość około 30 m, nie dokładność zapisu 0,1 m. Nie jest to nowy provider terenu 3D ani pełny offline.
+
+`elevation-sources/index.json` wiąże dane z wersją, liczbą węzłów i hashami grafu. Małe pliki base64 zawierają jeden pakiet gzip (1 512 209 B). `prepare:data` sprawdza sumy części oraz rozpakowanych danych i generuje ignorowane `public/data/routing-elevations.json` i `routing-csr-elevation-*.bin.gz`. Budowanie Cloudflare nie kontaktuje się z Copernicus, nie wymaga Pythona ani klucza. W przeglądarce pakiet pobierany jest dopiero przy korzystaniu z planera, w Workerze, i trafia do oddzielnego zweryfikowanego cache IndexedDB. W razie niedostępności pakietu nadal działa wyznaczanie trasy i dotychczasowe pobranie wysokości Cesium.
+
+Profil/GPX używają H (EGM2008). Czwarta współrzędna wewnętrznego planu to N (geoid), wyłącznie dla ustawienia kamery h = H + N przy braku wysokości kafelka. Nie zmienia kosztów routingu ani dystansów. Statystyki planu stosują wygładzanie 50 m / próg 2 m. Nie zmieniono wysokości importowanych GPX ani schematu Moich tras.
+
+Przygotowanie nowych źródeł jest oddzielnym zadaniem offline: Python z numpy i rasterio; pobrać adresy DEM_URL/GEOID_URL z tools/prepare_graph_elevations.py jako dem.tif i geoid.tif, uruchomić ten skrypt z --cache, potem tools/test_graph_elevation_sampling.py. Skrypt odrzuca niepełne pokrycie i niewłaściwe zakresy regionalne; rozszerzenie regionu wymaga nowych źródeł i walidacji. Nie wypełnia braków zerami. Pochodzenie, hashe źródeł i parametry rastrów zapisuje index.json. Warunki dalszej dystrybucji: public/data/elevation-license.txt. Oficjalne źródła i ograniczenia: WYSOKOSCI-TRAS.md.

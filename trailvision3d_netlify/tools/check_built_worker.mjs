@@ -32,6 +32,8 @@ try{
  const b=await receive(3,{id:3,method:'nearest',args:[[15.3038222,50.8910033]]});
  const plan=await receive(4,{id:4,method:'plan',args:[[a.result.id,b.result.id]]});
  assert.ok(plan.result.distance>3000&&plan.result.distance<5000);
+ assert.equal(plan.result.hasElevation,true);assert.equal(plan.result.elevationDatum,'EGM2008');
+ assert.ok(plan.result.points.every(p=>Number.isFinite(p[2])&&p[3]>25&&p[3]<60));
  const bad=await receive(5,{id:5,method:'nearest',args:[[14,50]]});assert.match(bad.error,/poza/);
  console.log('Built worker: ready, compact binary graph, snapping, Stóg route '+Math.round(plan.result.distance)+' m, error reply — OK');
  }
