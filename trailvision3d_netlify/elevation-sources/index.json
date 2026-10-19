@@ -1,0 +1,173 @@
+{
+  "format": "node-elevation-v1",
+  "version": "sudety-zachodnie-2026-10-16-v2",
+  "bbox": [
+    15,
+    50.6,
+    15.9,
+    51
+  ],
+  "sourceHashes": {
+    "routing-nodes-001.json": "28fa106faba690b185b2b3f186f8506bb560cb3551608d8222b7f8b76f1b76cd",
+    "routing-nodes-002.json": "a9b788ccf016b57706e394214be7a4157f798532b839b28db39f9d224d5be6c6",
+    "routing-nodes-003.json": "af0196c51661bea586667ecaeb2c48487ca61eee7dab126e78a1b452ba01a8b4",
+    "routing-nodes-004.json": "7c1ff4241d65a119d8d351a2c51bb656768828037c3b05cac696840e5470803d",
+    "routing-nodes-005.json": "6d6d93c89ffd16ba35fb872c1b3549f6e584363f3f7ef185165b22eafb103c6f",
+    "routing-nodes-006.json": "3498164a4a0945b70787e6f65b49479c75dbe95c840998796e09f272492cc13e",
+    "routing-links-001.json": "61af1db46f4a6a084cd1eb95db24acec16bb6481460df618b87fdb66a2922972",
+    "routing-links-002.json": "76f6b8cef7242597107108152554ce245120b4d745f3dde8b5db1b6b62ab6166",
+    "routing-links-003.json": "27a0c40a27a9defc7e32dce3ab2233eaaeb49ea5af9822bd2b7d11410e34084d",
+    "routing-links-004.json": "f0a174673c637e1a6ee8368b544287a95169105abdb90cd82ebcf1383211e655",
+    "routing-links-005.json": "079101fba96f72af05c123ce725540c89e818ff48248193ef4a33342c343983e",
+    "routing-links-006.json": "bbb08618b96e309ab5a8c87def289362280e765b4d4d9fdde934a8d185e9b8bf",
+    "routing-links-007.json": "3271f0933e871d166d1dd6dcc3e592b0ed15380ac2366a3fc4132ef35d337d63",
+    "routing-links-008.json": "b7a8946a6e0863d0ecdb9b668c636781dcd47418704cf2db38751ca6822d0969",
+    "routing-links-009.json": "8ed2d892e0e8eaa4bce0c306789c86e68c93bc8b066d8b026b9bfc62b4217b40",
+    "routing-links-010.json": "0ceba95b9cb941efbf5940a51f30531409618f4d126fc8d8981bb7a3b5c7d431",
+    "routing-links-011.json": "4c2e59b1ea9b0c451d192bc5f3582686eb35f3a5a8ee5be49ec080ee2a01ff14",
+    "routing-links-012.json": "6c6d75519c3ed70bf71cf94ba81d1ddf7f42ade9207ba2f32a2f4f1003e711ff",
+    "routing-links-013.json": "7e4ed4d38dc78fe1e073cbc70c30cd29caa8a852d3d73b3a0b60c62bc4ba3678"
+  },
+  "nodeCount": 588693,
+  "bytes": 2354772,
+  "hash": "7c209084ec1e9f18fb0e93e90f08cb55a5f0aa81591028b05666a12254c51cd0",
+  "gzipBytes": 1512209,
+  "gzipHash": "b86b631d1bab3c651077a94fa57a1a9fbcf5fa9ad909c23273907bd1d994ed67",
+  "file": "routing-csr-elevation-7c209084ec1e.bin.gz",
+  "missing": -32768,
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sampling": "Bilinear from raster pixel centres; no missing-cell fill. Values rounded to 0.1 m, not 0.1 m accuracy.",
+  "preparedAt": "2026-10-19",
+  "coverage": {
+    "valid": 588693,
+    "missing": 0,
+    "heightRange": [
+      220.3102180447752,
+      1602.9885254873316
+    ],
+    "geoidRange": [
+      42.18665190693511,
+      43.930257208284466
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E015_00_DEM/Copernicus_DSM_COG_10_N50_00_E015_00_DEM.tif",
+      "sha256": "4d66fd83db00566a1da0198819dd72691339633a6901f88f501e5161933f4335",
+      "width": 2400,
+      "height": 3600,
+      "transform": [
+        0.00041666666666666664,
+        0.0,
+        14.999791666666667,
+        0.0,
+        -0.0002777777777777778,
+        51.00013888888889,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        14.999791666666667,
+        50.00013888888889,
+        15.999791666666667,
+        51.00013888888889
+      ]
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "width": 8640,
+      "height": 4321,
+      "transform": [
+        0.041666666666666664,
+        0.0,
+        -180.02083333333334,
+        0.0,
+        -0.041666666666666664,
+        90.02083333333333,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bounds": [
+        -180.02083333333334,
+        -90.02083333333333,
+        179.97916666666666,
+        90.02083333333333
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "file": "part-00.b64",
+      "sha256": "034114823fd06e60f2d25272a60be052709c7d0f542744b76241cb253c2494b8"
+    },
+    {
+      "file": "part-01.b64",
+      "sha256": "461f8d51851ad8c36b7543c51e1c398a1f1971a2f954e1dd9fc57f7b40955f20"
+    },
+    {
+      "file": "part-02.b64",
+      "sha256": "459107f8f5e4bfc7f5dc24684f50aed187a54096be1a2a0e6f21f2c8a521d862"
+    },
+    {
+      "file": "part-03.b64",
+      "sha256": "1aeedb6bbfbfd10f752c173c5027fa68549de84e3be71dc6021abf8a0505b86d"
+    },
+    {
+      "file": "part-04.b64",
+      "sha256": "a086e4c87b096c794f0ea875824a5a9ca70f82b27ac1d84c7b439410889ec37a"
+    },
+    {
+      "file": "part-05.b64",
+      "sha256": "89231d95456ec93ba302d1bc887e85d38891fd1dbeaa091e57910faaa0a702dc"
+    },
+    {
+      "file": "part-06.b64",
+      "sha256": "da78196f601e288b5cd6d05b74abe9865520806659a56b6ee12b2bc39998da3c"
+    },
+    {
+      "file": "part-07.b64",
+      "sha256": "0724bf2405eee5fb050740f3ed277ebf83bf0f40fc78f53a591cf52e7457c603"
+    },
+    {
+      "file": "part-08.b64",
+      "sha256": "284d7e215bdc429c10608a17a9dd111ad3da6396bb86f94a323d610214d6104b"
+    },
+    {
+      "file": "part-09.b64",
+      "sha256": "59f23e046286645cea97ac0814203d1cbffdc00e5533d657c01e122dbf28823f"
+    },
+    {
+      "file": "part-10.b64",
+      "sha256": "fca3c7de604d9db649121b4710c14ebf3cb17e8beb7bb4435584a23e6d229ed3"
+    },
+    {
+      "file": "part-11.b64",
+      "sha256": "2fe9cec04f9f1d3505c2f44b3b0221438c4fb94e82411ab713443a8d849360eb"
+    },
+    {
+      "file": "part-12.b64",
+      "sha256": "a7b1e5f856d951348c6b2dea16d442e99db0b04bca60f8455476e6cb45b9c74a"
+    },
+    {
+      "file": "part-13.b64",
+      "sha256": "b95434c59e6b2faaa2dbb579d5cc00f456df087ce228813c22ba1b07fd484a07"
+    },
+    {
+      "file": "part-14.b64",
+      "sha256": "0d0a6fd89354a849b6b8d5e07cc498977451bd8ffaa8f003d1c3118795047b0d"
+    },
+    {
+      "file": "part-15.b64",
+      "sha256": "5e3c5c0a2c3348d4c47083df4f6fd64258372fa0db133f92109562818ac68d8a"
+    },
+    {
+      "file": "part-16.b64",
+      "sha256": "1eef7c28af35b09e6a03a9789b4b746cc110e3b6eeb34e22f94db5ff6e3b396e"
+    }
+  ]
+}

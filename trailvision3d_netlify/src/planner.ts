@@ -363,11 +363,13 @@ export function createPlanner(options: Options) {
       if (current !== revision) return;
       const planned = await network.plan(points.map((p) => p.id));
       if(current!==revision)return;
-      result=planned;profileAnalysis=analyseRoute(result);
+      result=planned;profileAnalysis=analyseRoute(result,{smooth:Boolean(result.elevationSource)});
+      if(result.hasElevation){result.up=profileAnalysis.up;result.down=profileAnalysis.down;}
       render();
       if(fitAfterRevision===current){fitAfterRevision=undefined;fit();}
       status("Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.");
-      if (options.terrain() && options.viewer())void fetchElevations(result,current);
+      if(result.hasElevation)status('Plan gotowy. Profil: Copernicus GLO-30 (DSM) · wartości przybliżone.');
+      else if (options.terrain() && options.viewer())void fetchElevations(result,current);
       else status('Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.');
     } catch (error) {
       if (current === revision) {
@@ -381,14 +383,14 @@ export function createPlanner(options: Options) {
     const viewer=options.viewer();if(profileMarker&&viewer)viewer.entities.remove(profileMarker);profileMarker=undefined;
   }
   async function fetchElevations(route:any,current=revision){
-    if(!options.terrain()||!options.viewer()||elevationPending||route!==result)return;
+    if(route.hasElevation||!options.terrain()||!options.viewer()||elevationPending||route!==result)return;
     const generation=++elevationGeneration;elevationPending=true;route.elevationState='loading';render();
     status('Plan gotowy. Pobieranie wysokości terenu…');
     try{
       const indices=elevationIndices(route);
       const heights=await withTimeout(()=>Cesium.sampleTerrainMostDetailed(options.viewer()!.terrainProvider,indices.map((i:number)=>Cesium.Cartographic.fromDegrees(route.points[i][0],route.points[i][1]))),25000);
       if(current!==revision||generation!==elevationGeneration||route!==result)return;
-      route.points=applyElevations(route,indices,heights.map((p:any)=>p.height));route.hasElevation=true;route.elevationState='ready';
+      route.points=applyElevations(route,indices,heights.map((p:any)=>p.height));route.hasElevation=true;route.elevationState='ready';route.elevationSource=undefined;route.elevationDatum=undefined;
       profileAnalysis=analyseRoute(route);route.up=profileAnalysis.up;route.down=profileAnalysis.down;
       status('Plan gotowy. Profil i przewyższenia są przybliżeniem z modelu terenu.');
     }catch{
@@ -446,7 +448,7 @@ export function createPlanner(options: Options) {
     if (!result || !options.viewer() || pointQueue.pending) {status("Poczekaj na gotowy plan albo wybierz start i cel.");return false;}
     ++operation;closeEditor();mapSelection.stop();
     options.activate(
-      result.points.map((p: number[]) => [p[0], p[1], p[2] ?? 0]),
+      result.points.map((p: number[]) => [p[0], p[1], p[2] ?? 0, p[3] ?? 0]),
       Boolean(result.hasElevation),
     );
     clearDrawing();clearProfileMarker();
@@ -541,7 +543,7 @@ export function createPlanner(options: Options) {
         label:{text:'',font:'12px sans-serif',showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
       profileMarker.position=position as any;
       profileMarker.label!.text=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m` as any;
-      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
+      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
     },
   });
   const savedDraft=()=>({points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});

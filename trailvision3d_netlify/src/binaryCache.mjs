@@ -1,13 +1,13 @@
 // Optional acceleration, never the authority for data versions. Private modes,
 // quotas and unavailable IndexedDB must leave network planning usable.
 /** @param {IDBFactory} [idb] */
-export function createBinaryCache(idb){
+export function createBinaryCache(idb,name='trailvision-routing-cache'){
  if(arguments.length===0){try{idb=globalThis.indexedDB;}catch{idb=undefined;}}
  let opened;
  function database(){
   if(!idb)return Promise.resolve(undefined);
   if(!opened)opened=new Promise(resolve=>{
-   const request=idb.open('trailvision-routing-cache',1);
+   const request=idb.open(name,1);
    let settled=false;
    const finish=value=>{if(settled){value?.close();return;}settled=true;clearTimeout(timer);resolve(value);};
    const timer=setTimeout(()=>finish(undefined),1500);
