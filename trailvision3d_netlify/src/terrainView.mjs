@@ -14,7 +14,7 @@ export function openingView(mobile=false){
  // Approximate ellipsoidal height: summit ~1603 m + local EGM2008 geoid ~43 m.
  // This anchor does not fetch the routing graph or reset when terrain arrives.
  return {longitude:15.7397,latitude:50.7364,height:1646,heading:330,
-  pitch:mobile?-24:-15,range:mobile?19000:16000};
+  pitch:mobile?-24:-17,range:mobile?12000:11000};
 }
 
 // Position the summit within the usable map, outside the planner and controls.

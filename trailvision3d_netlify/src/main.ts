@@ -1112,7 +1112,7 @@ function refreshPlaces() {
       return { item: x, distance, eligible: distance < maxDistance };
     })
     .filter((x) => x.eligible)
-    .sort((a, b) => a.distance - b.distance);
+    .sort((a, b) => Number(b.item.place.name==='Śnieżka')-Number(a.item.place.name==='Śnieżka') || a.distance-b.distance);
   const chosen = new Set(
     (smart ? scored.slice(0, 4) : scored).map((x) => x.item),
   );

@@ -67,5 +67,9 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  for(const [id,label] of Object.entries(cleanLabels)){const input=el(id);const parent=input.parentElement!;parent.replaceChildren(input,document.createTextNode(label));}
  let touchStart=0;sheetToggle.addEventListener('touchstart',event=>{touchStart=event.touches[0].clientY;},{passive:true});sheetToggle.addEventListener('touchend',event=>{const dy=event.changedTouches[0].clientY-touchStart;if(Math.abs(dy)>25)sheet(dy<0);},{passive:true});
  const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',()=>{panel.classList.remove('sheet-peek','collapsed');sheetToggle.setAttribute('aria-expanded','true');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=mq.matches?'Zobacz mapę':'Ukryj panel';});
- setMode('plan');return {setMode};
+ setMode('plan');
+ // Let the opening mountain panorama show on phones; the existing peek card
+ // opens planning with one tap. Deep links/opened routes still reveal the plan.
+ if(mq.matches){panel.style.transition='none';sheet(false);panel.getBoundingClientRect();panel.style.transition='';}
+ return {setMode};
 }
