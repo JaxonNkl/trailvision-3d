@@ -23,7 +23,8 @@ export function savePreviewRoute(library,draft){
 }
 
 export function createGpxPreviewDraft(points,hasElevation,name,summary){
- const stats=analyseRoute({points,hasElevation});
+ // Imported tracks carry raw sensor noise; smooth before counting ascent.
+ const stats=analyseRoute({points,hasElevation},{smooth:true});
  return {kind:'gpx',ready:true,name:name.trim().slice(0,80)||'Trasa GPX',
   points:[{name:'Start GPX',point:points[0].slice(0,2)},{name:'Koniec GPX',point:points.at(-1).slice(0,2)}],
   track:{points,hasElevation,summary},stats:{distance:stats.distance,up:stats.up,down:stats.down}};

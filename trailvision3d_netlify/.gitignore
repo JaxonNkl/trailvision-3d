@@ -8,3 +8,8 @@ dist/
 .env.*
 !.env.example
 *.log
+
+# Generated runtime data, rebuilt from the versioned OSM sources.
+public/data/routing-binary.json
+public/data/routing-csr-*.bin*
+public/data/surface-display*.json

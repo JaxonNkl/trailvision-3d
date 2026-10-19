@@ -9,3 +9,14 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/data/routing-csr-*.bin.gz
+  Content-Type: application/octet-stream
+  Content-Encoding: gzip
+  Cache-Control: public, max-age=31536000, immutable
+/data/surface-display-*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'

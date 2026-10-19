@@ -1,13 +1,14 @@
 import * as Cesium from 'cesium';
 import manifest from '../public/data/trail-display.json';
 import {createTrailLayer} from './trailLayer.mjs';
-export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void){
+export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void,config:{manifest:any;pattern:RegExp;palette?:Record<string,string>;label?:string;subject?:string;overviewNote?:string;levelForView?:(view:any,current?:string)=>string}){
+ const manifest=config.manifest;
  const scene=viewer.scene;
- const layer=createTrailLayer({manifest,notify,
+ const layer=createTrailLayer({manifest,notify,palette:config.palette,label:config.label,subject:config.subject,overviewNote:config.overviewNote,levelForView:config.levelForView,
   read:async(file:string,signal:AbortSignal)=>{
-   if(!/^trail-display-(detail|region|overview)-[a-f0-9]{12}\.json$/.test(file))throw Error('Niepoprawny katalog szlaków');
+   if(!config.pattern.test(file))throw Error('Niepoprawny katalog szlaków');
    const response=await fetch(`/data/${file}`,{signal});if(!response.ok)throw Error('Brak danych szlaków');
-   return response.json();
+   const data=await response.json();if(data.version!==1||!Array.isArray(data.lines))throw Error('Niepoprawna geometria warstwy');return data;
   },
   render:async(lines:any[],signal:AbortSignal)=>{
    const instances:Cesium.GeometryInstance[]=[];
@@ -38,7 +39,7 @@ export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>v
      const cleanup=()=>{remove();clearTimeout(timeout);signal.removeEventListener('abort',abort);};
      const abort=()=>{cleanup();reject(new DOMException('Cancelled','AbortError'));};
      const timeout=setTimeout(()=>{cleanup();reject(Error('Szlaki nie zostały przygotowane.'));},20000);
-     remove=scene.postRender.addEventListener(()=>{if(primitive.ready){cleanup();resolve();}});
+     remove=scene.postRender.addEventListener(()=>{if(primitive.ready){cleanup();resolve();}else scene.requestRender();});
      signal.addEventListener('abort',abort,{once:true});if(signal.aborted)abort();
      scene.requestRender();
     });
@@ -69,4 +70,8 @@ export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>v
  const removeChanged=viewer.camera.changed.addEventListener(changed);
  const removeEnd=viewer.camera.moveEnd.addEventListener(changed);
  return {setColors:(colors:string[])=>layer.setColors(colors,view()),setEnabled:(on:boolean)=>{enabled=on;layer.setEnabled(on,on?view():undefined);},stats:layer.stats,dispose(){removeFrame();removeChanged();removeEnd();layer.dispose();}};
+}
+
+export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void){
+ return createLineRenderer(viewer,notify,{manifest,pattern:/^trail-display-(detail|region|overview)-[a-f0-9]{12}\.json$/});
 }
