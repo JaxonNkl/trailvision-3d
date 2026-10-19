@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "preparedAt": "2026-10-19T08:05:35.929973+00:00",
+  "sourceAcquisitionDates": "Niepotwierdzone; data przygotowania nie jest datą nalotu ani pomiaru.",
+  "terrainDatum": "PL-KRON86-NH (EPSG:9650), converted to ETRF2000-PL ellipsoidal heights with GUGiK geoid2011 via PROJ; geographic coordinates WGS84 from WCS. No survey-grade epoch transformation.",
+  "geoid": {
+    "url": "https://cdn.proj.org/pl_gugik_geoid2011-PL-KRON86-NH.tif",
+    "sha256": "16bb69272fdce5e812f7d1c81facd3fb0bf1489e298cbdf82abfe7e73690daa8",
+    "license": "CC BY 4.0",
+    "credit": "© Główny Urząd Geodezji i Kartografii; siatka przetworzona przez OSGeo PROJ-data",
+    "licenseUrl": "https://github.com/OSGeo/PROJ-data/blob/master/pl_gugik/pl_gugik_README.txt"
+  },
+  "regions": [
+    {
+      "id": "giewont",
+      "name": "Giewont · Tatry",
+      "bbox": [
+        19.918,
+        49.244,
+        19.949,
+        49.265
+      ],
+      "focus": [
+        19.934,
+        49.25
+      ],
+      "heading": 175,
+      "range": 3400,
+      "areaKm2": 5.27,
+      "gridSize": 257,
+      "imagerySize": 2048,
+      "maxImageLevel": 2,
+      "tileSize": 512,
+      "sourceNormalHeightRange": [
+        1005.3,
+        1893.6
+      ],
+      "verticalOffsetRange": [
+        42.563,
+        42.796
+      ],
+      "interpolatedGapCells": 28,
+      "gridCells": 66049,
+      "sourceUrls": {
+        "terrain": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=image%2Ftiff&COVERAGE=DTM_PL-KRON86-NH_TIFF&BBOX=19.918%2C49.244%2C19.949%2C49.265&CRS=EPSG%3A4326&RESPONSE_CRS=EPSG%3A4326&WIDTH=257&HEIGHT=257",
+        "ortho": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WCS/StandardResolution?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=GEOTIFF&COVERAGE=Orthoimagery_StandardResolution&BBOX=19.918%2C49.244%2C19.949%2C49.265&CRS=EPSG%3A4326&RESPONSE_CRS=EPSG%3A4326&WIDTH=2048&HEIGHT=2048"
+      },
+      "sourceHashes": {
+        "terrain": "d169ceefd72c16f6d707d87ad23ed6e9c3aa35f4d0e4ed821623561d46ec0858",
+        "ortho": "7cf6aaebe022abe214dfcdba9f504295a4a7332c69387db051d2e306140e69eb"
+      },
+      "files": [
+        {
+          "path": "pilot-data/giewont/height-dm.bin",
+          "bytes": 132098,
+          "sha256": "d5aee7147f5b6a4544dbdf89b94611ece6f6afa71b83297e19c1dc79f2899d7a"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/0/0/0.webp",
+          "bytes": 82220,
+          "sha256": "0f4c512915afbf1f3eda45d5a917592529363a3b9b56fc725e9890ee53020b3b"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/1/0/0.webp",
+          "bytes": 99458,
+          "sha256": "b58d9b9e8142843eb0576a5c5a8b7546643175052eae200ac1f49bf27402b58b"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/1/0/1.webp",
+          "bytes": 95366,
+          "sha256": "e4e279c080539cabf68e213a95e288033799d6d3864a55a9d017a64bc5a8ccaa"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/1/1/0.webp",
+          "bytes": 81670,
+          "sha256": "6078a61b5f561fd8f099b07cb091bd9af0d6b905e38844bc9ce61186411d8d42"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/1/1/1.webp",
+          "bytes": 82304,
+          "sha256": "e9589c8be4b90ae82acb8fdccb101f4aef3811a0b11049863debdfae252c791d"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/0/0.webp",
+          "bytes": 102020,
+          "sha256": "bcf36cf92e6160c8982c28e061100dec72df6a559936951275928da4b3ee4b9d"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/0/1.webp",
+          "bytes": 96572,
+          "sha256": "af961c07a9c247e01bbd99acae702ef35bf42a60ebf9de4dce65dba41cfc68b7"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/0/2.webp",
+          "bytes": 105992,
+          "sha256": "adb2978402c742b70651a8892d4e21b504056ba38a103afe54734ef9130c5fee"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/0/3.webp",
+          "bytes": 92658,
+          "sha256": "2137d9f242a7dee25e4bdc5f236426885830be1c8cde952567416ada6359a579"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/1/0.webp",
+          "bytes": 96886,
+          "sha256": "2c40a4741b7080d763b4ee6ae7f855aaaf732d8dd0ff45bc1e0109e29ae5ab77"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/1/1.webp",
+          "bytes": 84794,
+          "sha256": "13b7e13cfa354c8d0dff428895127fee7fe08cc3fc76ac98906469625dd949b1"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/1/2.webp",
+          "bytes": 100046,
+          "sha256": "7a7ef03c25559683430a846c546403b8ffb235f23abefe363afe7bd25d2c2448"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/1/3.webp",
+          "bytes": 77074,
+          "sha256": "4c06dafbfaeb75840f78c0ce90b88ad31691fc1319d45c120a0bb99d58dfca02"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/2/0.webp",
+          "bytes": 106114,
+          "sha256": "33f708f91effb6c0149e8bedace5d812df8b3d51f7a2f1232fa0921b19dc7103"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/2/1.webp",
+          "bytes": 67704,
+          "sha256": "f4ecd89435f61752cfbb1fe730278f158c182ae2f5198872a6ba9bfeb10924fc"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/2/2.webp",
+          "bytes": 85970,
+          "sha256": "8f916b344016f452de25ede62d314f22e011735e71bdc22049154baea7774143"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/2/3.webp",
+          "bytes": 88282,
+          "sha256": "b02d052805968a75521c71e942021857fd4a2a48ed8fbda150bc5cd29b98f75b"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/3/0.webp",
+          "bytes": 90926,
+          "sha256": "964bffd466b265ae5b223efb259fa42f805cd94a77967db07efc094224efc66d"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/3/1.webp",
+          "bytes": 71154,
+          "sha256": "98b2e4192fae35be428ddfbc2b47cbb48969de79192af9a0a21ef7b4da743f79"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/3/2.webp",
+          "bytes": 80584,
+          "sha256": "6b4d2c1841670df78e2c9f1addb717585b2ea5c220896ad089479c463d2b865b"
+        },
+        {
+          "path": "pilot-data/giewont/ortho/2/3/3.webp",
+          "bytes": 92206,
+          "sha256": "f68ac0c1f4ae221fff8ccebc8e59cdb895185b0f0d9a8ef043785f36dff0281b"
+        }
+      ],
+      "totalBytes": 2012098
+    },
+    {
+      "id": "kotly",
+      "name": "Śnieżne Kotły · Karkonosze",
+      "bbox": [
+        15.543,
+        50.7783,
+        15.577,
+        50.794
+      ],
+      "focus": [
+        15.56,
+        50.783
+      ],
+      "heading": 180,
+      "range": 3200,
+      "areaKm2": 4.19,
+      "gridSize": 257,
+      "imagerySize": 2048,
+      "maxImageLevel": 2,
+      "tileSize": 512,
+      "sourceNormalHeightRange": [
+        970.4,
+        1491.9
+      ],
+      "verticalOffsetRange": [
+        43.418,
+        43.586
+      ],
+      "interpolatedGapCells": 20,
+      "gridCells": 66049,
+      "sourceUrls": {
+        "terrain": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=image%2Ftiff&COVERAGE=DTM_PL-KRON86-NH_TIFF&BBOX=15.543%2C50.7783%2C15.577%2C50.794&CRS=EPSG%3A4326&RESPONSE_CRS=EPSG%3A4326&WIDTH=257&HEIGHT=257",
+        "ortho": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WCS/StandardResolution?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=GEOTIFF&COVERAGE=Orthoimagery_StandardResolution&BBOX=15.543%2C50.7783%2C15.577%2C50.794&CRS=EPSG%3A4326&RESPONSE_CRS=EPSG%3A4326&WIDTH=2048&HEIGHT=2048"
+      },
+      "sourceHashes": {
+        "terrain": "57fca3b17ab939ebd249e74e51551c0334c10dc142f02c7e5f30115bf0a09bef",
+        "ortho": "20b7982105225b31ff6cbea457bbc0bb5bdebaa20bb3bad3314598a11f94d6f3"
+      },
+      "files": [
+        {
+          "path": "pilot-data/kotly/height-dm.bin",
+          "bytes": 132098,
+          "sha256": "ea0c79766fe72268e42425adf61b219fa18a9859b382b67d20598591fa1c857d"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/0/0/0.webp",
+          "bytes": 79704,
+          "sha256": "b3cf578100ab84bb3245949abe3d045d562ed127fd6742ace5d81a89eb0c11b1"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/1/0/0.webp",
+          "bytes": 90636,
+          "sha256": "8b653bd8972d888750d372fcf71f0a29cbb12f8de2e8620e0322f754497ae84e"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/1/0/1.webp",
+          "bytes": 98106,
+          "sha256": "0ee224f67230f0c9ecfc55338ebb7c82fbc29b46d9d67793fe0867b2ef737864"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/1/1/0.webp",
+          "bytes": 74242,
+          "sha256": "2f6c581d65b32689bc65c764d932941e182efcd056a9e0268db81d52163df407"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/1/1/1.webp",
+          "bytes": 84968,
+          "sha256": "f7eaf92dd60a0d1ef12bd816fc947ac14f69fab9f4e5a4175828fe4046253837"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/0/0.webp",
+          "bytes": 94656,
+          "sha256": "edd2e7cb9e95efee44104dd2dfe89b6c7ef593b539f83a072c231fcff2314e81"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/0/1.webp",
+          "bytes": 93332,
+          "sha256": "5c150da4c80946425f20cb5d55124253d8fe1fcca6370c67a40484e669ab93e7"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/0/2.webp",
+          "bytes": 96998,
+          "sha256": "1141e7002b09e79c5b8b0f0d1175533f359ff1277f923a2340580494630287e0"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/0/3.webp",
+          "bytes": 101510,
+          "sha256": "5150c31896c08ee15e0ffaea6953a09a7d6271dc95f6eea7fae844778b680470"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/1/0.webp",
+          "bytes": 96022,
+          "sha256": "617a9b4a501eb1b6918ff7c6babbf8fb1895ba0dd649ebc39f46324f018aed0c"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/1/1.webp",
+          "bytes": 84230,
+          "sha256": "3018cd792d6d4fc6e3ace453225f9911edbee859f62f1bebf427722b69d3d0a0"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/1/2.webp",
+          "bytes": 91330,
+          "sha256": "ab63dd9e922577e0af89cae157c0a24c02a671457967e56c532525326bc8e3b4"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/1/3.webp",
+          "bytes": 97368,
+          "sha256": "91a6c17f2b2397b645d8c915c7cfe4614515c91ea673e3534be071bf915320db"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/2/0.webp",
+          "bytes": 95660,
+          "sha256": "ccd70addc4e77dd51916ae6ab043804e141bcf97a850c8f7aa493cccf9f5f46c"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/2/1.webp",
+          "bytes": 52652,
+          "sha256": "b1888fad4bc70d0efb6dfdcdc0894af15cbae7a1a9f689c525b3f1db1c7d0567"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/2/2.webp",
+          "bytes": 90240,
+          "sha256": "045579099f4bcdc78f68bfb1a42c2fb5b1217eebd9ff020eab263883b11b4868"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/2/3.webp",
+          "bytes": 94554,
+          "sha256": "a163723434345ff3703b24ef49d2100b4113905b0dc8e9d1015254f2c6a15db8"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/3/0.webp",
+          "bytes": 90600,
+          "sha256": "b588ca4dcdc29bc449c558888266237cb9947d5f1e30a9bd4801bc199bbc7192"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/3/1.webp",
+          "bytes": 69214,
+          "sha256": "e69a43a832ea56f578be04966a9256e723ec8f66e5427b9d312381767214ac7d"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/3/2.webp",
+          "bytes": 70844,
+          "sha256": "7bcd6bc1aa449ef78a40997baf0b22ac63dc2c0e5c1e9d93989751e2afcd2330"
+        },
+        {
+          "path": "pilot-data/kotly/ortho/2/3/3.webp",
+          "bytes": 91020,
+          "sha256": "ffea6450a020325d5f95733a3ff6a6bf47bee13540116e263d7293d0c7dc079e"
+        }
+      ],
+      "totalBytes": 1969984
+    }
+  ]
+}
