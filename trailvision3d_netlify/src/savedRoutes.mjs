@@ -1,3 +1,4 @@
+import {WALKING_PACES} from './walkingTime.mjs';
 export const ROUTE_LIBRARY_KEY='trailvision-my-routes-v1';
 export const ROUTE_LIBRARY_LIMIT=50;
 const fail=()=>{throw Error('Nieprawidłowa kopia zapisanych tras.');};
@@ -20,7 +21,8 @@ function stats(value){const result={};for(const key of ['distance','up','down'])
 export function normaliseSchedule(value){
  if(value===undefined)return {departure:'08:00',breakMinutes:0};
  if(!value||typeof value.departure!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value.departure)||!Number.isInteger(value.breakMinutes)||value.breakMinutes<0||value.breakMinutes>1440)fail();
- return {departure:value.departure,breakMinutes:value.breakMinutes};
+ const pace=value.pace??'normal';if(!Object.hasOwn(WALKING_PACES,pace))fail();
+ return {departure:value.departure,breakMinutes:value.breakMinutes,...(pace==='normal'?{}:{pace})};
 }
 function record(value){
  if(!value||typeof value.name!=='string'||typeof value.id!=='string'||!value.id||value.id.length>100||!Number.isInteger(value.revision)||value.revision<1||![value.createdAt,value.updatedAt].every(v=>typeof v==='string'&&Number.isFinite(Date.parse(v))))fail();
@@ -32,7 +34,7 @@ export function parseRouteLibrary(text){
  if(![1,2,3].includes(data?.version)||!Array.isArray(data.routes)||data.routes.length>ROUTE_LIBRARY_LIMIT)fail();
  const routes=data.routes.map(record);if(new Set(routes.map(r=>r.id)).size!==routes.length)fail();return routes;
 }
-export function routeFingerprint(draft){if(draft.kind==='gpx')return JSON.stringify({kind:'gpx',points:draft.track?.points,hasElevation:draft.track?.hasElevation});return JSON.stringify({points:draft.points.map(p=>({name:p.name,point:p.point})),schedule:{departure:draft.schedule?.departure??'08:00',breakMinutes:draft.schedule?.breakMinutes??0}});}
+export function routeFingerprint(draft){if(draft.kind==='gpx')return JSON.stringify({kind:'gpx',points:draft.track?.points,hasElevation:draft.track?.hasElevation});return JSON.stringify({points:draft.points.map(p=>({name:p.name,point:p.point})),schedule:{departure:draft.schedule?.departure??'08:00',breakMinutes:draft.schedule?.breakMinutes??0,...(draft.schedule?.pace&&draft.schedule.pace!=='normal'?{pace:draft.schedule.pace}:{})}});}
 export function createSavedRoutes({storage,key=ROUTE_LIBRARY_KEY,id=()=>crypto.randomUUID(),now=()=>new Date().toISOString()}){
  function read(){try{const text=storage.getItem(key);return text===null?[]:parseRouteLibrary(text);}catch(error){if(error?.message?.startsWith('Nieprawidłowa'))throw Error('Nie można odczytać zapisanych tras. Dane zachowano; nie zapisuj ich ponownie przed odzyskaniem kopii.');throw Error('Przeglądarka nie udostępnia pamięci na zapisane trasy.');}}
  function write(routes){try{storage.setItem(key,JSON.stringify({version:3,routes}));}catch{throw Error('Nie zapisano zmian. Pamięć przeglądarki jest pełna lub niedostępna. Pobierz GPX bieżącej trasy.');}}

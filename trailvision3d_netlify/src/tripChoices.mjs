@@ -1,8 +1,11 @@
+import {tripTiming} from './tripTiming.mjs';
+import {WALKING_PACES} from './walkingTime.mjs';
 export const FITNESS={occasional:{name:'Chodzę okazjonalnie',distance:12000,up:600},regular:{name:'Chodzę regularnie',distance:35000,up:1600},strong:{name:'Długie wyjścia są OK',distance:65000,up:3500}};
-export function selectTrips(candidates,{hours=6,fitness='regular',breakMinutes=30}={}){
+export function selectTrips(candidates,{hours=6,fitness='regular',breakMinutes=30,pace='normal'}={}){
  if(!Number.isFinite(hours)||hours<1||hours>20||!FITNESS[fitness]||!Number.isFinite(breakMinutes)||breakMinutes<0||breakMinutes>180)throw Error('Sprawdź czas, kondycję i przerwy.');
+ if(!Object.hasOwn(WALKING_PACES,pace))throw Error('Wybierz tempo marszu.');
  const limit=FITNESS[fitness];
- const ranked=candidates.map(c=>({...c,minutes:Number.isFinite(c.up)?Math.max(1,Math.round((c.distance/4000+c.up/600)*60))+breakMinutes:null}));
+ const ranked=candidates.map(c=>{const timing=tripTiming(c,undefined,breakMinutes,pace);return {...c,minutes:timing?.elevated?timing.total:null};});
  const eligible=ranked.filter(c=>Number.isFinite(c.distance)&&c.distance>0&&Number.isFinite(c.up)&&c.up>=0&&c.minutes!==null&&c.minutes<=hours*60&&c.distance<=limit.distance&&c.up<=limit.up);
  eligible.sort((a,b)=>b.highlights-a.highlights||a.minutes-b.minutes);
  const selected=eligible.slice(0,3);

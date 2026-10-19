@@ -1,3 +1,4 @@
+import {WALKING_TIME_NOTE} from '../src/walkingTime.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import ts from 'typescript';
 import {indexAtDistance,profilePlotIndices,formatDuration} from '../src/routeProfile.mjs';
 import {plannerFixture,tick} from './plannerFixture.mjs';
@@ -11,7 +12,7 @@ function viewFixture(options){
   getBoundingClientRect(){return {left:0,width:600};}
   event(type,extra={}){return this.listeners.get(type)?.({...extra,type});}
  }
- const ctx=vm.createContext({document:{createElement:()=>new Element()},options,indexAtDistance,profilePlotIndices,formatDuration,performance:{now:()=>1000}});
+ const ctx=vm.createContext({WALKING_TIME_NOTE,document:{createElement:()=>new Element()},options,indexAtDistance,profilePlotIndices,formatDuration,performance:{now:()=>1000}});
  const source=fs.readFileSync(new URL('../src/routeProfileUi.ts',import.meta.url),'utf8').replace(/^import.*;\n/gm,'').replace('export function installRouteProfile','function installRouteProfile');
  const ui=vm.runInContext(ts.transpileModule(source+'\ninstallRouteProfile(options);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,ctx);
  return {ui,el:key=>elements.get(key)};

@@ -51,3 +51,8 @@ Dla wszystkich 588 693 węzłów przygotowano fizyczne wysokości EGM2008 z Cope
 Profil/GPX używają H (EGM2008). Czwarta współrzędna wewnętrznego planu to N (geoid), wyłącznie dla ustawienia kamery h = H + N przy braku wysokości kafelka. Nie zmienia kosztów routingu ani dystansów. Statystyki planu stosują wygładzanie 50 m / próg 2 m. Nie zmieniono wysokości importowanych GPX ani schematu Moich tras.
 
 Przygotowanie nowych źródeł jest oddzielnym zadaniem offline: Python z numpy i rasterio; pobrać adresy DEM_URL/GEOID_URL z tools/prepare_graph_elevations.py jako dem.tif i geoid.tif, uruchomić ten skrypt z --cache, potem tools/test_graph_elevation_sampling.py. Skrypt odrzuca niepełne pokrycie i niewłaściwe zakresy regionalne; rozszerzenie regionu wymaga nowych źródeł i walidacji. Nie wypełnia braków zerami. Pochodzenie, hashe źródeł i parametry rastrów zapisuje index.json. Warunki dalszej dystrybucji: public/data/elevation-license.txt. Oficjalne źródła i ograniczenia: WYSOKOSCI-TRAS.md.
+
+
+## Czas i prędkość podglądu
+
+Jedno obliczenie czasu w walkingTime.mjs: dystans, podejścia, zejścia i trzy tempa. Przerwy doliczane osobno. Szczegóły i ograniczenia: CZAS-I-ANIMACJA.md. Propozycje korzystają z gotowych wysokości i tego samego profilu co planer. Opcjonalne schedule.pace zachowuje zgodność kopii biblioteki. Animacja jest niezależna: domyślnie 150 s na ślad, zakres ×1–×16; ustawienie tempa marszu jej nie zmienia.
