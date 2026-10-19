@@ -16,7 +16,7 @@ import orientationPlaces from "./orientation-towns.json";
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
-import { regionView, openingView } from "./terrainView.mjs";
+import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup } from "./mapStartup.mjs";
 import { installPlaybackSave } from "./playbackSave";
@@ -650,11 +650,23 @@ function refreshOrientationTowns(){
 }
 function showOpeningView(){
   if(!viewer)return;
-  const view=openingView(matchMedia("(max-width:700px)").matches);
+  const mobile=matchMedia("(max-width:700px)").matches;
+  const view=openingView(mobile);
   viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(view.longitude,view.latitude,view.height),
     new Cesium.HeadingPitchRange(Cesium.Math.toRadians(view.heading),Cesium.Math.toRadians(view.pitch),view.range));
   // Leave normal map navigation free; loading terrain must not reset this camera.
   viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  const panel=document.querySelector('.panel') as HTMLElement;
+  const rect=panel.getBoundingClientRect(),hidden=panel.classList.contains('collapsed');
+  const width=viewer.canvas.clientWidth,height=viewer.canvas.clientHeight;
+  const screen=openingScreenPoint({width,height,mobile,panelRight:hidden?0:rect.right,panelTop:hidden?height:rect.top});
+  // Translate once in the camera plane, preserving the oblique orientation and
+  // normal perspective/navigation. No persistent frustum offset or later reset.
+  const frustum=viewer.camera.frustum as Cesium.PerspectiveFrustum;
+  const metresPerPixel=2*view.range*Math.tan((frustum.fovy??Cesium.Math.toRadians(60))/2)/Math.max(1,height);
+  viewer.camera.moveRight(-(screen.x-width/2)*metresPerPixel);
+  viewer.camera.moveUp((screen.y-height/2)*metresPerPixel);
+  viewer.scene.requestRender();
 }
 function showRegion(duration=1){
   if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
