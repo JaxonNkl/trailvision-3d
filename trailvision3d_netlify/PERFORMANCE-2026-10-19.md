@@ -6,6 +6,8 @@
 
 Test pełnego grafu sprawdza każdą współrzędną i każdą skierowaną krawędź względem źródłowych JSON. Nie uproszczono grafu routingu. Testy obejmują też awarię pamięci podręcznej, niewłaściwe wersje/sumy, wyłączenie warstwy podczas pobierania i zatrzymanie pętli odtwarzania.
 
+Dodatkowo odtworzono czyste budowanie przy wyłączonych automatycznych hookach npm (`--ignore-scripts`): brak wygenerowanych manifestów powodował TS2307. Przygotowanie danych jest teraz jawnym krokiem skryptów dev/test/typecheck. Budowanie w tym trybie po usunięciu obu manifestów zakończyło się powodzeniem.
+
 ## Osobny proces Node — graf
 
 Porównanie wcześniejszej implementacji z PR20 ae5ef58 i nowego loadera, ten sam komputer i trasa Stóg Izerski → Sowia Przełęcz. Każdy wariant w osobnym procesie; po załadowaniu wymuszono GC. Liczono zachowaną stertę JS i ArrayBuffers, nie cały RAM, RSS, aplikację ani GPU.
