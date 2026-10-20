@@ -24,8 +24,9 @@ for n,line in enumerate(lines):d.line([(x*.95+440,y*.95-55) for x,y in line],fil
 d.line([(x*.95+440,y*.95-55) for x,y in route],fill='#9ce5ca',width=3)
 font='/System/Library/Fonts/SFNS.ttf'
 d.text((65,66),'TRAILVISION',font=ImageFont.truetype(font,26),fill='#9ce5ca')
-d.text((62,182),'Karkonosze.',font=ImageFont.truetype(font,72),fill='#f2efe6')
-d.text((62,266),'Izery.',font=ImageFont.truetype(font,72),fill='#f2efe6')
+d.text((65,115),'Karkonosze · Izery · Tatry · Bieszczady',font=ImageFont.truetype(font,22),fill='#adbbb3')
+d.text((62,182),'Twoje góry.',font=ImageFont.truetype(font,72),fill='#f2efe6')
+d.text((62,266),'Twój szlak.',font=ImageFont.truetype(font,72),fill='#f2efe6')
 d.text((62,355),'Twój plan.',font=ImageFont.truetype(font,72),fill='#9ce5ca')
 d.text((65,540),'Mapa 3D · planowanie tras · Twój GPX',font=ImageFont.truetype(font,24),fill='#adbbb3')
 im.save(root/'trailvision-share.png',optimize=True)
