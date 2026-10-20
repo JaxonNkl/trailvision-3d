@@ -1867,7 +1867,7 @@ async function start() {
     });
     const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
       removeWeatherPaint();
-      if(ACTIVE_REGION.id===DEFAULT_REGION_ID)setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
+      setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
     });
   } catch (err) {
     el("map").classList.remove("map-preparing");
@@ -2125,7 +2125,7 @@ const playbackSave=installPlaybackSave(el('route-summary'));
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';
 document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
-if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){weatherPlaceholder.hidden=true;el('trip-assistant-toggle').hidden=true;shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
+if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
 
 let tripAssistant:ReturnType<typeof import('./tripAssistant')['installTripAssistant']>|undefined;
 let assistantLoading=false;
@@ -2138,7 +2138,7 @@ el('trip-assistant-toggle').onclick=async()=>{
 let tripBrief:ReturnType<typeof import('./tripBrief')['installTripBrief']>|undefined,briefLoading=false;
 document.addEventListener('atlas:plan-changed',async()=>{
  if(tripBrief){tripBrief.update();return;}
- if(ACTIVE_REGION.id!==DEFAULT_REGION_ID||briefLoading||!planner.snapshot().route)return;briefLoading=true;
+ if(briefLoading||!planner.snapshot().route)return;briefLoading=true;
  try{const {installTripBrief}=await import('./tripBrief');tripBrief=installTripBrief(el('trip-brief-mount'),planner.snapshot);}catch{el('plan-feedback').textContent='Odprawa chwilowo niedostępna. Plan pozostaje dostępny.';}finally{briefLoading=false;}
 });
 const performancePlaceholder=document.createElement('details');performancePlaceholder.className='performance-panel';
@@ -2159,7 +2159,7 @@ performancePlaceholder.addEventListener('toggle',async()=>{
 void start().then(async()=>{
  const params=new URLSearchParams(location.search),saved=params.get('saved');
  if(saved){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-saved-id]')].find(button=>button.dataset.savedId===saved);button?.click();return;}
- const id=params.get('trasa');if(!id||!viewer||ACTIVE_REGION.id!==DEFAULT_REGION_ID)return;
+ const id=params.get('trasa');if(!id||!viewer)return;
  const initialPoints=JSON.stringify(planner.snapshot().points);
  try{
   const {resolveTripEntry}=await import('./routeEntry.mjs');const trip=resolveTripEntry(location.search);if(!trip||JSON.stringify(planner.snapshot().points)!==initialPoints)return;
