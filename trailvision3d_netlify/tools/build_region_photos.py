@@ -3,7 +3,7 @@
 Usage: python tools/build_region_photos.py /path/to/originals
 Pillow is required only when regenerating photos, not for npm builds.
 Originals must be named izery.jpg, tatry.jpg, bieszczady.jpg.
-See ZDJECIA-PASM.md for provenance and licences.
+See docs/ZDJECIA-PASM.md for provenance and licences.
 """
 import hashlib
 import json

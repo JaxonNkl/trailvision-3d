@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run prepare:data && vite --host 0.0.0.0",
-    "build": "npm run typecheck && node tools/verify_build.mjs && vite build && node tools/build_site.mjs && node tools/bundle_report.mjs && node tools/check_site.mjs",
+    "build": "npm run typecheck && node tools/verify_build.mjs && vite build && node tools/build_site.mjs && node tools/check_public_assets.mjs && node tools/bundle_report.mjs && node tools/check_site.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "npm run prepare:data && node --test tests/*.test.mjs",
     "typecheck": "npm run prepare:data && tsc --noEmit",

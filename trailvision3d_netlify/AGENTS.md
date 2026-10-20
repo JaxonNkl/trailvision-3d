@@ -24,7 +24,7 @@ Uruchamiaj polecenia w tym folderze, z Node.js 22:
 - `npm run check` — testy, strict TypeScript, weryfikacja danych, build, raport paczek i próba skompilowanego Workera.
 - `npm run preview -- --host 127.0.0.1` — sprawdzenie skompilowanego dist.
 
-Dla zmian UI sprawdź właściwy przebieg w przeglądarce, także przy 390×844 oraz krótkim/poziomym ekranie, jeśli zmiana może go dotyczyć. Test rozmiaru okna nie jest testem fizycznego telefonu. Scenariusz prób użytkowników: `TESTY-BETA-5.9.2.md`.
+Dla zmian UI sprawdź właściwy przebieg w przeglądarce, także przy 390×844 oraz krótkim/poziomym ekranie, jeśli zmiana może go dotyczyć. Test rozmiaru okna nie jest testem fizycznego telefonu. Scenariusz prób użytkowników: `docs/TESTY-BETA-5.9.2.md`.
 
 Nie wyłączaj kontroli typów ani ostrzeżeń o rozmiarach, aby uzyskać zielony wynik. Raport `dist/bundle-report.json` opisuje bajty, nie FPS/RAM. Nie twierdź, że wykonano pomiar lub test przeglądarkowy, jeśli sprawdzono tylko adapter Node.
 

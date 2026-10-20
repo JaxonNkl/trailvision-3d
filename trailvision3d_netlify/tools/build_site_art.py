@@ -17,7 +17,9 @@ for n,line in enumerate(lines): svg+=f'<polyline points="{poly(line)}" fill="non
 svg+=f'<polyline points="{poly(route)}" fill="none" stroke="#9ce5ca" stroke-opacity=".08" stroke-width="15"/><polyline points="{poly(route)}" fill="none" stroke="#9ce5ca" stroke-width="2.5"/>'
 for x,y in [route[0],route[-1]]:svg+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#f3e2b6" stroke="#1d2a22" stroke-width="2"/>'
 svg+='</svg>'
-(root/'atlas-ridge.svg').write_text(svg)
+design=root.parent.parent/'docs'/'design'
+design.mkdir(parents=True,exist_ok=True)
+(design/'atlas-ridge.svg').write_text(svg)
 # Original illustrative artwork, with a PNG for social previews.
 im=Image.new('RGB',(1200,630),'#151d1c');d=ImageDraw.Draw(im)
 for n,line in enumerate(lines):d.line([(x*.95+440,y*.95-55) for x,y in line],fill=(55+int(n*.6),77+int(n*.7),65+int(n*.6)),width=1)
