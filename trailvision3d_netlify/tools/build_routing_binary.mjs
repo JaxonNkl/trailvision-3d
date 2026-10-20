@@ -7,9 +7,10 @@ import {WalkingGraph} from '../src/routing.mjs';
 import {GRAPH_FORMAT,GRAPH_ARRAYS} from '../src/compactGraph.mjs';
 import {validateRoutingManifest} from '../src/routingManifest.mjs';
 import {endianness} from 'node:os';
+import {regionBuildPaths} from './region_build_paths.mjs';
 if(endianness()!=='LE')throw Error('Generate the LE graph on a little-endian build host');
-const base=new URL('../public/data/',import.meta.url),index=JSON.parse(readFileSync(new URL('routing.json',base)));
-validateRoutingManifest(index,JSON.parse(readFileSync(new URL('../src/region.json',import.meta.url))));
+const paths=regionBuildPaths(),base=paths.data,index=JSON.parse(readFileSync(new URL('routing.json',base)));
+validateRoutingManifest(index,JSON.parse(readFileSync(paths.config)));
 const hash=b=>createHash('sha256').update(b).digest('hex'),path=new URL('routing-binary.json',base);
 for(const file of [...index.nodeFiles,...index.linkFiles])if(hash(readFileSync(new URL(file,base)))!==index.fileHashes[file])throw Error('Invalid routing source: '+file);
 let existing;try{existing=JSON.parse(readFileSync(path));validateBinaryManifest(existing,index);}catch{existing=undefined;}
@@ -28,6 +29,6 @@ if(existing?.format===GRAPH_FORMAT&&existing.buildVersion===3&&JSON.stringify(ex
   writeFileSync(new URL(file,base),compressed);generated.add(file);manifest.arrays[key]={file,hash:digest,bytes:bytes.length,encoding,gzipBytes:compressed.length};
  }
  writeFileSync(path,JSON.stringify(manifest,null,2)+'\n');
- for(const file of readdirSync(base))if(/^routing-csr-[a-z]+-[a-f0-9]{12}\.bin(?:\.gz)?$/.test(file)&&!generated.has(file))unlinkSync(new URL(file,base));
+ for(const file of readdirSync(base))if(/^routing-csr-(?:coordinates|offsets|targets|component)-[a-f0-9]{12}\.bin(?:\.gz)?$/.test(file)&&!generated.has(file))unlinkSync(new URL(file,base));
  console.log('Compact routing prepared:',manifest.nodeCount,'nodes,',manifest.edgeCount,'directed links');
 }

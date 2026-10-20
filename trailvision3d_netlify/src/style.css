@@ -121,3 +121,8 @@
 .weather-placeholder-summary{padding:12px 14px;font-size:12px;line-height:normal}.weather-placeholder-summary>span{display:inline-block;vertical-align:middle;font-weight:600}.weather-placeholder-summary small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:4px}
 
 .playback-save{margin:12px 0 18px}.playback-save>button{width:100%;min-height:44px}.playback-save>p{font-size:12px;line-height:1.5;margin:8px 0;color:var(--accent)}.playback-save>p:empty{display:none}.playback-save>small{display:block;margin-top:8px;font-size:10px;line-height:1.5;color:var(--muted)}
+
+/* Region selection: one graph per page, accessible on small screens too. */
+#region-picker{position:absolute;z-index:60;right:20px;top:132px;width:min(320px,calc(100vw - 24px));padding:18px;border:1px solid #ffffff24;border-radius:18px;background:#191f21;color:#f2f0e9;box-shadow:0 12px 40px #0005}
+#region-picker[hidden]{display:none}#region-picker nav{display:grid;gap:8px}#region-picker nav a{padding:14px;border:1px solid #ffffff20;border-radius:10px;text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:10px}#region-picker nav a[aria-current]{border-color:#8ad3c3;background:#8ad3c31a}#region-picker small,#region-picker p{color:#afbcba;font-size:12px}#region-picker p{line-height:1.5;margin:14px 0 0}.region-conditions{font-size:12px;line-height:1.5;margin:0 0 20px;color:#bac8c5}.region-conditions summary{cursor:pointer}.region-conditions a{color:#8ad3c3;display:inline-block;margin:4px 12px 0 0}.region-conditions p{margin-bottom:4px}
+@media(max-width:700px){#region-picker{right:12px;top:150px;max-height:calc(100dvh - 230px);overflow:auto}}

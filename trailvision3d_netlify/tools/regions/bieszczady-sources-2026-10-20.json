@@ -1,0 +1,107 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "bieszczady",
+  "bbox": [
+    22.0,
+    49.0,
+    22.95,
+    49.6
+  ],
+  "preparedAt": "2026-10-20T07:47:25.435572+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "podkarpackie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/podkarpackie-latest.osm.pbf",
+      "sha256": "de95a47cc976292b1666f363f13448a0645d7ac4a4977762c64825473cdafc7a",
+      "bytes": 154333080,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 3026,
+    "missingEndpointSegments": 4076,
+    "restrictedNodeSegments": 109,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 49,
+    "nodes": 491696,
+    "ways": 37149,
+    "relations": 396,
+    "edges": 924340,
+    "way_colours": 2845
+  },
+  "runtimeReady": false,
+  "auditSamples": {
+    "Wołosate": [
+      22.6808,
+      49.0658
+    ],
+    "Tarnica": [
+      22.7265,
+      49.0744
+    ],
+    "Ustrzyki Górne": [
+      22.6492,
+      49.1072
+    ],
+    "Połonina Caryńska": [
+      22.6034936,
+      49.1381868
+    ],
+    "Brzegi Górne": [
+      22.5683283,
+      49.1407853
+    ],
+    "Chatka Puchatka": [
+      22.5496,
+      49.1589
+    ],
+    "Wetlina": [
+      22.4675,
+      49.143
+    ],
+    "Wielka Rawka": [
+      22.5777,
+      49.0993
+    ],
+    "Muczne": [
+      22.7431,
+      49.1321
+    ],
+    "Bukowe Berdo": [
+      22.7409332,
+      49.0926942
+    ]
+  },
+  "auditPairs": [
+    [
+      "Wołosate",
+      "Tarnica"
+    ],
+    [
+      "Ustrzyki Górne",
+      "Połonina Caryńska"
+    ],
+    [
+      "Brzegi Górne",
+      "Chatka Puchatka"
+    ],
+    [
+      "Wetlina",
+      "Wielka Rawka"
+    ],
+    [
+      "Muczne",
+      "Bukowe Berdo"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ],
+  "pedestrianPolicyVersion": 2
+}

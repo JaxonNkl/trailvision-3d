@@ -7,6 +7,13 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const root=resolve(import.meta.dirname,'..');
 const corrupt=process.argv.includes('--tamper');
+const regionId=process.argv.find(arg=>arg.startsWith('--region='))?.slice(9)||'karkonosze-izery';
+const cases={
+ 'karkonosze-izery':{a:[15.3332153,50.9093388],b:[15.3038222,50.8910033],min:3000,max:5000},
+ tatry:{a:[19.9805,49.2695],b:[20.0066,49.2433],min:4000,max:5500},
+ bieszczady:{a:[22.6808,49.0658],b:[22.7265,49.0744],min:4000,max:5500},
+};
+const route=cases[regionId];assert.ok(route,'Unsupported test region');
 const bundle=readdirSync(root+'/dist/assets').find(n=>/^routingWorker-.*\.js$/.test(n));
 assert.ok(bundle,'Build the app first');
 const boot=`
@@ -29,15 +36,15 @@ try{
  await receive('ready');
  const unknown=await receive(10,{id:10,method:'load',args:['not-prepared']});assert.match(unknown.error,/jeszcze dostępny/);
  assert.equal((await receive(11,{id:11,method:'readCount'})).result,0,'Unknown regions must not download the default graph');
- const loaded=await receive(1,{id:1,method:'load'});
- if(corrupt){assert.match(loaded.error,/niekompletne|nieaktualne/);console.log('Built worker: mismatched data hash rejected — OK');}else{assert.ok(loaded.result.version.includes('sudety'));assert.equal(loaded.result.regionId,'karkonosze-izery');
- const a=await receive(2,{id:2,method:'nearest',args:[[15.3332153,50.9093388]]});
- const b=await receive(3,{id:3,method:'nearest',args:[[15.3038222,50.8910033]]});
+ const loaded=await receive(1,{id:1,method:'load',args:[regionId]});
+ if(corrupt){assert.match(loaded.error,/niekompletne|nieaktualne/);console.log('Built worker: mismatched data hash rejected — OK');}else{assert.equal(loaded.result.regionId,regionId);
+ const a=await receive(2,{id:2,method:'nearest',args:[route.a]});
+ const b=await receive(3,{id:3,method:'nearest',args:[route.b]});
  const plan=await receive(4,{id:4,method:'plan',args:[[a.result.id,b.result.id]]});
- assert.ok(plan.result.distance>3000&&plan.result.distance<5000);
+ assert.ok(plan.result.distance>route.min&&plan.result.distance<route.max);
  assert.equal(plan.result.hasElevation,true);assert.equal(plan.result.elevationDatum,'EGM2008');
  assert.ok(plan.result.points.every(p=>Number.isFinite(p[2])&&p[3]>25&&p[3]<60));
  const bad=await receive(5,{id:5,method:'nearest',args:[[14,50]]});assert.match(bad.error,/poza/);
- console.log('Built worker: ready, compact binary graph, snapping, Stóg route '+Math.round(plan.result.distance)+' m, error reply — OK');
+ console.log('Built worker: '+regionId+', snapping, route '+Math.round(plan.result.distance)+' m, error reply — OK');
  }
 }finally{await worker.terminate();}

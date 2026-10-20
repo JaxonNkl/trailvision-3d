@@ -2,7 +2,10 @@ import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRat
 
 import type { createTrailRenderer } from "./trailRenderer";
 import type { createSurfaceRenderer } from "./surfaceRenderer";
-import trailDisplayManifest from "../public/data/trail-display.json";
+import {ACTIVE_REGION} from "./activeRegion.mjs";
+import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
+import {loadRegionAssets} from "./regionAssets";
+let trailDisplayManifest:any,surfaceDisplayManifest:any;
 import * as Cesium from "cesium";
 
 Cesium.Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_TOKEN || "";
@@ -12,7 +15,7 @@ import route from "./route.json";
 import "./style.css";
 import { createPlanner } from "./planner";
 import { initAtlasUi } from "./atlasUi";
-import orientationPlaces from "./orientation-towns.json";
+let orientationPlaces:any[]=[];
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
@@ -26,10 +29,10 @@ import {createPlaybackProfile} from "./playbackProfile.mjs";
 import {APP_VERSION} from "./appVersion.mjs";
 
 type Pt = [number, number, number, number?];
-let pts: Pt[] = route as Pt[];
+let pts: Pt[] = ACTIVE_REGION.id===DEFAULT_REGION_ID ? route as Pt[] : [];
 let routeElevationAvailable = true;
 let workspaceMode="plan";
-let activeRoute: "demo" | "gpx" | "plan" | null = "demo";
+let activeRoute: "demo" | "gpx" | "plan" | null = ACTIVE_REGION.id===DEFAULT_REGION_ID ? "demo" : null;
 let importedGpx: { points: Pt[]; elevation: boolean; name: string; summary: string } | undefined;
 let importRevision = 0;
 const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -578,7 +581,7 @@ async function loadOsmPoiLabels() {
 
 // Dodatkowe POI są oznaczeniami, a nie modelami skał czy zabudowy.
 // Współrzędne i nazwy pochodzą z OSM, bez zgadywania położenia.
-type ExtendedPoiCategory = "rocks" | "towns" | "nature";
+type ExtendedPoiCategory = "rocks" | "towns" | "nature" | "peaks";
 const extendedPoiEntities: {
   entity: Cesium.Entity;
   category: ExtendedPoiCategory;
@@ -589,7 +592,7 @@ const localOsmRequests = new Map<string, Promise<any[]>>();
 function loadLocalOsm(category: string): Promise<any[]> {
   let pending = localOsmRequests.get(category);
   if (!pending) {
-    pending = fetch(`/data/${category}.json`)
+    pending = fetch(ACTIVE_REGION.dataPath+category+".json")
       .then(async (response) => {
         if (!response.ok)
           throw Error(`Brak lokalnych danych ${category}: ${response.status}`);
@@ -600,7 +603,7 @@ function loadLocalOsm(category: string): Promise<any[]> {
           const parts=[];
           for(const name of data.files){
             if(!/^surface-elements-[0-9]+\.json$/.test(name))throw Error("Niepoprawny katalog części OSM");
-            const part=await fetch(`/data/${name}`);if(!part.ok)throw Error("Brak części katalogu OSM");parts.push(...await part.json());
+            const part=await fetch(ACTIVE_REGION.dataPath+name);if(!part.ok)throw Error("Brak części katalogu OSM");parts.push(...await part.json());
           }
           return parts;
         }
@@ -651,7 +654,7 @@ function refreshOrientationTowns(){
 function showOpeningView(){
   if(!viewer)return;
   const mobile=matchMedia("(max-width:700px)").matches;
-  const view=openingView(mobile);
+  const view=ACTIVE_REGION.opening?{...ACTIVE_REGION.opening,range:ACTIVE_REGION.opening.range*(mobile?1.2:1)}:openingView(mobile);
   viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(view.longitude,view.latitude,view.height),
     new Cesium.HeadingPitchRange(Cesium.Math.toRadians(view.heading),Cesium.Math.toRadians(view.pitch),view.range));
   // Leave normal map navigation free; loading terrain must not reset this camera.
@@ -709,8 +712,10 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
       continue;
     seen.add(key);
     namedLocations.push({ name: name.toLocaleLowerCase(), lat, lon });
+    const peak=ACTIVE_REGION.id!==DEFAULT_REGION_ID && t.natural==="peak";
+    const displayCategory:ExtendedPoiCategory=peak?"peaks":category;
     const symbol =
-      category === "rocks" ? "◆" : category === "towns" ? "⌂" : "✦";
+      peak?"▲":category === "rocks" ? "◆" : category === "towns" ? "⌂" : "✦";
     const color =
       category === "rocks"
         ? "#d2cbbc"
@@ -730,7 +735,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
       },
       label: {
         show: false,
-        text: symbol + " " + name,
+        text: symbol + " " + name + (peak && t.ele?` · ${t.ele} m`:""),
         font: "12px system-ui",
         fillColor: Cesium.Color.fromCssColorString(color),
         showBackground: true,
@@ -742,11 +747,11 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
         disableDepthTestDistance: 3000,
       },
     });
-    extendedPoiEntities.push({ entity, category });
+    extendedPoiEntities.push({ entity, category:displayCategory });
     registerObject({
       name,
       category:
-        category === "rocks"
+        peak?"Szczyt":category === "rocks"
           ? "Skała / formacja"
           : category === "towns"
             ? "Miejscowość"
@@ -769,6 +774,7 @@ async function loadExtendedPoi() {
     rocks: "skały",
     towns: "miejscowości",
     nature: "przyroda i atrakcje",
+    peaks: "szczyty",
   };
   try {
     for (const category of [
@@ -1147,11 +1153,13 @@ function refreshPlaces() {
     rocks: "osm-rocks",
     towns: "osm-towns",
     nature: "osm-nature",
+    peaks: "showpeaks",
   };
   for (const category of [
     "rocks",
     "towns",
     "nature",
+    "peaks",
   ] as ExtendedPoiCategory[]) {
     const enabled = (el(poiControls[category]) as HTMLInputElement).checked;
     const policy=poiPolicy(category,cameraHeight,smart);
@@ -1397,7 +1405,7 @@ el("showslope").addEventListener("change", drawRoute);
       (next.some(
         (p) => p[0] < REGION_BBOX[0] || p[0] > REGION_BBOX[2] || p[1] < REGION_BBOX[1] || p[1] > REGION_BBOX[3],
       )
-        ? " Część trasy jest poza lokalnym katalogiem Karkonoszy i Izerów."
+        ? ` Część trasy jest poza lokalnym katalogiem: ${ACTIVE_REGION.name}.`
         : "");
   } catch (err) {
     if(currentImport === importRevision) el("message").textContent = "Błąd importu GPX: " + String(err);
@@ -1533,7 +1541,7 @@ function showOsmGroup(group: string, show: boolean) {
       el('terrain-status').textContent='Przygotowywanie warstwy nawierzchni…';
       surfaceRendererLoading=import('./surfaceRenderer').then(({createSurfaceRenderer})=>{
         if(!viewer)return;
-        surfaceRenderer=createSurfaceRenderer(viewer,text=>{el('terrain-status').textContent=text;});
+        surfaceRenderer=createSurfaceRenderer(viewer,text=>{el('terrain-status').textContent=text;},{manifest:surfaceDisplayManifest,dataPath:ACTIVE_REGION.dataPath});
         surfaceRenderer.setEnabled((el('osm-surface') as HTMLInputElement).checked&&overlaysEnabled());
       }).catch(()=>{el('terrain-status').textContent='Nie udało się wczytać nawierzchni. Wyłącz i włącz ją ponownie.';}).finally(()=>{surfaceRendererLoading=undefined;});
     }
@@ -1546,7 +1554,7 @@ function showOsmGroup(group: string, show: boolean) {
       el('terrain-status').textContent='Przygotowywanie warstwy szlaków…';
       trailRendererLoading=import('./trailRenderer').then(({createTrailRenderer})=>{
         if(!viewer)return;
-        trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;});
+        trailRenderer=createTrailRenderer(viewer,text=>{el('terrain-status').textContent=text;},{manifest:trailDisplayManifest,dataPath:ACTIVE_REGION.dataPath});
         trailRenderer.setColors(selectedTrailColors());
         trailRenderer.setEnabled((el('osm-trails') as HTMLInputElement).checked&&overlaysEnabled());
       }).catch(()=>{el('terrain-status').textContent='Nie udało się wczytać warstwy szlaków. Wyłącz i włącz ją ponownie.';}).finally(()=>{trailRendererLoading=undefined;});
@@ -1580,7 +1588,7 @@ async function buildOsmFeatures() {
   const status = el("terrain-status");
   status.textContent = "Odczyt lokalnych punktów widokowych…";
   try {
-    const response=await fetch(`/data/${trailDisplayManifest.viewpoints.file}`);
+    const response=await fetch(ACTIVE_REGION.dataPath+trailDisplayManifest.viewpoints.file);
     if(!response.ok)throw Error('Brak katalogu punktów widokowych');
     const data = await response.json();
     let batch=0;
@@ -1714,6 +1722,9 @@ async function activateTerrain(){
 el("terrain-retry").onclick=()=>void activateTerrain();
 async function start() {
   try {
+    const assets=await loadRegionAssets(ACTIVE_REGION.id);
+    trailDisplayManifest=assets.trail;surfaceDisplayManifest=assets.surface;orientationPlaces=assets.orientation;
+    if(ACTIVE_REGION.id!==DEFAULT_REGION_ID)places.length=0;
     const terrain = new Cesium.EllipsoidTerrainProvider();
     terrainReady = false;
     viewer = new Cesium.Viewer("map", {
@@ -1856,7 +1867,7 @@ async function start() {
     });
     const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
       removeWeatherPaint();
-      setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
+      if(ACTIVE_REGION.id===DEFAULT_REGION_ID)setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
     });
   } catch (err) {
     el("map").classList.remove("map-preparing");
@@ -2114,6 +2125,8 @@ const playbackSave=installPlaybackSave(el('route-summary'));
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';
 document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
+if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){weatherPlaceholder.hidden=true;el('trip-assistant-toggle').hidden=true;shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
+
 let tripAssistant:ReturnType<typeof import('./tripAssistant')['installTripAssistant']>|undefined;
 let assistantLoading=false;
 el('trip-assistant-toggle').onclick=async()=>{
@@ -2125,7 +2138,7 @@ el('trip-assistant-toggle').onclick=async()=>{
 let tripBrief:ReturnType<typeof import('./tripBrief')['installTripBrief']>|undefined,briefLoading=false;
 document.addEventListener('atlas:plan-changed',async()=>{
  if(tripBrief){tripBrief.update();return;}
- if(briefLoading||!planner.snapshot().route)return;briefLoading=true;
+ if(ACTIVE_REGION.id!==DEFAULT_REGION_ID||briefLoading||!planner.snapshot().route)return;briefLoading=true;
  try{const {installTripBrief}=await import('./tripBrief');tripBrief=installTripBrief(el('trip-brief-mount'),planner.snapshot);}catch{el('plan-feedback').textContent='Odprawa chwilowo niedostępna. Plan pozostaje dostępny.';}finally{briefLoading=false;}
 });
 const performancePlaceholder=document.createElement('details');performancePlaceholder.className='performance-panel';
@@ -2144,7 +2157,9 @@ performancePlaceholder.addEventListener('toggle',async()=>{
  catch{performanceLoading=false;performancePlaceholder.querySelector('p')!.textContent='Nie udało się wczytać narzędzia. Zamknij i rozwiń tę sekcję ponownie.';}
 });
 void start().then(async()=>{
- const id=new URLSearchParams(location.search).get('trasa');if(!id||!viewer)return;
+ const params=new URLSearchParams(location.search),saved=params.get('saved');
+ if(saved){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-saved-id]')].find(button=>button.dataset.savedId===saved);button?.click();return;}
+ const id=params.get('trasa');if(!id||!viewer||ACTIVE_REGION.id!==DEFAULT_REGION_ID)return;
  const initialPoints=JSON.stringify(planner.snapshot().points);
  try{
   const {resolveTripEntry}=await import('./routeEntry.mjs');const trip=resolveTripEntry(location.search);if(!trip||JSON.stringify(planner.snapshot().points)!==initialPoints)return;

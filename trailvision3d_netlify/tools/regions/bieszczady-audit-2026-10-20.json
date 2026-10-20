@@ -1,0 +1,265 @@
+{
+  "regionId": "bieszczady",
+  "routableNodes": 451968,
+  "directedEdges": 924340,
+  "weakComponents": 1360,
+  "largestComponentNodes": 395865,
+  "estimatedRuntimeArrayBytes": 25555060,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 3615744,
+    "offsetsEncoded": 903936,
+    "targets": 3697360,
+    "component": 1807872,
+    "derivedLengths": 7394720
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 478,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          22.0,
+          49.0,
+          22.5,
+          49.5
+        ],
+        "ownedNodes": 250904,
+        "boundaryTargetNodes": 189,
+        "directedEdges": 512139,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2008744,
+          "offsetsEncoded": 502186,
+          "targets": 2048556,
+          "component": 1004372,
+          "derivedLengths": 4097112
+        },
+        "originalOsmIdBytes": 2008744,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-0",
+        "bbox": [
+          22.5,
+          49.0,
+          22.95,
+          49.5
+        ],
+        "ownedNodes": 91320,
+        "boundaryTargetNodes": 89,
+        "directedEdges": 184936,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 731272,
+          "offsetsEncoded": 182818,
+          "targets": 739744,
+          "component": 365636,
+          "derivedLengths": 1479488
+        },
+        "originalOsmIdBytes": 731272,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "0-1",
+        "bbox": [
+          22.0,
+          49.5,
+          22.5,
+          49.6
+        ],
+        "ownedNodes": 96199,
+        "boundaryTargetNodes": 144,
+        "directedEdges": 199869,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 770744,
+          "offsetsEncoded": 192686,
+          "targets": 799476,
+          "component": 385372,
+          "derivedLengths": 1598952
+        },
+        "originalOsmIdBytes": 770744,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-1",
+        "bbox": [
+          22.5,
+          49.5,
+          22.95,
+          49.6
+        ],
+        "ownedNodes": 13545,
+        "boundaryTargetNodes": 44,
+        "directedEdges": 27396,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 108712,
+          "offsetsEncoded": 27178,
+          "targets": 109584,
+          "component": 54356,
+          "derivedLengths": 219168
+        },
+        "originalOsmIdBytes": 108712,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Wołosate": {
+      "index": 4,
+      "osmNodeId": 33808193,
+      "point": [
+        22.6808788,
+        49.0658214
+      ],
+      "snapMetres": 6.21,
+      "mainComponent": false
+    },
+    "Tarnica": {
+      "index": 0,
+      "osmNodeId": 33797221,
+      "point": [
+        22.7263186,
+        49.0745294
+      ],
+      "snapMetres": 19.54,
+      "mainComponent": false
+    },
+    "Ustrzyki Górne": {
+      "index": 405615,
+      "osmNodeId": 13108613259,
+      "point": [
+        22.6479345,
+        49.1058837
+      ],
+      "snapMetres": 172.94,
+      "mainComponent": true
+    },
+    "Połonina Caryńska": {
+      "index": 234373,
+      "osmNodeId": 9171134562,
+      "point": [
+        22.6033455,
+        49.1381491
+      ],
+      "snapMetres": 11.56,
+      "mainComponent": true
+    },
+    "Brzegi Górne": {
+      "index": 1128,
+      "osmNodeId": 270967025,
+      "point": [
+        22.568576,
+        49.1410437
+      ],
+      "snapMetres": 33.92,
+      "mainComponent": true
+    },
+    "Chatka Puchatka": {
+      "index": 127306,
+      "osmNodeId": 4401623868,
+      "point": [
+        22.5495988,
+        49.1586824
+      ],
+      "snapMetres": 24.2,
+      "mainComponent": true
+    },
+    "Wetlina": {
+      "index": 233995,
+      "osmNodeId": 9171066777,
+      "point": [
+        22.4689534,
+        49.1420569
+      ],
+      "snapMetres": 148.91,
+      "mainComponent": true
+    },
+    "Wielka Rawka": {
+      "index": 92658,
+      "osmNodeId": 3599185123,
+      "point": [
+        22.5772974,
+        49.0991651
+      ],
+      "snapMetres": 32.93,
+      "mainComponent": true
+    },
+    "Muczne": {
+      "index": 310668,
+      "osmNodeId": 10908128260,
+      "point": [
+        22.7431634,
+        49.1320581
+      ],
+      "snapMetres": 6.56,
+      "mainComponent": false
+    },
+    "Bukowe Berdo": {
+      "index": 27657,
+      "osmNodeId": 1415848860,
+      "point": [
+        22.7408231,
+        49.0926648
+      ],
+      "snapMetres": 8.66,
+      "mainComponent": false
+    }
+  },
+  "routes": [
+    {
+      "start": "Wołosate",
+      "end": "Tarnica",
+      "connected": true,
+      "auditSeconds": 0.008,
+      "distanceMetres": 4653.7,
+      "originalPoints": 248,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Ustrzyki Górne",
+      "end": "Połonina Caryńska",
+      "connected": true,
+      "auditSeconds": 0.123,
+      "distanceMetres": 5948.1,
+      "originalPoints": 397,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Brzegi Górne",
+      "end": "Chatka Puchatka",
+      "connected": true,
+      "auditSeconds": 0.087,
+      "distanceMetres": 2671.6,
+      "originalPoints": 219,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Wetlina",
+      "end": "Wielka Rawka",
+      "connected": true,
+      "auditSeconds": 0.139,
+      "distanceMetres": 17953.0,
+      "originalPoints": 752,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Muczne",
+      "end": "Bukowe Berdo",
+      "connected": true,
+      "auditSeconds": 0.005,
+      "distanceMetres": 5809.0,
+      "originalPoints": 469,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 1.27,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

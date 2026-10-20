@@ -2,4 +2,6 @@
 // A new region gets its own module and is loaded only by its Worker session.
 export const routingDatasets:Record<string,()=>Promise<any>>={
  'karkonosze-izery':()=>import('./datasets/karkonoszeIzery'),
+ 'tatry':()=>import('./datasets/tatry'),
+ 'bieszczady':()=>import('./datasets/bieszczady'),
 };

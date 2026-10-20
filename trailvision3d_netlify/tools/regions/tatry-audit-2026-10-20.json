@@ -1,0 +1,234 @@
+{
+  "regionId": "tatry",
+  "routableNodes": 707658,
+  "directedEdges": 1457099,
+  "weakComponents": 2778,
+  "largestComponentNodes": 639799,
+  "estimatedRuntimeArrayBytes": 40130248,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 5661264,
+    "offsetsEncoded": 1415316,
+    "targets": 5828396,
+    "component": 2830632,
+    "derivedLengths": 11656792
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 542,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          19.45,
+          49.0,
+          19.95,
+          49.45
+        ],
+        "ownedNodes": 380704,
+        "boundaryTargetNodes": 130,
+        "directedEdges": 780465,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 3046672,
+          "offsetsEncoded": 761668,
+          "targets": 3121860,
+          "component": 1523336,
+          "derivedLengths": 6243720
+        },
+        "originalOsmIdBytes": 3046672,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-0",
+        "bbox": [
+          19.95,
+          49.0,
+          20.45,
+          49.45
+        ],
+        "ownedNodes": 301580,
+        "boundaryTargetNodes": 262,
+        "directedEdges": 624134,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2414736,
+          "offsetsEncoded": 603684,
+          "targets": 2496536,
+          "component": 1207368,
+          "derivedLengths": 4993072
+        },
+        "originalOsmIdBytes": 2414736,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "2-0",
+        "bbox": [
+          20.45,
+          49.0,
+          20.5,
+          49.45
+        ],
+        "ownedNodes": 25374,
+        "boundaryTargetNodes": 135,
+        "directedEdges": 52500,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 204072,
+          "offsetsEncoded": 51018,
+          "targets": 210000,
+          "component": 102036,
+          "derivedLengths": 420000
+        },
+        "originalOsmIdBytes": 204072,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Kuźnice": {
+      "index": 8764,
+      "osmNodeId": 314263750,
+      "point": [
+        19.9805211,
+        49.2694965
+      ],
+      "snapMetres": 1.58,
+      "mainComponent": true
+    },
+    "Hala Gąsienicowa": {
+      "index": 400446,
+      "osmNodeId": 10032256374,
+      "point": [
+        20.0067969,
+        49.2432372
+      ],
+      "snapMetres": 15.91,
+      "mainComponent": true
+    },
+    "Kasprowy Wierch": {
+      "index": 300098,
+      "osmNodeId": 7838700731,
+      "point": [
+        19.9815609,
+        49.2318014
+      ],
+      "snapMetres": 14.91,
+      "mainComponent": true
+    },
+    "Palenica Białczańska": {
+      "index": 185681,
+      "osmNodeId": 4579010917,
+      "point": [
+        20.1022687,
+        49.2553179
+      ],
+      "snapMetres": 16.21,
+      "mainComponent": true
+    },
+    "Morskie Oko": {
+      "index": 98186,
+      "osmNodeId": 2799964141,
+      "point": [
+        20.0708101,
+        49.2014109
+      ],
+      "snapMetres": 6.64,
+      "mainComponent": true
+    },
+    "Dolina Pięciu Stawów": {
+      "index": 12020,
+      "osmNodeId": 384340772,
+      "point": [
+        20.0484905,
+        49.2135828
+      ],
+      "snapMetres": 24.29,
+      "mainComponent": true
+    },
+    "Štrbské Pleso": {
+      "index": 169,
+      "osmNodeId": 30933350,
+      "point": [
+        20.0627443,
+        49.1193916
+      ],
+      "snapMetres": 25.07,
+      "mainComponent": true
+    },
+    "Popradské pleso": {
+      "index": 261013,
+      "osmNodeId": 6766985681,
+      "point": [
+        20.0789335,
+        49.1545669
+      ],
+      "snapMetres": 48.73,
+      "mainComponent": true
+    },
+    "Hrebienok": {
+      "index": 26037,
+      "osmNodeId": 874454982,
+      "point": [
+        20.223683,
+        49.1582885
+      ],
+      "snapMetres": 18.19,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Kuźnice",
+      "end": "Hala Gąsienicowa",
+      "connected": true,
+      "auditSeconds": 0.092,
+      "distanceMetres": 4638.1,
+      "originalPoints": 293,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Hala Gąsienicowa",
+      "end": "Kasprowy Wierch",
+      "connected": true,
+      "auditSeconds": 0.086,
+      "distanceMetres": 2691.1,
+      "originalPoints": 173,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Palenica Białczańska",
+      "end": "Morskie Oko",
+      "connected": true,
+      "auditSeconds": 0.085,
+      "distanceMetres": 7805.2,
+      "originalPoints": 458,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Morskie Oko",
+      "end": "Dolina Pięciu Stawów",
+      "connected": true,
+      "auditSeconds": 0.084,
+      "distanceMetres": 8106.0,
+      "originalPoints": 731,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Štrbské Pleso",
+      "end": "Popradské pleso",
+      "connected": true,
+      "auditSeconds": 0.086,
+      "distanceMetres": 4436.2,
+      "originalPoints": 222,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 2.72,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

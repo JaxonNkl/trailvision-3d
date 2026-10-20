@@ -37,6 +37,21 @@ def current_array_budget(node_count, edge_count, max_degree=0):
     return arrays, [key for key, size in arrays.items() if size >= 25 * 1024 ** 2]
 
 
+def audit_cases(manifest):
+    samples = manifest.get('auditSamples', SAMPLES if manifest['regionId'] == 'sudety' else None)
+    pairs = manifest.get('auditPairs', PAIRS if manifest['regionId'] == 'sudety' else None)
+    if not isinstance(samples, dict) or not samples or not isinstance(pairs, list) or not pairs:
+        raise ValueError('Missing audit cases for this region')
+    import math
+    w, s, e, n = manifest['bbox']
+    for name, point in samples.items():
+        if not isinstance(name, str) or not isinstance(point, list) or len(point) != 2 or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in point) or not (w <= point[0] <= e and s <= point[1] <= n):
+            raise ValueError('Audit sample is outside its region')
+    if any(not isinstance(pair, (list, tuple)) or len(pair) != 2 or any(name not in samples for name in pair) for pair in pairs):
+        raise ValueError('Invalid audit route endpoints')
+    return samples, pairs
+
+
 def partition_preview(np, coords, targets, offsets, bbox):
     # Each directed edge belongs to its source node's cell. Boundary target
     # nodes are counted as ghosts; the original global OSM IDs must be retained.
@@ -75,6 +90,7 @@ def audit(folder):
     started = time.perf_counter()
     db = sqlite3.connect(f'file:{folder / "region.sqlite"}?mode=ro', uri=True)
     manifest = json.loads((folder / 'source-manifest.json').read_text())
+    samples, pairs = audit_cases(manifest)
     edges = np.fromiter((v for row in db.execute('SELECT a,b FROM edges ORDER BY a,b') for v in row), dtype=np.int64).reshape(-1, 2)
     ids = np.unique(edges)
     if not len(ids):
@@ -102,7 +118,7 @@ def audit(folder):
     partitions = partition_preview(np, coords, b, offsets, manifest['bbox'])
     selected = {}
     c = np.radians(coords)
-    for name, point in SAMPLES.items():
+    for name, point in samples.items():
         lon, lat = np.radians(point)
         h = np.sin((c[:, 1] - lat) / 2) ** 2 + np.cos(lat) * np.cos(c[:, 1]) * np.sin((c[:, 0] - lon) / 2) ** 2
         distances = 12742000 * np.arcsin(np.minimum(1, np.sqrt(h)))
@@ -115,7 +131,7 @@ def audit(folder):
         else:
             selected[name] = {'error': 'No accessible node within 250 m of the approximate audit point'}
     routes = []
-    for start, end in PAIRS:
+    for start, end in pairs:
         source, target = selected[start], selected[end]
         if 'index' not in source or 'index' not in target:
             routes.append({'start': start, 'end': end, 'connected': False, 'reason': 'Audit point did not snap'})

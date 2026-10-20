@@ -1,6 +1,6 @@
 # Przygotowanie danych kolejnych regionów
 
-Ten etap dotyczy źródeł i sieci pieszej dla Sudetów. Nie aktywuje nowego obszaru w aplikacji. Surowe PBF i baza SQLite pozostają poza `public/` i poza repozytorium. Nie są pobierane podczas otwierania mapy, budowania Cloudflare ani testów CI.
+Historyczny etap Sudetów poniżej dotyczy przygotowania offline i nie aktywuje całych Sudetów. Tatry oraz polskie Bieszczady mają osobną integrację opisaną w `TATRY-BIESZCZADY.md`. Surowe PBF i baza SQLite pozostają poza `public/` i poza repozytorium. Nie są pobierane podczas otwierania mapy, budowania Cloudflare ani testów CI.
 
 ## Powtarzalny proces offline
 
@@ -31,6 +31,8 @@ Nowy proces stosuje jawne zasady ruchu pieszego i nie scala starego katalogu do 
 Roboczy prostokąt `[14.4,49.65,18.1,51.1]` obejmuje też otoczenie gór i niziny. Audyt punktów nie dowodzi kompletności każdego pasma. Przed aktywacją potrzebne są przegląd zasięgu, wysokości, ograniczeń, katalogów miejsc, warstw oraz test wydajności i długich tras w przeglądarce.
 
 ## Przebieg z 20.10.2026
+
+Ten historyczny audyt wykonano według zasad dostępu v1. Nowsze zasady v2 uwzględniają również lokalne drogi tertiary bez zakazu ruchu pieszego oraz wykluczają motorroad=yes; wcześniejszych statystyk Sudetów nie przeliczano.
 
 Dziesięć wycinków (1 104 470 229 bajtów PBF) ma wspólny znacznik OSM `2026-10-18T20:25:06Z`. Otrzymano 5 126 231 węzłów uczestniczących w połączeniach oraz 10 631 370 skierowanych krawędzi. Największy słabo spójny komponent obejmuje 3 477 367 węzłów; pozostałych komponentów nie należy automatycznie uznawać za dostępne połączenia z główną siecią.
 

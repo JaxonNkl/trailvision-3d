@@ -1,13 +1,12 @@
 import * as Cesium from 'cesium';
-import manifest from '../public/data/trail-display.json';
 import {createTrailLayer} from './trailLayer.mjs';
-export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void,config:{manifest:any;pattern:RegExp;palette?:Record<string,string>;label?:string;subject?:string;overviewNote?:string;levelForView?:(view:any,current?:string)=>string}){
+export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void,config:{manifest:any;dataPath?:string;pattern:RegExp;palette?:Record<string,string>;label?:string;subject?:string;overviewNote?:string;levelForView?:(view:any,current?:string)=>string}){
  const manifest=config.manifest;
  const scene=viewer.scene;
  const layer=createTrailLayer({manifest,notify,palette:config.palette,label:config.label,subject:config.subject,overviewNote:config.overviewNote,levelForView:config.levelForView,
   read:async(file:string,signal:AbortSignal)=>{
    if(!config.pattern.test(file))throw Error('Niepoprawny katalog szlaków');
-   const response=await fetch(`/data/${file}`,{signal});if(!response.ok)throw Error('Brak danych szlaków');
+   const response=await fetch((config.dataPath||'/data/')+file,{signal});if(!response.ok)throw Error('Brak danych szlaków');
    const data=await response.json();if(data.version!==1||!Array.isArray(data.lines))throw Error('Niepoprawna geometria warstwy');return data;
   },
   render:async(lines:any[],signal:AbortSignal)=>{
@@ -72,6 +71,6 @@ export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>vo
  return {setColors:(colors:string[])=>layer.setColors(colors,view()),setEnabled:(on:boolean)=>{enabled=on;layer.setEnabled(on,on?view():undefined);},stats:layer.stats,dispose(){removeFrame();removeChanged();removeEnd();layer.dispose();}};
 }
 
-export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void){
- return createLineRenderer(viewer,notify,{manifest,pattern:/^trail-display-(detail|region|overview)-[a-f0-9]{12}\.json$/});
+export function createTrailRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void,assets:{manifest:any;dataPath:string}){
+ return createLineRenderer(viewer,notify,{...assets,pattern:/^trail-display-(detail|region|overview)-[a-f0-9]{12}\.json$/});
 }

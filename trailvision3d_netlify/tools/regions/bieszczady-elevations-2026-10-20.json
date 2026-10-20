@@ -1,0 +1,57 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "bieszczady",
+  "sourceManifestHash": "140c3242a3b5898aa1cfb14b1338bad9e2f0e4ee7b00e5c7c59a321f7e6e26f1",
+  "nodeIdsHash": "a8941690eaac634e6c93b1f9227b72bb15eebb038f9d1a92e66668f293304eac",
+  "nodeCount": 451968,
+  "bytes": 1807872,
+  "hash": "4e49b815e4b25a8d10917575a7e18ba9286a4bdb3a732c0dd2ec70898e7d81e3",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E021_00_DEM/Copernicus_DSM_COG_10_N48_00_E021_00_DEM.tif",
+      "file": "Copernicus_DSM_COG_10_N48_00_E021_00_DEM.tif",
+      "sha256": "8445f75df592d9a6b51206c038d20f0b777e731026c166215fef908f9cbbd7c5",
+      "bytes": 43876669
+    },
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E022_00_DEM/Copernicus_DSM_COG_10_N48_00_E022_00_DEM.tif",
+      "file": "Copernicus_DSM_COG_10_N48_00_E022_00_DEM.tif",
+      "sha256": "46d72f1340cd34a0bd83aafdcbd19237a42877e8390f2412f0a5d31da36e7aa6",
+      "bytes": 44217717
+    },
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E021_00_DEM/Copernicus_DSM_COG_10_N49_00_E021_00_DEM.tif",
+      "file": "Copernicus_DSM_COG_10_N49_00_E021_00_DEM.tif",
+      "sha256": "5a687404bf0bbbc0d3d9c5fc99eafb520a441d42605d856b25da7a1c86e6c185",
+      "bytes": 43803933
+    },
+    {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E022_00_DEM/Copernicus_DSM_COG_10_N49_00_E022_00_DEM.tif",
+      "file": "Copernicus_DSM_COG_10_N49_00_E022_00_DEM.tif",
+      "sha256": "607533fa3cc51896eb9108c802d0ef3aeccadc9a3feeb183d09f0f136a0643f7",
+      "bytes": 43526548
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "file": "geoid.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 451968,
+    "missing": 0,
+    "heightRange": [
+      272.0,
+      1342.2956625792447
+    ],
+    "geoidRange": [
+      33.90016524730747,
+      37.825918399596304
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

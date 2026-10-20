@@ -1,12 +1,22 @@
 // Only prepared, deployable regions belong here. Keep unbuilt regions out of UI.
 export const DEFAULT_REGION_ID='karkonosze-izery';
+/** @typedef {{id:string,name:string,bbox:ReadonlyArray<number>,routingVersion:string,dataPath:string,routingCache:string,elevationCache:string,countries?:string,opening?:{longitude:number,latitude:number,height:number,heading:number,pitch:number,range:number},links?:Array<{name:string,url:string}>}} Region */
+/** @type {ReadonlyArray<Readonly<Region>>} */
 export const REGIONS=Object.freeze([Object.freeze({
  id:DEFAULT_REGION_ID,name:'Karkonosze i Góry Izerskie',
  bbox:Object.freeze([15.0,50.6,15.9,51.0]),
  routingVersion:'sudety-zachodnie-2026-10-16-v2',dataPath:'/data/',
  // Preserve the existing verified cache on upgrades.
  routingCache:'trailvision-routing-cache',elevationCache:'trailvision-elevation-cache',
-})]);
+}),...[
+ {id:'tatry',name:'Tatry',bbox:[19.45,49.0,20.5,49.45],routingVersion:'tatry-2026-10-18-v1',countries:'PL · SK',
+  opening:{longitude:19.9817,latitude:49.2319,height:2030,heading:330,pitch:-24,range:15000},
+  links:[{name:'Komunikat TPN',url:'https://tpn.gov.pl/komunikat-turystyczny'},{name:'Zasady TANAP',url:'https://www.tanap.sk/pesia-turistika/'}]},
+ {id:'bieszczady',name:'Bieszczady',bbox:[22,49,22.95,49.6],routingVersion:'bieszczady-2026-10-18-v1',countries:'PL',
+  opening:{longitude:22.7263,latitude:49.0747,height:1382,heading:320,pitch:-24,range:16000},
+  links:[{name:'Komunikat BdPN',url:'https://bdpn.gov.pl/komunikat-turystyczny'}]},
+].map(region=>Object.freeze({...region,bbox:Object.freeze(region.bbox),dataPath:'/data/'+region.id+'/',
+ routingCache:'trailvision-routing-cache-'+region.id,elevationCache:'trailvision-elevation-cache-'+region.id}))]);
 export function getRegion(id=DEFAULT_REGION_ID){
  const region=REGIONS.find(region=>region.id===id);
  if(!region)throw Error('Ten region nie jest jeszcze dostępny w tej wersji aplikacji. Zapis trasy zachowano.');

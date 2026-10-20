@@ -1,0 +1,79 @@
+{
+  "id": "bieszczady",
+  "name": "Bieszczady — polska część",
+  "bbox": [
+    22.0,
+    49.0,
+    22.95,
+    49.6
+  ],
+  "status": "preview-candidate",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/podkarpackie-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Wołosate": [
+      22.6808,
+      49.0658
+    ],
+    "Tarnica": [
+      22.7265,
+      49.0744
+    ],
+    "Ustrzyki Górne": [
+      22.6492,
+      49.1072
+    ],
+    "Połonina Caryńska": [
+      22.6034936,
+      49.1381868
+    ],
+    "Brzegi Górne": [
+      22.5683283,
+      49.1407853
+    ],
+    "Chatka Puchatka": [
+      22.5496,
+      49.1589
+    ],
+    "Wetlina": [
+      22.4675,
+      49.143
+    ],
+    "Wielka Rawka": [
+      22.5777,
+      49.0993
+    ],
+    "Muczne": [
+      22.7431,
+      49.1321
+    ],
+    "Bukowe Berdo": [
+      22.7409332,
+      49.0926942
+    ]
+  },
+  "auditPairs": [
+    [
+      "Wołosate",
+      "Tarnica"
+    ],
+    [
+      "Ustrzyki Górne",
+      "Połonina Caryńska"
+    ],
+    [
+      "Brzegi Górne",
+      "Chatka Puchatka"
+    ],
+    [
+      "Wetlina",
+      "Wielka Rawka"
+    ],
+    [
+      "Muczne",
+      "Bukowe Berdo"
+    ]
+  ],
+  "routingVersion": "bieszczady-2026-10-18-v1"
+}

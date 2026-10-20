@@ -1,0 +1,76 @@
+{
+  "id": "tatry",
+  "name": "Tatry — Polska i Słowacja",
+  "bbox": [
+    19.45,
+    49.0,
+    20.5,
+    49.45
+  ],
+  "status": "preview-candidate",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/slovakia-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Kuźnice": [
+      19.9805,
+      49.2695
+    ],
+    "Hala Gąsienicowa": [
+      20.0066,
+      49.2433
+    ],
+    "Kasprowy Wierch": [
+      19.9817,
+      49.2319
+    ],
+    "Palenica Białczańska": [
+      20.1024,
+      49.2552
+    ],
+    "Morskie Oko": [
+      20.0709,
+      49.2014
+    ],
+    "Dolina Pięciu Stawów": [
+      20.0488,
+      49.2135
+    ],
+    "Štrbské Pleso": [
+      20.0624,
+      49.1194
+    ],
+    "Popradské pleso": [
+      20.0793,
+      49.1542
+    ],
+    "Hrebienok": [
+      20.2235,
+      49.1584
+    ]
+  },
+  "auditPairs": [
+    [
+      "Kuźnice",
+      "Hala Gąsienicowa"
+    ],
+    [
+      "Hala Gąsienicowa",
+      "Kasprowy Wierch"
+    ],
+    [
+      "Palenica Białczańska",
+      "Morskie Oko"
+    ],
+    [
+      "Morskie Oko",
+      "Dolina Pięciu Stawów"
+    ],
+    [
+      "Štrbské Pleso",
+      "Popradské pleso"
+    ]
+  ],
+  "routingVersion": "tatry-2026-10-18-v1"
+}
