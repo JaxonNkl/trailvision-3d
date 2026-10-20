@@ -15,3 +15,12 @@ public/data/routing-csr-*.bin*
 public/data/surface-display*.json
 
 /public/data/routing-elevations.json
+
+# Offline regional preparation; publish only reviewed manifests and runtime assets.
+__pycache__/
+*.osm.pbf
+*.osm.pbf.download.json
+*.osm.pbf.partial
+*.sqlite
+*.sqlite-*
+.venv-region/

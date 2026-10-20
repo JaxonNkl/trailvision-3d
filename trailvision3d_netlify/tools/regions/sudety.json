@@ -1,0 +1,18 @@
+{
+  "id": "sudety",
+  "name": "Sudety — obszar przygotowania danych",
+  "bbox": [14.4, 49.65, 18.1, 51.1],
+  "status": "preparation-only",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/poland/opolskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/liberecky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/kralovehradecky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/pardubicky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/olomoucky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/moravskoslezky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/ustecky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/germany/sachsen-latest.osm.pbf"
+  ]
+}

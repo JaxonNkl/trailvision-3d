@@ -1,0 +1,705 @@
+{
+  "regionId": "sudety",
+  "routableNodes": 5126231,
+  "directedEdges": 10631370,
+  "weakComponents": 42272,
+  "largestComponentNodes": 3477367,
+  "estimatedRuntimeArrayBytes": 291615836,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 41009848,
+    "offsetsEncoded": 10252462,
+    "targets": 42525480,
+    "component": 20504924,
+    "derivedLengths": 85050960
+  },
+  "arraysOverCurrentValidationLimit": [
+    "coordinatesEncoded",
+    "targets",
+    "derivedLengths"
+  ],
+  "fitsCurrentArraySizeLimits": false,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 7574,
+    "tiles": [
+      {
+        "id": "1-0",
+        "bbox": [
+          14.9,
+          49.65,
+          15.4,
+          50.15
+        ],
+        "ownedNodes": 1131,
+        "boundaryTargetNodes": 21,
+        "directedEdges": 2285,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 9216,
+          "offsetsEncoded": 2304,
+          "targets": 9140,
+          "component": 4608,
+          "derivedLengths": 18280
+        },
+        "originalOsmIdBytes": 9216,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "2-0",
+        "bbox": [
+          15.4,
+          49.65,
+          15.9,
+          50.15
+        ],
+        "ownedNodes": 266140,
+        "boundaryTargetNodes": 215,
+        "directedEdges": 558969,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2130840,
+          "offsetsEncoded": 532710,
+          "targets": 2235876,
+          "component": 1065420,
+          "derivedLengths": 4471752
+        },
+        "originalOsmIdBytes": 2130840,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "3-0",
+        "bbox": [
+          15.9,
+          49.65,
+          16.4,
+          50.15
+        ],
+        "ownedNodes": 204652,
+        "boundaryTargetNodes": 363,
+        "directedEdges": 419851,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1640120,
+          "offsetsEncoded": 410030,
+          "targets": 1679404,
+          "component": 820060,
+          "derivedLengths": 3358808
+        },
+        "originalOsmIdBytes": 1640120,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "4-0",
+        "bbox": [
+          16.4,
+          49.65,
+          16.9,
+          50.15
+        ],
+        "ownedNodes": 250314,
+        "boundaryTargetNodes": 384,
+        "directedEdges": 510809,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2005584,
+          "offsetsEncoded": 501396,
+          "targets": 2043236,
+          "component": 1002792,
+          "derivedLengths": 4086472
+        },
+        "originalOsmIdBytes": 2005584,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "5-0",
+        "bbox": [
+          16.9,
+          49.65,
+          17.4,
+          50.15
+        ],
+        "ownedNodes": 219644,
+        "boundaryTargetNodes": 299,
+        "directedEdges": 450256,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1759544,
+          "offsetsEncoded": 439886,
+          "targets": 1801024,
+          "component": 879772,
+          "derivedLengths": 3602048
+        },
+        "originalOsmIdBytes": 1759544,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "6-0",
+        "bbox": [
+          17.4,
+          49.65,
+          17.9,
+          50.15
+        ],
+        "ownedNodes": 167778,
+        "boundaryTargetNodes": 272,
+        "directedEdges": 344699,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1344400,
+          "offsetsEncoded": 336100,
+          "targets": 1378796,
+          "component": 672200,
+          "derivedLengths": 2757592
+        },
+        "originalOsmIdBytes": 1344400,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "7-0",
+        "bbox": [
+          17.9,
+          49.65,
+          18.1,
+          50.15
+        ],
+        "ownedNodes": 76399,
+        "boundaryTargetNodes": 153,
+        "directedEdges": 157945,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 612416,
+          "offsetsEncoded": 153104,
+          "targets": 631780,
+          "component": 306208,
+          "derivedLengths": 1263560
+        },
+        "originalOsmIdBytes": 612416,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "0-1",
+        "bbox": [
+          14.4,
+          50.15,
+          14.9,
+          50.65
+        ],
+        "ownedNodes": 73702,
+        "boundaryTargetNodes": 128,
+        "directedEdges": 153163,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 590640,
+          "offsetsEncoded": 147660,
+          "targets": 612652,
+          "component": 295320,
+          "derivedLengths": 1225304
+        },
+        "originalOsmIdBytes": 590640,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-1",
+        "bbox": [
+          14.9,
+          50.15,
+          15.4,
+          50.65
+        ],
+        "ownedNodes": 125987,
+        "boundaryTargetNodes": 229,
+        "directedEdges": 257292,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1009728,
+          "offsetsEncoded": 252432,
+          "targets": 1029168,
+          "component": 504864,
+          "derivedLengths": 2058336
+        },
+        "originalOsmIdBytes": 1009728,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "2-1",
+        "bbox": [
+          15.4,
+          50.15,
+          15.9,
+          50.65
+        ],
+        "ownedNodes": 231695,
+        "boundaryTargetNodes": 456,
+        "directedEdges": 481391,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1857208,
+          "offsetsEncoded": 464302,
+          "targets": 1925564,
+          "component": 928604,
+          "derivedLengths": 3851128
+        },
+        "originalOsmIdBytes": 1857208,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "3-1",
+        "bbox": [
+          15.9,
+          50.15,
+          16.4,
+          50.65
+        ],
+        "ownedNodes": 277657,
+        "boundaryTargetNodes": 547,
+        "directedEdges": 570697,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2225632,
+          "offsetsEncoded": 556408,
+          "targets": 2282788,
+          "component": 1112816,
+          "derivedLengths": 4565576
+        },
+        "originalOsmIdBytes": 2225632,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "4-1",
+        "bbox": [
+          16.4,
+          50.15,
+          16.9,
+          50.65
+        ],
+        "ownedNodes": 367869,
+        "boundaryTargetNodes": 508,
+        "directedEdges": 752066,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2947016,
+          "offsetsEncoded": 736754,
+          "targets": 3008264,
+          "component": 1473508,
+          "derivedLengths": 6016528
+        },
+        "originalOsmIdBytes": 2947016,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "5-1",
+        "bbox": [
+          16.9,
+          50.15,
+          17.4,
+          50.65
+        ],
+        "ownedNodes": 251779,
+        "boundaryTargetNodes": 442,
+        "directedEdges": 519201,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2017768,
+          "offsetsEncoded": 504442,
+          "targets": 2076804,
+          "component": 1008884,
+          "derivedLengths": 4153608
+        },
+        "originalOsmIdBytes": 2017768,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "6-1",
+        "bbox": [
+          17.4,
+          50.15,
+          17.9,
+          50.65
+        ],
+        "ownedNodes": 182897,
+        "boundaryTargetNodes": 437,
+        "directedEdges": 380117,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1466672,
+          "offsetsEncoded": 366668,
+          "targets": 1520468,
+          "component": 733336,
+          "derivedLengths": 3040936
+        },
+        "originalOsmIdBytes": 1466672,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "7-1",
+        "bbox": [
+          17.9,
+          50.15,
+          18.1,
+          50.65
+        ],
+        "ownedNodes": 69317,
+        "boundaryTargetNodes": 233,
+        "directedEdges": 143906,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 556400,
+          "offsetsEncoded": 139100,
+          "targets": 575624,
+          "component": 278200,
+          "derivedLengths": 1151248
+        },
+        "originalOsmIdBytes": 556400,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "0-2",
+        "bbox": [
+          14.4,
+          50.65,
+          14.9,
+          51.1
+        ],
+        "ownedNodes": 383773,
+        "boundaryTargetNodes": 253,
+        "directedEdges": 798036,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 3072208,
+          "offsetsEncoded": 768052,
+          "targets": 3192144,
+          "component": 1536104,
+          "derivedLengths": 6384288
+        },
+        "originalOsmIdBytes": 3072208,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-2",
+        "bbox": [
+          14.9,
+          50.65,
+          15.4,
+          51.1
+        ],
+        "ownedNodes": 338876,
+        "boundaryTargetNodes": 404,
+        "directedEdges": 702215,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2714240,
+          "offsetsEncoded": 678560,
+          "targets": 2808860,
+          "component": 1357120,
+          "derivedLengths": 5617720
+        },
+        "originalOsmIdBytes": 2714240,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "2-2",
+        "bbox": [
+          15.4,
+          50.65,
+          15.9,
+          51.1
+        ],
+        "ownedNodes": 366305,
+        "boundaryTargetNodes": 362,
+        "directedEdges": 753801,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2933336,
+          "offsetsEncoded": 733334,
+          "targets": 3015204,
+          "component": 1466668,
+          "derivedLengths": 6030408
+        },
+        "originalOsmIdBytes": 2933336,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "3-2",
+        "bbox": [
+          15.9,
+          50.65,
+          16.4,
+          51.1
+        ],
+        "ownedNodes": 329012,
+        "boundaryTargetNodes": 353,
+        "directedEdges": 683515,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2634920,
+          "offsetsEncoded": 658730,
+          "targets": 2734060,
+          "component": 1317460,
+          "derivedLengths": 5468120
+        },
+        "originalOsmIdBytes": 2634920,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "4-2",
+        "bbox": [
+          16.4,
+          50.65,
+          16.9,
+          51.1
+        ],
+        "ownedNodes": 326366,
+        "boundaryTargetNodes": 357,
+        "directedEdges": 677785,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 2613784,
+          "offsetsEncoded": 653446,
+          "targets": 2711140,
+          "component": 1306892,
+          "derivedLengths": 5422280
+        },
+        "originalOsmIdBytes": 2613784,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "5-2",
+        "bbox": [
+          16.9,
+          50.65,
+          17.4,
+          51.1
+        ],
+        "ownedNodes": 383304,
+        "boundaryTargetNodes": 350,
+        "directedEdges": 822204,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 3069232,
+          "offsetsEncoded": 767308,
+          "targets": 3288816,
+          "component": 1534616,
+          "derivedLengths": 6577632
+        },
+        "originalOsmIdBytes": 3069232,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "6-2",
+        "bbox": [
+          17.4,
+          50.65,
+          17.9,
+          51.1
+        ],
+        "ownedNodes": 154182,
+        "boundaryTargetNodes": 372,
+        "directedEdges": 325184,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1236432,
+          "offsetsEncoded": 309108,
+          "targets": 1300736,
+          "component": 618216,
+          "derivedLengths": 2601472
+        },
+        "originalOsmIdBytes": 1236432,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "7-2",
+        "bbox": [
+          17.9,
+          50.65,
+          18.1,
+          51.1
+        ],
+        "ownedNodes": 77452,
+        "boundaryTargetNodes": 211,
+        "directedEdges": 165983,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 621304,
+          "offsetsEncoded": 155326,
+          "targets": 663932,
+          "component": 310652,
+          "derivedLengths": 1327864
+        },
+        "originalOsmIdBytes": 621304,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Świeradów-Zdrój": {
+      "index": 2512009,
+      "osmNodeId": 4648309069,
+      "point": [
+        15.3358631,
+        50.908974
+      ],
+      "snapMetres": 10.02,
+      "mainComponent": true
+    },
+    "Stóg Izerski": {
+      "index": 3112481,
+      "osmNodeId": 6594056160,
+      "point": [
+        15.3099221,
+        50.8910076
+      ],
+      "snapMetres": 5.53,
+      "mainComponent": true
+    },
+    "Szrenica": {
+      "index": 235974,
+      "osmNodeId": 366649119,
+      "point": [
+        15.5130532,
+        50.7919937
+      ],
+      "snapMetres": 3.8,
+      "mainComponent": true
+    },
+    "Śnieżka": {
+      "index": 1999971,
+      "osmNodeId": 3716452837,
+      "point": [
+        15.7396022,
+        50.7363267
+      ],
+      "snapMetres": 10.67,
+      "mainComponent": true
+    },
+    "Wielka Sowa": {
+      "index": 628335,
+      "osmNodeId": 1402603160,
+      "point": [
+        16.4852884,
+        50.6799457
+      ],
+      "snapMetres": 21.2,
+      "mainComponent": true
+    },
+    "Szczeliniec Wielki": {
+      "index": 319216,
+      "osmNodeId": 492775337,
+      "point": [
+        16.3412351,
+        50.4846631
+      ],
+      "snapMetres": 75.59,
+      "mainComponent": true
+    },
+    "Śnieżnik": {
+      "index": 898752,
+      "osmNodeId": 2058663921,
+      "point": [
+        16.8478504,
+        50.2068927
+      ],
+      "snapMetres": 15.99,
+      "mainComponent": true
+    },
+    "Praděd": {
+      "index": 1972729,
+      "osmNodeId": 3664061325,
+      "point": [
+        17.2312387,
+        50.0830463
+      ],
+      "snapMetres": 17.79,
+      "mainComponent": true
+    },
+    "Biskupia Kopa": {
+      "index": 3639552,
+      "osmNodeId": 9257018541,
+      "point": [
+        17.4292087,
+        50.2559722
+      ],
+      "snapMetres": 15.16,
+      "mainComponent": true
+    },
+    "Prudnik": {
+      "index": 3017758,
+      "osmNodeId": 6304083574,
+      "point": [
+        17.5747921,
+        50.3195919
+      ],
+      "snapMetres": 47.72,
+      "mainComponent": true
+    },
+    "Oybin": {
+      "index": 50766,
+      "osmNodeId": 283759939,
+      "point": [
+        14.7421346,
+        50.8418363
+      ],
+      "snapMetres": 20.51,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Świeradów-Zdrój",
+      "end": "Stóg Izerski",
+      "connected": true,
+      "auditSeconds": 0.881,
+      "distanceMetres": 3378.3,
+      "originalPoints": 201,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Szrenica",
+      "end": "Śnieżka",
+      "connected": true,
+      "auditSeconds": 0.704,
+      "distanceMetres": 21300.6,
+      "originalPoints": 1064,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Śnieżka",
+      "end": "Wielka Sowa",
+      "connected": true,
+      "auditSeconds": 0.75,
+      "distanceMetres": 73643.7,
+      "originalPoints": 2904,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Szczeliniec Wielki",
+      "end": "Śnieżnik",
+      "connected": true,
+      "auditSeconds": 0.794,
+      "distanceMetres": 65230.4,
+      "originalPoints": 2448,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Śnieżnik",
+      "end": "Praděd",
+      "connected": true,
+      "auditSeconds": 0.791,
+      "distanceMetres": 45009.2,
+      "originalPoints": 2169,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Praděd",
+      "end": "Biskupia Kopa",
+      "connected": true,
+      "auditSeconds": 0.803,
+      "distanceMetres": 36423.7,
+      "originalPoints": 1328,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Oybin",
+      "end": "Świeradów-Zdrój",
+      "connected": true,
+      "auditSeconds": 0.736,
+      "distanceMetres": 72847.5,
+      "originalPoints": 2095,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Świeradów-Zdrój",
+      "end": "Prudnik",
+      "connected": true,
+      "auditSeconds": 0.776,
+      "distanceMetres": 248645.7,
+      "originalPoints": 8543,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 26.18,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}
