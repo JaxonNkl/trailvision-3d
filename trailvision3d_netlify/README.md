@@ -1,6 +1,18 @@
 # TRAILVISION — atlas i planer tras 3D
 
-Aplikacja Vite + TypeScript + Cesium dla Karkonoszy i Gór Izerskich (Polska i Czechy). Zawiera statyczną stronę główną i katalog tras oraz osobny planer pod `/mapa/`. Wersja aplikacji pochodzi z `package.json`; ten sam numer trafia do GPX i raportów diagnostycznych. `public/release.json` pozostaje metadanymi ostatniego wydania, a nie bieżącym wynikiem CI.
+Aplikacja Vite + TypeScript + Cesium dla Karkonoszy, Gór Izerskich, Tatr i polskich Bieszczadów. Zawiera statyczną stronę główną i katalog tras oraz osobny planer pod `/mapa/`. Wersja aplikacji pochodzi z `package.json`; ten sam numer trafia do GPX i raportów diagnostycznych. `public/release.json` pozostaje metadanymi ostatniego wydania, a nie bieżącym wynikiem CI.
+
+## Układ projektu
+
+- `src/` — aplikacja, planer i Worker tras.
+- `site/`, `mapa/`, `index.html` — źródła publicznych stron i wejścia do mapy.
+- `public/` — pliki publikowane bezpośrednio: dane, zdjęcia, ikony i używany model Śnieżki.
+- `regional-sources/`, `elevation-sources/` — zweryfikowane pakiety potrzebne do odtwarzania danych podczas budowania; nie są zbędnymi kopiami.
+- `server/`, `functions/` — usługi pogody i komunikatów Cloudflare Pages.
+- `tools/`, `tests/` — przygotowanie danych, kontrola budowania i testy.
+- [docs/](docs/README.md) — dokumentacja techniczna, instrukcje i historia wydań; materiały projektowe w `docs/design/`.
+
+Folder aplikacji zachowuje nazwę `trailvision3d_netlify`, ponieważ jest ustawiony jako katalog główny budowania w Cloudflare. Zmiana tej nazwy wymagałaby osobnej aktualizacji hostingu.
 
 ## Praca lokalna
 
@@ -39,10 +51,10 @@ Publiczne strony powstają z `site/render.mjs` i `site/catalog.mjs`. Cesium ład
 
 ## Pozostałe prace
 
-Stan punktów z przeglądu kodu: `AUDYT-TECHNICZNY.md`. Pełne mapy offline, wysokości zapisane w grafie, nowy dostawca podkładu, konta i synchronizacja nie są częścią tej zmiany. Pilot nowych map jest odłożony i pozostaje osobną gałęzią.
+Stan punktów z przeglądu kodu: [audyt techniczny](docs/AUDYT-TECHNICZNY.md). Pełne mapy offline, konta i synchronizacja pozostają osobnymi etapami. Pilot nowych map jest odłożony i pozostaje osobną gałęzią. Wysokości sieci są już dostępne w planerze; szczegóły poniżej oraz w dokumentacji regionów.
 
 
-## Wysokości sieci tras — gałąź testowa
+## Wysokości sieci tras
 
 Dla wszystkich 588 693 węzłów przygotowano fizyczne wysokości EGM2008 z Copernicus GLO-30 Public (DSM, wydanie 2021). Profil jest szacunkiem powierzchni wraz z roślinnością/zabudową. Rozdzielczość około 30 m, nie dokładność zapisu 0,1 m. Nie jest to nowy provider terenu 3D ani pełny offline.
 
@@ -50,9 +62,9 @@ Dla wszystkich 588 693 węzłów przygotowano fizyczne wysokości EGM2008 z Cope
 
 Profil/GPX używają H (EGM2008). Czwarta współrzędna wewnętrznego planu to N (geoid), wyłącznie dla ustawienia kamery h = H + N przy braku wysokości kafelka. Nie zmienia kosztów routingu ani dystansów. Statystyki planu stosują wygładzanie 50 m / próg 2 m. Nie zmieniono wysokości importowanych GPX ani schematu Moich tras.
 
-Przygotowanie nowych źródeł jest oddzielnym zadaniem offline: Python z numpy i rasterio; pobrać adresy DEM_URL/GEOID_URL z tools/prepare_graph_elevations.py jako dem.tif i geoid.tif, uruchomić ten skrypt z --cache, potem tools/test_graph_elevation_sampling.py. Skrypt odrzuca niepełne pokrycie i niewłaściwe zakresy regionalne; rozszerzenie regionu wymaga nowych źródeł i walidacji. Nie wypełnia braków zerami. Pochodzenie, hashe źródeł i parametry rastrów zapisuje index.json. Warunki dalszej dystrybucji: public/data/elevation-license.txt. Oficjalne źródła i ograniczenia: WYSOKOSCI-TRAS.md.
+Przygotowanie nowych źródeł jest oddzielnym zadaniem offline: Python z numpy i rasterio; pobrać adresy DEM_URL/GEOID_URL z tools/prepare_graph_elevations.py jako dem.tif i geoid.tif, uruchomić ten skrypt z --cache, potem tools/test_graph_elevation_sampling.py. Skrypt odrzuca niepełne pokrycie i niewłaściwe zakresy regionalne; rozszerzenie regionu wymaga nowych źródeł i walidacji. Nie wypełnia braków zerami. Pochodzenie, hashe źródeł i parametry rastrów zapisuje index.json. Warunki dalszej dystrybucji: public/data/elevation-license.txt. Oficjalne źródła i ograniczenia: [wysokości tras](docs/WYSOKOSCI-TRAS.md).
 
 
 ## Czas i prędkość podglądu
 
-Jedno obliczenie czasu w walkingTime.mjs: dystans, podejścia, zejścia i trzy tempa. Przerwy doliczane osobno. Szczegóły i ograniczenia: CZAS-I-ANIMACJA.md. Propozycje korzystają z gotowych wysokości i tego samego profilu co planer. Opcjonalne schedule.pace zachowuje zgodność kopii biblioteki. Animacja jest niezależna: domyślnie 150 s na ślad, zakres ×1–×16; ustawienie tempa marszu jej nie zmienia.
+Jedno obliczenie czasu w walkingTime.mjs: dystans, podejścia, zejścia i trzy tempa. Przerwy doliczane osobno. Szczegóły i ograniczenia: [czas i animacja](docs/CZAS-I-ANIMACJA.md). Propozycje korzystają z gotowych wysokości i tego samego profilu co planer. Opcjonalne schedule.pace zachowuje zgodność kopii biblioteki. Animacja jest niezależna: domyślnie 150 s na ślad, zakres ×1–×16; ustawienie tempa marszu jej nie zmienia.

@@ -1,8 +1,0 @@
-Śnieżne kotły 1 panorama.jpg — Kamil Kłysiński (Kuszczak1324), 2 May 2012.
-Source: https://commons.wikimedia.org/wiki/File:%C5%9Anie%C5%BCne_kot%C5%82y_1_panorama.jpg
-License: Creative Commons Attribution-ShareAlike 3.0 Poland
-https://creativecommons.org/licenses/by-sa/3.0/pl/
-
-sniezne-kotly-1920.webp and sniezne-kotly-960.webp are resized, compressed derivatives, distributed under the same CC BY-SA 3.0 PL license.
-The website applies additional CSS cropping, blur, dark overlays and scroll transforms.
-The license concerns these photographs, not the independent application source code.

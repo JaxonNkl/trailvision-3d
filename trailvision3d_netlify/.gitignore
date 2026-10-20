@@ -9,6 +9,12 @@ dist/
 !.env.example
 *.log
 
+# Local packages and generated inspection files belong outside application sources.
+/*.zip
+/*.png
+/.wrangler/
+/coverage/
+
 # Generated runtime data, rebuilt from the versioned OSM sources.
 public/data/routing-binary.json
 public/data/routing-csr-*.bin*
