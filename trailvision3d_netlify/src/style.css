@@ -75,6 +75,27 @@
 .saved-routes li>small{font-size:12px;line-height:1.7}.saved-routes .saved-actions button{min-height:44px}
 
 .startup{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:28px;text-align:center;background:var(--surface)}.startup-logo{color:var(--accent);font-size:18px;font-weight:700;letter-spacing:3px}.startup h1{font-size:30px}.startup p{max-width:340px;font-size:14px}.startup button{min-height:44px}
+.mountain-entry{background:radial-gradient(ellipse at 65% 15%,#2b514740,transparent 70%),var(--surface)}
+.mountain-entry>a{color:var(--muted);font-size:13px}
+.mountain-picker{position:fixed;inset:0;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:40px;border:1px solid var(--line-strong);border-radius:24px;background:#192321;color:var(--text);box-shadow:0 24px 100px #0008}
+.mountain-picker::backdrop{background:#07110ee8}
+.mountain-picker-back{position:absolute;right:16px;top:12px;display:grid;place-items:center;width:44px;height:44px;text-decoration:none;color:var(--muted);font-size:28px;border-radius:10px}
+.mountain-picker-eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;margin:0 40px 18px 0}
+.mountain-picker h1{font-size:36px;letter-spacing:-1.4px;margin:0 0 14px}
+.mountain-picker>p:not(.mountain-picker-eyebrow){color:var(--muted);font-size:14px;line-height:1.7}
+.mountain-picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 22px}
+.mountain-choice{position:relative;display:flex;flex-direction:column;gap:12px;min-height:165px;padding:23px 38px 23px 23px;border:1px solid #b9dbcb33;border-radius:14px;background:radial-gradient(ellipse at 100% 0,#4e7b643b,transparent 90%),#202c27;text-decoration:none;color:var(--text);transition:border-color .15s,background .15s}
+.mountain-choice:hover{border-color:var(--accent);background-color:#2b3b33}
+.mountain-choice strong{font-size:23px;font-weight:600;letter-spacing:-.6px}
+.mountain-choice>span:not(.mountain-choice-number){font-size:12px;line-height:1.6;color:var(--muted)}
+.mountain-choice-number{font-size:9px;letter-spacing:1.5px;color:var(--accent)}
+.mountain-choice b{position:absolute;right:19px;top:23px;color:var(--accent);font-size:21px}
+.mountain-choice-tatry{background:radial-gradient(ellipse at 100% 0,#587a9640,transparent 90%),#202c2c}
+.mountain-choice-bieszczady{background:radial-gradient(ellipse at 100% 0,#a28c4c30,transparent 90%),#272d25}
+.mountain-picker .mountain-picker-note{font-size:11px;margin-bottom:0}
+.mountain-picker a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:700px){.mountain-picker{padding:26px 22px;border-radius:20px}.mountain-picker h1{font-size:31px}.mountain-picker-grid{grid-template-columns:1fr;gap:10px;margin:20px 0}.mountain-choice{min-height:0;padding:17px 35px 17px 19px;gap:7px}.mountain-choice strong{font-size:21px}.mountain-picker-eyebrow{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mountain-choice{transition:none}}
 
 /* On short screens the fixed summary left almost no room for the plan.
    Let the entire plan scroll, so fields, timing and actions remain reachable. */

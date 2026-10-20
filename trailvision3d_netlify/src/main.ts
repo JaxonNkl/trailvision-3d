@@ -20,6 +20,7 @@ import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
+import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup } from "./mapStartup.mjs";
 import { installPlaybackSave } from "./playbackSave";
@@ -654,7 +655,8 @@ function refreshOrientationTowns(){
 function showOpeningView(){
   if(!viewer)return;
   const mobile=matchMedia("(max-width:700px)").matches;
-  const view=ACTIVE_REGION.opening?{...ACTIVE_REGION.opening,range:ACTIVE_REGION.opening.range*(mobile?1.2:1)}:openingView(mobile);
+  const entry=entryOpening(location.search)||ACTIVE_REGION.opening;
+  const view=entry?{...entry,range:entry.range*(mobile?1.2:1)}:openingView(mobile);
   viewer.camera.lookAt(Cesium.Cartesian3.fromDegrees(view.longitude,view.latitude,view.height),
     new Cesium.HeadingPitchRange(Cesium.Math.toRadians(view.heading),Cesium.Math.toRadians(view.pitch),view.range));
   // Leave normal map navigation free; loading terrain must not reset this camera.

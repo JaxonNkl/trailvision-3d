@@ -1,0 +1,16 @@
+// Optimized derivatives retain each photograph's original licence.
+export const REGION_PHOTOS={
+ izery:{author:'Mars 2002',file:'Jizerka-Panorama-2008.jpg',location:'Jizerka · Góry Izerskie',width:4524,height:1954},
+ tatry:{author:'Michal Klajban',file:'Vysoké Tatry, výhled z vrcholu Rysy, září 2011 (30).JPG',location:'Widok z Rysów · Tatry',width:4000,height:3000},
+ bieszczady:{author:'Lech_Darski',file:'Bieszczady. Widok na Połoninę Caryńską z Połoniny Małej Rawki. - panoramio.jpg',location:'Połonina Caryńska z Małej Rawki · Bieszczady',width:5184,height:2350},
+};
+export function photoScene(id){
+ const photo=REGION_PHOTOS[id];
+ if(!photo)return '';
+ return `<div class="mountain-scene" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/images/${id}-portrait-960.webp"><img class="mountain-photo" src="/images/${id}-landscape-1920.webp" srcset="/images/${id}-landscape-1920.webp 1920w, /images/${id}-landscape-3840.webp 3840w" sizes="125vw" width="${photo.width}" height="${photo.height}" alt="" fetchpriority="high"></picture><div class="mountain-shade"></div></div>`;
+}
+export function photoCredit(id){
+ const photo=REGION_PHOTOS[id];
+ if(!photo)return '';
+ return `<p class="photo-credit">Zdjęcie tła: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file.replaceAll(' ','_'))}" target="_blank" rel="noopener noreferrer">${photo.author} / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · kompresja i kadrowanie; wersje po zmianach na tej samej licencji. <a href="/images/${id}-landscape-3840.webp">Pobierz zdjęcie</a></p>`;
+}
