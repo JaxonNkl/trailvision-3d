@@ -15,7 +15,7 @@ import sqlite3
 from pathlib import Path
 
 LOW_ROADS = {'path', 'footway', 'pedestrian', 'steps', 'track', 'service',
-             'residential', 'living_street', 'unclassified'}
+             'residential', 'living_street', 'unclassified', 'tertiary', 'tertiary_link'}
 EXPLICIT_ROADS = {'tertiary', 'tertiary_link', 'secondary', 'secondary_link', 'primary', 'primary_link', 'road', 'cycleway', 'bridleway'}
 YES = {'yes', 'designated', 'permissive'}
 NO = {'no', 'private', 'use_sidepath'}
@@ -26,7 +26,7 @@ def denied(tags):
     return (tags.get('foot') in NO or
             (tags.get('access') in {'no', 'private'} and tags.get('foot') not in YES) or
             any(key in tags for key in ('foot:conditional', 'access:conditional', 'oneway:foot:conditional')) or
-            tags.get('highway') == 'construction')
+            tags.get('highway') == 'construction' or tags.get('motorroad') == 'yes')
 
 
 def walkable(tags):
@@ -233,7 +233,8 @@ def main():
                 'preparedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'attribution': '© OpenStreetMap contributors', 'license': 'ODbL-1.0',
                 'licenseUrl': 'https://opendatacommons.org/licenses/odbl/1-0/',
-                'sources': sources, 'counts': counts, 'runtimeReady': False,
+                'sources': sources, 'counts': counts, 'runtimeReady': False, 'pedestrianPolicyVersion': 2,
+                **{key: config[key] for key in ('auditSamples', 'auditPairs') if key in config},
                 'limitations': ['Not a live closure database', 'Conditional access excluded conservatively',
                                 'Bounding box includes surrounding lowlands; coverage needs review',
                                 'No elevation or runtime package generated at this stage']}

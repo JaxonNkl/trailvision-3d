@@ -50,3 +50,13 @@ test('every bundled graph node has a verified physical height and plausible geoi
  const stats=analyseRoute(reply.result,{smooth:true});assert.ok(stats.up>1000&&stats.down>1000);
  const summit=g.nearest([15.739,50.736]);const h=elevations.values[summit.id*2]/10;assert.ok(h>1550&&h<1620,`Sniezka sample ${h}`);
 });
+
+test('Carpathian peaks above 2500 m remain physical heights, while corrupt ranges are rejected',async()=>{
+ const {index,m}=await fixture();
+ for(const height of [26034,30001]){
+  const bytes=buffer(new Int16Array([height,4200,15000,4100]));
+  const manifest={...m,hash:await sha256(bytes)};
+  if(height<=30000){const result=await loadGraphElevations(async()=>bytes,manifest,index,2);assert.equal(result.values[0],26034);}
+  else await assert.rejects(()=>loadGraphElevations(async()=>bytes,manifest,index,2),/poza zakresem/);
+ }
+});

@@ -14,7 +14,7 @@ export async function loadGraphElevations(read,manifest,index,nodeCount,cache){
  for(let i=0;i<nodeCount;i++){
   const height=values[i*2],offset=values[i*2+1];
   if(height===-32768||offset===-32768)continue;
-  if(height<-1000||height>25000||offset<2500||offset>6000)throw Error('Wysokości poza zakresem regionu.');
+  if(height<-1000||height>30000||offset<2500||offset>6000)throw Error('Wysokości poza zakresem regionu.');
  }
  return {values,source:'Copernicus GLO-30 Public (DSM)',datum:'EGM2008',missing:-32768};
 }

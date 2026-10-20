@@ -17,6 +17,7 @@ test('all loading batches create nature entities hidden before yielding or regis
   setTimeout(fn){batches++;assert.ok(added.every(e=>e.show===false&&e.label.show===false));fn();},
   Cesium:{Cartesian3:{fromDegrees:(...p)=>p},Color:{fromCssColorString:s=>s,fromBytes:(...p)=>p,BLACK:'#000'},Cartesian2:Value,VerticalOrigin:{BOTTOM:0},HeightReference:{CLAMP_TO_GROUND:0}},
   viewer:{entities:{add(config){assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;}}},
+  ACTIVE_REGION:{id:"karkonosze-izery"},DEFAULT_REGION_ID:"karkonosze-izery",
   orientationIds:new Set(),orientationEntities:[],extendedPoiEntities:[],registerObject(){}
  });
  const fn=source.slice(source.indexOf('async function addExtendedPoi('),source.indexOf('async function loadExtendedPoi()'));
@@ -24,6 +25,8 @@ test('all loading batches create nature entities hidden before yielding or regis
  c.features=Array.from({length:181},(_,id)=>({type:'node',id,lon:15.3+id*.003,lat:50.9,tags:{name:'Obiekt '+id}}));
  await vm.runInContext('addExtendedPoi("nature", features)',c);
  assert.equal(added.length,181);assert.equal(batches,3);assert.ok(added.every(e=>e.label.fillColor==='#d5ddd7'));
+ c.ACTIVE_REGION={id:'tatry'};c.features=[{type:'node',id:999,lon:20,lat:49.2,tags:{name:'Szczyt',natural:'peak',ele:'2600'}}];
+ await vm.runInContext('addExtendedPoi("nature",features)',c);assert.equal(c.extendedPoiEntities.at(-1).category,'peaks');assert.match(added.at(-1).label.text,/▲ Szczyt · 2600 m/);
 });
 
 test('hand-authored peak and hut points obey overview visibility, including non-smart mode',()=>{

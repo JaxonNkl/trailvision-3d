@@ -1,0 +1,110 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "tatry",
+  "bbox": [
+    19.45,
+    49.0,
+    20.5,
+    49.45
+  ],
+  "preparedAt": "2026-10-20T07:48:47.372322+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "malopolskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",
+      "sha256": "1c0e21ed81efccce1262bf23658aafe2519c716b7b0c56acd6e32ce656a7d6fb",
+      "bytes": 202884448,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "slovakia-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/slovakia-latest.osm.pbf",
+      "sha256": "4cff81d271c45fff594f8de9fe7e2d88b8532b33d80a52bc3b9865534c3c0f26",
+      "bytes": 346357095,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 8175,
+    "missingEndpointSegments": 10403,
+    "restrictedNodeSegments": 380,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 333,
+    "nodes": 841379,
+    "ways": 83075,
+    "relations": 3848,
+    "edges": 1457099,
+    "way_colours": 10529
+  },
+  "runtimeReady": false,
+  "auditSamples": {
+    "Kuźnice": [
+      19.9805,
+      49.2695
+    ],
+    "Hala Gąsienicowa": [
+      20.0066,
+      49.2433
+    ],
+    "Kasprowy Wierch": [
+      19.9817,
+      49.2319
+    ],
+    "Palenica Białczańska": [
+      20.1024,
+      49.2552
+    ],
+    "Morskie Oko": [
+      20.0709,
+      49.2014
+    ],
+    "Dolina Pięciu Stawów": [
+      20.0488,
+      49.2135
+    ],
+    "Štrbské Pleso": [
+      20.0624,
+      49.1194
+    ],
+    "Popradské pleso": [
+      20.0793,
+      49.1542
+    ],
+    "Hrebienok": [
+      20.2235,
+      49.1584
+    ]
+  },
+  "auditPairs": [
+    [
+      "Kuźnice",
+      "Hala Gąsienicowa"
+    ],
+    [
+      "Hala Gąsienicowa",
+      "Kasprowy Wierch"
+    ],
+    [
+      "Palenica Białczańska",
+      "Morskie Oko"
+    ],
+    [
+      "Morskie Oko",
+      "Dolina Pięciu Stawów"
+    ],
+    [
+      "Štrbské Pleso",
+      "Popradské pleso"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ],
+  "pedestrianPolicyVersion": 2
+}

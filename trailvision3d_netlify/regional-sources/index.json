@@ -1,0 +1,103 @@
+{
+  "format": "regional-sources-v2",
+  "regions": [
+    {
+      "id": "tatry",
+      "parts": [
+        {
+          "file": "tatry.part-00.bin",
+          "bytes": 2097152,
+          "hash": "4fe83c88d7f92decb1d81d3cbe9725f9459efa14c4cf8b68016fdcb31d8f8a8a"
+        },
+        {
+          "file": "tatry.part-01.bin",
+          "bytes": 2097152,
+          "hash": "361a8b380e811de163a08a548fda87c90b41a47b6f38046eef15568cc832d421"
+        },
+        {
+          "file": "tatry.part-02.bin",
+          "bytes": 2097152,
+          "hash": "022a878bd9db139acb37247a29ab367e0ad4aa10fad55dd3eae4fc0013f7a7d1"
+        },
+        {
+          "file": "tatry.part-03.bin",
+          "bytes": 2097152,
+          "hash": "1d79c4488015fd4b6a3e55c5366070abe77f7cb028b461ee7a58fb8ec6151c6f"
+        },
+        {
+          "file": "tatry.part-04.bin",
+          "bytes": 2097152,
+          "hash": "d2f42b767b7739b71df2896d896b45982aebe2e35acd39104c78110164350272"
+        },
+        {
+          "file": "tatry.part-05.bin",
+          "bytes": 2097152,
+          "hash": "ebc04f31c13ea54639d5435d7186a993ef5fa6a907c5d3cfded4aeb571ccbed8"
+        },
+        {
+          "file": "tatry.part-06.bin",
+          "bytes": 2097152,
+          "hash": "ac0674340846c7c5d8b2dd7668aaa8e4a614c30cf4f396ec738a648053cd96b1"
+        },
+        {
+          "file": "tatry.part-07.bin",
+          "bytes": 2097152,
+          "hash": "1eb430d8952caf363af309b1bfb4af581b58cc60d5e7d64d179b06ecda4177fb"
+        },
+        {
+          "file": "tatry.part-08.bin",
+          "bytes": 2097152,
+          "hash": "690989b2899a4b38c9cd9a2bc37b9896d55e4abd7a3ea0422841bc48289d7531"
+        },
+        {
+          "file": "tatry.part-09.bin",
+          "bytes": 1502490,
+          "hash": "5e84c75955ebf55f905ff577cfe2d75328b2c3eace458ab5282098c7d0ff0532"
+        }
+      ],
+      "hash": "ef6bb61bade0561b9966d9b69891e14554f26a880a7e54aea7b6c4b476ca0900",
+      "bytes": 20376858,
+      "expandedBytes": 93261940,
+      "files": 53
+    },
+    {
+      "id": "bieszczady",
+      "parts": [
+        {
+          "file": "bieszczady.part-00.bin",
+          "bytes": 2097152,
+          "hash": "23364de8c1d795f7ccacb052f602da7e4a9c4b52ff4e6bfd39cf784ac7bb83b6"
+        },
+        {
+          "file": "bieszczady.part-01.bin",
+          "bytes": 2097152,
+          "hash": "a93adab33518ba4de9e7677a0dee2b330470bd2cc353a1e3afaebc65cd03409c"
+        },
+        {
+          "file": "bieszczady.part-02.bin",
+          "bytes": 2097152,
+          "hash": "6e74e580faf8a524ecec03cbe2089b953665be6111ba753a899bf7a91e945b18"
+        },
+        {
+          "file": "bieszczady.part-03.bin",
+          "bytes": 2097152,
+          "hash": "212893f55bd3abccd9838589876f6e6fa4e5225b5a3f73a3d36b0320d3aa7cab"
+        },
+        {
+          "file": "bieszczady.part-04.bin",
+          "bytes": 2097152,
+          "hash": "20809b9241a6bac6c1de53fdd0874ddcaf297c8c78ac6489467d33f88b20e4b6"
+        },
+        {
+          "file": "bieszczady.part-05.bin",
+          "bytes": 1908913,
+          "hash": "998df41e8f04b5f86ccd1a0ebf3dcf6964baff6e0e8f2d9fe3b0915eea7c3876"
+        }
+      ],
+      "hash": "e19a497dc5bcb3cd9ccef084d00d2c7d5f3d4563c35da38f38dd5926e3700196",
+      "bytes": 12394673,
+      "expandedBytes": 54464437,
+      "files": 35
+    }
+  ]
+}

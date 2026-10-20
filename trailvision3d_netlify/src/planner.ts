@@ -1,3 +1,4 @@
+import {ACTIVE_REGION,regionUrl} from "./activeRegion.mjs";
 import {DEFAULT_REGION_ID,assertPlanRegion} from './regionCatalog.mjs';
 import { WALKING_PACES, walkingEstimate, missingHeightNote } from './walkingTime.mjs';
 import { normaliseSchedule } from './savedRoutes.mjs';
@@ -31,7 +32,7 @@ export function createPlanner(options: Options) {
   shell.className = "panel-section planner-shell";
   shell.setAttribute("aria-label","Planowanie trasy");
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
- <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>Karkonosze i Góry Izerskie · Polska i Czechy.</p></div>
+ <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>${ACTIVE_REGION.name} · ${ACTIVE_REGION.countries||"PL · CZ"}.</p></div>
 <p class="plan-intro">Wpisz start i cel lub wskaż je na mapie.</p>
  <button id="trip-assistant-toggle" class="trip-assistant-entry" type="button" aria-expanded="false">Znajdź wycieczkę dla mnie <span>Czas, kondycja i porównanie wariantów</span></button><section id="trip-assistant-mount" aria-label="Propozycje wycieczek" hidden></section><div id="my-routes-mount"></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>
@@ -93,7 +94,7 @@ export function createPlanner(options: Options) {
   let fitAfterRevision:number|undefined;
   let entities: Cesium.Entity[] = [];
   let drawingVisible = true;
-  const key = "trailvision-plan-v5";
+  const key = ACTIVE_REGION.id===DEFAULT_REGION_ID?"trailvision-plan-v5":"trailvision-plan-v5-"+ACTIVE_REGION.id;
   function currentSchedule(){const value=(el('trip-breaks') as HTMLInputElement).value;return {departure:(el('trip-departure') as HTMLInputElement).value,breakMinutes:value.trim()===''?NaN:Number(value),pace:(el('trip-pace') as HTMLSelectElement).value||'normal'};}
   function setSchedule(value:any){const schedule=value??normaliseSchedule(undefined);(el('trip-pace') as HTMLSelectElement).value=schedule.pace||'normal';(el('trip-departure') as HTMLInputElement).value=schedule.departure;(el('trip-breaks') as HTMLInputElement).value=Number.isFinite(schedule.breakMinutes)?String(schedule.breakMinutes):'';}
   let lastValidSchedule=currentSchedule();
@@ -138,7 +139,7 @@ export function createPlanner(options: Options) {
     if (graph) return graph;
     if (!graphRequest) {
       status("Przygotowujemy szlaki do planowania. Pierwsze wczytanie może potrwać chwilę.");
-      graphRequest = createRoutingClient()
+      graphRequest = createRoutingClient(ACTIVE_REGION.id)
         .then(client=>{graph=client;return graph;})
         .catch((error) => {
           graphRequest = undefined;
@@ -263,7 +264,7 @@ export function createPlanner(options: Options) {
         key,
         JSON.stringify({
           version: graph?.version,
-          regionId:graph?.regionId??DEFAULT_REGION_ID,
+          regionId:graph?.regionId??ACTIVE_REGION.id,
           schedule:lastValidSchedule,
           destinationSet,
           pendingEnd:pendingEnd?{point:pendingEnd.point,name:pendingEnd.name}:undefined,
@@ -491,7 +492,7 @@ export function createPlanner(options: Options) {
         status("Brak zapisanego planu.");
         return;
       }
-      assertPlanRegion(stored);
+      assertPlanRegion(stored,ACTIVE_REGION.id);
       const schedule=normaliseSchedule(stored.schedule);
       const network = await loadGraph();
       const restored: Waypoint[] = [];
@@ -550,13 +551,14 @@ export function createPlanner(options: Options) {
       if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
     },
   });
-  const savedDraft=()=>({regionId:graph?.regionId??DEFAULT_REGION_ID,points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
+  const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
     draft:savedDraft,
     open:async(record:any)=>{
       if(record.kind==='gpx'){if(!options.openGpx)throw Error('Podgląd GPX jest niedostępny.');options.openGpx(record);return true;}
-      assertPlanRegion(record);
+      if((record.regionId??DEFAULT_REGION_ID)!==ACTIVE_REGION.id){location.assign(regionUrl(record.regionId??DEFAULT_REGION_ID)+"&saved="+encodeURIComponent(record.id));return false;}
+      assertPlanRegion(record,ACTIVE_REGION.id);
       pointQueue.cancel();pendingLabels.clear();const ticket=++operation;mapSelection.stop();closeEditor();reveal();
       try{
         const schedule=normaliseSchedule(record.schedule);
