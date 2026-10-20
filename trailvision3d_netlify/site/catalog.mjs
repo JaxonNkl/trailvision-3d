@@ -1,4 +1,4 @@
-import {TRIP_CATALOG,REGIONAL_TRIPS} from '../src/tripCatalog.mjs';
+import {TRIP_CATALOG,REGIONAL_TRIPS,getTripCatalog} from '../src/tripCatalog.mjs';
 const entries=[
  ['karpacz-polana','wang-polana-karpacz','karkonosze','Z Wang na Polanę — trasa z Karpacza',
  'Propozycja z górnego Karpacza dla osób, które chcą zaplanować wyjście z powrotem do tego samego miejsca. Punktem zwrotnym jest Polana; w tym wariancie nie wchodzisz na Śnieżkę.',
@@ -41,6 +41,37 @@ const entries=[
  'To wariant od szczytu do szczytu. Dystans na stronie nie zawiera dojścia na Stóg ani zejścia ze Szrenicy. Dolicz je do własnego planu, jeżeli nie zaczynasz i nie kończysz wycieczki dokładnie w pokazanych punktach.',
  'Zaplanuj transport powrotny lub podział wyjścia na etapy. Otwarcie schronisk, noclegi i godziny połączeń nie są rezerwowane ani sprawdzane automatycznie. Przed wyjściem porównaj pogodę dla obu pasm.'],
 ];
-const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS];
+entries.push(
+ ['tatry-kalatowki','kalatowki-z-kuznic','tatry','Kalatówki z Kuźnic — trasa piesza',
+ 'Krótsze wyjście z Kuźnic na Kalatówki i powrót do tego samego punktu. Celem propozycji jest hotel górski, bez dalszego wejścia na Kasprowy Wierch.',
+ 'Dystans obejmuje obie strony. W planerze sprawdzisz podejście i czas po uwzględnieniu tempa oraz przerw. Jeśli chcesz iść dalej, dodaj cel i porównaj nowe podsumowanie.',
+ 'Kuźnice są punktem startowym, a nie centrum Zakopanego. Dojazd, parking i dojście z noclegu organizujesz osobno. Sprawdź aktualne zasady TPN.'],
+ ['tatry-morskie-oko','morskie-oko-z-palenicy-bialczanskiej','tatry','Morskie Oko z Palenicy Białczańskiej — pieszo',
+ 'Piesze wyjście z Palenicy Białczańskiej do Morskiego Oka i powrót. Wariant kończy dojście przy jeziorze; nie zakłada automatycznie obejścia całego brzegu ani wejścia na Rysy.',
+ 'Porównaj dystans całego powrotu i dolicz przerwę przy jeziorze. Ślad na stronie jest schematem; rzeczywisty przebieg oraz przybliżony profil otworzysz w planerze 3D.',
+ 'Przed podróżą sprawdź zasady wjazdu na parking, rezerwację i bilety TPN. Czas dojazdu i kolejki nie są częścią marszu. Zimą szczególnie sprawdź komunikaty o warunkach i ograniczeniach.'],
+ ['tatry-ornak','dolina-koscieliska-hala-ornak','tatry','Dolina Kościeliska i Hala Ornak — trasa z Kir',
+ 'Wyjście z Kir przez Dolinę Kościeliską do schroniska na Hali Ornak, z powrotem do Kir. Ta propozycja nie prowadzi na szczyt Ornak.',
+ 'Plan obejmuje przejście doliną do schroniska i powrót. Zwiedzanie jaskiń i bocznych dolin nie jest doliczone. Dodanie takich punktów zmieni długość i czas wycieczki.',
+ 'Punkt startowy w Kirach jest orientacyjny. Uwzględnij dojście z wybranego parkingu i aktualne opłaty TPN. Dostępność schroniska ani posiłków nie jest rezerwowana przez aplikację.'],
+ ['bieszczady-tarnica','tarnica-z-wolosatego','bieszczady','Tarnica z Wołosatego — trasa piesza z powrotem',
+ 'Podejście z Wołosatego na Tarnicę i powrót do miejsca startu. Propozycja ma jeden główny cel i nie zawiera automatycznie pętli przez Halicz.',
+ 'Sprawdź podejścia, profil oraz godzinę powrotu. Krótszy dystans nie oznacza braku wysiłku: wyjście prowadzi z doliny w odkryte partie gór. Tempo marszu i odpoczynek zmieniają łączny czas.',
+ 'Zaplanuj dojście z parkingu i sprawdź zasady wejścia do BdPN. Wiatr, oblodzenie i widoczność na szczycie mogą różnić się od warunków w miejscowości. Dostępność sprawdzaj w komunikacie parku.'],
+ ['bieszczady-chatka','chatka-puchatka-z-brzegow-gornych','bieszczady','Chatka Puchatka z Brzegów Górnych — Połonina Wetlińska',
+ 'Wyjście z Brzegów Górnych do Chatki Puchatka i powrót. To podejście na Połoninę Wetlińską, bez przejścia całego grzbietu w stronę Smereka.',
+ 'Plan obejmuje wyraźne podejście z doliny. Obejrzyj teren w 3D i porównaj profil, zanim potraktujesz wycieczkę jako krótką tylko na podstawie kilometrów. Odpoczynek na górze dolicz oddzielnie.',
+ 'Sprawdź działanie parkingów, bilety oraz bieżące zasady BdPN. Chatka Puchatka jest celem orientacyjnym; aplikacja nie potwierdza dostępności usług, schronienia ani noclegu.'],
+ ['bieszczady-bukowe','bukowe-berdo-z-mucznego','bieszczady','Bukowe Berdo z Mucznego — wyjście na grzbiet',
+ 'Podejście z Mucznego na Bukowe Berdo i powrót. Ten wariant nie obejmuje wejścia na Tarnicę ani przejścia do Wołosatego.',
+ 'Cel znajduje się na grzbiecie, dlatego powrót jest częścią pełnego dystansu. W planerze możesz przedłużyć trasę, ale wtedy sprawdź nowe podejścia, godzinę zakończenia i zapas światła.',
+ 'Muczne jest miejscem startowym. Dojazd, parking i dojście od noclegu pozostają poza tym wariantem. Sprawdź komunikaty BdPN oraz właściwych zarządców dojść.']
+);
+const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS,...getTripCatalog('tatry').local,...getTripCatalog('bieszczady').local];
 export const PUBLIC_TRIPS=entries.map(([id,slug,region,title,intro,planning,logistics])=>({...trips.find(t=>t.id===id),id,slug,region,title,intro,planning,logistics}));
-export const REGIONS=[{id:'karkonosze',name:'Karkonosze',lead:'Z Karpacza i Szklarskiej Poręby do schronisk, wodospadów i na grzbiet. Wybierz konkretną propozycję, sprawdź jej przebieg i dopasuj punkty w planerze.',body:'Karkonoskie propozycje różnią się punktem startowym i zakresem wyjścia. Trasa do Samotni nie jest tym samym planem co pętla na Śnieżkę, a wyjście pod Kamieńczyk nie obejmuje automatycznie wejścia na Szrenicę. Na każdej stronie podajemy start, zakończenie i punkty wariantu, żeby łatwiej było je porównać. Sprawdź też dojście z miejsca noclegu — nie każde wyjście zaczyna się w centrum miasta.'},{id:'izery',name:'Góry Izerskie',lead:'Świeradów-Zdrój, Stóg Izerski, Smrek i przejście w stronę Szrenicy. Poznaj propozycje z powrotem do startu oraz dłuższy wariant A → B.',body:'W Izerach możesz wybrać wyjście na jeden szczyt, połączyć Stóg Izerski ze Smrekiem lub zaplanować przejście do Karkonoszy. Wariant pieszy na Stóg nie zakłada korzystania z gondoli. Przy trasie A → B sprawdź szczególnie dokładnie dojście do startu, zejście z mety i transport powrotny. Komunikaty jednego zarządcy nie potwierdzają dostępności całego regionu ani czeskiej części trasy.'}];
+export const REGIONS=[{mapRegion:'karkonosze-izery',locative:'Karkonoszach',id:'karkonosze',name:'Karkonosze',lead:'Z Karpacza i Szklarskiej Poręby do schronisk, wodospadów i na grzbiet. Wybierz konkretną propozycję, sprawdź jej przebieg i dopasuj punkty w planerze.',body:'Karkonoskie propozycje różnią się punktem startowym i zakresem wyjścia. Trasa do Samotni nie jest tym samym planem co pętla na Śnieżkę, a wyjście pod Kamieńczyk nie obejmuje automatycznie wejścia na Szrenicę. Na każdej stronie podajemy start, zakończenie i punkty wariantu, żeby łatwiej było je porównać. Sprawdź też dojście z miejsca noclegu — nie każde wyjście zaczyna się w centrum miasta.'},{mapRegion:'karkonosze-izery',locative:'Górach Izerskich',id:'izery',name:'Góry Izerskie',lead:'Świeradów-Zdrój, Stóg Izerski, Smrek i przejście w stronę Szrenicy. Poznaj propozycje z powrotem do startu oraz dłuższy wariant A → B.',body:'W Izerach możesz wybrać wyjście na jeden szczyt, połączyć Stóg Izerski ze Smrekiem lub zaplanować przejście do Karkonoszy. Wariant pieszy na Stóg nie zakłada korzystania z gondoli. Przy trasie A → B sprawdź szczególnie dokładnie dojście do startu, zejście z mety i transport powrotny. Komunikaty jednego zarządcy nie potwierdzają dostępności całego regionu ani czeskiej części trasy.'}];
+
+REGIONS.push(
+ {id:'tatry',mapRegion:'tatry',name:'Tatry',locative:'Tatrach',lead:'Kuźnice, Palenica Białczańska i Dolina Kościeliska. Wybierz propozycję, sprawdź jej profil i otwórz właściwy region planera 3D.',body:'Tatrzańskie wyjścia różnią się długością i wysiłkiem. Krótki wariant na Kalatówki nie jest tym samym planem co podejście na Kasprowy Wierch. Palenica Białczańska i Kiry wymagają osobnego zaplanowania dojazdu. Planer obejmuje także słowacką część Tatr; ten katalog opisuje wybrane wyjścia po polskiej stronie. Sprawdź ograniczenia sezonowe, nocne oraz trudność techniczną odcinków w komunikatach TPN i TANAP.'},
+ {id:'bieszczady',mapRegion:'bieszczady',name:'Bieszczady',locative:'Bieszczadach',lead:'Wołosate, Brzegi Górne i Muczne. Poznaj propozycje na Tarnicę, Połoninę Wetlińską i Bukowe Berdo, z wejściem do planera 3D.',body:'Wycieczki na połoniny i szczyty wymagają uwzględnienia podejść z dolin oraz ekspozycji na wiatr. Sam dystans nie mówi, ile wysiłku wymaga wejście na Tarnicę lub do Chatki Puchatka. Propozycje katalogu zawierają powrót do punktu startu. Warianty A → B znajdziesz w planerze; zaplanuj dla nich transport i zapas światła. Sprawdź zasady wejścia, godziny udostępnienia i bieżące komunikaty BdPN.'}
+);

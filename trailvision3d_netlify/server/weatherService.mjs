@@ -1,4 +1,4 @@
-import {WEATHER_PLACES,observation,forecast} from '../src/weatherData.mjs';
+import {weatherPlaces,forecastAllowed,observation,forecast} from '../src/weatherData.mjs';
 const inFlight=new Map();
 const IMGW='https://danepubliczne.imgw.pl/api/data/meteo';
 const MET='https://api.met.no/weatherapi/locationforecast/2.0/compact';
@@ -14,7 +14,7 @@ export async function cachedWeather({id,url,fetcher,cache,origin,now=Date.now()}
   if(previous?.nextFetchAt>now)return previous.body;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
   try{
-   const headers={'User-Agent':'TRAILVISION/5.11 (https://trailvision-3d.pages.dev/; trailvision3d@gmail.com)','Accept':'application/json'};
+   const headers={'User-Agent':'TRAILVISION (https://trailvision.pl/; trailvision3d@gmail.com)','Accept':'application/json'};
    if(previous?.lastModified)headers['If-Modified-Since']=previous.lastModified;
    const response=await fetcher(url,{headers,signal:controller.signal});
    if(!response.ok&&response.status!==304)throw Error('Weather provider unavailable');
@@ -39,18 +39,19 @@ export async function cachedWeather({id,url,fetcher,cache,origin,now=Date.now()}
 }
 export async function weatherResponse(request,{fetcher=fetch,cache,now=Date.now()}={}){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET'}});
- const origin=new URL(request.url).origin;
+ const urlInfo=new URL(request.url),origin=urlInfo.origin,regionId=urlInfo.searchParams.get('region')||'karkonosze-izery';
+ let selected;try{selected=weatherPlaces(regionId);}catch{return new Response('Unknown region',{status:400});}
  const read=(id,url)=>cachedWeather({id,url,fetcher,cache,origin,now});
  const raw=await read('imgw-meteo',IMGW);
  const rows=Array.isArray(raw)?raw:[];
- // Only the two peaks without a dependable current station reading use a
- // separately labelled forecast. Do not replace a town by a distant station.
- const places=await Promise.all(WEATHER_PLACES.map(async place=>{
+ // Missing observations use an explicitly labelled model according to regional
+ // policy. Never substitute a distant station for a selected place.
+ const places=await Promise.all(selected.map(async place=>{
   const observed=observation(place,rows,now);if(observed)return observed;
-  if(!['szrenica','stog'].includes(place.id))return {id:place.id,name:place.name,kind:'unavailable'};
+  if(!forecastAllowed(regionId,place))return {id:place.id,name:place.name,kind:'unavailable'};
   const url=MET+`?lat=${place.lat}&lon=${place.lon}&altitude=${place.altitude}`;
   const data=await read('met-'+place.id,url);
   return forecast(place,data,now)||{id:place.id,name:place.name,kind:'unavailable'};
  }));
- return new Response(JSON.stringify({places,fetchedAt:new Date(now).toISOString()}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public,max-age=120','X-Content-Type-Options':'nosniff'}});
+ return new Response(JSON.stringify({regionId,places,fetchedAt:new Date(now).toISOString()}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public,max-age=120','X-Content-Type-Options':'nosniff'}});
 }

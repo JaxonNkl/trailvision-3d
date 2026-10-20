@@ -1,3 +1,4 @@
+import {REGIONAL_CATALOG} from './regionalTrips.mjs';
 // Anchors from the bundled OSM catalogue. These are proposed itineraries, not field audits.
 const p=(name,lon,lat)=>({name,point:[lon,lat]});
 const wang=p('Karpacz · Świątynia Wang',15.724154,50.7773825),polana=p('Polana',15.7045971,50.7649306),samotnia=p('Samotnia',15.702695,50.7490537),strzecha=p('Strzecha Akademicka',15.7083696,50.7507892),sniezka=p('Śnieżka',15.7397,50.7364);
@@ -28,8 +29,15 @@ export const REGIONAL_TRIPS=[
  {id:'regional-karpacz-swieradow',base:'karpacz',title:'Karpacz → Świeradów przez Izery',description:'Bardzo długie przejście od Wang przez Szrenicę, Orle i Stóg. Rozważ podział na etapy; transport powrotny poza planem.',highlights:6,points:[wang,slonecznik,odrodzenie,szrenica,orle,stog,swieradow]},
  {id:'regional-sniezka-szrenica',base:'karpacz',title:'Śnieżka → Szrenica',description:'Przejście granią przez Słonecznik i Odrodzenie. Podejście na Śnieżkę i zejście ze Szrenicy nie są wliczone.',highlights:5,points:[sniezka,slonecznik,odrodzenie,szrenica]},
 ];
-export function tripCandidates(base,hours,type='any'){
- const local=type==='oneway'?[]:TRIP_CATALOG.filter(t=>t.base===base);
- const regional=type==='return'||hours<10?[]:REGIONAL_TRIPS.filter(t=>t.base===base).map(t=>({...t,oneWay:true}));
+/** @returns {{bases:typeof TRIP_BASES,local:typeof TRIP_CATALOG,regional:typeof REGIONAL_TRIPS}} */
+export function getTripCatalog(regionId='karkonosze-izery'){
+ if(regionId==='karkonosze-izery')return {bases:TRIP_BASES,local:TRIP_CATALOG,regional:REGIONAL_TRIPS};
+ if(!Object.hasOwn(REGIONAL_CATALOG,regionId))throw Error('Nieznany region propozycji.');
+ return REGIONAL_CATALOG[regionId];
+}
+export function tripCandidates(base,hours,type='any',regionId='karkonosze-izery'){
+ const {local:localTrips,regional:regionalTrips}=getTripCatalog(regionId);
+ const local=type==='oneway'?[]:localTrips.filter(t=>t.base===base);
+ const regional=type==='return'||hours<10?[]:regionalTrips.filter(t=>t.base===base).map(t=>({...t,oneWay:true}));
  return [...local,...regional];
 }

@@ -1,0 +1,14 @@
+# Zdjęcia pasm
+
+Własne lokalne warianty WebP, pobierany tylko jeden wariant na odwiedzaną stronę. Źródła i licencje sprawdzono 20 października 2026. Wszystkie poniższe zmienione fotografie są udostępniane na tej samej licencji co oryginały. Zmiany: zmniejszenie rozdzielczości, kompresja WebP, kadrowanie wersji telefonicznej. Bez zmiany przedstawianego terenu.
+
+| Pasmo | Autor / źródło | Licencja |
+| --- | --- | --- |
+| Karkonosze — Śnieżne Kotły | [Jacek Halicki](https://commons.wikimedia.org/wiki/File:2018_%C5%9Anie%C5%BCne_Kot%C5%82y_01.jpg), istniejące zdjęcie strony głównej | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Izery — Jizerka | [Mars 2002](https://commons.wikimedia.org/wiki/File:Jizerka-Panorama-2008.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Tatry — widok z Rysów | [Michal Klajban](https://commons.wikimedia.org/wiki/File:Vysok%C3%A9_Tatry,_v%C3%BDhled_z_vrcholu_Rysy,_z%C3%A1%C5%99%C3%AD_2011_(30).JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Bieszczady — Połonina Caryńska z Małej Rawki | [Lech_Darski](https://commons.wikimedia.org/wiki/File:Bieszczady._Widok_na_Po%C5%82onin%C4%99_Cary%C5%84sk%C4%85_z_Po%C5%82oniny_Ma%C5%82ej_Rawki._-_panoramio.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+Atrybucja, link do źródła, licencji i pobrania zmienionego zdjęcia są widoczne w stopce każdej strony. Fotografie nie przedstawiają aktualnych warunków. Licencje fotografii nie zmieniają licencji kodu aplikacji.
+
+`site/photography.mjs` zawiera przypisanie pasm do zdjęć. `site/photo-assets.json` zapisuje sumy SHA-256 źródeł i gotowych plików. Regeneracja: `python tools/build_region_photos.py /katalog/oryginalow` z Pillow; nie jest częścią budowania aplikacji ani nie wymaga dostępu do Wikimedia podczas wdrożenia.

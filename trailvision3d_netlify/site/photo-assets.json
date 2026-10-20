@@ -1,0 +1,77 @@
+{
+  "izery": {
+    "sourceSha256": "aff294bb70fbac71533795fafdfee084f39e66237e8f1e31ac1c77303abd2cfa",
+    "originalSize": [
+      4524,
+      1954
+    ],
+    "landscapeSize": [
+      4524,
+      1954
+    ],
+    "files": {
+      "izery-landscape-1920.webp": {
+        "bytes": 278982,
+        "sha256": "547d1e56a94c0c41f4076c23fc55ad00e7563cc75e3786f94631a89221f52785"
+      },
+      "izery-landscape-3840.webp": {
+        "bytes": 810942,
+        "sha256": "e650803fe6f94d6725f4c78f8ea2a2a194503dc5eff1daf4635243a1e12bd03c"
+      },
+      "izery-portrait-960.webp": {
+        "bytes": 176048,
+        "sha256": "bc928e4d6438850f132762ec95d2339bc0a1671f4a573270470f86a7fe96bf3d"
+      }
+    }
+  },
+  "tatry": {
+    "sourceSha256": "9fbf68d20bffed666a294fbca7c93d59ebbb53aa0ff87af97e3b7de3ed3b4873",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "landscapeSize": [
+      4000,
+      3000
+    ],
+    "files": {
+      "tatry-landscape-1920.webp": {
+        "bytes": 427802,
+        "sha256": "706fd20fe144b4f1faf733c5120324adb0f8ea6ac4647656014f85da96b0c7a1"
+      },
+      "tatry-landscape-3840.webp": {
+        "bytes": 1059524,
+        "sha256": "c5a05fabdea6dd6fe88ca3586291bbc7016183669b67050938b7e462f92f4b69"
+      },
+      "tatry-portrait-960.webp": {
+        "bytes": 305480,
+        "sha256": "f861c255757335a2b48c60baaa7d2866cb908b586b222dab6fc871906aacf859"
+      }
+    }
+  },
+  "bieszczady": {
+    "sourceSha256": "2de83d557386f19d18b0e14f9049b29a774e655e0ed481efc6bf544bd0c914ea",
+    "originalSize": [
+      5184,
+      3456
+    ],
+    "landscapeSize": [
+      5184,
+      2350
+    ],
+    "files": {
+      "bieszczady-landscape-1920.webp": {
+        "bytes": 183862,
+        "sha256": "f14bd05ea1edd974acc80c55389e303e9061255604f5c30e69adf163ecc44bd8"
+      },
+      "bieszczady-landscape-3840.webp": {
+        "bytes": 500178,
+        "sha256": "f5058b28d7c28f187a57769286ee5aa58ca5e9f30dc320fc9da5e15d26fd26b0"
+      },
+      "bieszczady-portrait-960.webp": {
+        "bytes": 110344,
+        "sha256": "cb14c1e269787a130cfb7aaef2e402c79684da9bf6dbb8b9c6db0430d4b54dac"
+      }
+    }
+  }
+}

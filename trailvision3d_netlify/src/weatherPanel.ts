@@ -1,10 +1,12 @@
-import {WEATHER_PLACES,weatherTime} from './weatherData.mjs';
+import {ACTIVE_REGION} from './activeRegion.mjs';
+import {weatherPlaces,weatherTime} from './weatherData.mjs';
 type Metric={value:number;time:string}|null;
 type WeatherPlace={id:string;name:string;kind:'observation'|'forecast'|'unavailable';source?:string;station?:string;validAt?:string;updatedAt?:string;temperature?:Metric;wind?:Metric;gust?:Metric};
 export function installWeatherPanel(){
+ const WEATHER_PLACES=weatherPlaces(ACTIVE_REGION.id);
  const host=document.querySelector('.planner-scroll .view-heading');if(!host)return;
  const panel=document.createElement('details');panel.className='weather-panel';
- panel.innerHTML='<summary><span>Pogoda w górach<small data-weather-preview>6 miejsc · pomiary i prognozy</small></span></summary><div class="weather-content"><p class="weather-explanation">Pomiary IMGW, a przy braku odczytu na Szrenicy i Stogu Izerskim — oznaczona prognoza modelowa.</p><div class="weather-grid"></div><div class="weather-actions"><span role="status" data-weather-status>Wczytywanie pogody…</span><button type="button" data-weather-refresh>Odśwież pogodę</button></div><details class="weather-sources"><summary>Źródła i godziny danych</summary><p>Godziny w czasie polskim. Temperatura i wiatr mogą pochodzić z różnych terminów pomiaru. „Prognoza na teraz” jest szacunkiem modelu, nie odczytem ze stacji.</p><p>Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.</p><p><a href="https://danepubliczne.imgw.pl/" target="_blank" rel="noopener noreferrer">IMGW-PIB — dane źródłowe</a> · <a href="https://api.met.no/doc/License" target="_blank" rel="noopener noreferrer">MET Norway — CC BY 4.0</a>. Przeliczono wiatr na km/h i wybrano termin prognozy.</p><p>Przed wyjściem sprawdź także <a href="https://meteo.imgw.pl/" target="_blank" rel="noopener noreferrer">ostrzeżenia IMGW</a> i <a href="https://kpn.gov.pl/komunikat-turystyczny" target="_blank" rel="noopener noreferrer">komunikat KPN</a>.</p></details></div>';
+ panel.innerHTML='<summary><span>Pogoda w górach<small data-weather-preview>6 miejsc · pomiary i prognozy</small></span></summary><div class="weather-content"><p class="weather-explanation">Pomiary IMGW z przypisanych stacji oraz wyraźnie oznaczone prognozy modelowe. Dane dotyczą wskazanych miejsc, nie całego pasma.</p><div class="weather-grid"></div><div class="weather-actions"><span role="status" data-weather-status>Wczytywanie pogody…</span><button type="button" data-weather-refresh>Odśwież pogodę</button></div><details class="weather-sources"><summary>Źródła i godziny danych</summary><p>Godziny w czasie polskim. Temperatura i wiatr mogą pochodzić z różnych terminów pomiaru. „Prognoza na teraz” jest szacunkiem modelu, nie odczytem ze stacji.</p><p>Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.</p><p><a href="https://danepubliczne.imgw.pl/" target="_blank" rel="noopener noreferrer">IMGW-PIB — dane źródłowe</a> · <a href="https://api.met.no/doc/License" target="_blank" rel="noopener noreferrer">MET Norway — CC BY 4.0</a>. Przeliczono wiatr na km/h i wybrano termin prognozy.</p><p>Przed wyjściem sprawdź także <a href="https://meteo.imgw.pl/" target="_blank" rel="noopener noreferrer">ostrzeżenia IMGW</a> i <a href="https://kpn.gov.pl/komunikat-turystyczny" target="_blank" rel="noopener noreferrer">komunikat KPN</a>.</p></details></div>';
  const placeholder=document.querySelector('#weather-placeholder');
  if(placeholder)placeholder.replaceWith(panel);else host.after(panel);
  const status=panel.querySelector<HTMLElement>('[data-weather-status]')!,preview=panel.querySelector<HTMLElement>('[data-weather-preview]')!,refresh=panel.querySelector<HTMLButtonElement>('[data-weather-refresh]')!;
@@ -31,8 +33,8 @@ export function installWeatherPanel(){
    if(place.updatedAt){const model=document.createElement('small');model.textContent='Aktualizacja modelu: '+weatherTime(place.updatedAt);card.append(model);}
    grid.append(card);
   }
-  const peak=places.find(place=>place.id==='sniezka');
-  preview.textContent=peak?.temperature?'Śnieżka '+peak.temperature.value.toLocaleString('pl-PL',{maximumFractionDigits:1})+'°C · '+weatherTime(peak.temperature.time)+' · 6 miejsc':'6 miejsc · rozwiń, aby sprawdzić dane';
+  const peak=places.find(place=>place.id===({tatry:'kasprowy',bieszczady:'tarnica'} as Record<string,string>)[ACTIVE_REGION.id])||places.find(place=>place.id==='sniezka');
+  preview.textContent=peak?.temperature?peak.name+' '+peak.temperature.value.toLocaleString('pl-PL',{maximumFractionDigits:1})+'°C · '+weatherTime(peak.temperature.time)+' · 6 miejsc':'6 miejsc · rozwiń, aby sprawdzić dane';
  }
  async function load(){
   if(busy||document.hidden)return;
@@ -40,10 +42,10 @@ export function installWeatherPanel(){
   busy=true;refresh.disabled=true;status.textContent='Wczytywanie pogody…';
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
   try{
-   const response=await fetch('/api/weather',{signal:controller.signal});
+   const response=await fetch('/api/weather?region='+encodeURIComponent(ACTIVE_REGION.id),{signal:controller.signal});
    if(!response.ok)throw Error('Weather unavailable');
    const data=await response.json();
-   if(!Array.isArray(data.places)||data.places.length!==WEATHER_PLACES.length)throw Error('Invalid weather');
+   if(data.regionId!==ACTIVE_REGION.id||!Array.isArray(data.places)||data.places.length!==WEATHER_PLACES.length)throw Error('Invalid weather');
    places=WEATHER_PLACES.map(place=>data.places.find((row:WeatherPlace)=>row.id===place.id)||{...place,kind:'unavailable'});
    fetchedAt=Date.now();error=false;render();
    status.textContent=places.some(place=>place.kind==='unavailable')?'Część miejsc nie ma aktualnego odczytu.':'Sprawdzono '+weatherTime(new Date(fetchedAt).toISOString())+'.';
@@ -57,5 +59,6 @@ export function installWeatherPanel(){
  refresh.onclick=()=>void load();panel.addEventListener('toggle',()=>{if(panel.open)void load();});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-fetchedAt>10*60000)void load();});
  setInterval(()=>{if(!document.hidden&&Date.now()-fetchedAt>10*60000)void load();},10*60000+Math.random()*30000);
+ if(ACTIVE_REGION.links){const paragraph=document.createElement('p');paragraph.append('Komunikaty dla tego pasma: ');for(const link of ACTIVE_REGION.links){const a=document.createElement('a');a.href=link.url;a.textContent=link.name+' ';a.target='_blank';a.rel='noopener noreferrer';paragraph.append(a);}panel.querySelector('.weather-sources')!.lastElementChild!.replaceWith(paragraph);}
  render();void load();
 }

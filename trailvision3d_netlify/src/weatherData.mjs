@@ -6,6 +6,31 @@ export const WEATHER_PLACES=[
  {id:'sniezka',name:'Śnieżka',station:'350150510',lat:50.7364,lon:15.7397,altitude:1603},
  {id:'stog',name:'Stóg Izerski',station:null,lat:50.8910,lon:15.3038,altitude:1107},
 ];
+export const REGIONAL_WEATHER={
+ 'karkonosze-izery':WEATHER_PLACES,
+ tatry:[
+  {id:'zakopane',name:'Zakopane',station:'349190625',lat:49.2969,lon:19.9505,altitude:840},
+  {id:'kasprowy',name:'Kasprowy Wierch',station:'349190650',lat:49.2318,lon:19.9816,altitude:1987},
+  {id:'morskie-oko',name:'Morskie Oko',station:'249200910',lat:49.2014,lon:20.0709,altitude:1395},
+  {id:'piec-stawow',name:'Dolina Pięciu Stawów',station:'249200550',lat:49.2136,lon:20.0487,altitude:1670},
+  {id:'hala-gasienicowa',name:'Hala Gąsienicowa',station:'349200628',lat:49.2434,lon:20.0072,altitude:1500},
+  {id:'giewont',name:'Giewont',station:null,lat:49.2510,lon:19.9341,altitude:1894},
+ ],
+ bieszczady:[
+  {id:'ustrzyki-gorne',name:'Ustrzyki Górne',station:null,lat:49.1052,lon:22.6492,altitude:650},
+  {id:'wetlina',name:'Wetlina',station:'249220310',lat:49.1552,lon:22.4690,altitude:650},
+  {id:'cisna',name:'Cisna',station:'249220250',lat:49.2132,lon:22.3283,altitude:550},
+  {id:'tarnica',name:'Tarnica',station:null,lat:49.0748,lon:22.7263,altitude:1346},
+  {id:'polonina-wetlinska',name:'Połonina Wetlińska',station:'249220320',lat:49.1580,lon:22.5512,altitude:1228},
+  {id:'wielka-rawka',name:'Wielka Rawka',station:null,lat:49.1000,lon:22.5758,altitude:1304},
+ ],
+};
+/** @returns {typeof WEATHER_PLACES} */
+export function weatherPlaces(regionId='karkonosze-izery'){
+ if(!Object.hasOwn(REGIONAL_WEATHER,regionId))throw Error('Nieznany region pogody.');
+ return REGIONAL_WEATHER[regionId];
+}
+export function forecastAllowed(regionId,place){return regionId!=='karkonosze-izery'||['szrenica','stog'].includes(place.id);}
 export function finiteWeather(value,min,max){
  if(value===null||value===undefined||String(value).trim()==='')return null;
  const number=Number(value);return Number.isFinite(number)&&number>=min&&number<=max?number:null;

@@ -2,24 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {sitePages,homePage,escape,ORIGIN} from '../site/render.mjs';
-import {PUBLIC_TRIPS} from '../site/catalog.mjs';
+import {PUBLIC_TRIPS,REGIONS} from '../site/catalog.mjs';
 import {resolveTripEntry} from '../src/routeEntry.mjs';
 test('public route pages exist as crawlable HTML with distinct titles and matching planner entries',()=>{
- const pages=sitePages();assert.equal(pages.size,16);const titles=new Set();
- for(const trip of PUBLIC_TRIPS){const path='/trasy/'+trip.slug+'/',html=pages.get(path);assert.ok(html);assert.match(html,/<h1>[^<]+<\/h1>/);assert.ok(html.includes(escape(trip.title)));assert.ok(html.includes('/mapa/?trasa='+trip.id));assert.equal(resolveTripEntry('?trasa='+trip.id).points.length,trip.points.length);titles.add(html.match(/<title>(.*?)<\/title>/)[1]);assert.ok(html.includes(ORIGIN+path));}
- assert.equal(titles.size,10);
+ const pages=sitePages();assert.equal(pages.size,24);const titles=new Set();
+ for(const trip of PUBLIC_TRIPS){const path='/trasy/'+trip.slug+'/',html=pages.get(path);assert.ok(html);assert.match(html,/<h1>[^<]+<\/h1>/);assert.ok(html.includes(escape(trip.title)));const regionId=REGIONS.find(r=>r.id===trip.region).mapRegion;assert.ok(html.includes('/mapa/?region='+regionId+'&amp;trasa='+trip.id));assert.equal(resolveTripEntry('?region='+regionId+'&trasa='+trip.id).points.length,trip.points.length);titles.add(html.match(/<title>(.*?)<\/title>/)[1]);assert.ok(html.includes(ORIGIN+path));}
+ assert.equal(titles.size,16);for(const region of REGIONS){const html=pages.get('/'+region.id+'/');assert.ok(html.includes('/mapa/?region='+region.mapRegion));assert.ok(homePage().includes('href="/'+region.id+'/"'));}
 });
 test('route links accept only catalogue ids and never expose mutable catalogue points',()=>{
  assert.equal(resolveTripEntry('?trasa=https://example.com'),undefined);assert.equal(resolveTripEntry('?trasa=__proto__'),undefined);
  const original=resolveTripEntry('?trasa=karpacz-samotnia');const copy=resolveTripEntry('?trasa=karpacz-samotnia');copy.points[0].point[0]=0;assert.notEqual(original.points[0].point[0],0);
 });
 test('homepage is useful without JavaScript and never imports the map engine',()=>{
- const html=homePage();assert.match(html,/<h1>Karkonosze/);assert.ok(html.includes('Samotnia'));assert.ok(html.includes('Moich trasach'));assert.ok(!html.includes('/src/bootstrap'));assert.ok(!html.includes('<canvas'));assert.ok(!html.includes('aggregateRating'));
+ const html=homePage();assert.match(html,/<h1>Twoje góry/);assert.ok(html.includes('Samotnia'));assert.ok(html.includes('Moich trasach'));assert.ok(!html.includes('/src/bootstrap'));assert.ok(!html.includes('<canvas'));assert.ok(!html.includes('aggregateRating'));
  assert.equal(escape('<script>"&'), '&lt;script&gt;&quot;&amp;');
 });
 test('route distance data is tied to the current graph and every curated route',()=>{
  const data=JSON.parse(readFileSync(new URL('../site/routes.json',import.meta.url))),region=JSON.parse(readFileSync(new URL('../src/region.json',import.meta.url)));
- assert.equal(data.networkVersion,region.routingVersion);assert.equal(Object.keys(data.routes).length,10);
+ assert.equal(data.networkVersions['karkonosze-izery'],region.routingVersion);assert.equal(Object.keys(data.routes).length,16);
  for(const trip of PUBLIC_TRIPS){const r=data.routes[trip.id];assert.ok(r.distance>1000&&r.maxSnap<=250);assert.ok(r.outline.length>=2&&r.outline.length<=142);}
 });
 test('moving app entry preserves PWA identity and local route storage keys',()=>{

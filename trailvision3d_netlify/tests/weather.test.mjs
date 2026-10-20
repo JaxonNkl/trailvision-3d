@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEATHER_PLACES,observation,forecast,weatherTime} from '../src/weatherData.mjs';
+import {WEATHER_PLACES,weatherPlaces,observation,forecast,weatherTime} from '../src/weatherData.mjs';
 import {cachedWeather,weatherResponse} from '../server/weatherService.mjs';
 const now=Date.parse('2026-10-18T10:00:00Z');
 const place=WEATHER_PLACES.find(x=>x.id==='sniezka');
@@ -49,4 +49,22 @@ test('provider failure leaves weather unavailable without breaking the response 
 test('only weather and trail status requests invoke Pages Functions; map assets remain static',async()=>{
  const {readFile}=await import('node:fs/promises');const routes=JSON.parse(await readFile(new URL('../public/_routes.json',import.meta.url),'utf8'));
  assert.deepEqual(routes.include,['/api/weather','/api/trail-status']);assert.deepEqual(routes.exclude,[]);
+});
+
+test('regional weather uses only its own stations and labels missing observations as model forecasts',async()=>{
+ for(const regionId of ['tatry','bieszczady']){
+  const selected=weatherPlaces(regionId),calls=[],rows=selected.filter(p=>p.station).map(p=>({...row,kod_stacji:p.station,nazwa_stacji:p.name}));
+  const response=await weatherResponse(new Request('https://regional.invalid/api/weather?region='+regionId),{now,cache:memoryCache(),fetcher:async url=>{calls.push(url);return new Response(JSON.stringify(url.includes('imgw')?rows:met));}});
+  const result=await response.json();assert.equal(result.regionId,regionId);assert.deepEqual(result.places.map(p=>p.id),selected.map(p=>p.id));
+  for(const p of selected)assert.equal(result.places.find(r=>r.id===p.id).kind,p.station?'observation':'forecast');
+  assert.equal(calls.length,1+selected.filter(p=>!p.station).length);
+  assert.ok(calls.filter(url=>!url.includes('imgw')).every(url=>selected.some(p=>url.includes('lat='+p.lat+'&lon='+p.lon))));
+ }
+ let reads=0;const bad=await weatherResponse(new Request('https://test.invalid/api/weather?region=unknown'),{fetcher:async()=>{reads++;throw Error();}});assert.equal(bad.status,400);assert.equal(reads,0);
+});
+test('new region missing or stale station readings can fall back without pretending to be measurements',async()=>{
+ const selected=weatherPlaces('tatry'),response=await weatherResponse(new Request('https://fallback.invalid/api/weather?region=tatry'),{now,cache:memoryCache(),fetcher:async url=>new Response(JSON.stringify(url.includes('imgw')?[]:met))});
+ const result=await response.json();assert.equal(result.places.length,6);assert.ok(result.places.every(p=>p.kind==='forecast'&&p.source==='MET Norway'&&!p.station));
+ assert.equal(new Set([...WEATHER_PLACES,...weatherPlaces('tatry'),...weatherPlaces('bieszczady')].map(p=>p.id)).size,18);
+ assert.equal(selected.find(p=>p.id==='hala-gasienicowa').station,'349200628');
 });

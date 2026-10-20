@@ -1,4 +1,5 @@
-import {WEATHER_PLACES,weatherTime} from './weatherData.mjs';
+import {ACTIVE_REGION} from './activeRegion.mjs';
+import {weatherPlaces,weatherTime} from './weatherData.mjs';
 import {metres} from './routing.mjs';
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
 import {formatDuration,analyseRoute} from './routeProfile.mjs';
@@ -6,6 +7,7 @@ import {sunsetMinutes,clockLabel,daylightAdvice} from './tripChoices.mjs';
 import {matchingClosures,KPN_STATUS_URL} from './trailStatus.mjs';
 import {loadTripConditions,type Conditions} from './tripConditions';
 export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
+ const WEATHER_PLACES=weatherPlaces(ACTIVE_REGION.id);
  const details=document.createElement('details');details.className='trip-brief';details.innerHTML='<summary>Odprawa przed wyjściem <span>Warunki, dostępność i powrót</span></summary><div data-brief-body></div><button type="button" data-refresh>Odśwież warunki</button><p data-status role="status"></p>';
  mount.append(details);const body=details.querySelector<HTMLElement>('[data-brief-body]')!,status=details.querySelector<HTMLElement>('[data-status]')!,refresh=details.querySelector<HTMLButtonElement>('[data-refresh]')!;
  let data:Conditions|undefined,busy=false;
@@ -39,6 +41,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   link('Źródło: IMGW-PIB','https://danepubliczne.imgw.pl/');link('MET Norway · CC BY 4.0','https://api.met.no/doc/License');
   paragraph('Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane zostały przetworzone.');
   heading('Zamknięcia i komunikaty');
+  if(ACTIVE_REGION.id==='karkonosze-izery'){
   const fresh=data?.status?.state==='available'&&Number.isFinite(Date.parse(data.status.fetchedAt))&&Date.now()-Date.parse(data.status.fetchedAt)<10*60000&&Date.parse(data.status.fetchedAt)<=Date.now()+60000;
   if(fresh){try{
    const hits=matchingClosures(route.points,data!.status.closures);
@@ -49,6 +52,8 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   else paragraph(data?'Nie udało się potwierdzić aktualnych zamknięć KPN. Sprawdź komunikat źródłowy.':'Aktualne zamknięcia zostaną sprawdzone po rozwinięciu odprawy.');
   paragraph('Dopasowanie orientacyjne w promieniu 80 m. Warstwa KPN nie obejmuje wszystkich zarządców i całych Izerów. Informacje nie służą do automatycznego omijania zamknięć.');
   link('Komunikat i mapa zamknięć KPN',KPN_STATUS_URL);link('Ograniczenia po stronie czeskiej · KRNAP','https://www.krnap.cz/aktuality/aktualni-omezeni-na-cestach/');link('Komunikaty Nadleśnictwa Świeradów','https://swieradow.wroclaw.lasy.gov.pl/aktualnosci');link('Ostrzeżenia IMGW','https://meteo.imgw.pl/');
+  }else{paragraph('Nie potwierdzono automatycznie dostępności szlaków. Sprawdź zamknięcia sezonowe, ograniczenia nocne i trudność techniczną.');for(const source of ACTIVE_REGION.links||[])link(source.name,source.url);link('Ostrzeżenia IMGW','https://meteo.imgw.pl/');}
+
  }
  async function load(force=false){if(busy||mount.hidden||!details.getClientRects().length)return;busy=true;refresh.disabled=true;status.textContent='Sprawdzanie pogody i zamknięć…';try{data=await loadTripConditions(force);render();status.textContent='Sprawdzono '+weatherTime(new Date(data.checkedAt).toISOString())+'. Brakujące dane oznaczono w odprawie.';}finally{busy=false;refresh.disabled=false;}}
  details.addEventListener('toggle',()=>{if(details.open)void load();});refresh.onclick=()=>void load(true);
