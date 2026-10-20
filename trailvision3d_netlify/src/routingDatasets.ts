@@ -1,0 +1,5 @@
+// Explicit bundle-bound imports: no user-supplied URL or stale remote index.
+// A new region gets its own module and is loaded only by its Worker session.
+export const routingDatasets:Record<string,()=>Promise<any>>={
+ 'karkonosze-izery':()=>import('./datasets/karkonoszeIzery'),
+};

@@ -1,3 +1,4 @@
-import region from './region.json';
-export const REGION_BBOX=region.bbox as [number,number,number,number];
+import {getRegion} from './regionCatalog.mjs';
+const region=getRegion();
+export const REGION_BBOX=[...region.bbox] as [number,number,number,number];
 export const REGION_NAME=region.name;

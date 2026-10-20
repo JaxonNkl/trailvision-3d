@@ -1,0 +1,105 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "sudety",
+  "bbox": [
+    14.4,
+    49.65,
+    18.1,
+    51.1
+  ],
+  "preparedAt": "2026-10-20T07:05:26.951889+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "dolnoslaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+      "sha256": "6b0d167ca1cd97ffd15e9d90390fd30cb293f8da46fc575b237b449e67ee2d69",
+      "bytes": 181604145,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "opolskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/opolskie-latest.osm.pbf",
+      "sha256": "69ff75805708bf8e809ab9774f0e1f9c3e8bfc90e6573a2d52aeec57124fce27",
+      "bytes": 54700461,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "slaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+      "sha256": "ff4a950140757cb26f93eceb303980cf4e2af60c14f293957958c06b92276bcf",
+      "bytes": 186084345,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "liberecky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/liberecky-latest.osm.pbf",
+      "sha256": "00571f96fe0c2c09fe6c6f27dc625f2f20afb1b2c2109ac2cf0987b99dc9039c",
+      "bytes": 47017902,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "kralovehradecky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/kralovehradecky-latest.osm.pbf",
+      "sha256": "108e68ea09f954b5842f6505b8a26f701847a8e95bfde512caed70c39e8ae354",
+      "bytes": 60099589,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "pardubicky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/pardubicky-latest.osm.pbf",
+      "sha256": "e7dd78a598ec6e84e5dab88682abbc2a72ccead0ce0688748945f691abf1f2a5",
+      "bytes": 55202656,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "olomoucky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/olomoucky-latest.osm.pbf",
+      "sha256": "3f3c78c266013df904e60c4d9ad5d54d6d36598bc977a21e0825454514ca2b14",
+      "bytes": 58027412,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "moravskoslezky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/moravskoslezky-latest.osm.pbf",
+      "sha256": "66de77675569ec4d55796ee16c59cc397b344bdaa9a0da0d6e392eebe661cb4e",
+      "bytes": 80324054,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "ustecky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/ustecky-latest.osm.pbf",
+      "sha256": "27c82be3c650b3c1f89f5687962af4380b6865c57fe39305a963a124963f975e",
+      "bytes": 112112881,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "sachsen-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/germany/sachsen-latest.osm.pbf",
+      "sha256": "a2e063944b2a3d237382a0a7bebc6c5596c53b247c1d24d997fd30580f702ac9",
+      "bytes": 269296784,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 103643,
+    "missingEndpointSegments": 16579,
+    "restrictedNodeSegments": 5839,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 305,
+    "nodes": 6149529,
+    "ways": 842884,
+    "relations": 6144,
+    "edges": 10631370,
+    "way_colours": 117917
+  },
+  "runtimeReady": false,
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}

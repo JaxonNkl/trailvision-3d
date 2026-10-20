@@ -4,6 +4,7 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import { sitePages } from "./site/render.mjs";
 export default defineConfig({
   appType: "mpa",
+  worker: {format: 'es'},
   build: {
     manifest: true,
     rollupOptions: {

@@ -1,7 +1,7 @@
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
 import {formatDuration} from './routeProfile.mjs';
 import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY,ROUTE_LIBRARY_BACKUP_LIMIT} from './savedRoutes.mjs';
-type Draft={points:{name:string;point:number[]}[];ready:boolean;networkVersion?:string;stats?:any;schedule?:{departure:string;breakMinutes:number;pace?:string}};
+type Draft={points:{name:string;point:number[]}[];ready:boolean;regionId?:string;networkVersion?:string;stats?:any;schedule?:{departure:string;breakMinutes:number;pace?:string}};
 export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;open:(record:any)=>Promise<boolean>}){
  const shell=document.createElement('details');shell.className='saved-routes';
  shell.innerHTML='<summary>Moje trasy <span data-count>0</span></summary><p class="saved-notice">Zapis na tym urządzeniu, w tej przeglądarce i dla tego adresu strony. Pobierz kopię przed czyszczeniem danych lub zmianą urządzenia.</p><label for="saved-route-name">Nazwa trasy</label><input id="saved-route-name" maxlength="80" placeholder="Np. Poranek na Stogu" autocomplete="off"><div class="saved-actions"><button type="button" data-save>Zapisz jako nową</button><button type="button" data-update disabled>Aktualizuj otwartą</button></div><p data-state></p><p data-status role="status"></p><ul data-list></ul><div class="saved-actions"><button type="button" data-export>Pobierz kopię</button><button type="button" data-import>Wczytaj kopię</button><input type="file" data-file hidden accept=".json,application/json"></div>';
