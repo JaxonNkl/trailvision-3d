@@ -1,2 +1,2 @@
 // Existing installed PWAs may still launch at /. Keep their entry in the atlas.
-if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){window.location.replace('/mapa/'+window.location.search+window.location.hash);}
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){const params=new URLSearchParams(window.location.search);if(['en','de'].includes(document.documentElement.lang))params.set('lang',document.documentElement.lang);window.location.replace('/mapa/'+(params.size?'?'+params.toString():'')+window.location.hash);}

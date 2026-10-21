@@ -1,0 +1,4514 @@
+{
+  "(bez podejść i zejść)": [
+    "(excluding ascent and descent)",
+    "(ohne Auf- und Abstiege)"
+  ],
+  "(niepełne wysokości)": [
+    "(incomplete elevation data)",
+    "(unvollständige Höhendaten)"
+  ],
+  ". Brakujące dane oznaczono w odprawie.": [
+    ". Missing data is noted in the trip briefing.",
+    ". Fehlende Daten sind in der Tourenübersicht vermerkt."
+  ],
+  ". Czas pomiaru oraz źródło są podane przy danych.": [
+    ". The reading time and source appear alongside the data.",
+    ". Messzeit und Quelle stehen bei den Werten."
+  ],
+  ". Czasy i wysokości są przybliżone; propozycje nie stanowią potwierdzenia dostępności szlaków.": [
+    ". Times and elevations are approximate; suggestions do not confirm that trails are open.",
+    ". Zeiten und Höhen sind Näherungswerte; Vorschläge bestätigen keine offenen Wege."
+  ],
+  ". Nie obejmują całych Izerów, Czech i wszystkich zarządców.": [
+    ". They do not cover all of the Jizera Mountains, Czechia or every land manager.",
+    ". Sie decken nicht das gesamte Isergebirge, Tschechien oder alle zuständigen Stellen ab."
+  ],
+  ". Wyłącz i włącz warstwę, aby ponowić.": [
+    ". Turn the layer off and on to retry.",
+    ". Zum Wiederholen die Ebene aus- und wieder einschalten."
+  ],
+  "0 punktów": [
+    "0 points",
+    "0 Punkte"
+  ],
+  "20 godzin · bardzo długa wyprawa": [
+    "20 hours · a very long tour",
+    "20 Stunden · sehr lange Tour"
+  ],
+  "404 / TEN SZLAK TU SIĘ KOŃCZY": [
+    "404 / THIS TRAIL ENDS HERE",
+    "404 / HIER ENDET DIESER WEG"
+  ],
+  "6 miejsc · rozwiń, aby sprawdzić dane": [
+    "6 locations · expand to see the data",
+    "6 Orte · für die Daten aufklappen"
+  ],
+  "ATLAS GÓRSKI ·": [
+    "MOUNTAIN ATLAS ·",
+    "BERGATLAS ·"
+  ],
+  "ATLAS GÓRSKI · BETA": [
+    "MOUNTAIN ATLAS · BETA",
+    "BERGATLAS · BETA"
+  ],
+  "Aktualizacja modelu:": [
+    "Model updated:",
+    "Modell aktualisiert:"
+  ],
+  "Aktualizuj otwartą": [
+    "Update current route",
+    "Geöffnete Tour aktualisieren"
+  ],
+  "Aktualne zamknięcia zostaną sprawdzone po rozwinięciu odprawy.": [
+    "Current closures will be checked when you expand the trip briefing.",
+    "Aktuelle Sperrungen werden beim Öffnen der Tourenübersicht geprüft."
+  ],
+  "Anuluj pomiar": [
+    "Cancel measurement",
+    "Messung abbrechen"
+  ],
+  "Anuluj zmianę": [
+    "Cancel change",
+    "Änderung abbrechen"
+  ],
+  "BETA": [
+    "BETA",
+    "BETA"
+  ],
+  "Bardzo długa trasa przez Izery i grań Karkonoszy. Meta przy Wang w górnym Karpaczu; rozważ podział na etapy.": [
+    "A very long route across the Jizera Mountains and the Karkonosze ridge. Finish at Wang in upper Karpacz; consider splitting it into stages.",
+    "Sehr lange Tour durch das Isergebirge und über den Riesengebirgskamm. Ziel ist Wang im oberen Karpacz; erwäge mehrere Etappen."
+  ],
+  "Bardzo długi wariant przez Halę Ornak i główną grań. Wymaga zaplanowania etapów, warunków oraz powrotu.": [
+    "A very long route via Hala Ornak and the main ridge. Plan stages, conditions and your return journey.",
+    "Sehr lange Variante über Hala Ornak und den Hauptkamm. Plane Etappen, Bedingungen und Rückweg."
+  ],
+  "Bardzo długie przejście od Wang przez Szrenicę, Orle i Stóg. Rozważ podział na etapy; transport powrotny poza planem.": [
+    "A very long walk from Wang via Szrenica, Orle and Stóg. Consider several stages; return transport is not included.",
+    "Sehr lange Wanderung von Wang über Szrenica, Orle und Stóg. Erwäge mehrere Etappen; die Rückfahrt ist nicht enthalten."
+  ],
+  "Bez doliczania": [
+    "No extra time",
+    "Ohne Zuschlag"
+  ],
+  "Bezpośrednia": [
+    "Direct",
+    "Direkt"
+  ],
+  "Bezpłatna publiczna beta · bez zakładania konta": [
+    "Free public beta · no account required",
+    "Kostenlose öffentliche Beta · ohne Konto"
+  ],
+  "Bieszczady. Widok na Połoninę Caryńską z Połoniny Małej Rawki. - panoramio.jpg": [
+    "Bieszczady. Widok na Połoninę Caryńską z Połoniny Małej Rawki. - panoramio.jpg",
+    "Bieszczady. Widok na Połoninę Caryńską z Połoniny Małej Rawki. - panoramio.jpg"
+  ],
+  "Brak aktualnych danych": [
+    "No current data",
+    "Keine aktuellen Daten"
+  ],
+  "Brak części katalogu OSM": [
+    "Part of the OSM catalogue is missing",
+    "Ein Teil des OSM-Katalogs fehlt"
+  ],
+  "Brak danych do porównania powrotu z zachodem słońca.": [
+    "Not enough data to compare your return with sunset.",
+    "Keine Daten zum Vergleich von Rückkehr und Sonnenuntergang."
+  ],
+  "Brak danych szlaków": [
+    "No trail data",
+    "Keine Wegedaten"
+  ],
+  "Brak danych terenu 3D. Dystanse są dostępne; czas nie uwzględnia podejść.": [
+    "No 3D terrain data. Distances are available; the time excludes ascent.",
+    "Keine 3D-Geländedaten. Entfernungen sind verfügbar; die Zeit berücksichtigt keine Aufstiege."
+  ],
+  "Brak danych warstwy w tym obszarze.": [
+    "No layer data in this area.",
+    "Keine Daten dieser Ebene in diesem Gebiet."
+  ],
+  "Brak danych wysokości trasy": [
+    "No route elevation data",
+    "Keine Höhendaten zur Tour"
+  ],
+  "Brak danych wysokości — podejścia i ocena nachylenia są nieznane.": [
+    "No elevation data — ascent and gradient cannot be assessed.",
+    "Keine Höhendaten — Aufstiege und Steigung können nicht beurteilt werden."
+  ],
+  "Brak dostępnego szlaku w promieniu 250 m. Wybierz punkt bliżej szlaku.": [
+    "No accessible trail within 250 m. Choose a point closer to a trail.",
+    "Kein zugänglicher Weg im Umkreis von 250 m. Wähle einen Punkt näher am Weg."
+  ],
+  "Brak dostępu do terenu 3D. Sprawdź konfigurację usługi.": [
+    "3D terrain is unavailable. Check the service configuration.",
+    "3D-Gelände ist nicht verfügbar. Prüfe die Dienstkonfiguration."
+  ],
+  "Brak geometrii": [
+    "No geometry",
+    "Keine Geometrie"
+  ],
+  "Brak katalogu punktów widokowych": [
+    "Viewpoint catalogue missing",
+    "Aussichtspunkt-Katalog fehlt"
+  ],
+  "Brak katalogu regionu.": [
+    "Regional catalogue missing.",
+    "Regionskatalog fehlt."
+  ],
+  "Brak lokalnych danych {{0}}: {{1}}": [
+    "Local {{0}} data is missing: {{1}}",
+    "Lokale Daten für {{0}} fehlen: {{1}}"
+  ],
+  "Brak obiektów w lokalnym katalogu.": [
+    "No matching places in the local catalogue.",
+    "Keine passenden Orte im lokalen Katalog."
+  ],
+  "Brak połączenia w lokalnej sieci między tymi punktami. Zmień punkt lub dodaj inny punkt pośredni.": [
+    "These points are not connected in the local network. Change a point or add another waypoint.",
+    "Diese Punkte sind im lokalen Wegenetz nicht verbunden. Ändere einen Punkt oder ergänze einen Zwischenpunkt."
+  ],
+  "Brak przygotowanej sieci dla regionu.": [
+    "No prepared network for this region.",
+    "Kein aufbereitetes Wegenetz für diese Region."
+  ],
+  "Brak punktu pogodowego blisko tej trasy.": [
+    "No weather location near this route.",
+    "Kein Wetterstandort in der Nähe dieser Tour."
+  ],
+  "Brak wyniku. Spróbuj innej nazwy lub wskaż miejsce na mapie.": [
+    "No results. Try another name or select a location on the map.",
+    "Keine Ergebnisse. Versuche einen anderen Namen oder wähle einen Ort auf der Karte."
+  ],
+  "Brak wysokości dla {{0}} punktów — profil zawiera przybliżenia.": [
+    "{{0}} points have no elevation — the profile contains estimates.",
+    "Für {{0}} Punkte fehlen Höhen — das Profil enthält Schätzwerte."
+  ],
+  "Brak wysokości jest oznaczany jako brak danych. Samo wyświetlenie śladu na terenie 3D nie sprawia, że plik zaczyna zawierać pomiary wysokości. Gdy brakuje części wartości, aplikacja opisuje profil jako przybliżony.": [
+    "Missing elevations are marked as unavailable. Displaying a track on 3D terrain does not add measured elevations to the file. A partially incomplete profile is marked as approximate.",
+    "Fehlende Höhen werden als fehlende Daten gekennzeichnet. Die Anzeige auf 3D-Gelände fügt der Datei keine gemessenen Höhen hinzu. Bei teilweise fehlenden Werten wird das Profil als Näherung gekennzeichnet."
+  ],
+  "Brak wysokości terenu dla regionu": [
+    "No terrain elevations for this region",
+    "Keine Geländehöhen für diese Region"
+  ],
+  "Brak wysokości w katalogu": [
+    "No elevation in the catalogue",
+    "Keine Höhenangabe im Katalog"
+  ],
+  "Brak wysokości — czas nie uwzględnia podejść i zejść.": [
+    "No elevations — the time excludes ascent and descent.",
+    "Keine Höhen — die Zeit berücksichtigt keine Auf- und Abstiege."
+  ],
+  "Brak zapisanego planu.": [
+    "No saved plan.",
+    "Kein gespeicherter Plan."
+  ],
+  "Brzegi Górne": [
+    "Brzegi Górne",
+    "Brzegi Górne"
+  ],
+  "Brzegi → Wetlina przez połoninę": [
+    "Brzegi → Wetlina across the mountain pasture",
+    "Brzegi → Wetlina über die Hochweide"
+  ],
+  "Bukowe Berdo z Mucznego — wyjście na grzbiet": [
+    "Bukowe Berdo from Muczne — a ridge walk",
+    "Bukowe Berdo ab Muczne — auf den Bergrücken"
+  ],
+  "Błąd importu GPX:": [
+    "GPX import error:",
+    "Fehler beim GPX-Import:"
+  ],
+  "Błąd modelu:": [
+    "Model error:",
+    "Modellfehler:"
+  ],
+  "Cała trasa": [
+    "Entire route",
+    "Gesamte Tour"
+  ],
+  "Cała trasa: 2 min 30 s": [
+    "Entire route: 2 min 30 s",
+    "Gesamte Tour: 2 Min. 30 Sek."
+  ],
+  "Cel": [
+    "Destination",
+    "Ziel"
+  ],
+  "Cel tutaj": [
+    "Finish here",
+    "Ziel hier setzen"
+  ],
+  "Cel znajduje się na grzbiecie, dlatego powrót jest częścią pełnego dystansu. W planerze możesz przedłużyć trasę, ale wtedy sprawdź nowe podejścia, godzinę zakończenia i zapas światła.": [
+    "The destination is on the ridge, so the return is included in the full distance. You can extend the route in the planner, then check the updated ascent, finish time and daylight margin.",
+    "Das Ziel liegt auf dem Kamm; der Rückweg ist daher in der Gesamtdistanz enthalten. Du kannst die Tour im Planer verlängern. Prüfe danach die Aufstiege, Endzeit und Tageslichtreserve erneut."
+  ],
+  "Cesium · zdjęcia: Cesium World Imagery · teren: Cesium ion ·": [
+    "Cesium · imagery: Cesium World Imagery · terrain: Cesium ion ·",
+    "Cesium · Luftbilder: Cesium World Imagery · Gelände: Cesium ion ·"
+  ],
+  "Charakter wariantu": [
+    "Route type",
+    "Art der Variante"
+  ],
+  "Chata na Pláni": [
+    "Chata na Pláni",
+    "Chata na Pláni"
+  ],
+  "Chatka Puchatka z Brzegów Górnych": [
+    "Chatka Puchatka from Brzegi Górne",
+    "Chatka Puchatka ab Brzegi Górne"
+  ],
+  "Chatka Puchatka z Brzegów Górnych — Połonina Wetlińska": [
+    "Chatka Puchatka from Brzegi Górne — Połonina Wetlińska",
+    "Chatka Puchatka ab Brzegi Górne — Połonina Wetlińska"
+  ],
+  "Chodzę okazjonalnie": [
+    "I hike occasionally",
+    "Ich wandere gelegentlich"
+  ],
+  "Chodzę regularnie": [
+    "I hike regularly",
+    "Ich wandere regelmäßig"
+  ],
+  "Co możesz zrobić?": [
+    "What can you do?",
+    "Was kannst du machen?"
+  ],
+  "Co sprawdzić przed wyjściem?": [
+    "What should you check before setting off?",
+    "Was solltest du vor dem Aufbruch prüfen?"
+  ],
+  "Copernicus GLO-30 (DSM) · EGM2008 · profil przybliżony; obejmuje roślinność i zabudowę.": [
+    "Copernicus GLO-30 (DSM) · EGM2008 · approximate profile; includes vegetation and buildings.",
+    "Copernicus GLO-30 (DSM) · EGM2008 · angenähertes Profil; enthält Vegetation und Gebäude."
+  ],
+  "Czas przybliżony; nie uwzględnia warunków na szlaku.": [
+    "Approximate time; trail conditions are not included.",
+    "Geschätzte Zeit; Wegbedingungen sind nicht berücksichtigt."
+  ],
+  "Czas uwzględnia dystans, podejścia, zejścia i wybrane tempo. Wysokości pochodzą z modelu terenu i mogą różnić się od oznaczeń na mapach. Czas nie obejmuje przerw i warunków na szlaku.": [
+    "The estimate includes distance, ascent, descent and your pace. Elevations come from a terrain model and may differ from map labels. Breaks and trail conditions are not included.",
+    "Die Schätzung berücksichtigt Entfernung, Auf- und Abstiege sowie dein Tempo. Höhen stammen aus einem Geländemodell und können von Kartenangaben abweichen. Pausen und Wegbedingungen sind nicht enthalten."
+  ],
+  "Czas z przerwami": [
+    "Time including breaks",
+    "Zeit einschließlich Pausen"
+  ],
+  "Czas, kondycja i porównanie wariantów": [
+    "Time, fitness and route comparison",
+    "Zeit, Kondition und Variantenvergleich"
+  ],
+  "Cztery pasma. Twój kierunek.": [
+    "Four mountain ranges. Your direction.",
+    "Vier Gebirge. Dein Ziel."
+  ],
+  "Czy GPX bez wysokości pokaże profil?": [
+    "Can a GPX without elevations show a profile?",
+    "Zeigt ein GPX ohne Höhen ein Höhenprofil?"
+  ],
+  "Czy TRAILVISION jest bezpłatny?": [
+    "Is TRAILVISION free?",
+    "Ist TRAILVISION kostenlos?"
+  ],
+  "Czy mogę używać atlasu na telefonie?": [
+    "Can I use the atlas on my phone?",
+    "Kann ich den Atlas auf dem Smartphone nutzen?"
+  ],
+  "Czy propozycja oznacza, że szlak jest otwarty?": [
+    "Does a suggested route mean the trail is open?",
+    "Bedeutet ein Vorschlag, dass der Weg geöffnet ist?"
+  ],
+  "Czy usunięcie wgranego GPX kasuje zapis?": [
+    "Does removing an imported GPX delete the saved copy?",
+    "Löscht das Entfernen einer importierten GPX-Datei auch die gespeicherte Tour?"
+  ],
+  "Część miejsc nie ma aktualnego odczytu.": [
+    "Some locations have no current reading.",
+    "Für einige Orte fehlen aktuelle Messwerte."
+  ],
+  "Część trasy jest poza lokalnym katalogiem: {{0}}.": [
+    "Part of the route is outside the local catalogue: {{0}}.",
+    "Ein Teil der Tour liegt außerhalb des lokalen Katalogs: {{0}}."
+  ],
+  "DOBRY POCZĄTEK WYCIECZKI": [
+    "A GOOD START TO YOUR HIKE",
+    "EIN GUTER START FÜR DEINE TOUR"
+  ],
+  "Dane OSM · sprawdź aktualną dostępność szlaków.": [
+    "OSM data · check current trail access.",
+    "OSM-Daten · aktuelle Begehbarkeit prüfen."
+  ],
+  "Dane dotyczą wskazanych punktów i obecnego terminu, nie całej trasy ani godziny przyszłego wyjścia.": [
+    "Data applies to the selected locations and current time, not the entire route or a future departure.",
+    "Die Daten gelten für die gewählten Orte und den aktuellen Zeitpunkt, nicht für die gesamte Tour oder einen späteren Aufbruch."
+  ],
+  "Dane sprawdzono niedawno. Godziny pomiarów są podane przy wartościach.": [
+    "Data checked recently. Reading times appear next to the values.",
+    "Daten kürzlich geprüft. Die Messzeiten stehen bei den Werten."
+  ],
+  "Dane tras przekraczają oczekiwany rozmiar.": [
+    "Route data exceeds the expected size.",
+    "Die Tourdaten überschreiten die erwartete Größe."
+  ],
+  "Dane tras są niekompletne lub nieaktualne. Odśwież stronę lub zgłoś problem.": [
+    "Route data is incomplete or outdated. Refresh the page or report a problem.",
+    "Die Tourdaten sind unvollständig oder veraltet. Lade die Seite neu oder melde ein Problem."
+  ],
+  "Do czasu marszu dodaj odpoczynek na górze oraz dojście z miejsca noclegu. Dla Stogu Izerskiego aplikacja może pokazywać prognozę modelową zamiast pomiaru ze stacji — sprawdź podpis źródła i godzinę danych.": [
+    "Add time for a rest at the summit and the walk from your accommodation. Stóg Izerski may show a model forecast rather than a station reading — check the source and data time.",
+    "Plane eine Pause am Gipfel und den Weg von deiner Unterkunft zusätzlich ein. Für Stóg Izerski kann eine Modellvorhersage statt eines Stationsmesswerts angezeigt werden — prüfe Quelle und Datenzeit."
+  ],
+  "Do własnej drogi.": [
+    "To your own path.",
+    "Zu deinem eigenen Weg."
+  ],
+  "Do zachodu pozostaje mniej niż godzina zapasu. Rozważ wcześniejsze wyjście.": [
+    "Less than an hour of daylight margin remains. Consider starting earlier.",
+    "Es bleibt weniger als eine Stunde Tageslichtreserve. Erwäge einen früheren Start."
+  ],
+  "Dodaj atlas do ekranu głównego i otwieraj go z własnej ikony.": [
+    "Add the atlas to your home screen and open it from its own icon.",
+    "Füge den Atlas zum Startbildschirm hinzu und öffne ihn über sein eigenes Symbol."
+  ],
+  "Dodaj do trasy": [
+    "Add to route",
+    "Zur Tour hinzufügen"
+  ],
+  "Dodaj punkt pośredni": [
+    "Add waypoint",
+    "Zwischenpunkt hinzufügen"
+  ],
+  "Dodano punkt. Kliknij kolejne miejsce lub zakończ wybieranie.": [
+    "Point added. Select another location or finish choosing.",
+    "Punkt hinzugefügt. Wähle den nächsten Ort oder beende die Auswahl."
+  ],
+  "Dodawaj kolejne punkty na mapie": [
+    "Add more points on the map",
+    "Weitere Punkte auf der Karte hinzufügen"
+  ],
+  "Dodawanie {{0}}… Możesz już wybrać kolejny punkt.": [
+    "Adding {{0}}… You can already choose the next point.",
+    "{{0}} wird hinzugefügt… Du kannst bereits den nächsten Punkt wählen."
+  ],
+  "Dokąd chcesz dotrzeć?": [
+    "Where do you want to go?",
+    "Wohin möchtest du gehen?"
+  ],
+  "Dokąd ruszamy?": [
+    "Where shall we go?",
+    "Wohin geht es?"
+  ],
+  "Dolina Kościeliska i Hala Ornak — trasa z Kir": [
+    "Dolina Kościeliska and Hala Ornak — from Kiry",
+    "Dolina Kościeliska und Hala Ornak — ab Kiry"
+  ],
+  "Dolina Kościeliska · Morskie Oko · Kasprowy Wierch": [
+    "Dolina Kościeliska · Morskie Oko · Kasprowy Wierch",
+    "Dolina Kościeliska · Morskie Oko · Kasprowy Wierch"
+  ],
+  "Dolina Kościeliska → Hala Ornak": [
+    "Dolina Kościeliska → Hala Ornak",
+    "Dolina Kościeliska → Hala Ornak"
+  ],
+  "Dolina Pięciu Stawów": [
+    "Dolina Pięciu Stawów",
+    "Dolina Pięciu Stawów"
+  ],
+  "Dom Śląski": [
+    "Dom Śląski",
+    "Dom Śląski"
+  ],
+  "Dopasowanie modelu": [
+    "Adjust model placement",
+    "Modell anpassen"
+  ],
+  "Dopasowanie orientacyjne w promieniu 80 m. Warstwa KPN nie obejmuje wszystkich zarządców i całych Izerów. Informacje nie służą do automatycznego omijania zamknięć.": [
+    "Approximate matching within 80 m. The KPN layer does not cover every land manager or all of the Jizera Mountains. It is not used to automatically avoid closures.",
+    "Ungefähre Zuordnung im Umkreis von 80 m. Die KPN-Ebene deckt nicht alle zuständigen Stellen und das gesamte Isergebirge ab. Sie dient nicht zur automatischen Umgehung von Sperrungen."
+  ],
+  "Dostępność szlaków nie jest potwierdzona automatycznie. Sprawdź komunikaty parków, ograniczenia sezonowe i trudność odcinków przed wyjściem.": [
+    "Trail access is not confirmed automatically. Check park notices, seasonal restrictions and section difficulty before setting off.",
+    "Die Begehbarkeit wird nicht automatisch bestätigt. Prüfe Parkmeldungen, saisonale Einschränkungen und den Schwierigkeitsgrad vor dem Aufbruch."
+  ],
+  "Dotarcie około": [
+    "Arrival around",
+    "Ankunft etwa"
+  ],
+  "Dron": [
+    "Drone",
+    "Drohne"
+  ],
+  "Duplikuj trasę {{0}}": [
+    "Duplicate route {{0}}",
+    "Tour {{0}} duplizieren"
+  ],
+  "Dwa schroniska i okolice Małego Stawu. Start przy Wang.": [
+    "Two mountain huts and the Mały Staw area. Start at Wang.",
+    "Zwei Berghütten und die Umgebung des Mały Staw. Start bei Wang."
+  ],
+  "Dwa szczyty oznaczają dodatkową drogę względem wyjścia wyłącznie na Stóg Izerski. Sprawdź pełny przebieg i czas na powrót, zanim zapiszesz trasę. Przerwy i ewentualne zwiedzanie nie mieszczą się automatycznie w samym czasie marszu.": [
+    "Visiting two peaks adds distance compared with Stóg Izerski alone. Check the full route and return time before saving. Breaks and sightseeing are not automatically included in walking time.",
+    "Zwei Gipfel bedeuten mehr Weg als nur der Aufstieg auf Stóg Izerski. Prüfe den gesamten Verlauf und die Rückkehrzeit vor dem Speichern. Pausen und Besichtigungen sind nicht automatisch in der Gehzeit enthalten."
+  ],
+  "Dystans obejmuje obie strony. W planerze sprawdzisz podejście i czas po uwzględnieniu tempa oraz przerw. Jeśli chcesz iść dalej, dodaj cel i porównaj nowe podsumowanie.": [
+    "The distance includes both directions. The planner shows ascent and time with your pace and breaks. To continue further, add a destination and compare the new summary.",
+    "Die Entfernung umfasst Hin- und Rückweg. Im Planer siehst du Aufstieg und Zeit mit deinem Tempo und deinen Pausen. Füge für eine längere Tour ein Ziel hinzu und vergleiche die neue Übersicht."
+  ],
+  "Długi wariant przez Rozsypaniec, Halicz i Tarnicę. Sprawdź pełny czas i zapas światła przed wyborem.": [
+    "A long route via Rozsypaniec, Halicz and Tarnica. Check the full duration and daylight margin before choosing.",
+    "Lange Variante über Rozsypaniec, Halicz und Tarnica. Prüfe Gesamtdauer und Tageslichtreserve vor der Auswahl."
+  ],
+  "Długi wariant z centrum do centrum przez Stóg Izerski i Orle. Potrzebny osobny plan powrotu do Świeradowa.": [
+    "A long centre-to-centre walk via Stóg Izerski and Orle. Arrange the return to Świeradów separately.",
+    "Lange Wanderung von Ortszentrum zu Ortszentrum über Stóg Izerski und Orle. Organisiere den Rückweg nach Świeradów separat."
+  ],
+  "Długie przejście przez Murowaniec i Dolinę Pięciu Stawów. Powrót z Palenicy organizujesz oddzielnie.": [
+    "A long traverse via Murowaniec and Dolina Pięciu Stawów. Arrange the return from Palenica separately.",
+    "Lange Durchquerung über Murowaniec und Dolina Pięciu Stawów. Organisiere die Rückfahrt ab Palenica separat."
+  ],
+  "Długie wyjścia są OK": [
+    "Long hikes are fine",
+    "Lange Touren sind in Ordnung"
+  ],
+  "Dłuższe piesze wyjście przez Halę Gąsienicową. Wjazd ani zjazd kolejką nie są częścią propozycji.": [
+    "A longer hike via Hala Gąsienicowa. Cable-car ascent or descent is not included.",
+    "Längere Wanderung über Hala Gąsienicowa. Eine Berg- oder Talfahrt mit der Seilbahn ist nicht enthalten."
+  ],
+  "Dłuższe podejście przez Kamieńczyk; wariant obejmuje szczyt i halę.": [
+    "A longer ascent via Kamieńczyk; includes the summit and the mountain pasture.",
+    "Längerer Aufstieg über Kamieńczyk; die Variante umfasst Gipfel und Alm."
+  ],
+  "Dłuższe wyjście na najwyższy szczyt regionu. Start przy Wang; powrót przez Samotnię.": [
+    "A longer walk to the region's highest peak. Start at Wang; return via Samotnia.",
+    "Längere Tour zum höchsten Gipfel der Region. Start bei Wang; Rückweg über Samotnia."
+  ],
+  "Dłuższe wyjście ze Świeradowa-Zdroju przez Stóg Izerski na Smrek, z powrotem przez Stóg. Wariant prowadzi przez granicę polsko-czeską i kończy się ponownie w mieście.": [
+    "A longer hike from Świeradów-Zdrój via Stóg Izerski to Smrek, returning via Stóg. It crosses the Polish–Czech border and finishes back in town.",
+    "Längere Wanderung ab Świeradów-Zdrój über Stóg Izerski zum Smrek und zurück über Stóg. Sie überquert die polnisch-tschechische Grenze und endet wieder im Ort."
+  ],
+  "Dłuższy wariant przez granicę polsko-czeską. Powrót przez Stóg Izerski.": [
+    "A longer route across the Polish–Czech border. Return via Stóg Izerski.",
+    "Längere Variante über die polnisch-tschechische Grenze. Rückweg über Stóg Izerski."
+  ],
+  "Dłuższy wariant ze startem przy Wang, wejściem na Śnieżkę i powrotem przez Samotnię. Katalog wskazuje kolejność punktów, a planer łączy je po lokalnej sieci szlaków.": [
+    "A longer route from Wang to Śnieżka and back via Samotnia. The catalogue defines the point order; the planner connects them along the local trail network.",
+    "Längere Variante von Wang auf die Śnieżka und zurück über Samotnia. Der Katalog gibt die Punktreihenfolge vor; der Planer verbindet sie über das lokale Wegenetz."
+  ],
+  "Ekspozycja zboczy": [
+    "Slope aspect",
+    "Hangexposition"
+  ],
+  "Etapy trasy": [
+    "Route stages",
+    "Tourenabschnitte"
+  ],
+  "Etykiety OSM: brak połączenia": [
+    "OSM labels: connection unavailable",
+    "OSM-Beschriftungen: keine Verbindung"
+  ],
+  "Filmowa · płynna": [
+    "Cinematic · smooth",
+    "Filmisch · fließend"
+  ],
+  "Filtr widoczności — planowanie korzysta ze wszystkich szlaków.": [
+    "Visibility filter — planning uses all trails.",
+    "Sichtbarkeitsfilter — die Planung nutzt alle Wege."
+  ],
+  "Formacja skalna na grzbiecie": [
+    "Rock formation on the ridge",
+    "Felsformation auf dem Kamm"
+  ],
+  "Formularz zgłoszeń otwiera zewnętrzną usługę Google Forms. Informacje, które zdecydujesz się tam wysłać, trafiają przez ten formularz do projektu. Nie wpisuj tokenów ani poufnych danych w zgłoszeniu.": [
+    "The feedback form opens Google Forms, an external service. Information you choose to send is submitted to the project through that form. Do not include tokens or confidential data.",
+    "Das Meldeformular öffnet den externen Dienst Google Forms. Deine dort eingegebenen Informationen werden darüber an das Projekt gesendet. Gib keine Tokens oder vertraulichen Daten ein."
+  ],
+  "GPX nie zawiera wysokości — profil niedostępny.": [
+    "The GPX contains no elevations — profile unavailable.",
+    "Die GPX-Datei enthält keine Höhen — kein Profil verfügbar."
+  ],
+  "Gdzie jest zapis i jak go przenieść?": [
+    "Where is my saved route and how can I transfer it?",
+    "Wo ist meine Tour gespeichert und wie übertrage ich sie?"
+  ],
+  "Gdzie są zapisane moje trasy?": [
+    "Where are my routes saved?",
+    "Wo werden meine Touren gespeichert?"
+  ],
+  "Godzina wyjścia dzisiaj": [
+    "Departure time today",
+    "Heutige Startzeit"
+  ],
+  "Godziny lokalne. Przerwy doliczamy do całej wyprawy, bez przypisywania do etapów.": [
+    "Local times. Breaks are added to the whole trip, not assigned to individual stages.",
+    "Ortszeiten. Pausen werden zur gesamten Tour addiert, nicht einzelnen Abschnitten zugeordnet."
+  ],
+  "Godziny w czasie polskim. Temperatura i wiatr mogą pochodzić z różnych terminów pomiaru. „Prognoza na teraz” jest szacunkiem modelu, nie odczytem ze stacji.": [
+    "Times are in Polish local time. Temperature and wind may have different reading times. A current forecast is a model estimate, not a station measurement.",
+    "Zeiten gelten für die polnische Ortszeit. Temperatur und Wind können unterschiedliche Messzeiten haben. Die aktuelle Vorhersage ist eine Modellschätzung, keine Stationsmessung."
+  ],
+  "Gotowy plan możesz zapisać pod własną nazwą.": [
+    "Save the completed plan under your own name.",
+    "Speichere den fertigen Plan unter einem eigenen Namen."
+  ],
+  "Grań Karkonoszy": [
+    "Karkonosze ridge",
+    "Riesengebirgskamm"
+  ],
+  "Górach Izerskich": [
+    "Jizera Mountains",
+    "Isergebirge"
+  ],
+  "Góry Izerskie": [
+    "Izery Mountains",
+    "Isergebirge"
+  ],
+  "Hala Gąsienicowa": [
+    "Hala Gąsienicowa",
+    "Hala Gąsienicowa"
+  ],
+  "Halicz i Tarnica z Wołosatego": [
+    "Halicz and Tarnica from Wołosate",
+    "Halicz und Tarnica ab Wołosate"
+  ],
+  "IMGW-PIB — dane źródłowe": [
+    "IMGW-PIB — source data",
+    "IMGW-PIB — Quelldaten"
+  ],
+  "Ile masz czasu?": [
+    "How much time do you have?",
+    "Wie viel Zeit hast du?"
+  ],
+  "Informacje o ograniczeniach KPN: źródła podlinkowane z": [
+    "KPN restrictions: sources linked from the",
+    "KPN-Einschränkungen: Quellen aus der"
+  ],
+  "Inne pasma": [
+    "Other mountain ranges",
+    "Andere Gebirge"
+  ],
+  "Inny pomysł na ten region.": [
+    "Another idea for this region.",
+    "Eine weitere Idee für diese Region."
+  ],
+  "Instalacja została anulowana. Możesz wrócić do niej z menu przeglądarki.": [
+    "Installation cancelled. You can return to it from the browser menu.",
+    "Installation abgebrochen. Du kannst sie später über das Browsermenü erneut aufrufen."
+  ],
+  "Instrukcja dotyczy publicznej bety TRAILVISION z obsługą zapisu GPX. Mapa i planowanie wymagają internetu; instalacja PWA nie zapewnia map offline.": [
+    "This guide covers GPX saving in the public TRAILVISION beta. Maps and planning require internet access; installing the PWA does not provide offline maps.",
+    "Diese Anleitung beschreibt das Speichern von GPX in der öffentlichen TRAILVISION-Beta. Karte und Planung benötigen Internet; die PWA-Installation stellt keine Offline-Karten bereit."
+  ],
+  "Inteligentne etykiety": [
+    "Smart labels",
+    "Intelligente Beschriftungen"
+  ],
+  "Invalid weather": [
+    "Invalid weather data",
+    "Ungültige Wetterdaten"
+  ],
+  "Jak dopasować tę trasę?": [
+    "How can you adapt this route?",
+    "Wie kannst du diese Tour anpassen?"
+  ],
+  "Jak odtworzyć GPX w 3D": [
+    "How to play a GPX in 3D",
+    "GPX in 3D abspielen"
+  ],
+  "Jak otworzyć i odtworzyć GPX w 3D? | TRAILVISION": [
+    "How to open and play a GPX in 3D | TRAILVISION",
+    "GPX in 3D öffnen und abspielen | TRAILVISION"
+  ],
+  "Jak przebiega ta propozycja?": [
+    "Where does this route go?",
+    "Wie verläuft diese Variante?"
+  ],
+  "Jak traktować propozycje?": [
+    "How should you use route suggestions?",
+    "Wie sind die Vorschläge zu verstehen?"
+  ],
+  "Jak wgrać GPX i rozpocząć odtwarzanie?": [
+    "How to import a GPX and start playback",
+    "GPX importieren und abspielen"
+  ],
+  "Jak wybrać trasę w {{0}}?": [
+    "How to choose a hike in {{0}}?",
+    "Wie wählst du eine Tour in {{0}}?"
+  ],
+  "Jelenia Góra": [
+    "Jelenia Góra",
+    "Jelenia Góra"
+  ],
+  "Jeleniowaty z Mucznego": [
+    "Jeleniowaty from Muczne",
+    "Jeleniowaty ab Muczne"
+  ],
+  "Jezioro w Dolinie Rybiego Potoku": [
+    "Lake in Dolina Rybiego Potoku",
+    "See in Dolina Rybiego Potoku"
+  ],
+  "Jeśli nocujesz w centrum Karpacza, uwzględnij dojście lub transport do Wang i powrót po zakończeniu wycieczki. Sprawdź komunikat KPN, szczególnie przy planowaniu w warunkach zimowych.": [
+    "If you stay in central Karpacz, allow for the walk or transport to Wang and the return after your hike. Check the KPN notice, especially in winter.",
+    "Wenn du im Zentrum von Karpacz übernachtest, plane den Weg oder Transport nach Wang und die Rückfahrt nach der Tour ein. Prüfe besonders im Winter die KPN-Meldungen."
+  ],
+  "Jeśli przeglądarka obsługuje instalację, użyj ikony instalacji przy pasku adresu lub odpowiedniej opcji w jej menu.": [
+    "If your browser supports installation, use the install icon near the address bar or the relevant browser-menu option.",
+    "Wenn dein Browser die Installation unterstützt, nutze das Installationssymbol an der Adressleiste oder die entsprechende Option im Browsermenü."
+  ],
+  "Jeżeli chcesz skorzystać z wyciągu, zmień punkty i zaplanuj właściwą metę. Godziny, bilety i przerwy w pracy kolei nie są uwzględniane automatycznie. Przed wejściem w partie szczytowe sprawdź pogodę dla Szrenicy.": [
+    "To use a lift, change the points and plan the right finish. Operating hours, tickets and service interruptions are not included automatically. Check the weather for Szrenica before entering the summit area.",
+    "Wenn du einen Lift nutzen möchtest, ändere die Punkte und plane das passende Ziel. Betriebszeiten, Tickets und Betriebsunterbrechungen werden nicht automatisch berücksichtigt. Prüfe das Wetter für Szrenica vor dem Aufstieg zum Gipfelbereich."
+  ],
+  "Jizerka · Góry Izerskie": [
+    "Jizerka · Jizera Mountains",
+    "Jizerka · Isergebirge"
+  ],
+  "KATALOG / POMYSŁY NA WYJŚCIE": [
+    "CATALOGUE / HIKING IDEAS",
+    "KATALOG / TOURENIDEEN"
+  ],
+  "Kalatówki": [
+    "Kalatówki",
+    "Kalatówki"
+  ],
+  "Kalatówki z Kuźnic — trasa piesza": [
+    "Kalatówki from Kuźnice — a walking route",
+    "Kalatówki ab Kuźnice — Wanderung"
+  ],
+  "Kamera automatycznie śledzi turystę. Porusz myszą na mapie, by przejąć sterowanie.": [
+    "The camera follows the hiker automatically. Move the map with the mouse to take control.",
+    "Die Kamera folgt automatisch dem Wanderer. Bewege die Karte mit der Maus, um die Steuerung zu übernehmen."
+  ],
+  "Kamera i tempo": [
+    "Camera and speed",
+    "Kamera und Tempo"
+  ],
+  "Kamera ręczna: lewy przycisk myszy — obrót, środkowy / Ctrl + przeciąganie — nachylenie, kółko — zoom.": [
+    "Manual camera: left mouse button to rotate, middle button / Ctrl + drag to tilt, wheel to zoom.",
+    "Freie Kamera: linke Maustaste zum Drehen, mittlere Taste / Strg + Ziehen zum Neigen, Mausrad zum Zoomen."
+  ],
+  "Karkonoskie propozycje różnią się punktem startowym i zakresem wyjścia. Trasa do Samotni nie jest tym samym planem co pętla na Śnieżkę, a wyjście pod Kamieńczyk nie obejmuje automatycznie wejścia na Szrenicę. Na każdej stronie podajemy start, zakończenie i punkty wariantu, żeby łatwiej było je porównać. Sprawdź też dojście z miejsca noclegu — nie każde wyjście zaczyna się w centrum miasta.": [
+    "Karkonosze suggestions have different starts and scopes. A walk to Samotnia is not a Śnieżka loop, and visiting Kamieńczyk does not automatically include Szrenica. Each page lists the start, finish and waypoints for comparison. Allow for the walk from your accommodation; not every hike starts in the town centre.",
+    "Die Vorschläge im Riesengebirge unterscheiden sich nach Startpunkt und Umfang. Der Weg zur Samotnia ist keine Śnieżka-Runde, und Kamieńczyk umfasst nicht automatisch Szrenica. Jede Seite nennt Start, Ziel und Punkte zum Vergleich. Plane den Weg von deiner Unterkunft ein; nicht jede Tour startet im Ortszentrum."
+  ],
+  "Karkonosze i Góry Izerskie": [
+    "Karkonosze and Izery Mountains",
+    "Riesengebirge und Isergebirge"
+  ],
+  "Karpacz · Świątynia Wang": [
+    "Karpacz · Wang church",
+    "Karpacz · Stabkirche Wang"
+  ],
+  "Karpacz → Szklarska przez Szrenicę": [
+    "Karpacz → Szklarska via Szrenica",
+    "Karpacz → Szklarska über Szrenica"
+  ],
+  "Karpacz → Świeradów przez Izery": [
+    "Karpacz → Świeradów via the Jizera Mountains",
+    "Karpacz → Świeradów durch das Isergebirge"
+  ],
+  "Katalog projektu": [
+    "Project catalogue",
+    "Projektkatalog"
+  ],
+  "Każda wyprawa zaczyna się od punktu.": [
+    "Every adventure starts with a point.",
+    "Jede Tour beginnt mit einem Punkt."
+  ],
+  "Każde pasmo ma osobny plan. Zapisane trasy znajdziesz w „Moich trasach”.": [
+    "Each region has its own plan. Find saved routes in My routes.",
+    "Jede Region hat ihren eigenen Plan. Gespeicherte Touren findest du unter Meine Touren."
+  ],
+  "Kiry → Kuźnice przez Kasprowy": [
+    "Kiry → Kuźnice via Kasprowy",
+    "Kiry → Kuźnice über Kasprowy"
+  ],
+  "Klikaj na mapie, aby dodać punkty trasy.": [
+    "Click the map to add route points.",
+    "Klicke auf die Karte, um Tourpunkte hinzuzufügen."
+  ],
+  "Kliknij na mapie, aby dodać punkt trasy.": [
+    "Click the map to add a route point.",
+    "Klicke auf die Karte, um einen Tourpunkt hinzuzufügen."
+  ],
+  "Kliknij punkt profilu, aby przesunąć turystę": [
+    "Click the profile to move the hiker",
+    "Klicke ins Profil, um den Wanderer zu versetzen"
+  ],
+  "Kolorowe szlaki": [
+    "Colour-coded trails",
+    "Farbige Wanderwege"
+  ],
+  "Kolory nachylenia trasy": [
+    "Route gradient colours",
+    "Farben der Wegsteigung"
+  ],
+  "Komunikat i mapa zamknięć KPN": [
+    "KPN notices and closure map",
+    "KPN-Meldungen und Sperrungskarte"
+  ],
+  "Komunikat turystyczny KPN ↗": [
+    "KPN visitor notice ↗",
+    "KPN-Touristenmeldung ↗"
+  ],
+  "Komunikaty Nadleśnictwa Świeradów": [
+    "Świeradów Forest District notices",
+    "Meldungen des Forstamts Świeradów"
+  ],
+  "Komunikaty dla tego pasma:": [
+    "Notices for this mountain range:",
+    "Meldungen für dieses Gebirge:"
+  ],
+  "Kontakt": [
+    "Contact",
+    "Kontakt"
+  ],
+  "Kontakt i uwagi": [
+    "Contact and feedback",
+    "Kontakt und Rückmeldungen"
+  ],
+  "Kopia może mieć maksymalnie 16 MB.": [
+    "Backup size is limited to 16 MB.",
+    "Die Sicherung darf höchstens 16 MB groß sein."
+  ],
+  "Krótsze wyjście z Kuźnic na Kalatówki i powrót do tego samego punktu. Celem propozycji jest hotel górski, bez dalszego wejścia na Kasprowy Wierch.": [
+    "A shorter walk from Kuźnice to Kalatówki and back. The destination is the mountain hotel, without continuing to Kasprowy Wierch.",
+    "Kürzere Wanderung von Kuźnice nach Kalatówki und zurück. Ziel ist das Berghotel, ohne weiteren Aufstieg auf Kasprowy Wierch."
+  ],
+  "Krótszy wariant na Jeleniowaty i z powrotem do Mucznego. Dostępność wieży widokowej sprawdź u zarządcy.": [
+    "A shorter return route to Jeleniowaty from Muczne. Check tower access with its operator.",
+    "Kürzere Tour ab Muczne nach Jeleniowaty und zurück. Prüfe den Zugang zum Aussichtsturm beim Betreiber."
+  ],
+  "Krótszy wariant z powrotem tą samą drogą. Start w górnej części Karpacza.": [
+    "A shorter out-and-back route. Starts in upper Karpacz.",
+    "Kürzere Tour mit gleichem Hin- und Rückweg. Start im oberen Karpacz."
+  ],
+  "Kuźnice": [
+    "Kuźnice",
+    "Kuźnice"
+  ],
+  "Kuźnice są punktem startowym, a nie centrum Zakopanego. Dojazd, parking i dojście z noclegu organizujesz osobno. Sprawdź aktualne zasady TPN.": [
+    "Kuźnice is the start, not central Zakopane. Arrange transport, parking and the walk from your accommodation separately. Check current TPN rules.",
+    "Der Start liegt in Kuźnice, nicht im Zentrum von Zakopane. Organisiere Anfahrt, Parkplatz und den Weg von deiner Unterkunft separat. Prüfe die aktuellen TPN-Regeln."
+  ],
+  "Kuźnice → Kalatówki i powrót": [
+    "Kuźnice → Kalatówki and back",
+    "Kuźnice → Kalatówki und zurück"
+  ],
+  "Kuźnice → Palenica przez schroniska": [
+    "Kuźnice → Palenica via the mountain huts",
+    "Kuźnice → Palenica über die Berghütten"
+  ],
+  "Kuźnice, Palenica Białczańska i Dolina Kościeliska. Wybierz propozycję, sprawdź jej profil i otwórz właściwy region planera 3D.": [
+    "Kuźnice, Palenica Białczańska and Dolina Kościeliska. Choose a suggestion, check its profile and open the matching region in the 3D planner.",
+    "Kuźnice, Palenica Białczańska und Dolina Kościeliska. Wähle einen Vorschlag, prüfe das Profil und öffne die passende Region im 3D-Planer."
+  ],
+  "Legenda szlaków": [
+    "Trail legend",
+    "Wanderweg-Legende"
+  ],
+  "Lista miejsc jeszcze się wczytuje. Wyniki pojawią się tutaj automatycznie.": [
+    "The places catalogue is still loading. Results will appear here automatically.",
+    "Der Ortskatalog wird noch geladen. Ergebnisse erscheinen hier automatisch."
+  ],
+  "Lista zapisów zmieniła się w innej karcie. Otwartą trasę zapisz jako nową lub otwórz ponownie przed aktualizacją.": [
+    "Saved routes changed in another tab. Save the open route as new or reopen it before updating.",
+    "Gespeicherte Touren wurden in einem anderen Tab geändert. Speichere die geöffnete Tour neu oder öffne sie vor dem Aktualisieren erneut."
+  ],
+  "Lokalny OSM: {{0}} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.": [
+    "Local OSM: {{0}} viewpoints. Trails and surfaces load independently.",
+    "Lokales OSM: {{0}} Aussichtspunkte. Wege und Oberflächen werden unabhängig geladen."
+  ],
+  "Lokalny katalog OSM: wczytywanie…": [
+    "Loading the local OSM catalogue…",
+    "Lokaler OSM-Katalog wird geladen…"
+  ],
+  "MASZ JUŻ SWOJĄ TRASĘ?": [
+    "ALREADY HAVE A ROUTE?",
+    "HAST DU SCHON EINE TOUR?"
+  ],
+  "Maksymalnie 12 punktów planu.": [
+    "A plan can contain up to 12 points.",
+    "Ein Plan kann höchstens 12 Punkte enthalten."
+  ],
+  "Mapa gotowa. Przygotowywanie terenu 3D…": [
+    "Map ready. Preparing 3D terrain…",
+    "Karte bereit. 3D-Gelände wird vorbereitet…"
+  ],
+  "Mapa i planowanie wymagają internetu. Instalacja nie pobiera map offline. Zapisane trasy pozostają na tym urządzeniu; nie są synchronizowane z innymi urządzeniami.": [
+    "Maps and planning require internet access. Installation does not download offline maps. Saved routes stay on this device and are not synced to others.",
+    "Karte und Planung benötigen Internet. Die Installation lädt keine Offline-Karten. Gespeicherte Touren bleiben auf diesem Gerät und werden nicht synchronisiert."
+  ],
+  "Mapa i warstwy": [
+    "Map and layers",
+    "Karte und Ebenen"
+  ],
+  "Mapa nie została wczytana": [
+    "The map could not be loaded",
+    "Die Karte konnte nicht geladen werden"
+  ],
+  "Mapa nie została wczytana. Spróbuj odświeżyć stronę.": [
+    "The map could not be loaded. Try refreshing the page.",
+    "Die Karte konnte nicht geladen werden. Versuche die Seite neu zu laden."
+  ],
+  "Mapa niedostępna": [
+    "Map unavailable",
+    "Karte nicht verfügbar"
+  ],
+  "Mapa pozostaje dostępna.": [
+    "The map remains available.",
+    "Die Karte bleibt verfügbar."
+  ],
+  "Masz gotowy ślad wycieczki? W TRAILVISION możesz go obejrzeć, odtworzyć i zachować do kolejnego otwarcia. Wgrany GPX pozostaje oryginalnym śladem — nie przeliczamy go po sieci szlaków.": [
+    "Already have a hiking track? View, play and save it in TRAILVISION. An imported GPX remains the original track — we do not recalculate it along the trail network.",
+    "Du hast bereits eine Wanderaufzeichnung? In TRAILVISION kannst du sie ansehen, abspielen und speichern. Ein importiertes GPX bleibt der Originaltrack — wir berechnen ihn nicht über das Wegenetz neu."
+  ],
+  "Masz uwagę o aplikacji lub zauważasz nieprawidłowy przebieg? Napisz na": [
+    "Have feedback or noticed an incorrect route? Write to",
+    "Hast du eine Rückmeldung oder einen fehlerhaften Verlauf bemerkt? Schreibe an"
+  ],
+  "Meta": [
+    "Finish",
+    "Ziel"
+  ],
+  "Miejscowości": [
+    "Towns and villages",
+    "Ortschaften"
+  ],
+  "Miejscowość": [
+    "Town or village",
+    "Ortschaft"
+  ],
+  "Model 3D: obserwatorium na Śnieżce. Schroniska i pozostałe obiekty są oznaczone punktami i nazwami.": [
+    "3D model: the observatory on Śnieżka. Mountain huts and other places are marked with points and names.",
+    "3D-Modell: die Wetterwarte auf der Śnieżka. Berghütten und andere Orte sind mit Punkten und Namen markiert."
+  ],
+  "Model terenu wskazuje miejscami strome odcinki.": [
+    "The terrain model indicates some steep sections.",
+    "Das Geländemodell zeigt stellenweise steile Abschnitte."
+  ],
+  "Moje trasy": [
+    "My routes",
+    "Meine Touren"
+  ],
+  "Morskie Oko z Palenicy Białczańskiej — pieszo": [
+    "Morskie Oko from Palenica Białczańska — on foot",
+    "Morskie Oko ab Palenica Białczańska — zu Fuß"
+  ],
+  "Możesz zapisać do 50 tras. Usuń jedną lub pobierz kopię.": [
+    "You can save up to 50 routes. Remove one or download a backup.",
+    "Du kannst höchstens 50 Touren speichern. Entferne eine oder lade eine Sicherung herunter."
+  ],
+  "Możliwości atlasu": [
+    "Atlas features",
+    "Funktionen des Atlas"
+  ],
+  "Muczne jest miejscem startowym. Dojazd, parking i dojście od noclegu pozostają poza tym wariantem. Sprawdź komunikaty BdPN oraz właściwych zarządców dojść.": [
+    "The start is in Muczne. Transport, parking and the walk from your accommodation are not included. Check BdPN notices and the relevant land managers.",
+    "Start ist in Muczne. Anfahrt, Parkplatz und der Weg von der Unterkunft sind nicht enthalten. Prüfe die Meldungen des BdPN und der zuständigen Stellen für die Zugangswege."
+  ],
+  "Muczne → Wołosate przez Tarnicę": [
+    "Muczne → Wołosate via Tarnica",
+    "Muczne → Wołosate über Tarnica"
+  ],
+  "Na głównej grani Tatr": [
+    "On the main Tatra ridge",
+    "Auf dem Hauptkamm der Tatra"
+  ],
+  "Nachylenie i ekspozycja wymagają normalnych terenu. Kolory szlaków według OSM.": [
+    "Slope and aspect require terrain normals. Trail colours follow OSM data.",
+    "Steigung und Exposition benötigen Geländenormalen. Die Wegfarben folgen den OSM-Daten."
+  ],
+  "Nachylenie zboczy": [
+    "Slope gradient",
+    "Hangneigung"
+  ],
+  "Naciśnij „Wybierz plik GPX” i wskaż plik na urządzeniu. Po imporcie zobaczysz jego nazwę i dystans. Aplikacja obsługuje ślady do 12 000 punktów.": [
+    "Press Choose GPX file and select a file on your device. After import, its name and distance appear. The app supports tracks with up to 12,000 points.",
+    "Drücke GPX-Datei wählen und wähle eine Datei auf deinem Gerät. Nach dem Import siehst du Namen und Entfernung. Die App unterstützt Tracks mit bis zu 12.000 Punkten."
+  ],
+  "Najkrótsza": [
+    "Shortest",
+    "Kürzeste"
+  ],
+  "Najmniej podejść": [
+    "Least ascent",
+    "Wenigste Aufstiege"
+  ],
+  "Najniżej": [
+    "Lowest point",
+    "Tiefster Punkt"
+  ],
+  "Najpierw wczytaj region do planowania.": [
+    "Load the planning region first.",
+    "Lade zuerst die Planungsregion."
+  ],
+  "Najpierw wybierz punkt startowy.": [
+    "Choose a start point first.",
+    "Wähle zuerst einen Startpunkt."
+  ],
+  "Najwięcej punktów programu": [
+    "Most places to visit",
+    "Die meisten Stationen"
+  ],
+  "Najwyżej": [
+    "Highest point",
+    "Höchster Punkt"
+  ],
+  "Najwyższy szczyt polskich Bieszczadów": [
+    "Highest peak in the Polish Bieszczady",
+    "Höchster Gipfel der polnischen Bieszczady"
+  ],
+  "Nawigacja główna": [
+    "Main navigation",
+    "Hauptnavigation"
+  ],
+  "Nazwa trasy": [
+    "Route name",
+    "Tourname"
+  ],
+  "Nie ma już wybranego punktu. Wybierz go ponownie.": [
+    "The selected point no longer exists. Select it again.",
+    "Der gewählte Punkt existiert nicht mehr. Wähle ihn erneut."
+  ],
+  "Nie można odczytać zapisanych tras. Dane zachowano; nie zapisuj ich ponownie przed odzyskaniem kopii.": [
+    "Saved routes could not be read. Data was preserved; do not overwrite it before recovering a backup.",
+    "Gespeicherte Touren konnten nicht gelesen werden. Die Daten bleiben erhalten; überschreibe sie nicht, bevor du eine Sicherung wiederhergestellt hast."
+  ],
+  "Nie odczytano": [
+    "Could not read",
+    "Nicht gelesen"
+  ],
+  "Nie odczytano aktualnej sieci szlaków. Odśwież stronę lub zgłoś problem.": [
+    "The current trail network could not be read. Refresh the page or report a problem.",
+    "Das aktuelle Wegenetz konnte nicht gelesen werden. Lade die Seite neu oder melde ein Problem."
+  ],
+  "Nie odczytano powierzchni mapy. Poczekaj na teren lub kliknij inne miejsce.": [
+    "Could not read the map surface. Wait for terrain or click elsewhere.",
+    "Die Kartenoberfläche konnte nicht gelesen werden. Warte auf das Gelände oder klicke woanders."
+  ],
+  "Nie odczytano punktów widokowych. Ponów ich przełącznikiem.": [
+    "Viewpoints could not be read. Toggle their switch to retry.",
+    "Aussichtspunkte konnten nicht gelesen werden. Zum Wiederholen aus- und einschalten."
+  ],
+  "Nie otwarto trasy — plan został zmieniony lub otwieranie przerwano.": [
+    "Route not opened — the plan changed or opening was cancelled.",
+    "Tour nicht geöffnet — der Plan wurde geändert oder das Öffnen abgebrochen."
+  ],
+  "Nie pobrano części terenu 3D. Sprawdź połączenie i ponów próbę.": [
+    "Some 3D terrain could not be downloaded. Check your connection and retry.",
+    "Ein Teil des 3D-Geländes konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut."
+  ],
+  "Nie pobrano części zdjęć Cesium. Sprawdź połączenie lub wybierz OSM.": [
+    "Some Cesium imagery could not be downloaded. Check your connection or choose OSM.",
+    "Ein Teil der Cesium-Luftbilder konnte nicht geladen werden. Prüfe die Verbindung oder wähle OSM."
+  ],
+  "Nie potwierdzono automatycznie dostępności szlaków. Sprawdź zamknięcia sezonowe, ograniczenia nocne i trudność techniczną.": [
+    "Trail access has not been confirmed automatically. Check seasonal closures, night-time restrictions and technical difficulty.",
+    "Die Begehbarkeit wurde nicht automatisch bestätigt. Prüfe saisonale Sperrungen, Nachtregelungen und technische Schwierigkeit."
+  ],
+  "Nie udało się odczytać odpowiedzi planera. Spróbuj ponownie.": [
+    "The planner response could not be read. Try again.",
+    "Die Antwort des Planers konnte nicht gelesen werden. Versuche es erneut."
+  ],
+  "Nie udało się otworzyć instalacji. Skorzystaj z instrukcji poniżej.": [
+    "Installation could not be opened. Follow the instructions below.",
+    "Die Installation konnte nicht geöffnet werden. Nutze die Anleitung unten."
+  ],
+  "Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.": [
+    "The suggestion could not be opened. You can choose points in the planner.",
+    "Der Vorschlag konnte nicht geöffnet werden. Du kannst Punkte im Planer wählen."
+  ],
+  "Nie udało się otworzyć wariantu. Spróbuj ponownie.": [
+    "The variant could not be opened. Try again.",
+    "Die Variante konnte nicht geöffnet werden. Versuche es erneut."
+  ],
+  "Nie udało się pobrać pogody. Mapa pozostaje dostępna.": [
+    "Weather could not be downloaded. The map remains available.",
+    "Das Wetter konnte nicht geladen werden. Die Karte bleibt verfügbar."
+  ],
+  "Nie udało się porównać przebiegu z warstwą KPN. Dostępność niepotwierdzona.": [
+    "The route could not be compared with the KPN layer. Access is unconfirmed.",
+    "Der Verlauf konnte nicht mit der KPN-Ebene verglichen werden. Die Begehbarkeit ist unbestätigt."
+  ],
+  "Nie udało się potwierdzić aktualnych zamknięć KPN. Sprawdź komunikat źródłowy.": [
+    "Current KPN closures could not be confirmed. Check the original notice.",
+    "Aktuelle KPN-Sperrungen konnten nicht bestätigt werden. Prüfe die Originalmeldung."
+  ],
+  "Nie udało się przygotować propozycji. Sprawdź połączenie i spróbuj ponownie.": [
+    "Suggestions could not be prepared. Check your connection and try again.",
+    "Vorschläge konnten nicht vorbereitet werden. Prüfe deine Verbindung und versuche es erneut."
+  ],
+  "Nie udało się sprawdzić zamknięć KPN. Dostępność propozycji nie jest potwierdzona; sprawdź oficjalne komunikaty przed wyjściem.": [
+    "KPN closures could not be checked. Access for suggestions is unconfirmed; check official notices before setting off.",
+    "KPN-Sperrungen konnten nicht geprüft werden. Die Begehbarkeit der Vorschläge ist unbestätigt; prüfe die offiziellen Meldungen vor dem Aufbruch."
+  ],
+  "Nie udało się uruchomić mapy. Sprawdź internet i obsługę WebGL w przeglądarce.": [
+    "The map could not start. Check internet access and WebGL support in your browser.",
+    "Die Karte konnte nicht gestartet werden. Prüfe Internetzugang und WebGL-Unterstützung deines Browsers."
+  ],
+  "Nie udało się wczytać narzędzia. Zamknij i rozwiń tę sekcję ponownie.": [
+    "The tool could not load. Close and reopen this section to retry.",
+    "Das Werkzeug konnte nicht geladen werden. Schließe und öffne diesen Abschnitt erneut."
+  ],
+  "Nie udało się wczytać nawierzchni. Wyłącz i włącz ją ponownie.": [
+    "Surfaces could not load. Turn the layer off and on to retry.",
+    "Oberflächen konnten nicht geladen werden. Schalte die Ebene aus und wieder ein."
+  ],
+  "Nie udało się wczytać propozycji. Spróbuj ponownie.": [
+    "Suggestions could not load. Try again.",
+    "Vorschläge konnten nicht geladen werden. Versuche es erneut."
+  ],
+  "Nie udało się wczytać terenu 3D. Możesz ponowić próbę.": [
+    "3D terrain could not load. You can retry.",
+    "3D-Gelände konnte nicht geladen werden. Du kannst es erneut versuchen."
+  ],
+  "Nie udało się wczytać warstwy szlaków. Wyłącz i włącz ją ponownie.": [
+    "The trail layer could not load. Turn it off and on to retry.",
+    "Die Wegeebene konnte nicht geladen werden. Schalte sie aus und wieder ein."
+  ],
+  "Nie uruchomiono planowania w tle. Spróbuj ponownie.": [
+    "Background planning could not start. Try again.",
+    "Die Planung im Hintergrund konnte nicht starten. Versuche es erneut."
+  ],
+  "Nie wczytano": [
+    "Could not load",
+    "Nicht geladen"
+  ],
+  "Nie wybrano pliku": [
+    "No file selected",
+    "Keine Datei ausgewählt"
+  ],
+  "Nie zakładaj, że wyjście do wodospadu jest bezstopniowe lub dostępne dla wózka na całej długości. Katalog nie potwierdza dostępności technicznej. Przed wizytą sprawdź komunikaty KPN i warunki na dojściu.": [
+    "Do not assume the waterfall walk is step-free or fully wheelchair-accessible. The catalogue does not confirm accessibility. Check KPN notices and approach conditions before visiting.",
+    "Gehe nicht davon aus, dass der Weg zum Wasserfall stufenlos oder vollständig rollstuhlgerecht ist. Der Katalog bestätigt keine Barrierefreiheit. Prüfe die KPN-Meldungen und Zugangsbedingungen vor dem Besuch."
+  ],
+  "Nie zapisano zmian. Pamięć przeglądarki jest pełna lub niedostępna. Pobierz GPX bieżącej trasy.": [
+    "Changes were not saved. Browser storage is full or unavailable. Download a GPX of the current route.",
+    "Änderungen wurden nicht gespeichert. Der Browserspeicher ist voll oder nicht verfügbar. Lade ein GPX der aktuellen Tour herunter."
+  ],
+  "Nie znaleziono poprawnych punktów trasy.": [
+    "No valid route points found.",
+    "Keine gültigen Tourpunkte gefunden."
+  ],
+  "Nie znaleziono strony pod tym adresem. Wróć do propozycji wycieczek lub otwórz mapę.": [
+    "No page found at this address. Return to route suggestions or open the map.",
+    "Unter dieser Adresse wurde keine Seite gefunden. Kehre zu den Tourenvorschlägen zurück oder öffne die Karte."
+  ],
+  "Nie znaleziono strony | TRAILVISION": [
+    "Page not found | TRAILVISION",
+    "Seite nicht gefunden | TRAILVISION"
+  ],
+  "Nie znaleziono wariantu mieszczącego się w wybranym czasie i kondycji. Zwiększ czas lub zmień bazę.": [
+    "No route matches the selected time and fitness. Allow more time or choose another base.",
+    "Keine Tour passt zur gewählten Zeit und Kondition. Plane mehr Zeit ein oder wähle einen anderen Ausgangsort."
+  ],
+  "Nie. Propozycje powstają z lokalnych danych OSM, bez audytu terenowego. Sprawdź aktualne ograniczenia, pogodę i komunikaty zarządców. Godziny i przewyższenia traktuj jako przybliżenie.": [
+    "No. Suggestions come from local OSM data, without a field audit. Check current restrictions, weather and land-manager notices. Times and elevation gains are approximate.",
+    "Nein. Die Vorschläge entstehen aus lokalen OSM-Daten ohne Vor-Ort-Prüfung. Prüfe aktuelle Einschränkungen, Wetter und Meldungen der zuständigen Stellen. Zeiten und Höhenmeter sind Näherungswerte."
+  ],
+  "Niepełne dane KPN": [
+    "Incomplete KPN data",
+    "Unvollständige KPN-Daten"
+  ],
+  "Niepełne dane wysokości tras.": [
+    "Incomplete route elevation data.",
+    "Unvollständige Höhendaten der Tour."
+  ],
+  "Niepełne wysokości terenu.": [
+    "Incomplete terrain elevations.",
+    "Unvollständige Geländehöhen."
+  ],
+  "Niepełne wysokości — czas nie uwzględnia {{0}}.": [
+    "Incomplete elevations — time excludes {{0}}.",
+    "Unvollständige Höhen — die Zeit berücksichtigt {{0}} nicht."
+  ],
+  "Niepoprawna geometria warstwy": [
+    "Invalid layer geometry",
+    "Ungültige Ebenengeometrie"
+  ],
+  "Niepoprawny format XML.": [
+    "Invalid XML format.",
+    "Ungültiges XML-Format."
+  ],
+  "Niepoprawny katalog części OSM": [
+    "Invalid OSM part catalogue",
+    "Ungültiger OSM-Teilkatalog"
+  ],
+  "Niepoprawny katalog szlaków": [
+    "Invalid trail catalogue",
+    "Ungültiger Wegekatalog"
+  ],
+  "Nieprawidłowa": [
+    "Invalid",
+    "Ungültig"
+  ],
+  "Nieprawidłowa geometria": [
+    "Invalid geometry",
+    "Ungültige Geometrie"
+  ],
+  "Nieprawidłowa kopia zapisanych tras.": [
+    "Invalid saved-routes backup.",
+    "Ungültige Tourensicherung."
+  ],
+  "Nieprawidłowa sieć szlaków.": [
+    "Invalid trail network.",
+    "Ungültiges Wegenetz."
+  ],
+  "Nieprawidłowa skompaktowana sieć szlaków.": [
+    "Invalid compact trail network.",
+    "Ungültiges kompaktes Wegenetz."
+  ],
+  "Nieprawidłowa warstwa KPN": [
+    "Invalid KPN layer",
+    "Ungültige KPN-Ebene"
+  ],
+  "Nieprawidłowe okno wygładzania wysokości.": [
+    "Invalid elevation smoothing window.",
+    "Ungültiges Fenster zur Höhenglättung."
+  ],
+  "Nieprawidłowe połączenie sieci.": [
+    "Invalid network link.",
+    "Ungültige Netzverbindung."
+  ],
+  "Nieprawidłowy katalog OSM": [
+    "Invalid OSM catalogue",
+    "Ungültiger OSM-Katalog"
+  ],
+  "Nieprawidłowy próg zmiany wysokości.": [
+    "Invalid elevation-change threshold.",
+    "Ungültiger Schwellenwert für Höhenänderungen."
+  ],
+  "Nieprawidłowy punkt sieci.": [
+    "Invalid network point.",
+    "Ungültiger Netzpunkt."
+  ],
+  "Nieprawidłowy punkt.": [
+    "Invalid point.",
+    "Ungültiger Punkt."
+  ],
+  "Nieprawidłowy zapis celu.": [
+    "Invalid destination record.",
+    "Ungültiger Zieleintrag."
+  ],
+  "Nieprawidłowy zapis planu.": [
+    "Invalid plan record.",
+    "Ungültiger Planeintrag."
+  ],
+  "Nieznana operacja planowania.": [
+    "Unknown planning operation.",
+    "Unbekannter Planungsvorgang."
+  ],
+  "Nieznane pasmo.": [
+    "Unknown mountain range.",
+    "Unbekanntes Gebirge."
+  ],
+  "Nieznany region pogody.": [
+    "Unknown weather region.",
+    "Unbekannte Wetterregion."
+  ],
+  "Nieznany region propozycji.": [
+    "Unknown suggestion region.",
+    "Unbekannte Vorschlagsregion."
+  ],
+  "Nowa perspektywa.": [
+    "A new perspective.",
+    "Eine neue Perspektive."
+  ],
+  "Nowe miejsce punktu trasy": [
+    "New route-point location",
+    "Neuer Ort für den Tourpunkt"
+  ],
+  "OSM: {{0}}. Nie pobrano: {{1}}. Kliknij „Ponów”.": [
+    "OSM: {{0}}. Not downloaded: {{1}}. Press Retry.",
+    "OSM: {{0}}. Nicht geladen: {{1}}. Drücke Erneut versuchen."
+  ],
+  "Obejrzyj profil i przybliżony czas w planerze, dolicz przerwy i własne dojście do startu. Sprawdź prognozę, godzinę zachodu oraz komunikaty właściwych zarządców. Dane mapowe i dopasowanie komunikatów nie potwierdzają dostępności każdego odcinka.": [
+    "Check the profile and estimated time in the planner, then add breaks and your own walk to the start. Check forecasts, sunset and official notices. Map data and matched notices do not confirm access to every section.",
+    "Prüfe Profil und geschätzte Zeit im Planer und ergänze Pausen sowie deinen Weg zum Start. Prüfe Vorhersage, Sonnenuntergang und offizielle Meldungen. Kartendaten und zugeordnete Meldungen bestätigen nicht die Begehbarkeit jedes Abschnitts."
+  ],
+  "Obejrzyj rzeźbę terenu i odtwórz trasę w 3D, zanim wyruszysz.": [
+    "Explore the terrain and play the route in 3D before you set off.",
+    "Sieh dir das Gelände an und spiele die Tour vor dem Aufbruch in 3D ab."
+  ],
+  "Obrót": [
+    "Rotation",
+    "Drehung"
+  ],
+  "Obserwatorium na Śnieżce": [
+    "Observatory on Śnieżka",
+    "Wetterwarte auf der Śnieżka"
+  ],
+  "Od 10 godzin uwzględniamy również długie przejścia między miejscowościami i szczytami. Transport, dojście do startu i zejście z mety nie są wliczone, jeżeli nie są częścią przebiegu. {{0}} Kondycja ogranicza długość i podejścia; nie oznacza oceny trudności technicznej. To propozycje z danych OSM, bez audytu terenowego.": [
+    "From 10 hours, we also consider long traverses between towns and peaks. Transport and extra walking to the start or from the finish are excluded unless part of the route. {{0}} Fitness limits distance and ascent, not technical difficulty. These suggestions use OSM data without a field audit.",
+    "Ab 10 Stunden berücksichtigen wir auch lange Durchquerungen zwischen Orten und Gipfeln. Anfahrt und zusätzliche Wege zum Start oder ab dem Ziel sind nur enthalten, wenn sie Teil der Tour sind. {{0}} Die Kondition begrenzt Länge und Aufstiege, nicht die technische Schwierigkeit. Die Vorschläge nutzen OSM-Daten ohne Vor-Ort-Prüfung."
+  ],
+  "Od grani.": [
+    "From the ridge.",
+    "Vom Bergkamm."
+  ],
+  "Od początku": [
+    "From the start",
+    "Von vorn"
+  ],
+  "Od wyjścia do schroniska po przejście między pasmami. Zacznij od regionu, który chcesz poznać.": [
+    "From a mountain-hut walk to a traverse between ranges. Start with the region you want to discover.",
+    "Vom Hüttenbesuch bis zur Gebirgsdurchquerung. Beginne mit der Region, die du entdecken möchtest."
+  ],
+  "Odcinek zamknięty": [
+    "Closed section",
+    "Gesperrter Abschnitt"
+  ],
+  "Odczyt lokalnych punktów widokowych…": [
+    "Reading local viewpoints…",
+    "Lokale Aussichtspunkte werden geladen…"
+  ],
+  "Odkrywanie miejsc": [
+    "Discovering places",
+    "Orte entdecken"
+  ],
+  "Odprawa chwilowo niedostępna. Plan pozostaje dostępny.": [
+    "Trip briefing temporarily unavailable. The plan remains available.",
+    "Tourenübersicht vorübergehend nicht verfügbar. Der Plan bleibt verfügbar."
+  ],
+  "Odprawa przed wyjściem": [
+    "Before you set off",
+    "Vor dem Aufbruch"
+  ],
+  "Odtwarzanie trasy": [
+    "Route playback",
+    "Tour abspielen"
+  ],
+  "Odtwarzasz plan wybrany na mapie.": [
+    "Playing the plan selected on the map.",
+    "Der auf der Karte gewählte Plan wird abgespielt."
+  ],
+  "Odtwórz": [
+    "Play",
+    "Abspielen"
+  ],
+  "Odtwórz lub obejrzyj całość": [
+    "Play or view the entire route",
+    "Abspielen oder die ganze Tour ansehen"
+  ],
+  "Odtwórz plan z mapy": [
+    "Play the map plan",
+    "Kartenplan abspielen"
+  ],
+  "Odtwórz trasę w 3D": [
+    "Play the route in 3D",
+    "Tour in 3D abspielen"
+  ],
+  "Odtwórz wgrany GPX": [
+    "Play imported GPX",
+    "Importiertes GPX abspielen"
+  ],
+  "Odśwież pogodę": [
+    "Refresh weather",
+    "Wetter aktualisieren"
+  ],
+  "Odśwież warunki": [
+    "Refresh conditions",
+    "Bedingungen aktualisieren"
+  ],
+  "Ograniczenia po stronie czeskiej · KRNAP": [
+    "Restrictions in Czechia · KRNAP",
+    "Einschränkungen in Tschechien · KRNAP"
+  ],
+  "Orientacyjny dystans": [
+    "Approximate distance",
+    "Ungefähre Entfernung"
+  ],
+  "Orientacyjny dystans dotyczy pokazanych punktów. Przewyższenia, godzinę dotarcia i wpływ przerw sprawdzisz po otwarciu planera. Przed wyjściem sprawdź pogodę i komunikaty; propozycja z danych mapowych nie potwierdza otwarcia szlaków.": [
+    "The approximate distance covers the displayed points. Open the planner for elevation gain, arrival time and breaks. Check weather and notices before departure; map-based suggestions do not confirm open trails.",
+    "Die ungefähre Entfernung gilt für die angezeigten Punkte. Höhenmeter, Ankunft und Pausen findest du im Planer. Prüfe vor dem Aufbruch Wetter und Meldungen; Vorschläge aus Kartendaten bestätigen keine offenen Wege."
+  ],
+  "Ostrzeżenia IMGW": [
+    "IMGW warnings",
+    "IMGW-Warnungen"
+  ],
+  "Ostrzeżenia IMGW ↗": [
+    "IMGW warnings ↗",
+    "IMGW-Warnungen ↗"
+  ],
+  "Otwarcie anulowane, ponieważ plan został zmieniony.": [
+    "Opening cancelled because the plan changed.",
+    "Öffnen abgebrochen, da der Plan geändert wurde."
+  ],
+  "Otwarcie przerwano, ponieważ plan został zmieniony.": [
+    "Opening interrupted because the plan changed.",
+    "Öffnen unterbrochen, da der Plan geändert wurde."
+  ],
+  "Otwieranie propozycji:": [
+    "Opening suggestion:",
+    "Vorschlag wird geöffnet:"
+  ],
+  "Otwieranie wybranego wariantu…": [
+    "Opening selected variant…",
+    "Gewählte Variante wird geöffnet…"
+  ],
+  "Otworzono oryginalny ślad GPX w podglądzie 3D.": [
+    "Original GPX track opened in the 3D preview.",
+    "Originaler GPX-Track in der 3D-Vorschau geöffnet."
+  ],
+  "Otworzono plan. Poprzedni przywrócisz przyciskiem Cofnij. Trasę przeliczamy według aktualnej sieci.": [
+    "Plan opened. Use Undo to restore the previous one. The route is recalculated using the current network.",
+    "Plan geöffnet. Mit Rückgängig stellst du den vorherigen wieder her. Die Tour wird mit dem aktuellen Wegenetz neu berechnet."
+  ],
+  "Otwórz": [
+    "Open",
+    "Öffnen"
+  ],
+  "Otwórz atlas ↗": [
+    "Open atlas ↗",
+    "Atlas öffnen ↗"
+  ],
+  "Otwórz mapę": [
+    "Open map",
+    "Karte öffnen"
+  ],
+  "Otwórz mapę 3D ↗": [
+    "Open 3D map ↗",
+    "3D-Karte öffnen ↗"
+  ],
+  "Otwórz menu przeglądarki ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Nazwa opcji zależy od przeglądarki.": [
+    "Open the browser menu ⋮ and choose Install app or Add to home screen. The option name depends on your browser.",
+    "Öffne das Browsermenü ⋮ und wähle App installieren oder Zum Startbildschirm hinzufügen. Die Bezeichnung hängt vom Browser ab."
+  ],
+  "Otwórz menu udostępniania, wybierz „Do ekranu początkowego”, a następnie „Dodaj”.": [
+    "Open the share menu, choose Add to Home Screen, then Add.",
+    "Öffne das Teilen-Menü, wähle Zum Home-Bildschirm und dann Hinzufügen."
+  ],
+  "Otwórz ten wariant w planerze ↗": [
+    "Open this variant in the planner ↗",
+    "Diese Variante im Planer öffnen ↗"
+  ],
+  "Otwórz trasę {{0}}": [
+    "Open route {{0}}",
+    "Tour {{0}} öffnen"
+  ],
+  "Otwórz w planerze": [
+    "Open in planner",
+    "Im Planer öffnen"
+  ],
+  "Otwórz w planerze: {{0}}": [
+    "Open in planner: {{0}}",
+    "Im Planer öffnen: {{0}}"
+  ],
+  "Otwórz wariant w mapie. Możesz dodać lub przesunąć przystanki, obejrzeć trasę w 3D, a gotowy plan zapisać w „Moich trasach” albo pobrać jako GPX. Dystans zmieni się wraz ze zmianą punktów. Zapis jest lokalny, więc przed zmianą urządzenia pobierz kopię.": [
+    "Open the variant on the map. Add or move waypoints, view the route in 3D, then save it in My routes or download GPX. Changing points changes the distance. Saves are local, so download a backup before switching devices.",
+    "Öffne die Variante auf der Karte. Ergänze oder verschiebe Zwischenpunkte, sieh die Tour in 3D an und speichere sie unter Meine Touren oder lade ein GPX herunter. Punktänderungen ändern die Entfernung. Da lokal gespeichert wird, lade vor dem Gerätewechsel eine Sicherung herunter."
+  ],
+  "Otwórz „Podgląd 3D”": [
+    "Open 3D preview",
+    "3D-Vorschau öffnen"
+  ],
+  "POMYSŁ NA DZISIAJ": [
+    "TODAY'S INSPIRATION",
+    "IDEE FÜR HEUTE"
+  ],
+  "PORADNIK / TWÓJ ŚLAD": [
+    "GUIDE / YOUR TRACK",
+    "ANLEITUNG / DEIN TRACK"
+  ],
+  "PORÓWNAJ INNE WYJŚCIA": [
+    "COMPARE OTHER HIKES",
+    "ANDERE TOUREN VERGLEICHEN"
+  ],
+  "POWRÓT DO STARTU": [
+    "RETURN TO START",
+    "ZURÜCK ZUM START"
+  ],
+  "PROFIL WYSOKOŚCI · kliknij, aby przejść do miejsca": [
+    "ELEVATION PROFILE · click to jump to a point",
+    "HÖHENPROFIL · zum Springen auf einen Punkt klicken"
+  ],
+  "PRZED PIERWSZĄ WYCIECZKĄ": [
+    "BEFORE YOUR FIRST HIKE",
+    "VOR DEINER ERSTEN TOUR"
+  ],
+  "PRZEJŚCIE A → B": [
+    "POINT-TO-POINT A → B",
+    "STRECKENTOUR A → B"
+  ],
+  "Palenica Białczańska": [
+    "Palenica Białczańska",
+    "Palenica Białczańska"
+  ],
+  "Palenica → Kuźnice przez Pięć Stawów": [
+    "Palenica → Kuźnice via Pięć Stawów",
+    "Palenica → Kuźnice über Pięć Stawów"
+  ],
+  "Pamięć oznacza tylko stertę JavaScript, jeśli przeglądarka ją udostępnia. Pomiar nie obejmuje całego RAM ani pamięci karty graficznej. Wyniki pozostają na urządzeniu.": [
+    "Memory means the JavaScript heap only, where the browser provides it. This does not measure total RAM or graphics memory. Results stay on your device.",
+    "Speicher bezeichnet nur den JavaScript-Heap, soweit der Browser sie angibt. Gesamter RAM und Grafikspeicher werden nicht gemessen. Ergebnisse bleiben auf deinem Gerät."
+  ],
+  "Panorama połonin": [
+    "Mountain-pasture panorama",
+    "Panorama der Hochweiden"
+  ],
+  "Pasma górskie": [
+    "Mountain ranges",
+    "Gebirge"
+  ],
+  "Pasmo możesz później zmienić w mapie. Twoje zapisane trasy zostają z Tobą.": [
+    "You can change the region later on the map. Your saved routes stay with you.",
+    "Du kannst die Region später in der Karte wechseln. Deine gespeicherten Touren bleiben erhalten."
+  ],
+  "Patejdlova bouda": [
+    "Patejdlova bouda",
+    "Patejdlova bouda"
+  ],
+  "Pauza": [
+    "Pause",
+    "Pause"
+  ],
+  "Pec pod Sněžkou": [
+    "Pec pod Sněžkou",
+    "Pec pod Sněžkou"
+  ],
+  "Piesze dojście do Morskiego Oka z powrotem na Palenicę Białczańską. To nie propozycja obejścia całego jeziora.": [
+    "Walk to Morskie Oko and back to Palenica Białczańska. This does not include a full circuit of the lake.",
+    "Wanderung zum Morskie Oko und zurück nach Palenica Białczańska. Eine vollständige Seeumrundung ist nicht enthalten."
+  ],
+  "Piesze podejście z centrum Świeradowa-Zdroju na Stóg Izerski i powrót do startu. Propozycja nie wykorzystuje gondoli: obie strony wycieczki są częścią planu.": [
+    "Walk from central Świeradów-Zdrój to Stóg Izerski and back. This suggestion does not use the gondola; both directions are included.",
+    "Wanderung vom Zentrum von Świeradów-Zdrój zum Stóg Izerski und zurück. Der Vorschlag nutzt keine Gondel; Hin- und Rückweg sind enthalten."
+  ],
+  "Piesze wyjście z Palenicy Białczańskiej do Morskiego Oka i powrót. Wariant kończy dojście przy jeziorze; nie zakłada automatycznie obejścia całego brzegu ani wejścia na Rysy.": [
+    "An out-and-back walk from Palenica Białczańska to Morskie Oko. It reaches the lake but does not automatically include a full lakeside circuit or an ascent of Rysy.",
+    "Wanderung von Palenica Białczańska zum Morskie Oko und zurück. Sie erreicht den See, umfasst aber nicht automatisch die vollständige Uferumrundung oder den Aufstieg auf Rysy."
+  ],
+  "Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.": [
+    "Plan ready. Elevations and elevation gain are unavailable without 3D terrain.",
+    "Plan bereit. Ohne 3D-Gelände sind Höhen und Höhenmeter nicht verfügbar."
+  ],
+  "Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.": [
+    "Plan ready. The purple line follows the trail network.",
+    "Plan bereit. Die violette Linie folgt dem Wegenetz."
+  ],
+  "Plan gotowy. Pobieranie wysokości terenu…": [
+    "Plan ready. Downloading terrain elevations…",
+    "Plan bereit. Geländehöhen werden geladen…"
+  ],
+  "Plan gotowy. Profil i przewyższenia są przybliżeniem z modelu terenu.": [
+    "Plan ready. Profile and elevation gains are estimates from the terrain model.",
+    "Plan bereit. Profil und Höhenmeter sind Schätzungen aus dem Geländemodell."
+  ],
+  "Plan gotowy. Profil: Copernicus GLO-30 (DSM) · wartości przybliżone.": [
+    "Plan ready. Profile: Copernicus GLO-30 (DSM) · approximate values.",
+    "Plan bereit. Profil: Copernicus GLO-30 (DSM) · Näherungswerte."
+  ],
+  "Plan gotowy. Wysokości niedostępne; możesz ponowić pobieranie w profilu.": [
+    "Plan ready. Elevations unavailable; retry from the profile.",
+    "Plan bereit. Höhen nicht verfügbar; versuche es im Profil erneut."
+  ],
+  "Plan jest zbyt rozległy. Skróć trasę (limit 12 000 punktów).": [
+    "The plan is too extensive. Shorten the route (12,000-point limit).",
+    "Der Plan ist zu groß. Kürze die Tour (Grenze: 12.000 Punkte)."
+  ],
+  "Plan na dziś": [
+    "Today's plan",
+    "Plan für heute"
+  ],
+  "Plan nie potwierdza otwarcia szlaków. Odcinki z warunkowymi ograniczeniami w OSM są pomijane. Sprawdź sezonowe zamknięcia i zasady poruszania się po zmroku.": [
+    "A plan does not confirm open trails. OSM sections with conditional restrictions are omitted. Check seasonal closures and night-time access rules.",
+    "Ein Plan bestätigt keine offenen Wege. OSM-Abschnitte mit bedingten Einschränkungen werden ausgelassen. Prüfe saisonale Sperrungen und Nachtregelungen."
+  ],
+  "Plan obejmuje przejście doliną do schroniska i powrót. Zwiedzanie jaskiń i bocznych dolin nie jest doliczone. Dodanie takich punktów zmieni długość i czas wycieczki.": [
+    "The plan follows the valley to the hut and back. Cave visits and side valleys are not included. Adding these changes the trip's distance and duration.",
+    "Der Plan führt durch das Tal zur Hütte und zurück. Höhlenbesuche und Seitentäler sind nicht enthalten. Zusätzliche Punkte ändern Länge und Dauer der Tour."
+  ],
+  "Plan obejmuje wyraźne podejście z doliny. Obejrzyj teren w 3D i porównaj profil, zanim potraktujesz wycieczkę jako krótką tylko na podstawie kilometrów. Odpoczynek na górze dolicz oddzielnie.": [
+    "The route has a significant ascent from the valley. View the terrain and compare the profile before judging it short by distance alone. Add summit rest time separately.",
+    "Die Tour hat einen deutlichen Aufstieg aus dem Tal. Sieh das Gelände an und vergleiche das Profil, bevor du die Tour allein wegen der Kilometer als kurz einschätzt. Plane die Gipfelpause separat ein."
+  ],
+  "Plan po lokalnej sieci OSM · bez danych wysokości": [
+    "Plan along the local OSM network · no elevation data",
+    "Plan im lokalen OSM-Netz · ohne Höhendaten"
+  ],
+  "Plan przeniesiony do symulacji. Możesz odtwarzać trasę.": [
+    "Plan transferred to preview. You can play the route.",
+    "Plan in die Vorschau übernommen. Du kannst die Tour abspielen."
+  ],
+  "Plan wyczyszczony. Wybierz nowy start i cel.": [
+    "Plan cleared. Choose a new start and destination.",
+    "Plan geleert. Wähle einen neuen Start und ein Ziel."
+  ],
+  "Planowanie trasy": [
+    "Route planning",
+    "Tourenplanung"
+  ],
+  "Planowanie trwa zbyt długo. Spróbuj ponownie.": [
+    "Planning is taking too long. Try again.",
+    "Die Planung dauert zu lange. Versuche es erneut."
+  ],
+  "Planowanie zakończone.": [
+    "Planning completed.",
+    "Planung abgeschlossen."
+  ],
+  "Planowanie zostało przerwane. Spróbuj ponownie — wczytamy szlaki od nowa.": [
+    "Planning was interrupted. Try again — we will reload the trails.",
+    "Die Planung wurde unterbrochen. Versuche es erneut — die Wege werden neu geladen."
+  ],
+  "Plik GPX jest za duży (maksymalnie 12 MB).": [
+    "The GPX file is too large (maximum 12 MB).",
+    "Die GPX-Datei ist zu groß (höchstens 12 MB)."
+  ],
+  "Po otwarciu w planerze sprawdzisz kolejność punktów oraz połączenia między nimi. Jeśli chcesz odwiedzić tylko jeden obiekt, usuń drugi i przelicz plan — pokazany tutaj dystans dotyczy całego wariantu.": [
+    "Open the planner to check the point order and connections. To visit only one place, remove the other and recalculate — the distance here covers the full variant.",
+    "Im Planer kannst du Punktreihenfolge und Verbindungen prüfen. Wenn du nur einen Ort besuchen möchtest, entferne den anderen und berechne neu — die hier gezeigte Entfernung gilt für die gesamte Variante."
+  ],
+  "Po wczytaniu byłoby więcej niż 50 tras. Najpierw zwolnij miejsce.": [
+    "Importing would exceed 50 routes. Free some space first.",
+    "Der Import würde 50 Touren überschreiten. Schaffe zuerst Platz."
+  ],
+  "Pobieranie wysokości terenu…": [
+    "Downloading terrain elevations…",
+    "Geländehöhen werden geladen…"
+  ],
+  "Pobierz kopię": [
+    "Download backup",
+    "Sicherung herunterladen"
+  ],
+  "Pobierz trasę jako GPX": [
+    "Download route as GPX",
+    "Tour als GPX herunterladen"
+  ],
+  "Pobierz wyniki": [
+    "Download results",
+    "Ergebnisse herunterladen"
+  ],
+  "Pobierz zdjęcie": [
+    "Download photo",
+    "Foto herunterladen"
+  ],
+  "Pobrano kopię. Możesz wczytać ją na innym urządzeniu.": [
+    "Backup downloaded. You can import it on another device.",
+    "Sicherung heruntergeladen. Du kannst sie auf einem anderen Gerät importieren."
+  ],
+  "Poczekaj na gotowy plan albo wybierz start i cel.": [
+    "Wait for a ready plan or choose a start and destination.",
+    "Warte auf einen fertigen Plan oder wähle Start und Ziel."
+  ],
+  "Poczekaj na przygotowanie warstw i spróbuj ponownie.": [
+    "Wait for the layers to finish preparing and try again.",
+    "Warte, bis die Ebenen bereit sind, und versuche es erneut."
+  ],
+  "Poczekaj na uruchomienie mapy.": [
+    "Wait for the map to start.",
+    "Warte auf den Start der Karte."
+  ],
+  "Poczekaj na wczytanie warstw. Zmierz przez 15 s, obracając mapę. Powtórz dla tego samego miejsca, włączając i wyłączając szlaki lub nawierzchnie.": [
+    "Wait for layers to load. Measure for 15 seconds while rotating the map. Repeat at the same location with trails or surfaces on and off.",
+    "Warte auf das Laden der Ebenen. Miss 15 Sekunden lang beim Drehen der Karte. Wiederhole am selben Ort mit ein- und ausgeschalteten Wegen oder Oberflächen."
+  ],
+  "Pod nazwą śladu wybierz „Zapisz w Moich trasach”. Gdy zapis się powiedzie, pojawi się potwierdzenie. Kolejne kliknięcia nie dodają kopii tego samego śladu.": [
+    "Under the track name, choose Save in My routes. A confirmation appears after saving. Repeated taps do not create duplicates.",
+    "Wähle unter dem Tracknamen In Meine Touren speichern. Nach dem Speichern erscheint eine Bestätigung. Mehrfaches Tippen erzeugt keine Duplikate."
+  ],
+  "Pod Łabskim Szczytem": [
+    "Pod Łabskim Szczytem",
+    "Pod Łabskim Szczytem"
+  ],
+  "Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.": [
+    "Enter a departure time to see an estimated arrival time.",
+    "Gib eine Startzeit ein, um die geschätzte Ankunft zu sehen."
+  ],
+  "Podaj godzinę wyjścia.": [
+    "Enter a departure time.",
+    "Gib eine Startzeit ein."
+  ],
+  "Podaj nazwę trasy: od 1 do 80 znaków.": [
+    "Enter a route name of 1–80 characters.",
+    "Gib einen Tournamen mit 1–80 Zeichen ein."
+  ],
+  "Podaj pełną liczbę minut przerw od 0 do 1440.": [
+    "Enter a whole number of break minutes from 0 to 1440.",
+    "Gib eine ganze Zahl zwischen 0 und 1440 Pausenminuten ein."
+  ],
+  "Podana godzina wyjścia na dziś już minęła. Ustaw właściwą godzinę przed oceną powrotu i zapasu światła.": [
+    "Today's departure time is already in the past. Set the correct time before assessing your return and daylight margin.",
+    "Die heutige Startzeit liegt bereits in der Vergangenheit. Stelle die richtige Zeit ein, bevor du Rückkehr und Tageslichtreserve beurteilst."
+  ],
+  "Podejścia": [
+    "Ascent",
+    "Aufstieg"
+  ],
+  "Podejście do hotelu górskiego na Kalatówkach. Powrót do Kuźnic tą samą drogą.": [
+    "Walk up to the mountain hotel at Kalatówki. Return to Kuźnice by the same route.",
+    "Aufstieg zum Berghotel Kalatówki. Rückweg nach Kuźnice auf demselben Weg."
+  ],
+  "Podejście na Połoninę Wetlińską do Chatki Puchatka i powrót do Brzegów Górnych.": [
+    "Walk up Połonina Wetlińska to Chatka Puchatka, returning to Brzegi Górne.",
+    "Aufstieg über Połonina Wetlińska zur Chatka Puchatka und zurück nach Brzegi Górne."
+  ],
+  "Podejście na Tarnicę i powrót do Wołosatego. Uwzględnij schody i warunki na odkrytym grzbiecie.": [
+    "Ascent of Tarnica and return to Wołosate. Allow for steps and exposed ridge conditions.",
+    "Aufstieg auf Tarnica und zurück nach Wołosate. Berücksichtige Treppen und Bedingungen auf dem offenen Kamm."
+  ],
+  "Podejście z Mucznego na Bukowe Berdo i powrót. Ten wariant nie obejmuje wejścia na Tarnicę ani przejścia do Wołosatego.": [
+    "Ascent from Muczne to Bukowe Berdo and back. This variant does not include Tarnica or a traverse to Wołosate.",
+    "Aufstieg von Muczne zum Bukowe Berdo und zurück. Diese Variante umfasst weder Tarnica noch die Durchquerung nach Wołosate."
+  ],
+  "Podejście z Wołosatego na Tarnicę i powrót do miejsca startu. Propozycja ma jeden główny cel i nie zawiera automatycznie pętli przez Halicz.": [
+    "Ascent from Wołosate to Tarnica and back. There is one main destination; a loop via Halicz is not automatically included.",
+    "Aufstieg von Wołosate zur Tarnica und zurück. Es gibt ein Hauptziel; eine Runde über Halicz ist nicht automatisch enthalten."
+  ],
+  "Podejście z centrum bez korzystania z gondoli; powrót do startu.": [
+    "Walk up from the town centre without the gondola; return to the start.",
+    "Aufstieg ab dem Ortszentrum ohne Gondel; zurück zum Start."
+  ],
+  "Podejście ze Świeradowa-Zdroju i powrót tą samą drogą.": [
+    "Ascent from Świeradów-Zdrój and back by the same route.",
+    "Aufstieg ab Świeradów-Zdrój und zurück auf demselben Weg."
+  ],
+  "Podgląd 3D": [
+    "3D preview",
+    "3D-Vorschau"
+  ],
+  "Podgląd 3D pomaga zobaczyć relację między miastem, halą i szczytem. Cały plan obejmuje powrót, dlatego porównuj jego pełny dystans i podejścia. Przerwa przy wodospadzie lub w schronisku zwiększy czas wyjścia.": [
+    "The 3D preview shows how town, mountain pasture and summit relate. The plan includes the return, so compare the full distance and ascent. Stops at the waterfall or hut add to the duration.",
+    "Die 3D-Vorschau zeigt das Verhältnis von Ort, Alm und Gipfel. Der Plan enthält den Rückweg; vergleiche daher Gesamtstrecke und Aufstiege. Pausen am Wasserfall oder in der Hütte verlängern die Dauer."
+  ],
+  "Podgląd GPX jest niedostępny.": [
+    "GPX preview unavailable.",
+    "GPX-Vorschau nicht verfügbar."
+  ],
+  "Podgląd trasy w 3D": [
+    "3D route preview",
+    "3D-Tourenvorschau"
+  ],
+  "Podkład mapy": [
+    "Base map",
+    "Kartengrundlage"
+  ],
+  "Podsumowanie wyprawy": [
+    "Trip summary",
+    "Tourenübersicht"
+  ],
+  "Pogoda chwilowo niedostępna": [
+    "Weather temporarily unavailable",
+    "Wetter vorübergehend nicht verfügbar"
+  ],
+  "Pogoda chwilowo niedostępna. Nie potwierdzono warunków.": [
+    "Weather temporarily unavailable. Conditions are unconfirmed.",
+    "Wetter vorübergehend nicht verfügbar. Bedingungen unbestätigt."
+  ],
+  "Pogoda na teraz w okolicy trasy": [
+    "Current weather near the route",
+    "Aktuelles Wetter nahe der Tour"
+  ],
+  "Pogoda w górach": [
+    "Mountain weather",
+    "Bergwetter"
+  ],
+  "Pokaż całą trasę": [
+    "Show entire route",
+    "Gesamte Tour anzeigen"
+  ],
+  "Pokaż panel": [
+    "Show panel",
+    "Bedienfeld anzeigen"
+  ],
+  "Pokaż plan": [
+    "Show plan",
+    "Plan anzeigen"
+  ],
+  "Pokaż region {{0}}": [
+    "Show region {{0}}",
+    "Region {{0}} anzeigen"
+  ],
+  "Pokaż z bliska": [
+    "View close up",
+    "Aus der Nähe ansehen"
+  ],
+  "Pomiar anulowany.": [
+    "Measurement cancelled.",
+    "Messung abgebrochen."
+  ],
+  "Pomiar przerwany — karta była w tle. Uruchom ponownie.": [
+    "Measurement interrupted — the tab was in the background. Start again.",
+    "Messung unterbrochen — der Tab war im Hintergrund. Starte erneut."
+  ],
+  "Pomiar przerwany — zmieniły się warstwy lub rozmiar mapy. Uruchom ponownie.": [
+    "Measurement interrupted — layers or map size changed. Start again.",
+    "Messung unterbrochen — Ebenen oder Kartengröße wurden geändert. Starte erneut."
+  ],
+  "Pomiar trwa 15 s. Obracaj mapę; zachowaj te same warstwy i rozmiar okna.": [
+    "Measuring for 15 seconds. Rotate the map; keep the same layers and window size.",
+    "Messung läuft 15 Sekunden. Drehe die Karte; behalte Ebenen und Fenstergröße bei."
+  ],
+  "Pomiar uruchamia się tylko na Twoje żądanie.": [
+    "Measurement starts only when you request it.",
+    "Die Messung startet nur auf deinen Wunsch."
+  ],
+  "Pomiar zakończony. Porównuj wyniki przy takim samym widoku i podobnym ruchu kamery.": [
+    "Measurement finished. Compare results at the same view with similar camera movement.",
+    "Messung abgeschlossen. Vergleiche Ergebnisse bei derselben Ansicht und ähnlicher Kamerabewegung."
+  ],
+  "Pomiary IMGW z przypisanych stacji oraz wyraźnie oznaczone prognozy modelowe. Dane dotyczą wskazanych miejsc, nie całego pasma.": [
+    "IMGW station readings and clearly labelled model forecasts. Data applies to the listed places, not the whole range.",
+    "IMGW-Stationsmessungen und klar gekennzeichnete Modellvorhersagen. Die Daten gelten für die genannten Orte, nicht das gesamte Gebirge."
+  ],
+  "Pomiary klatek Cesium. Pamięć: tylko JS heap; nie cały RAM ani GPU.": [
+    "Cesium frame measurements. Memory: JS heap only, not total RAM or GPU.",
+    "Cesium-Bildmessungen. Speicher: nur JS-Heap, nicht gesamter RAM oder GPU."
+  ],
+  "Pominięto {{0}} wariantów blisko zamknięć z warstwy KPN.": [
+    "Skipped {{0}} variants near closures in the KPN layer.",
+    "{{0}} Varianten nahe Sperrungen der KPN-Ebene ausgelassen."
+  ],
+  "Ponów pobieranie wysokości": [
+    "Retry elevation download",
+    "Höhen erneut laden"
+  ],
+  "Ponów wczytywanie terenu": [
+    "Retry terrain loading",
+    "Gelände erneut laden"
+  ],
+  "Ponów wyznaczanie trasy": [
+    "Retry route calculation",
+    "Tour erneut berechnen"
+  ],
+  "Porównaj dystans całego powrotu i dolicz przerwę przy jeziorze. Ślad na stronie jest schematem; rzeczywisty przebieg oraz przybliżony profil otworzysz w planerze 3D.": [
+    "Compare the full out-and-back distance and add a break at the lake. The track shown here is a diagram; open the actual route and approximate profile in the 3D planner.",
+    "Vergleiche den gesamten Hin- und Rückweg und ergänze eine Pause am See. Der hier gezeigte Verlauf ist schematisch; öffne die tatsächliche Tour und das angenäherte Profil im 3D-Planer."
+  ],
+  "Porównaj propozycje wycieczek w czterech pasmach. Tatry, Bieszczady, Karkonosze i Izery: dystans, punkty, logistyka i wejście do planera 3D.": [
+    "Compare hiking ideas across four mountain ranges. Tatry, Bieszczady, Karkonosze and Izery: distance, waypoints, logistics and access to the 3D planner.",
+    "Vergleiche Wanderideen in vier Gebirgen. Tatra, Bieszczady, Riesen- und Isergebirge: Entfernungen, Tourpunkte, Logistik und Zugang zum 3D-Planer."
+  ],
+  "Porównaj warianty": [
+    "Compare variants",
+    "Varianten vergleichen"
+  ],
+  "Porównanie wariantów": [
+    "Route comparison",
+    "Variantenvergleich"
+  ],
+  "Postęp trasy": [
+    "Route progress",
+    "Tourfortschritt"
+  ],
+  "Powrót do startu": [
+    "Return to start",
+    "Zurück zum Start"
+  ],
+  "Powrót lub trasa A → B": [
+    "Return or point-to-point A → B",
+    "Rundtour oder Streckentour A → B"
+  ],
+  "Powrót tym samym korytarzem ułatwia porównanie drogi w obie strony. W planerze możesz dołożyć kolejny punkt, ale wtedy zmieni się długość wycieczki — sprawdź nowe podsumowanie przed zapisaniem.": [
+    "Returning along the same corridor makes both directions easier to compare. Add another point in the planner if you wish, but the distance will change — check the new summary before saving.",
+    "Der Rückweg im selben Korridor erleichtert den Vergleich beider Richtungen. Du kannst im Planer einen weiteren Punkt ergänzen, doch die Länge ändert sich — prüfe die neue Übersicht vor dem Speichern."
+  ],
+  "Poznaj jego przebieg.": [
+    "Explore its route.",
+    "Lerne ihren Verlauf kennen."
+  ],
+  "Poznaj możliwości i ograniczenia atlasu TRAILVISION. Źródła danych, lokalny zapis tras, publiczna beta, wymagania internetu i kontakt z projektem.": [
+    "Explore the TRAILVISION atlas and its limits: data sources, local route storage, public beta, internet requirements and project contact.",
+    "Lerne den TRAILVISION-Atlas und seine Grenzen kennen: Datenquellen, lokale Tourenspeicherung, öffentliche Beta, Internetbedarf und Kontakt."
+  ],
+  "Poznaj propozycje": [
+    "Explore suggestions",
+    "Vorschläge entdecken"
+  ],
+  "Pozostało: {{0}} · całość: {{1}}": [
+    "Remaining: {{0}} · total: {{1}}",
+    "Verbleibend: {{0}} · insgesamt: {{1}}"
+  ],
+  "Połonina Caryńska z Brzegów": [
+    "Połonina Caryńska from Brzegi",
+    "Połonina Caryńska ab Brzegi"
+  ],
+  "Połonina Caryńska z Małej Rawki · Bieszczady": [
+    "Połonina Caryńska from Mała Rawka · Bieszczady",
+    "Połonina Caryńska von Mała Rawka · Bieszczady"
+  ],
+  "Połonina Caryńska · Kruhly Wierch": [
+    "Połonina Caryńska · Kruhly Wierch",
+    "Połonina Caryńska · Kruhly Wierch"
+  ],
+  "Połonina Wetlińska": [
+    "Połonina Wetlińska",
+    "Połonina Wetlińska"
+  ],
+  "Położenie: obrys OSM 367760210 · model poglądowy": [
+    "Position: OSM footprint 367760210 · illustrative model",
+    "Position: OSM-Umriss 367760210 · Anschauungsmodell"
+  ],
+  "Profil i odcinki zaplanowanej trasy": [
+    "Planned route profile and sections",
+    "Profil und Abschnitte der geplanten Tour"
+  ],
+  "Profil terenu nie określa trudności technicznej ani stanu nawierzchni. Sprawdź opis odcinków i komunikaty zarządców.": [
+    "A terrain profile does not determine technical difficulty or surface conditions. Check section descriptions and land-manager notices.",
+    "Ein Geländeprofil bestimmt weder technische Schwierigkeit noch Oberflächenzustand. Prüfe Abschnittsbeschreibungen und Meldungen der zuständigen Stellen."
+  ],
+  "Profil wymaga danych terenu 3D.": [
+    "The profile requires 3D terrain data.",
+    "Das Profil benötigt 3D-Geländedaten."
+  ],
+  "Profil wysokości i szczegóły": [
+    "Elevation profile and details",
+    "Höhenprofil und Details"
+  ],
+  "Profil wysokości jest dostępny.": [
+    "Elevation profile available.",
+    "Höhenprofil verfügbar."
+  ],
+  "Profil wysokości jest niedostępny.": [
+    "Elevation profile unavailable.",
+    "Höhenprofil nicht verfügbar."
+  ],
+  "Profil wysokości zaplanowanej trasy": [
+    "Planned route elevation profile",
+    "Höhenprofil der geplanten Tour"
+  ],
+  "Profil z modelu terenu · wartości przybliżone.": [
+    "Terrain-model profile · approximate values.",
+    "Profil aus dem Geländemodell · Näherungswerte."
+  ],
+  "Prognoza na teraz · MET Norway": [
+    "Current forecast · MET Norway",
+    "Aktuelle Vorhersage · MET Norway"
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 20 października 2026. Dystans obliczony z lokalnych danych OSM ({{0}}), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 20 October 2026. Distance calculated from local OSM data ({{0}}), without a field audit. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 20. Oktober 2026. Entfernung aus lokalen OSM-Daten berechnet ({{0}}), ohne Vor-Ort-Prüfung. Prüfe aktuellen Verlauf und Bedingungen vor dem Aufbruch."
+  ],
+  "Propozycja otwarta. Dopasuj godzinę wyjścia i punkty do siebie.": [
+    "Suggestion opened. Adjust departure time and waypoints to suit you.",
+    "Vorschlag geöffnet. Passe Startzeit und Tourpunkte an."
+  ],
+  "Propozycja podejścia ze Świeradowa-Zdroju na Sępią Górę i powrotu do miasta. Jej celem jest Sępia Góra, nie Stóg Izerski ani górna stacja gondoli.": [
+    "A hike from Świeradów-Zdrój to Sępia Góra and back to town. The destination is Sępia Góra, not Stóg Izerski or the top gondola station.",
+    "Wanderung ab Świeradów-Zdrój zur Sępia Góra und zurück in den Ort. Ziel ist Sępia Góra, nicht Stóg Izerski oder die Gondel-Bergstation."
+  ],
+  "Propozycja z górnego Karpacza dla osób, które chcą zaplanować wyjście z powrotem do tego samego miejsca. Punktem zwrotnym jest Polana; w tym wariancie nie wchodzisz na Śnieżkę.": [
+    "A suggestion from upper Karpacz with a return to the same start. The turning point is Polana; this variant does not ascend Śnieżka.",
+    "Vorschlag ab dem oberen Karpacz mit Rückkehr zum Start. Wendepunkt ist Polana; diese Variante führt nicht auf die Śnieżka."
+  ],
+  "Propozycja łączy Wodospad Szklarki i Chybotek, ze startem i zakończeniem w centrum Szklarskiej Poręby. Dwa różne cele pozwalają zaplanować wspólne wyjście zamiast osobnych przejazdów.": [
+    "This suggestion combines Wodospad Szklarki and Chybotek, starting and finishing in central Szklarska Poręba. Visit both on one walk instead of separate journeys.",
+    "Dieser Vorschlag verbindet Wodospad Szklarki und Chybotek mit Start und Ziel im Zentrum von Szklarska Poręba. Besuche beide Ziele auf einer Tour statt bei getrennten Fahrten."
+  ],
+  "Propozycje nie są audytem terenowym ani potwierdzeniem bezpieczeństwa lub otwarcia szlaków. Dane mapowe mogą być niepełne. Czas przejścia i wysokości są przybliżone; uwzględnij pogodę, porę roku, własne tempo, przerwy i aktualne ograniczenia.": [
+    "Suggestions are not field audits or confirmation of safety or open trails. Map data may be incomplete. Walking times and elevations are approximate; account for weather, season, pace, breaks and current restrictions.",
+    "Vorschläge sind keine Vor-Ort-Prüfung und keine Bestätigung von Sicherheit oder offenen Wegen. Kartendaten können unvollständig sein. Gehzeiten und Höhen sind Näherungen; berücksichtige Wetter, Jahreszeit, Tempo, Pausen und aktuelle Einschränkungen."
+  ],
+  "Propozycje tras": [
+    "Route suggestions",
+    "Tourenvorschläge"
+  ],
+  "Propozycje wycieczek": [
+    "Hiking ideas",
+    "Wanderideen"
+  ],
+  "Prośba o instalację została zaakceptowana.": [
+    "Installation request accepted.",
+    "Installationsanfrage angenommen."
+  ],
+  "Przebieg i wysiłek": [
+    "Route and effort",
+    "Verlauf und Anstrengung"
+  ],
+  "Przebieg wyprawy": [
+    "Trip route",
+    "Tourenverlauf"
+  ],
+  "Przebieg wyznaczony z lokalnej sieci OSM. Schemat nie jest mapą do nawigacji.": [
+    "Route calculated from the local OSM network. This diagram is not a navigation map.",
+    "Verlauf aus dem lokalen OSM-Netz berechnet. Das Schema ist keine Navigationskarte."
+  ],
+  "Przeciągnij punkt {{0}}: {{1}}. Możesz też użyć strzałek obok.": [
+    "Drag point {{0}}: {{1}}. You can also use the adjacent arrows.",
+    "Ziehe Punkt {{0}}: {{1}}. Du kannst auch die Pfeile daneben nutzen."
+  ],
+  "Przeciągnij, aby zmienić kolejność": [
+    "Drag to reorder",
+    "Zum Umsortieren ziehen"
+  ],
+  "Przed podróżą sprawdź zasady wjazdu na parking, rezerwację i bilety TPN. Czas dojazdu i kolejki nie są częścią marszu. Zimą szczególnie sprawdź komunikaty o warunkach i ograniczeniach.": [
+    "Before travelling, check parking access, reservations and TPN tickets. Driving and queueing time are not walking time. In winter, pay particular attention to conditions and restrictions.",
+    "Prüfe vor der Anreise Parkplatzregeln, Reservierungen und TPN-Tickets. Fahrt- und Wartezeiten sind keine Gehzeit. Prüfe im Winter besonders Bedingungen und Einschränkungen."
+  ],
+  "Przed wyjściem sprawdź także": [
+    "Also check before setting off",
+    "Vor dem Aufbruch außerdem prüfen"
+  ],
+  "Przed wyjściem · komunikaty parków": [
+    "Before you go · park notices",
+    "Vor dem Aufbruch · Parkmeldungen"
+  ],
+  "Przeglądarka nie udostępnia pamięci na zapisane trasy.": [
+    "Your browser does not provide storage for saved routes.",
+    "Dein Browser stellt keinen Speicher für Touren bereit."
+  ],
+  "Przejdź do mapy ↗": [
+    "Go to map ↗",
+    "Zur Karte ↗"
+  ],
+  "Przejdź do treści": [
+    "Skip to content",
+    "Zum Inhalt springen"
+  ],
+  "Przejście A → B przez Bukowe Berdo i Tarnicę. Zaplanuj powrót do Mucznego oddzielnie.": [
+    "A → B via Bukowe Berdo and Tarnica. Arrange your return to Muczne separately.",
+    "Streckentour A → B über Bukowe Berdo und Tarnica. Organisiere die Rückkehr nach Muczne separat."
+  ],
+  "Przejście A → B przez Dolinę Pięciu Stawów i Murowaniec. Uwzględnij trudność odcinków oraz transport powrotny.": [
+    "A → B via Dolina Pięciu Stawów and Murowaniec. Allow for section difficulty and return transport.",
+    "Streckentour A → B über Dolina Pięciu Stawów und Murowaniec. Berücksichtige Schwierigkeit und Rückfahrt."
+  ],
+  "Przejście granią przez Słonecznik i Odrodzenie. Podejście na Śnieżkę i zejście ze Szrenicy nie są wliczone.": [
+    "Ridge traverse via Słonecznik and Odrodzenie. The ascent to Śnieżka and descent from Szrenica are excluded.",
+    "Kammwanderung über Słonecznik und Odrodzenie. Aufstieg zur Śnieżka und Abstieg von Szrenica sind nicht enthalten."
+  ],
+  "Przejście przez Chatkę Puchatka i Przełęcz Orłowicza. Powrót z Wetliny do Brzegów Górnych organizujesz osobno.": [
+    "Via Chatka Puchatka and Przełęcz Orłowicza. Arrange the return from Wetlina to Brzegi Górne separately.",
+    "Über Chatka Puchatka und Przełęcz Orłowicza. Organisiere die Rückfahrt von Wetlina nach Brzegi Górne separat."
+  ],
+  "Przejście przez Tarnicę i Bukowe Berdo. Meta w Mucznem; transport do Wołosatego poza planem.": [
+    "Via Tarnica and Bukowe Berdo, finishing in Muczne. Transport back to Wołosate is not included.",
+    "Über Tarnica und Bukowe Berdo mit Ziel Muczne. Die Rückfahrt nach Wołosate ist nicht enthalten."
+  ],
+  "Przejście ze Stogu Izerskiego przez Orle i Halę Szrenicką na Szrenicę. Łączy Izery z Karkonoszami i kończy się w innym miejscu niż start.": [
+    "A traverse from Stóg Izerski via Orle and Hala Szrenicka to Szrenica. It connects the Jizera Mountains and Karkonosze, finishing somewhere other than the start.",
+    "Durchquerung vom Stóg Izerski über Orle und Hala Szrenicka zur Szrenica. Sie verbindet Iser- und Riesengebirge und endet an einem anderen Ort als dem Start."
+  ],
+  "Przekroczono limit szlaków.": [
+    "Trail limit exceeded.",
+    "Wegelimit überschritten."
+  ],
+  "Przeniesiono do wybranego miejsca na profilu wysokości.": [
+    "Moved to the selected location on the elevation profile.",
+    "Zum gewählten Ort im Höhenprofil gesprungen."
+  ],
+  "Przenieś plan w teren 3D.": [
+    "Bring your plan into 3D terrain.",
+    "Sieh deinen Plan im 3D-Gelände."
+  ],
+  "Przerwy łącznie": [
+    "Total breaks",
+    "Pausen insgesamt"
+  ],
+  "Przerwy łącznie (min)": [
+    "Total breaks (min)",
+    "Pausen insgesamt (Min.)"
+  ],
+  "Przesuń później": [
+    "Move later",
+    "Nach hinten verschieben"
+  ],
+  "Przesuń wcześniej": [
+    "Move earlier",
+    "Nach vorn verschieben"
+  ],
+  "Przewiń i odkrywaj": [
+    "Scroll to explore",
+    "Scrollen und entdecken"
+  ],
+  "Przez Dolinę Kościeliską do schroniska na Hali Ornak i z powrotem do Kir. Bez dodatkowych wejść do jaskiń.": [
+    "Through Dolina Kościeliska to the hut at Hala Ornak and back to Kiry. Additional cave visits are excluded.",
+    "Durch Dolina Kościeliska zur Hütte auf Hala Ornak und zurück nach Kiry. Zusätzliche Höhlenbesuche sind nicht enthalten."
+  ],
+  "Przez Izery, Orle i Halę Szrenicką. Start i meta na szczytach: dojście na Stóg oraz zejście ze Szrenicy nie są wliczone.": [
+    "Via the Jizera Mountains, Orle and Hala Szrenicka. Starts and finishes on summits: the ascent to Stóg and descent from Szrenica are excluded.",
+    "Durch das Isergebirge über Orle und Hala Szrenicka. Start und Ziel liegen auf Gipfeln: Aufstieg zum Stóg und Abstieg von Szrenica sind nicht enthalten."
+  ],
+  "Przez Orle i Stóg Izerski, z zakończeniem w centrum Świeradowa-Zdroju.": [
+    "Via Orle and Stóg Izerski, finishing in central Świeradów-Zdrój.",
+    "Über Orle und Stóg Izerski mit Ziel im Zentrum von Świeradów-Zdrój."
+  ],
+  "Przez Szrenicę, Odrodzenie i Słonecznik do Wang. Długi wariant wymagający zaplanowania powrotu.": [
+    "Via Szrenica, Odrodzenie and Słonecznik to Wang. A long route requiring a return plan.",
+    "Über Szrenica, Odrodzenie und Słonecznik nach Wang. Lange Variante mit separat zu planender Rückkehr."
+  ],
+  "Przez główną grań i Odrodzenie. Start i meta na szczytach: podejście na Szrenicę i zejście ze Śnieżki nie są wliczone.": [
+    "Via the main ridge and Odrodzenie. Starts and finishes on summits: the ascent to Szrenica and descent from Śnieżka are excluded.",
+    "Über Hauptkamm und Odrodzenie. Start und Ziel liegen auf Gipfeln: Aufstieg zur Szrenica und Abstieg von der Śnieżka sind nicht enthalten."
+  ],
+  "Przełęcz Orłowicza": [
+    "Przełęcz Orłowicza",
+    "Przełęcz Orłowicza"
+  ],
+  "Przycisk „Usuń GPX” usuwa aktywny ślad z podglądu. Zapis w „Moich trasach” pozostaje, dopóki nie usuniesz go z biblioteki. Limit biblioteki to 50 tras; brak miejsca w pamięci przeglądarki zostanie zgłoszony jako błąd zapisu.": [
+    "Remove GPX removes the active preview track. The copy in My routes stays until you delete it from the library. The limit is 50 routes; unavailable browser storage is reported as a save error.",
+    "GPX entfernen entfernt den aktiven Vorschau-Track. Die Kopie unter Meine Touren bleibt, bis du sie aus der Bibliothek löschst. Die Grenze liegt bei 50 Touren; fehlender Browserspeicher wird als Speicherfehler gemeldet."
+  ],
+  "Przygotowanie propozycji anulowane. Twój plan pozostaje dostępny.": [
+    "Suggestion preparation cancelled. Your plan remains available.",
+    "Vorbereitung der Vorschläge abgebrochen. Dein Plan bleibt verfügbar."
+  ],
+  "Przygotowujemy mapę:": [
+    "Preparing map:",
+    "Karte wird vorbereitet:"
+  ],
+  "Przygotowujemy szlaki do planowania. Pierwsze wczytanie może potrwać chwilę.": [
+    "Preparing trails for planning. The first load may take a moment.",
+    "Wege für die Planung werden vorbereitet. Das erste Laden kann etwas dauern."
+  ],
+  "Przygotowujemy warianty i sprawdzamy wysokości…": [
+    "Preparing variants and checking elevations…",
+    "Varianten werden vorbereitet und Höhen geprüft…"
+  ],
+  "Przygotowujemy widok gór…": [
+    "Preparing your mountain view…",
+    "Bergansicht wird vorbereitet…"
+  ],
+  "Przygotowywanie pogody…": [
+    "Preparing weather…",
+    "Wetter wird vorbereitet…"
+  ],
+  "Przygotowywanie sieci szlaków… Poczekaj chwilę.": [
+    "Preparing the trail network… Please wait.",
+    "Wegenetz wird vorbereitet… Bitte warten."
+  ],
+  "Przygotowywanie terenu…": [
+    "Preparing terrain…",
+    "Gelände wird vorbereitet…"
+  ],
+  "Przygotowywanie warstwy nawierzchni…": [
+    "Preparing the surface layer…",
+    "Oberflächenebene wird vorbereitet…"
+  ],
+  "Przygotowywanie warstwy szlaków…": [
+    "Preparing the trail layer…",
+    "Wegeebene wird vorbereitet…"
+  ],
+  "Przygotowywanie zdjęć Cesium World Imagery…": [
+    "Preparing Cesium World Imagery…",
+    "Cesium World Imagery wird vorbereitet…"
+  ],
+  "Przygotuj wycieczkę ↗": [
+    "Plan your hike ↗",
+    "Tour vorbereiten ↗"
+  ],
+  "Przygotuj wycieczkę. Zobacz jej przebieg.": [
+    "Plan your hike. Explore its route.",
+    "Plane deine Tour. Lerne ihren Verlauf kennen."
+  ],
+  "Przygotuj wyjście.": [
+    "Plan your hike.",
+    "Plane deine Tour."
+  ],
+  "Przyroda i atrakcje": [
+    "Nature and attractions",
+    "Natur und Sehenswürdigkeiten"
+  ],
+  "Przywróć ustawienia": [
+    "Restore defaults",
+    "Einstellungen zurücksetzen"
+  ],
+  "Prędkość animacji": [
+    "Animation speed",
+    "Animationsgeschwindigkeit"
+  ],
+  "Prędkość podglądu jest niezależna od tempa marszu.": [
+    "Preview speed is independent of walking pace.",
+    "Die Vorschaugeschwindigkeit ist unabhängig vom Gehtempo."
+  ],
+  "Publiczna beta. Mapa i planowanie wymagają internetu. Dane szlaków:": [
+    "Public beta. Maps and planning require internet access. Trail data:",
+    "Öffentliche Beta. Karte und Planung benötigen Internet. Wegedaten:"
+  ],
+  "Punkt jest poza lokalnym obszarem Karkonoszy i Izerów.": [
+    "This point is outside the local Karkonosze and Jizera Mountains area.",
+    "Dieser Punkt liegt außerhalb des lokalen Riesen- und Isergebirgsgebiets."
+  ],
+  "Punkt na mapie": [
+    "Map point",
+    "Kartenpunkt"
+  ],
+  "Punkt na szlaku": [
+    "Trail point",
+    "Wegpunkt"
+  ],
+  "Punkt na szlaku · {{0}} m od wskazanego miejsca": [
+    "Trail point · {{0}} m from your selection",
+    "Wegpunkt · {{0}} m von deiner Auswahl entfernt"
+  ],
+  "Punkt planu {{0}}: {{1}}": [
+    "Plan point {{0}}: {{1}}",
+    "Tourpunkt {{0}}: {{1}}"
+  ],
+  "Punkt profilu planowanej trasy": [
+    "Planned route profile point",
+    "Profilpunkt der geplanten Tour"
+  ],
+  "Punkt startowy w Kirach jest orientacyjny. Uwzględnij dojście z wybranego parkingu i aktualne opłaty TPN. Dostępność schroniska ani posiłków nie jest rezerwowana przez aplikację.": [
+    "The Kiry start is approximate. Include the walk from your parking place and current TPN fees. Hut access and meals are not reserved by the app.",
+    "Der Start in Kiry ist ungefähr. Berücksichtige den Weg vom gewählten Parkplatz und aktuelle TPN-Gebühren. Hüttenbesuch und Verpflegung werden nicht durch die App reserviert."
+  ],
+  "Punkt widokowy": [
+    "Viewpoint",
+    "Aussichtspunkt"
+  ],
+  "Punkt widokowy (OSM)": [
+    "Viewpoint (OSM)",
+    "Aussichtspunkt (OSM)"
+  ],
+  "Punkty można zmienić w mapie. Przewyższenia i szacowany czas sprawdzisz po otwarciu planera.": [
+    "You can change the points on the map. Open the planner for elevation gain and estimated time.",
+    "Du kannst die Punkte auf der Karte ändern. Höhenmeter und geschätzte Zeit findest du im Planer."
+  ],
+  "Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.": [
+    "Points snap to the network within 250 m. Your current draft saves automatically. Named plans are in My routes.",
+    "Punkte werden im Umkreis von 250 m an das Wegenetz angepasst. Dein Entwurf wird automatisch gespeichert. Benannte Pläne findest du unter Meine Touren."
+  ],
+  "Punkty w kolejności wyjścia": [
+    "Points in walking order",
+    "Punkte in Gehreihenfolge"
+  ],
+  "Punkty widokowe": [
+    "Viewpoints",
+    "Aussichtspunkte"
+  ],
+  "Płynność": [
+    "Smoothness",
+    "Glättung"
+  ],
+  "Płynność kamery": [
+    "Camera smoothness",
+    "Kameraglättung"
+  ],
+  "Rozpocznij pomiar · 15 s": [
+    "Start measurement · 15 s",
+    "Messung starten · 15 s"
+  ],
+  "Rozwiń odprawę, aby pobrać aktualne dane.": [
+    "Expand the briefing to download current data.",
+    "Öffne die Übersicht, um aktuelle Daten zu laden."
+  ],
+  "Rozwiń planowanie": [
+    "Expand planning",
+    "Planung aufklappen"
+  ],
+  "Ruszaj z własnym planem.": [
+    "Set off with your own plan.",
+    "Starte mit deinem eigenen Plan."
+  ],
+  "Rzeczywista rzeźba gór · skala wysokości 1:1": [
+    "Real mountain relief · elevation scale 1:1",
+    "Echtes Bergrelief · Höhenmaßstab 1:1"
+  ],
+  "Samotnia i Strzecha Akademicka": [
+    "Samotnia and Strzecha Akademicka",
+    "Samotnia und Strzecha Akademicka"
+  ],
+  "Samotnia i Strzecha Akademicka — trasa z Wang": [
+    "Samotnia and Strzecha Akademicka — from Wang",
+    "Samotnia und Strzecha Akademicka — ab Wang"
+  ],
+  "Schemat przebiegu · szczegóły w mapie 3D": [
+    "Route diagram · details in the 3D map",
+    "Verlaufsschema · Details in der 3D-Karte"
+  ],
+  "Schemat przebiegu:": [
+    "Route diagram:",
+    "Verlaufsschema:"
+  ],
+  "Schron na Połoninie Wetlińskiej": [
+    "Shelter on Połonina Wetlińska",
+    "Schutzhütte auf Połonina Wetlińska"
+  ],
+  "Schroniska i budowle": [
+    "Mountain huts and buildings",
+    "Berghütten und Gebäude"
+  ],
+  "Schronisko na Hali Gąsienicowej": [
+    "Hut at Hala Gąsienicowa",
+    "Hütte auf Hala Gąsienicowa"
+  ],
+  "Schronisko na Hali Ornak": [
+    "Hut at Hala Ornak",
+    "Hütte auf Hala Ornak"
+  ],
+  "Schronisko na Szrenicy": [
+    "Hut on Szrenica",
+    "Hütte auf Szrenica"
+  ],
+  "Schronisko nad Małym Stawem": [
+    "Hut beside Mały Staw",
+    "Hütte am Mały Staw"
+  ],
+  "Schronisko w Dolinie Roztoki": [
+    "Hut in Dolina Roztoki",
+    "Hütte in Dolina Roztoki"
+  ],
+  "Schronisko, szczyt, miejscowość…": [
+    "Mountain hut, peak, town…",
+    "Berghütte, Gipfel, Ort…"
+  ],
+  "Sieć do planowania i katalog obiektów: lokalny zestaw": [
+    "Planning network and places catalogue: a local dataset from",
+    "Planungsnetz und Ortskatalog: lokaler Datensatz aus"
+  ],
+  "Sieć szlaków jeszcze się wczytuje. Poczekaj chwilę.": [
+    "The trail network is still loading. Please wait.",
+    "Das Wegenetz wird noch geladen. Bitte warten."
+  ],
+  "Sieć tras jest niezgodna z obszarem aplikacji. Odśwież stronę.": [
+    "The route network does not match the app area. Refresh the page.",
+    "Das Wegenetz passt nicht zum App-Gebiet. Lade die Seite neu."
+  ],
+  "Sieć tras jest niezgodna z obszarem aplikacji. Wgraj kompletną aktualną paczkę.": [
+    "The route network does not match the app area. Upload the complete current package.",
+    "Das Wegenetz passt nicht zum App-Gebiet. Lade das vollständige aktuelle Paket hoch."
+  ],
+  "Sieć tras nie pasuje do wybranego regionu.": [
+    "The route network does not match the selected region.",
+    "Das Wegenetz passt nicht zur gewählten Region."
+  ],
+  "Skała / formacja": [
+    "Rock / formation",
+    "Fels / Formation"
+  ],
+  "Skała, schronisko, miejscowość…": [
+    "Rock, mountain hut, town…",
+    "Fels, Berghütte, Ort…"
+  ],
+  "Skały i formacje": [
+    "Rocks and formations",
+    "Felsen und Formationen"
+  ],
+  "Skąd pochodzą dane?": [
+    "Where does the data come from?",
+    "Woher stammen die Daten?"
+  ],
+  "Skąd wyruszasz?": [
+    "Where are you starting?",
+    "Wo startest du?"
+  ],
+  "Sprawdzanie pogody i zamknięć…": [
+    "Checking weather and closures…",
+    "Wetter und Sperrungen werden geprüft…"
+  ],
+  "Sprawdzanie terenu…": [
+    "Checking terrain…",
+    "Gelände wird geprüft…"
+  ],
+  "Sprawdzono warstwę zamknięć KPN. Nie obejmuje wszystkich zarządców, całych Izerów ani oceny warunków na szlaku.": [
+    "KPN closure layer checked. It does not cover all land managers, the whole Jizera Mountains or trail conditions.",
+    "KPN-Sperrungsebene geprüft. Sie deckt nicht alle zuständigen Stellen, das gesamte Isergebirge oder den Wegzustand ab."
+  ],
+  "Sprawdź czas, kondycję i przerwy.": [
+    "Check time, fitness and breaks.",
+    "Prüfe Zeit, Kondition und Pausen."
+  ],
+  "Sprawdź działanie parkingów, bilety oraz bieżące zasady BdPN. Chatka Puchatka jest celem orientacyjnym; aplikacja nie potwierdza dostępności usług, schronienia ani noclegu.": [
+    "Check parking, tickets and current BdPN rules. Chatka Puchatka is an indicative destination; the app does not confirm services, shelter or overnight accommodation.",
+    "Prüfe Parkplätze, Tickets und aktuelle BdPN-Regeln. Chatka Puchatka ist ein Orientierungsziel; die App bestätigt weder Dienstleistungen noch Schutz- oder Übernachtungsmöglichkeiten."
+  ],
+  "Sprawdź ograniczenia także po czeskiej stronie oraz przygotuj wyposażenie do warunków w górach. Polski komunikat KPN nie obejmuje automatycznie wszystkich odcinków w Izerach i Czechach.": [
+    "Check restrictions on the Czech side too, and bring equipment for mountain conditions. Polish KPN notices do not automatically cover all sections in the Jizera Mountains or Czechia.",
+    "Prüfe auch Einschränkungen auf tschechischer Seite und nimm passende Bergausrüstung mit. Polnische KPN-Meldungen decken nicht automatisch alle Abschnitte im Isergebirge und in Tschechien ab."
+  ],
+  "Sprawdź podejścia, profil oraz godzinę powrotu. Krótszy dystans nie oznacza braku wysiłku: wyjście prowadzi z doliny w odkryte partie gór. Tempo marszu i odpoczynek zmieniają łączny czas.": [
+    "Check ascent, profile and return time. A shorter distance is not effortless: this walk climbs from a valley into exposed mountain terrain. Pace and rest change the total duration.",
+    "Prüfe Aufstiege, Profil und Rückkehrzeit. Eine kürzere Strecke ist nicht mühelos: die Tour führt aus dem Tal in offenes Berggelände. Tempo und Pausen ändern die Gesamtdauer."
+  ],
+  "Sprawdź połączenie z internetem i spróbuj ponownie.": [
+    "Check your internet connection and try again.",
+    "Prüfe deine Internetverbindung und versuche es erneut."
+  ],
+  "Sprawdź punkty i logistykę, zanim wybierzesz wariant.": [
+    "Check waypoints and logistics before choosing a variant.",
+    "Prüfe Tourpunkte und Logistik, bevor du eine Variante wählst."
+  ],
+  "Sprawdź płynność mapy": [
+    "Check map smoothness",
+    "Kartenflüssigkeit messen"
+  ],
+  "Sprawdź rzeźbę gór i zobacz odcinki swojej wycieczki z innej perspektywy.": [
+    "Explore mountain relief and see your route sections from a different perspective.",
+    "Entdecke das Bergrelief und sieh die Tourabschnitte aus einer anderen Perspektive."
+  ],
+  "Sprawdź trasę": [
+    "View route",
+    "Tour ansehen"
+  ],
+  "Spróbuj ponownie": [
+    "Try again",
+    "Erneut versuchen"
+  ],
+  "Stacja nad Śnieżnymi Kotłami": [
+    "Station above Śnieżne Kotły",
+    "Station über Śnieżne Kotły"
+  ],
+  "Start": [
+    "Start",
+    "Start"
+  ],
+  "Start i cel wskazują to samo miejsce.": [
+    "Start and destination are the same place.",
+    "Start und Ziel liegen am selben Ort."
+  ],
+  "Start i powrót:": [
+    "Start and return:",
+    "Start und Rückkehr:"
+  ],
+  "Start opisany jako centrum jest punktem orientacyjnym w aplikacji. Dojście z konkretnego hotelu lub parkingu może wydłużyć trasę. O dostępności dróg i bieżących ograniczeniach dowiaduj się u właściwego zarządcy terenu.": [
+    "The town-centre start is an approximate point in the app. Walking from a specific hotel or parking area may extend the route. Check access and current restrictions with the responsible land manager.",
+    "Der Start im Ortszentrum ist ein Orientierungspunkt der App. Der Weg von einem Hotel oder Parkplatz kann die Tour verlängern. Erkundige dich bei der zuständigen Stelle nach Zugang und aktuellen Einschränkungen."
+  ],
+  "Start przy Świątyni Wang nie oznacza startu w centrum Karpacza. Dojazd lub dojście do górnej części miasta zaplanuj oddzielnie. Parking, bilety i godziny zwiedzania świątyni nie są częścią tej propozycji.": [
+    "Starting at Wang church is not starting in central Karpacz. Plan transport or the walk to upper town separately. Parking, tickets and church opening hours are not included in this suggestion.",
+    "Der Start an der Stabkirche Wang liegt nicht im Zentrum von Karpacz. Plane die Anfahrt oder den Weg in den oberen Ort separat. Parkplatz, Tickets und Öffnungszeiten der Kirche gehören nicht zu diesem Vorschlag."
+  ],
+  "Start tutaj": [
+    "Start here",
+    "Start hier setzen"
+  ],
+  "Start, zakończenie i logistyka": [
+    "Start, finish and logistics",
+    "Start, Ziel und Logistik"
+  ],
+  "Stóg Izerski": [
+    "Stóg Izerski",
+    "Stóg Izerski"
+  ],
+  "Stóg Izerski i Smrek": [
+    "Stóg Izerski and Smrek",
+    "Stóg Izerski und Smrek"
+  ],
+  "Stóg Izerski i Smrek — trasa ze Świeradowa-Zdroju": [
+    "Stóg Izerski and Smrek — from Świeradów-Zdrój",
+    "Stóg Izerski und Smrek — ab Świeradów-Zdrój"
+  ],
+  "Stóg Izerski pieszo": [
+    "Stóg Izerski on foot",
+    "Stóg Izerski zu Fuß"
+  ],
+  "Stóg Izerski ze Świeradowa-Zdroju — pieszo": [
+    "Stóg Izerski from Świeradów-Zdrój — on foot",
+    "Stóg Izerski ab Świeradów-Zdrój — zu Fuß"
+  ],
+  "Stóg Izerski · Hala Izerska · Świeradów-Zdrój": [
+    "Stóg Izerski · Hala Izerska · Świeradów-Zdrój",
+    "Stóg Izerski · Hala Izerska · Świeradów-Zdrój"
+  ],
+  "Stóg Izerski – Szrenica — trasa przez Orle": [
+    "Stóg Izerski – Szrenica — via Orle",
+    "Stóg Izerski – Szrenica — über Orle"
+  ],
+  "Stóg Izerski → Szrenica": [
+    "Stóg Izerski → Szrenica",
+    "Stóg Izerski → Szrenica"
+  ],
+  "Szacowany powrót wypada po zachodzie słońca. Skróć trasę lub zmień godzinę wyjścia.": [
+    "Your estimated return is after sunset. Shorten the route or change your departure time.",
+    "Die geschätzte Rückkehr liegt nach Sonnenuntergang. Verkürze die Tour oder ändere die Startzeit."
+  ],
+  "Szacowany zapas do zachodu: {{0}} h {{1}} min. Zmierzch w lesie i kotłach może nadejść wcześniej.": [
+    "Estimated daylight margin: {{0}} h {{1}} min. Dusk may arrive earlier in forests and cirques.",
+    "Geschätzte Reserve bis Sonnenuntergang: {{0}} Std. {{1}} Min. Im Wald und in Bergkesseln kann es früher dunkel werden."
+  ],
+  "Szacunek dla tempa standardowego: dystans / 4 km/h + podejście / 600 m/h + zejście / 1000 m/h. Tempo zmienia cały czas marszu; przerwy doliczamy osobno. Pogoda, podłoże i trudności techniczne mogą wydłużyć przejście.": [
+    "Standard-pace estimate: distance / 4 km/h + ascent / 600 m/h + descent / 1000 m/h. Pace adjusts the entire walking time; breaks are added separately. Weather, terrain and technical difficulty may increase the duration.",
+    "Schätzung bei normalem Tempo: Strecke / 4 km/h + Aufstieg / 600 m/h + Abstieg / 1000 m/h. Das Tempo verändert die gesamte Gehzeit; Pausen werden separat addiert. Wetter, Untergrund und technische Schwierigkeiten können die Dauer verlängern."
+  ],
+  "Szczegóły obiektu": [
+    "Place details",
+    "Details zum Ort"
+  ],
+  "Szczyt i obserwatorium": [
+    "Summit and observatory",
+    "Gipfel und Observatorium"
+  ],
+  "Szklarka i Chybotek": [
+    "Szklarka and Chybotek",
+    "Szklarka und Chybotek"
+  ],
+  "Szklarska Poręba": [
+    "Szklarska Poręba",
+    "Szklarska Poręba"
+  ],
+  "Szklarska Poręba · centrum": [
+    "Szklarska Poręba · town centre",
+    "Szklarska Poręba · Zentrum"
+  ],
+  "Szklarska → Karpacz przez grań": [
+    "Szklarska → Karpacz via the ridge",
+    "Szklarska → Karpacz über den Kamm"
+  ],
+  "Szklarska → Świeradów przez Izery": [
+    "Szklarska → Świeradów via the Izery Mountains",
+    "Szklarska → Świeradów durch das Isergebirge"
+  ],
+  "Szlaki i punkty widokowe wczytujemy po włączeniu warstwy.": [
+    "Trails and viewpoints load when you enable their layer.",
+    "Wanderwege und Aussichtspunkte werden beim Aktivieren der Ebene geladen."
+  ],
+  "Szlaki nie zostały przygotowane.": [
+    "Trail data has not been prepared.",
+    "Die Wegedaten wurden noch nicht vorbereitet."
+  ],
+  "Szlaki {{0}} · nawierzchnie {{1}} · {{2}} · 95% odstępów między klatkami ≤ {{3}} ms · pamięć JS: {{4}}{{5}}": [
+    "Trails {{0}} · surfaces {{1}} · {{2}} · 95% of frame intervals ≤ {{3}} ms · JS memory: {{4}}{{5}}",
+    "Wege {{0}} · Untergründe {{1}} · {{2}} · 95 % der Bildintervalle ≤ {{3}} ms · JS-Speicher: {{4}}{{5}}"
+  ],
+  "Szrenica i Hala Szrenicka": [
+    "Szrenica and Hala Szrenicka",
+    "Szrenica und Hala Szrenicka"
+  ],
+  "Szrenica ze Szklarskiej — przez Kamieńczyk i Halę Szrenicką": [
+    "Szrenica from Szklarska — via Kamieńczyk and Hala Szrenicka",
+    "Szrenica ab Szklarska — über Kamieńczyk und Hala Szrenicka"
+  ],
+  "Szrenica → Śnieżka": [
+    "Szrenica → Śnieżka",
+    "Szrenica → Śnieżka"
+  ],
+  "Sępia Góra": [
+    "Sępia Góra",
+    "Sępia Góra"
+  ],
+  "Sępia Góra ze Świeradowa-Zdroju — trasa piesza": [
+    "Sępia Góra from Świeradów-Zdrój — walking route",
+    "Sępia Góra ab Świeradów-Zdrój — Wanderung"
+  ],
+  "Słonecznik": [
+    "Słonecznik",
+    "Słonecznik"
+  ],
+  "TRAILVISION to atlas i planer 3D Karkonoszy, Gór Izerskich, Tatr oraz polskich Bieszczadów. Pomaga przygotować wycieczkę, porównać warianty i obejrzeć własny GPX. Projekt jest w publicznej becie.": [
+    "TRAILVISION is a 3D atlas and route planner for the Karkonosze, Izery Mountains, Tatras and Polish Bieszczady. Prepare a hike, compare options and preview your own GPX. The project is in public beta.",
+    "TRAILVISION ist ein 3D-Atlas und Tourenplaner für das Riesengebirge, Isergebirge, die Tatra und die polnischen Bieszczady. Plane Wanderungen, vergleiche Varianten und sieh dir eigene GPX-Tracks an. Das Projekt ist in der öffentlichen Beta."
+  ],
+  "TRAILVISION — mapa 3D Tatr, Bieszczadów, Karkonoszy i Izerów": [
+    "TRAILVISION — 3D map of the Tatras, Bieszczady, Karkonosze and Izery Mountains",
+    "TRAILVISION — 3D-Karte der Tatra, Bieszczady, des Riesengebirges und Isergebirges"
+  ],
+  "TRAILVISION — strona główna": [
+    "TRAILVISION — home",
+    "TRAILVISION — Startseite"
+  ],
+  "TWÓJ PLAN": [
+    "YOUR PLAN",
+    "DEINE TOUR"
+  ],
+  "TWÓJ PLAN Z MAPY": [
+    "YOUR MAP PLAN",
+    "DEINE TOUR AUS DER KARTE"
+  ],
+  "TWÓJ SZLAK. TWOJE TEMPO.": [
+    "YOUR TRAIL. YOUR PACE.",
+    "DEIN WEG. DEIN TEMPO."
+  ],
+  "Ta propozycja łączy dwa schroniska w jednym wyjściu: Samotnię i Strzechę Akademicką. Zaczyna się i kończy przy Wang, a po drodze ma punkt orientacyjny na Polanie.": [
+    "This suggestion combines two mountain huts in one hike: Samotnia and Strzecha Akademicka. It starts and ends at Wang, with Polana as a waypoint.",
+    "Diese Tour verbindet zwei Berghütten: Samotnia und Strzecha Akademicka. Sie beginnt und endet bei Wang und führt über Polana."
+  ],
+  "Ta trasa należy do regionu {{0}}. Najpierw wybierz ten region.": [
+    "This route belongs to {{0}}. Select that region first.",
+    "Diese Tour gehört zur Region {{0}}. Wähle zuerst diese Region."
+  ],
+  "Ta trasa została usunięta. Możesz zapisać bieżący plan jako nową trasę.": [
+    "This saved route was deleted. You can save your current plan as a new route.",
+    "Diese gespeicherte Tour wurde gelöscht. Du kannst deinen aktuellen Plan als neue Tour speichern."
+  ],
+  "Tak, w przeglądarce telefonu. Mapę można także dodać do ekranu głównego jako aplikację PWA. Instrukcję znajdziesz pod przyciskiem „Zainstaluj” w mapie. Instalacja nie pobiera map offline.": [
+    "Yes, in your phone browser. You can also add the map to your home screen as a PWA. Find instructions under “Install” in the map. Installation does not download offline maps.",
+    "Ja, im Browser deines Smartphones. Du kannst die Karte auch als PWA zum Startbildschirm hinzufügen. Die Anleitung findest du unter „Installieren“ in der Karte. Dabei werden keine Offlinekarten heruntergeladen."
+  ],
+  "Tak. Publiczna beta jest dostępna bez zakładania konta. Podkłady mapowe, teren i planowanie wymagają połączenia z internetem.": [
+    "Yes. The public beta is available without an account. Map imagery, terrain and route planning require an internet connection.",
+    "Ja. Die öffentliche Beta ist ohne Konto verfügbar. Kartenbilder, Gelände und Tourenplanung benötigen eine Internetverbindung."
+  ],
+  "Tarnica z Wołosatego": [
+    "Tarnica from Wołosate",
+    "Tarnica ab Wołosate"
+  ],
+  "Tarnica z Wołosatego — trasa piesza z powrotem": [
+    "Tarnica from Wołosate — out-and-back hike",
+    "Tarnica ab Wołosate — Wanderung mit Rückweg"
+  ],
+  "Tarnica · połoniny · Bukowe Berdo": [
+    "Tarnica · mountain meadows · Bukowe Berdo",
+    "Tarnica · Bergwiesen · Bukowe Berdo"
+  ],
+  "Tatrzańskie wyjścia różnią się długością i wysiłkiem. Krótki wariant na Kalatówki nie jest tym samym planem co podejście na Kasprowy Wierch. Palenica Białczańska i Kiry wymagają osobnego zaplanowania dojazdu. Planer obejmuje także słowacką część Tatr; ten katalog opisuje wybrane wyjścia po polskiej stronie. Sprawdź ograniczenia sezonowe, nocne oraz trudność techniczną odcinków w komunikatach TPN i TANAP.": [
+    "Tatra hikes vary in length and effort. A short walk to Kalatówki is a different undertaking from climbing Kasprowy Wierch. Plan transport to Palenica Białczańska and Kiry separately. The planner also covers the Slovak Tatras; this catalogue describes selected hikes on the Polish side. Check seasonal and night restrictions and technical difficulty in TPN and TANAP notices.",
+    "Tatra-Touren unterscheiden sich in Länge und Anstrengung. Ein kurzer Ausflug nach Kalatówki ist etwas anderes als ein Aufstieg zum Kasprowy Wierch. Plane die Anreise nach Palenica Białczańska und Kiry separat. Der Planer umfasst auch die slowakische Tatra; dieser Katalog beschreibt ausgewählte Touren auf polnischer Seite. Prüfe saisonale und nächtliche Einschränkungen sowie technische Schwierigkeiten in den Mitteilungen von TPN und TANAP."
+  ],
+  "Tempo marszu": [
+    "Walking pace",
+    "Gehtempo"
+  ],
+  "Tempo, wyjście i przerwy": [
+    "Pace, departure and breaks",
+    "Tempo, Start und Pausen"
+  ],
+  "Ten plan jest już zapisany. Zmień nazwę, aby zapisać kopię.": [
+    "This plan is already saved. Change its name to save a copy.",
+    "Diese Tour ist bereits gespeichert. Ändere den Namen, um eine Kopie zu speichern."
+  ],
+  "Ten region nie jest jeszcze dostępny w tej wersji aplikacji. Zapis trasy zachowano.": [
+    "This region is not yet available in this app version. Your saved route has been kept.",
+    "Diese Region ist in dieser App-Version noch nicht verfügbar. Deine gespeicherte Tour bleibt erhalten."
+  ],
+  "Teren 3D aktywny. Przybliż mapę, aby zobaczyć szczegóły zboczy.": [
+    "3D terrain active. Zoom in to see slope details.",
+    "3D-Gelände aktiv. Zoome hinein, um Details der Hänge zu sehen."
+  ],
+  "To inny plan niż wejście na szczyt i zjazd kolejką: propozycja zawiera także pieszy powrót. Przed wyborem porównaj dystans całej pętli, podejścia, czas przerw i godzinę dotarcia, a nie tylko odległość do Śnieżki.": [
+    "This plan includes walking back, unlike climbing to the summit and taking the cable car down. Compare the full loop distance, ascent, breaks and arrival time, rather than just the distance to Śnieżka.",
+    "Diese Tour enthält auch den Rückweg zu Fuß, anders als ein Aufstieg mit anschließender Talfahrt. Vergleiche die gesamte Rundstrecke, Aufstiege, Pausen und Ankunftszeit statt nur die Entfernung zur Śnieżka."
+  ],
+  "To miejsce jest już wybrane.": [
+    "This place is already selected.",
+    "Dieser Ort ist bereits ausgewählt."
+  ],
+  "To wariant od szczytu do szczytu. Dystans na stronie nie zawiera dojścia na Stóg ani zejścia ze Szrenicy. Dolicz je do własnego planu, jeżeli nie zaczynasz i nie kończysz wycieczki dokładnie w pokazanych punktach.": [
+    "This is a summit-to-summit route. The distance shown excludes the approach to Stóg and the descent from Szrenica. Add these to your plan if you do not start and finish exactly at the points shown.",
+    "Dies ist eine Tour von Gipfel zu Gipfel. Die angegebene Strecke enthält weder den Aufstieg zum Stóg noch den Abstieg von der Szrenica. Ergänze diese, wenn deine Wanderung nicht genau an den gezeigten Punkten beginnt und endet."
+  ],
+  "Trasa A → B; powrót organizujesz osobno.": [
+    "A → B route; arrange your return separately.",
+    "Streckentour A → B; organisiere den Rückweg separat."
+  ],
+  "Trasa musi zawierać różne pozycje.": [
+    "The route must contain different locations.",
+    "Die Tour muss unterschiedliche Orte enthalten."
+  ],
+  "Trasa wyznaczona po lokalnej sieci OSM. Dane © OpenStreetMap contributors (ODbL). Sprawdź aktualną dostępność szlaków.": [
+    "Route calculated on the local OSM network. Data © OpenStreetMap contributors (ODbL). Check current trail access.",
+    "Tour anhand des lokalen OSM-Netzes berechnet. Daten © OpenStreetMap contributors (ODbL). Prüfe die aktuelle Zugänglichkeit der Wege."
+  ],
+  "Trasa zapisana": [
+    "Route saved",
+    "Tour gespeichert"
+  ],
+  "Trasa zbyt długa do sprawdzenia zamknięć": [
+    "Route too long to check closures",
+    "Tour für die Sperrungsprüfung zu lang"
+  ],
+  "Trasa została zmieniona w innej karcie. Otwórz ją ponownie lub zapisz bieżący plan jako nową trasę.": [
+    "This route was changed in another tab. Reopen it or save your current plan as a new route.",
+    "Diese Tour wurde in einem anderen Tab geändert. Öffne sie erneut oder speichere den aktuellen Plan als neue Tour."
+  ],
+  "Trasy są przechowywane w pamięci przeglądarki na Twoim urządzeniu. Nie ma synchronizacji konta. Przed usunięciem danych przeglądarki lub zmianą urządzenia pobierz kopię biblioteki. Usługi mapowe i pogodowe wymagają internetu; instalacja PWA nie pobiera map offline.": [
+    "Routes are stored in your browser on this device. There is no account synchronisation. Download a library backup before clearing browser data or switching devices. Maps and weather require internet; PWA installation does not download offline maps.",
+    "Touren werden in deinem Browser auf diesem Gerät gespeichert. Es gibt keine Kontosynchronisierung. Lade vor dem Löschen von Browserdaten oder einem Gerätewechsel eine Sicherung herunter. Karten und Wetter benötigen Internet; die PWA-Installation lädt keine Offlinekarten herunter."
+  ],
+  "Trasy w górach — Tatry, Bieszczady, Karkonosze i Izery | TRAILVISION": [
+    "Mountain hikes — Tatras, Bieszczady, Karkonosze and Izery Mountains | TRAILVISION",
+    "Bergwanderungen — Tatra, Bieszczady, Riesengebirge und Isergebirge | TRAILVISION"
+  ],
+  "Tryb aplikacji": [
+    "App mode",
+    "App-Modus"
+  ],
+  "Twoja mapa": [
+    "Your map",
+    "Deine Karte"
+  ],
+  "Twoja następna wyprawa": [
+    "Your next adventure",
+    "Dein nächstes Abenteuer"
+  ],
+  "Twoje góry.": [
+    "Your mountains.",
+    "Deine Berge."
+  ],
+  "Twoje plany i pliki GPX": [
+    "Your plans and GPX files",
+    "Deine Touren und GPX-Dateien"
+  ],
+  "Twoje zapisane trasy pojawią się tutaj.": [
+    "Your saved routes will appear here.",
+    "Hier erscheinen deine gespeicherten Touren."
+  ],
+  "Twój GPX.": [
+    "Your GPX.",
+    "Dein GPX."
+  ],
+  "Twój następny kierunek.": [
+    "Your next destination.",
+    "Dein nächstes Ziel."
+  ],
+  "Twój plan.": [
+    "Your plan.",
+    "Deine Tour."
+  ],
+  "Twój plik GPX.": [
+    "Your GPX file.",
+    "Deine GPX-Datei."
+  ],
+  "Twój szlak zaczyna się od wyboru.": [
+    "Your trail starts with a choice.",
+    "Dein Weg beginnt mit einer Entscheidung."
+  ],
+  "Twój szlak.": [
+    "Your trail.",
+    "Dein Weg."
+  ],
+  "Tylko nawierzchnie opisane w OSM. Niebieski: utwardzona · żółty: żwirowa · brązowy: naturalna · szary: inne. Z daleka widok jest uproszczony.": [
+    "Only surfaces mapped in OSM. Blue: paved · yellow: gravel · brown: natural · grey: other. Simplified at a distance.",
+    "Nur in OSM erfasste Untergründe. Blau: befestigt · Gelb: Schotter · Braun: naturbelassen · Grau: sonstige. Aus der Ferne vereinfacht."
+  ],
+  "Tylko powrót do startu": [
+    "Loops only",
+    "Nur Rundtouren"
+  ],
+  "Tylko trasy A → B (od 10 h)": [
+    "A → B routes only (10 h or more)",
+    "Nur Streckentouren A → B (ab 10 Std.)"
+  ],
+  "Typ trasy": [
+    "Route type",
+    "Tourtyp"
+  ],
+  "Ukryj panel": [
+    "Hide panel",
+    "Panel ausblenden"
+  ],
+  "Uruchamianie mapy": [
+    "Starting the map",
+    "Karte wird gestartet"
+  ],
+  "Uruchomienie mapy:": [
+    "Map startup:",
+    "Kartenstart:"
+  ],
+  "Ustaw cel": [
+    "Set destination",
+    "Als Ziel setzen"
+  ],
+  "Ustaw start": [
+    "Set start",
+    "Als Start setzen"
+  ],
+  "Ustawienia zapisują się w tej przeglądarce. Wysokość i obrót wymagają wizualnego dopasowania do terenu.": [
+    "Settings are saved in this browser. Height and rotation need visual adjustment to the terrain.",
+    "Einstellungen werden in diesem Browser gespeichert. Höhe und Drehung müssen visuell an das Gelände angepasst werden."
+  ],
+  "Ustawienia zmienione. Wyszukaj propozycje ponownie.": [
+    "Settings changed. Search for suggestions again.",
+    "Einstellungen geändert. Suche erneut nach Vorschlägen."
+  ],
+  "Ustrzyki Górne": [
+    "Ustrzyki Górne",
+    "Ustrzyki Górne"
+  ],
+  "Usunięto wgrany GPX. Plan z mapy pozostaje dostępny.": [
+    "Uploaded GPX removed. Your map plan remains available.",
+    "Hochgeladene GPX-Datei entfernt. Dein Kartenplan bleibt verfügbar."
+  ],
+  "Usunięto zapis. Bieżący plan na mapie pozostał bez zmian.": [
+    "Saved route removed. Your current map plan is unchanged.",
+    "Gespeicherte Tour entfernt. Der aktuelle Kartenplan bleibt unverändert."
+  ],
+  "Usunąć zapis?": [
+    "Delete saved route?",
+    "Gespeicherte Tour löschen?"
+  ],
+  "Usuń": [
+    "Delete",
+    "Löschen"
+  ],
+  "Usuń GPX": [
+    "Remove GPX",
+    "GPX entfernen"
+  ],
+  "Usuń punkt {{0}}": [
+    "Remove point {{0}}",
+    "Punkt {{0}} entfernen"
+  ],
+  "Usuń zapis": [
+    "Delete saved route",
+    "Gespeicherte Tour löschen"
+  ],
+  "Usuń zapis {{0}}": [
+    "Delete saved route {{0}}",
+    "Gespeicherte Tour {{0}} löschen"
+  ],
+  "Utworzono: {{0}}. Otwórz kopię, aby zmienić wariant. Bieżący plan pozostał bez zmian.": [
+    "Created: {{0}}. Open the copy to change its variant. Your current plan is unchanged.",
+    "Erstellt: {{0}}. Öffne die Kopie, um ihre Variante zu ändern. Der aktuelle Plan bleibt unverändert."
+  ],
+  "Utworzyć kopię: {{0}}?": [
+    "Create a copy: {{0}}?",
+    "Kopie erstellen: {{0}}?"
+  ],
+  "Utwórz kopię": [
+    "Create a copy",
+    "Kopie erstellen"
+  ],
+  "Uwaga: Cesium renderuje nachylenie/ekspozycję zamiast poziomic. Wyłącz kolorowanie, aby zobaczyć poziomice. Warstwy OSM działają niezależnie.": [
+    "Note: Cesium displays slope/aspect instead of contour lines. Disable colouring to see contours. OSM layers work independently.",
+    "Hinweis: Cesium zeigt Neigung/Exposition statt Höhenlinien. Deaktiviere die Einfärbung, um Höhenlinien zu sehen. OSM-Ebenen sind unabhängig."
+  ],
+  "Uwaga: plan przebiega blisko zgłoszonego zamknięcia. Zmień przebieg i sprawdź dokładne oznaczenia na mapie KPN.": [
+    "Note: your plan passes near a reported closure. Change the route and check the exact markings on the KPN map.",
+    "Achtung: Deine Tour führt nahe an einer gemeldeten Sperrung vorbei. Ändere die Route und prüfe die genauen Markierungen auf der KPN-Karte."
+  ],
+  "Użyj „Odtwórz”, żeby śledzić przebieg, lub „Cała trasa”, żeby zobaczyć całe wyjście. Możesz też zmienić kamerę i przesunąć postęp odtwarzania.": [
+    "Use “Play” to follow the route or “Entire route” to see the whole hike. You can also change the camera and move the playback progress.",
+    "Mit „Abspielen“ folgst du der Tour, mit „Gesamte Tour“ siehst du die ganze Wanderung. Du kannst auch die Kamera ändern und die Wiedergabeposition verschieben."
+  ],
+  "W Izerach możesz wybrać wyjście na jeden szczyt, połączyć Stóg Izerski ze Smrekiem lub zaplanować przejście do Karkonoszy. Wariant pieszy na Stóg nie zakłada korzystania z gondoli. Przy trasie A → B sprawdź szczególnie dokładnie dojście do startu, zejście z mety i transport powrotny. Komunikaty jednego zarządcy nie potwierdzają dostępności całego regionu ani czeskiej części trasy.": [
+    "In the Izery Mountains you can climb a single summit, combine Stóg Izerski with Smrek, or walk towards the Karkonosze. The walking route to Stóg does not use the gondola. For A → B routes, carefully check access to the start, the descent from the finish and return transport. Notices from one authority do not confirm access across the entire region or the Czech part of your route.",
+    "Im Isergebirge kannst du einen Gipfel besteigen, Stóg Izerski mit Smrek verbinden oder zum Riesengebirge wandern. Die Wanderung zum Stóg nutzt keine Gondel. Prüfe bei Streckentouren besonders den Zustieg, den Abstieg und den Rücktransport. Mitteilungen einer Verwaltung bestätigen nicht die Zugänglichkeit der gesamten Region oder des tschechischen Tourabschnitts."
+  ],
+  "W mapie możesz najpierw obejrzeć dojazd do punktu startowego i przebieg dojścia. Zaplanowany ślad prowadzi do punktu wodospadu; nie stanowi biletu ani potwierdzenia możliwości wejścia do wąwozu.": [
+    "Use the map to check access to the start and the approach. The planned track leads to the waterfall; it is not a ticket or confirmation that the gorge is accessible.",
+    "Prüfe auf der Karte die Anreise und den Zustieg. Der geplante Track führt zum Wasserfall; er ist weder eine Eintrittskarte noch eine Bestätigung, dass die Schlucht zugänglich ist."
+  ],
+  "W pamięci tej przeglądarki, na tym urządzeniu i dla danego adresu strony. Nie są synchronizowane przez konto. W „Moich trasach” pobierz kopię przed czyszczeniem danych lub zmianą urządzenia.": [
+    "In this browser’s storage, on this device and for this website address. Routes are not synced through an account. Download a backup in “My routes” before clearing data or changing devices.",
+    "Im Speicher dieses Browsers auf diesem Gerät und für diese Webadresse. Es gibt keine Kontosynchronisierung. Lade unter „Meine Touren“ eine Sicherung herunter, bevor du Daten löschst oder das Gerät wechselst."
+  ],
+  "W podglądzie 3D porównasz położenie miasta i szczytu. Jeśli rozważasz powrót koleją, potraktuj go jako osobny wariant i zmień zakończenie planu. Sam fakt istnienia kolei nie oznacza, że będzie działała w wybranym terminie.": [
+    "The 3D preview shows the positions of the town and summit. If you plan to return by cable car, treat it as a separate option and change the route end. A cable car’s existence does not guarantee it will operate on your chosen date.",
+    "Die 3D-Vorschau zeigt die Lage von Ort und Gipfel. Falls du mit der Seilbahn zurückfahren möchtest, behandle dies als eigene Variante und ändere das Tourende. Eine vorhandene Seilbahn fährt nicht zwangsläufig an deinem gewählten Datum."
+  ],
+  "W warstwie KPN nie znaleziono zamknięcia w pobliżu przebiegu. To nie potwierdza, że cała trasa jest otwarta.": [
+    "No closure was found near your route in the KPN layer. This does not confirm that the entire route is open.",
+    "In der KPN-Ebene wurde nahe deiner Tour keine Sperrung gefunden. Das bestätigt nicht, dass die gesamte Tour geöffnet ist."
+  ],
+  "W zakładce „Zaplanuj” rozwiń „Moje trasy” i wybierz „Otwórz”. Zapisany GPX otworzy się w podglądzie 3D bez ponownego wybierania pliku.": [
+    "In “Plan”, expand “My routes” and choose “Open”. A saved GPX opens in the 3D preview without selecting the file again.",
+    "Öffne unter „Planen“ den Bereich „Meine Touren“ und wähle „Öffnen“. Ein gespeicherter GPX-Track öffnet sich in der 3D-Vorschau, ohne die Datei erneut auszuwählen."
+  ],
+  "Wang leży w górnej części Karpacza. Nie doliczamy automatycznie transportu z centrum. Warunki na szczycie mogą różnić się od pogody w mieście — sprawdź oddzielny odczyt Śnieżki i oficjalne komunikaty.": [
+    "Wang is in upper Karpacz. Transport from the town centre is not added automatically. Summit conditions may differ from town weather — check the separate Śnieżka reading and official notices.",
+    "Wang liegt im oberen Karpacz. Die Anreise aus dem Zentrum wird nicht automatisch berücksichtigt. Auf dem Gipfel können andere Bedingungen herrschen als im Ort — prüfe die separaten Śnieżka-Daten und offiziellen Mitteilungen."
+  ],
+  "Wariant otwarty. Możesz zmieniać punkty, zapisać GPX i sprawdzić odprawę.": [
+    "Variant opened. You can edit points, save a GPX and check the trip briefing.",
+    "Variante geöffnet. Du kannst Punkte bearbeiten, GPX speichern und die Tourenübersicht prüfen."
+  ],
+  "Wariant pieszy z centrum Szklarskiej Poręby, przez Kamieńczyk i Halę Szrenicką na Szrenicę, z powrotem do miasta. Nie zakłada wjazdu ani zjazdu wyciągiem.": [
+    "Walking route from central Szklarska Poręba via Kamieńczyk and Hala Szrenicka to Szrenica, returning to town. No chairlift ascent or descent is included.",
+    "Wanderung ab dem Zentrum von Szklarska Poręba über Kamieńczyk und Hala Szrenicka zur Szrenica, mit Rückweg in den Ort. Ohne Berg- oder Talfahrt mit dem Lift."
+  ],
+  "Warstwy OSM zależą od kompletności mapowania; kolory zboczy to wizualizacja DEM.": [
+    "OSM layers depend on mapping completeness; slope colours visualise the elevation model.",
+    "OSM-Ebenen hängen von der Vollständigkeit der Kartierung ab; Hangfarben visualisieren das Höhenmodell."
+  ],
+  "Warstwy mapy": [
+    "Map layers",
+    "Kartenebenen"
+  ],
+  "Warstwy terenowe · niezależne": [
+    "Terrain layers · independent",
+    "Geländeebenen · unabhängig"
+  ],
+  "Warto obejrzeć przebieg w 3D, by porównać położenie schronisk i podejścia między kolejnymi punktami. Przerwy w schroniskach dolicz do czasu marszu; dostępność posiłków ani noclegów nie jest rezerwowana przez aplikację.": [
+    "View the route in 3D to compare hut locations and climbs between stops. Add hut breaks to the walking time; the app does not reserve meals or accommodation.",
+    "Sieh dir die Tour in 3D an, um Hüttenstandorte und Anstiege zwischen den Punkten zu vergleichen. Addiere Hüttenpausen zur Gehzeit; die App reserviert weder Mahlzeiten noch Übernachtungen."
+  ],
+  "Warto wiedzieć.": [
+    "Good to know.",
+    "Gut zu wissen."
+  ],
+  "Warto zacząć od porównania punktu startu z miejscem noclegu. Podgląd trasy pokazuje połączenie wybranych punktów; planer pozwala dodać własny przystanek i sprawdzić, jak wpływa to na długość wyjścia.": [
+    "Start by comparing the trailhead with your accommodation. The route preview connects selected points; add your own stop in the planner and see how it changes the hike’s length.",
+    "Vergleiche zuerst den Ausgangspunkt mit deiner Unterkunft. Die Vorschau verbindet ausgewählte Punkte; ergänze im Planer einen eigenen Stopp und prüfe die Auswirkung auf die Streckenlänge."
+  ],
+  "Warunki pomiaru zmieniły się. Uruchom ponownie.": [
+    "Measurement conditions changed. Run again.",
+    "Messbedingungen geändert. Starte erneut."
+  ],
+  "Warunki, dostępność i powrót": [
+    "Conditions, access and return",
+    "Bedingungen, Zugang und Rückweg"
+  ],
+  "Wczytaj GPX lub odtwórz własny plan z mapy.": [
+    "Load a GPX or play your own map plan.",
+    "Lade eine GPX-Datei oder spiele deine geplante Tour ab."
+  ],
+  "Wczytaj kopię": [
+    "Load backup",
+    "Sicherung laden"
+  ],
+  "Wczytaj ponownie": [
+    "Reload",
+    "Erneut laden"
+  ],
+  "Wczytano {{0}} zapisów jako nowe trasy.": [
+    "Imported {{0}} saved entries as new routes.",
+    "{{0}} Einträge als neue Touren importiert."
+  ],
+  "Wczytano {{0}}: {{1}} punktów, {{2}} km.": [
+    "Loaded {{0}}: {{1}} points, {{2}} km.",
+    "{{0}} geladen: {{1}} Punkte, {{2}} km."
+  ],
+  "Wczytywanie narzędzia…": [
+    "Loading tool…",
+    "Werkzeug wird geladen…"
+  ],
+  "Wczytywanie pogody…": [
+    "Loading weather…",
+    "Wetter wird geladen…"
+  ],
+  "Wczytywanie regionu zostało przerwane.": [
+    "Region loading was cancelled.",
+    "Laden der Region abgebrochen."
+  ],
+  "Wczytywanie rzeźby terenu 3D…": [
+    "Loading 3D terrain…",
+    "3D-Gelände wird geladen…"
+  ],
+  "Wczytywanie szlaków trwa zbyt długo. Sprawdź internet i spróbuj ponownie.": [
+    "Trail loading is taking too long. Check your connection and try again.",
+    "Das Laden der Wege dauert zu lange. Prüfe die Internetverbindung und versuche es erneut."
+  ],
+  "Wczytywanie terenu…": [
+    "Loading terrain…",
+    "Gelände wird geladen…"
+  ],
+  "Weather unavailable": [
+    "Weather unavailable",
+    "Wetter nicht verfügbar"
+  ],
+  "Wejdź do mapy i wybierz zakładkę „Podgląd 3D” w górnej nawigacji.": [
+    "Open the map and select “3D preview” in the top navigation.",
+    "Öffne die Karte und wähle oben „3D-Vorschau“."
+  ],
+  "Wejście na Kruhly Wierch i powrót do Brzegów Górnych. Trasa obejmuje wyraźne podejście z doliny.": [
+    "Climb Kruhly Wierch and return to Brzegi Górne. The route includes a substantial ascent from the valley.",
+    "Aufstieg zum Kruhly Wierch mit Rückweg nach Brzegi Górne. Die Tour enthält einen deutlichen Anstieg aus dem Tal."
+  ],
+  "Wgraj plik GPX": [
+    "Upload GPX",
+    "GPX hochladen"
+  ],
+  "Wgraj plik GPX, odtwórz trasę w 3D i zapisz ją w Moich trasach. Instrukcja dla telefonu i komputera, kopie zapisów oraz informacje o wysokościach.": [
+    "Upload a GPX, play the route in 3D and save it in My routes. Phone and desktop instructions, backups and elevation information.",
+    "Lade einen GPX-Track hoch, spiele ihn in 3D ab und speichere ihn unter Meine Touren. Anleitungen für Smartphone und Computer, Sicherungen und Höheninformationen."
+  ],
+  "Wgraj plik, zobacz jego przebieg w 3D i zapisz oryginalny ślad w „Moich trasach”. Bez wyznaczania go od nowa.": [
+    "Upload a file, view its route in 3D and save the original track in “My routes”, without recalculating it.",
+    "Lade eine Datei hoch, sieh dir den Verlauf in 3D an und speichere den Originaltrack unter „Meine Touren“, ohne Neuberechnung."
+  ],
+  "Wgraj własny ślad lub zapisz plan. Wróć do niego w „Moich trasach” na tym urządzeniu.": [
+    "Upload your track or save a plan. Return to it in “My routes” on this device.",
+    "Lade deinen Track hoch oder speichere eine Tour. Unter „Meine Touren“ kannst du auf diesem Gerät darauf zurückgreifen."
+  ],
+  "Widoczne kolory szlaków": [
+    "Visible trail colours",
+    "Sichtbare Wegfarben"
+  ],
+  "Widok uproszczony — przybliż, aby zobaczyć więcej.": [
+    "Simplified view — zoom in for more detail.",
+    "Vereinfachte Ansicht — für mehr Details hineinzoomen."
+  ],
+  "Widok z Rysów · Tatry": [
+    "View from Rysy · Tatras",
+    "Blick vom Rysy · Tatra"
+  ],
+  "Więcej niż linia na mapie": [
+    "More than a line on a map",
+    "Mehr als eine Linie auf der Karte"
+  ],
+  "Więcej opcji {{0}}": [
+    "More options {{0}}",
+    "Weitere Optionen {{0}}"
+  ],
+  "Więcej tras: {{0}} ↗": [
+    "More routes: {{0}} ↗",
+    "Weitere Touren: {{0}} ↗"
+  ],
+  "Więcej warstw i ustawień": [
+    "More layers and settings",
+    "Weitere Ebenen und Einstellungen"
+  ],
+  "Wodospad Kamieńczyka": [
+    "Kamieńczyk Waterfall",
+    "Kamieńczyk-Wasserfall"
+  ],
+  "Wodospad Kamieńczyka — trasa ze Szklarskiej Poręby": [
+    "Kamieńczyk Waterfall — route from Szklarska Poręba",
+    "Kamieńczyk-Wasserfall — Tour ab Szklarska Poręba"
+  ],
+  "Wodospad i formacja skalna, z powrotem do centrum.": [
+    "Waterfall and rock formation, returning to the centre.",
+    "Wasserfall und Felsformation mit Rückweg ins Zentrum."
+  ],
+  "Wodospad i powrót tą samą drogą. Zejście do wąwozu może wymagać osobnego biletu i sprawdzenia godzin.": [
+    "Waterfall and return along the same path. The descent into the gorge may require a separate ticket and an opening-hours check.",
+    "Wasserfall mit Rückweg auf demselben Weg. Für den Abstieg in die Schlucht können ein separates Ticket und die Prüfung der Öffnungszeiten nötig sein."
+  ],
+  "Wolna kamera": [
+    "Free camera",
+    "Freie Kamera"
+  ],
+  "Wołosate": [
+    "Wołosate",
+    "Wołosate"
+  ],
+  "Wołosate → Muczne przez Tarnicę": [
+    "Wołosate → Muczne via Tarnica",
+    "Wołosate → Muczne über Tarnica"
+  ],
+  "Wołosate, Brzegi Górne i Muczne. Poznaj propozycje na Tarnicę, Połoninę Wetlińską i Bukowe Berdo, z wejściem do planera 3D.": [
+    "Wołosate, Brzegi Górne and Muczne. Discover routes to Tarnica, Połonina Wetlińska and Bukowe Berdo, linked to the 3D planner.",
+    "Wołosate, Brzegi Górne und Muczne. Entdecke Touren zur Tarnica, Połonina Wetlińska und zum Bukowe Berdo mit direktem Zugang zum 3D-Planer."
+  ],
+  "Wpisz start i cel lub wskaż je na mapie.": [
+    "Enter your start and destination, or select them on the map.",
+    "Gib Start und Ziel ein oder wähle sie auf der Karte."
+  ],
+  "Wróć do atlasu lub wybierz propozycję wycieczki w Tatrach, Bieszczadach, Karkonoszach i Izerach.": [
+    "Return to the atlas or choose a hike in the Tatras, Bieszczady, Karkonosze or Izery Mountains.",
+    "Kehre zum Atlas zurück oder wähle eine Wanderung in der Tatra, den Bieszczady, dem Riesengebirge oder Isergebirge."
+  ],
+  "Wróć do planera i sprawdź gotowość trasy oraz godzinę wyjścia.": [
+    "Return to the planner to check route readiness and your departure time.",
+    "Kehre zum Planer zurück und prüfe die Tour sowie die Startzeit."
+  ],
+  "Wróć do strony głównej": [
+    "Back to home",
+    "Zur Startseite"
+  ],
+  "Wróć do zapisu": [
+    "Back to saved route",
+    "Zur gespeicherten Tour"
+  ],
+  "Wskaż miejsce na trasie": [
+    "Select a place along the route",
+    "Ort auf der Tour auswählen"
+  ],
+  "Wskaż nowe miejsce na mapie": [
+    "Select a new location on the map",
+    "Neuen Ort auf der Karte auswählen"
+  ],
+  "Wskaż nowe miejsce wybranego punktu na mapie.": [
+    "Select a new location for this point on the map.",
+    "Wähle auf der Karte einen neuen Ort für diesen Punkt."
+  ],
+  "Wskaż wykres lub użyj suwaka.": [
+    "Point to the chart or use the slider.",
+    "Zeige auf das Diagramm oder verwende den Regler."
+  ],
+  "Wszystkie propozycje ↗": [
+    "All suggestions ↗",
+    "Alle Vorschläge ↗"
+  ],
+  "Wybierz Karkonosze, Izery, Tatry lub Bieszczady. Zobacz teren w 3D, poznaj przebieg wycieczki i zapisz plan, do którego chcesz wrócić.": [
+    "Choose the Karkonosze, Izery Mountains, Tatras or Bieszczady. Explore 3D terrain, preview your hike and save a plan to return to.",
+    "Wähle Riesengebirge, Isergebirge, Tatra oder Bieszczady. Erkunde das Gelände in 3D, sieh dir die Wanderung an und speichere deine Tour."
+  ],
+  "Wybierz bazę, czas i kondycję. Porównamy propozycje po lokalnej sieci szlaków.": [
+    "Choose your base, time and fitness. We compare suggestions using the local trail network.",
+    "Wähle Ausgangsort, Zeit und Kondition. Wir vergleichen Vorschläge anhand des lokalen Wegenetzes."
+  ],
+  "Wybierz cel lub dodaj kolejny punkt.": [
+    "Choose a destination or add another point.",
+    "Wähle ein Ziel oder füge einen weiteren Punkt hinzu."
+  ],
+  "Wybierz cel na mapie": [
+    "Select destination on map",
+    "Ziel auf der Karte wählen"
+  ],
+  "Wybierz cel na mapie.": [
+    "Select your destination on the map.",
+    "Wähle dein Ziel auf der Karte."
+  ],
+  "Wybierz co najmniej jeden kolor szlaku.": [
+    "Choose at least one trail colour.",
+    "Wähle mindestens eine Wegfarbe."
+  ],
+  "Wybierz kolejny kierunek.": [
+    "Choose your next destination.",
+    "Wähle dein nächstes Ziel."
+  ],
+  "Wybierz na mapie": [
+    "Choose on map",
+    "Auf der Karte wählen"
+  ],
+  "Wybierz nowe miejsce z wyszukiwarki lub wskaż je na mapie. Kolejność pozostałych punktów zostanie zachowana.": [
+    "Find a new place using search or the map. The order of the other points is preserved.",
+    "Suche einen neuen Ort oder wähle ihn auf der Karte. Die Reihenfolge der anderen Punkte bleibt erhalten."
+  ],
+  "Wybierz pasmo": [
+    "Choose a mountain range",
+    "Gebirge wählen"
+  ],
+  "Wybierz pasmo górskie": [
+    "Choose a mountain range",
+    "Gebirge auswählen"
+  ],
+  "Wybierz pasmo i zaplanuj": [
+    "Choose a range and plan",
+    "Gebirge wählen und planen"
+  ],
+  "Wybierz pasmo, w którym chcesz zaplanować wycieczkę.": [
+    "Choose the mountain range for your hike.",
+    "Wähle das Gebirge für deine Wanderung."
+  ],
+  "Wybierz plik GPX": [
+    "Choose GPX file",
+    "GPX-Datei wählen"
+  ],
+  "Wybierz przystanek na mapie": [
+    "Select stop on map",
+    "Zwischenziel auf der Karte wählen"
+  ],
+  "Wybierz przystanek na mapie.": [
+    "Select a stop on the map.",
+    "Wähle ein Zwischenziel auf der Karte."
+  ],
+  "Wybierz punkt startowy na mapie.": [
+    "Select your starting point on the map.",
+    "Wähle deinen Ausgangspunkt auf der Karte."
+  ],
+  "Wybierz punkt, który chcesz zmienić.": [
+    "Choose the point you want to change.",
+    "Wähle den Punkt, den du ändern möchtest."
+  ],
+  "Wybierz region": [
+    "Choose region",
+    "Region wählen"
+  ],
+  "Wybierz start i cel na mapie albo w karcie obiektu.": [
+    "Choose start and destination on the map or in a place card.",
+    "Wähle Start und Ziel auf der Karte oder in einer Ortskarte."
+  ],
+  "Wybierz start i cel, a my połączymy je szlakami.": [
+    "Choose start and destination; we connect them along trails.",
+    "Wähle Start und Ziel; wir verbinden sie über Wanderwege."
+  ],
+  "Wybierz start i cel, a potem odtwórz plan.": [
+    "Choose start and destination, then play your plan.",
+    "Wähle Start und Ziel und spiele anschließend deine Tour ab."
+  ],
+  "Wybierz start i cel.": [
+    "Choose start and destination.",
+    "Wähle Start und Ziel."
+  ],
+  "Wybierz start na mapie": [
+    "Select start on map",
+    "Start auf der Karte wählen"
+  ],
+  "Wybierz start, aby połączyć go z wybranym celem.": [
+    "Choose a start to connect it to your selected destination.",
+    "Wähle einen Start, um ihn mit dem gewählten Ziel zu verbinden."
+  ],
+  "Wybierz start, cel i przystanki. Porównaj propozycje dopasowane do czasu i kondycji.": [
+    "Choose start, destination and stops. Compare suggestions suited to your time and fitness.",
+    "Wähle Start, Ziel und Zwischenziele. Vergleiche Vorschläge passend zu Zeit und Kondition."
+  ],
+  "Wybierz swój plik": [
+    "Choose your file",
+    "Datei auswählen"
+  ],
+  "Wybierz tempo marszu.": [
+    "Choose your walking pace.",
+    "Wähle dein Gehtempo."
+  ],
+  "Wybierz trasę": [
+    "Choose a route",
+    "Tour wählen"
+  ],
+  "Wybierz trasę do odtwarzania": [
+    "Choose route to play",
+    "Tour für die Wiedergabe wählen"
+  ],
+  "Wybierz trasę, poznaj szczegóły.": [
+    "Choose a route and explore the details.",
+    "Wähle eine Tour und entdecke die Details."
+  ],
+  "Wybrano wgrany GPX.": [
+    "Uploaded GPX selected.",
+    "Hochgeladener GPX-Track ausgewählt."
+  ],
+  "Wybrać punkty wyjścia na lokalnej sieci szlaków, zmieniać ich kolejność, obejrzeć przybliżony profil i czas przejścia, sprawdzić pogodę oraz zachować plan. Własny plik GPX można odtworzyć i zapisać z zachowaniem jego przebiegu.": [
+    "Choose points on the local trail network, reorder them, view an approximate profile and walking time, check weather and save your plan. Play and save your own GPX while preserving its track.",
+    "Wähle Punkte im lokalen Wegenetz, ändere ihre Reihenfolge, prüfe ein ungefähres Profil, Gehzeit und Wetter und speichere die Tour. Eigene GPX-Dateien lassen sich mit unverändertem Track abspielen und speichern."
+  ],
+  "Wycieczka w Twoim tempie": [
+    "A hike at your pace",
+    "Eine Tour in deinem Tempo"
+  ],
+  "Wycieczki na połoniny i szczyty wymagają uwzględnienia podejść z dolin oraz ekspozycji na wiatr. Sam dystans nie mówi, ile wysiłku wymaga wejście na Tarnicę lub do Chatki Puchatka. Propozycje katalogu zawierają powrót do punktu startu. Warianty A → B znajdziesz w planerze; zaplanuj dla nich transport i zapas światła. Sprawdź zasady wejścia, godziny udostępnienia i bieżące komunikaty BdPN.": [
+    "Hikes to mountain meadows and summits require allowing for climbs from valleys and exposure to wind. Distance alone does not reflect the effort needed to reach Tarnica or Chatka Puchatka. Catalogue routes include a return to the start. Find A → B options in the planner and arrange transport and daylight margins. Check entry rules, opening hours and current BdPN notices.",
+    "Touren zu Bergwiesen und Gipfeln erfordern die Berücksichtigung von Talaufstiegen und Wind. Die Entfernung allein beschreibt nicht den Aufwand zum Erreichen der Tarnica oder Chatka Puchatka. Katalogtouren enthalten den Rückweg zum Start. Streckentouren findest du im Planer; plane dafür Transport und Tageslichtreserve. Prüfe Zugangsregeln, Öffnungszeiten und aktuelle BdPN-Mitteilungen."
+  ],
+  "Wyciąg / kolej": [
+    "Lift / cable car",
+    "Lift / Seilbahn"
+  ],
+  "Wyciąg / kolej:": [
+    "Lift / cable car:",
+    "Lift / Seilbahn:"
+  ],
+  "Wyciągi i koleje": [
+    "Lifts and cable cars",
+    "Lifte und Seilbahnen"
+  ],
+  "Wyczyść plan": [
+    "Clear plan",
+    "Tour leeren"
+  ],
+  "Wyjście": [
+    "Departure",
+    "Startzeit"
+  ],
+  "Wyjście do schroniska na Hali Gąsienicowej i pieszy powrót do Kuźnic.": [
+    "Hike to the hut at Hala Gąsienicowa and walk back to Kuźnice.",
+    "Wanderung zur Hütte auf der Hala Gąsienicowa mit Rückweg zu Fuß nach Kuźnice."
+  ],
+  "Wyjście do schroniska w Dolinie Roztoki i powrót na Palenicę. Bilety i rezerwację parkingu sprawdź oddzielnie.": [
+    "Hike to the hut in Dolina Roztoki and return to Palenica. Check tickets and parking reservations separately.",
+    "Wanderung zur Hütte in der Dolina Roztoki mit Rückweg nach Palenica. Prüfe Tickets und Parkplatzreservierungen separat."
+  ],
+  "Wyjście dzisiaj": [
+    "Depart today",
+    "Start heute"
+  ],
+  "Wyjście i powrót do tego samego punktu.": [
+    "Start and finish at the same point.",
+    "Start und Ziel am selben Ort."
+  ],
+  "Wyjście na Sępią Górę": [
+    "Hike to Sępia Góra",
+    "Wanderung zur Sępia Góra"
+  ],
+  "Wyjście na grzbiet Bukowego Berda i powrót do Mucznego. Nie obejmuje automatycznie wejścia na Tarnicę.": [
+    "Hike to the Bukowe Berdo ridge and return to Muczne. An ascent of Tarnica is not automatically included.",
+    "Wanderung zum Kamm des Bukowe Berdo mit Rückweg nach Muczne. Ein Aufstieg zur Tarnica ist nicht automatisch enthalten."
+  ],
+  "Wyjście z Brzegów Górnych do Chatki Puchatka i powrót. To podejście na Połoninę Wetlińską, bez przejścia całego grzbietu w stronę Smereka.": [
+    "Hike from Brzegi Górne to Chatka Puchatka and back. This climbs Połonina Wetlińska without traversing the full ridge towards Smerek.",
+    "Wanderung ab Brzegi Górne zur Chatka Puchatka und zurück. Aufstieg zur Połonina Wetlińska ohne vollständige Kammüberquerung Richtung Smerek."
+  ],
+  "Wyjście z Kir przez Dolinę Kościeliską do schroniska na Hali Ornak, z powrotem do Kir. Ta propozycja nie prowadzi na szczyt Ornak.": [
+    "Hike from Kiry through Dolina Kościeliska to the hut at Hala Ornak, returning to Kiry. This suggestion does not climb Ornak summit.",
+    "Wanderung ab Kiry durch die Dolina Kościeliska zur Hütte auf der Hala Ornak und zurück. Diese Tour führt nicht auf den Ornak-Gipfel."
+  ],
+  "Wyjście z centrum Szklarskiej Poręby do Wodospadu Kamieńczyka i powrót. To propozycja z jednym głównym celem, bez wchodzenia na Szrenicę.": [
+    "Hike from central Szklarska Poręba to Kamieńczyk Waterfall and back. A single main destination, without climbing Szrenica.",
+    "Wanderung ab dem Zentrum von Szklarska Poręba zum Kamieńczyk-Wasserfall und zurück. Ein Hauptziel, ohne Aufstieg zur Szrenica."
+  ],
+  "Wyjście {{0}} · powrót około {{1}}. Szacunek nie uwzględnia pogody, oblodzenia ani utrudnień.": [
+    "Departure {{0}} · return around {{1}}. This estimate excludes weather, ice and other obstacles.",
+    "Start {{0}} · Rückkehr gegen {{1}}. Die Schätzung berücksichtigt weder Wetter noch Eis oder andere Hindernisse."
+  ],
+  "Wymaga terenu 3D Cesium": [
+    "Requires Cesium 3D terrain",
+    "Benötigt Cesium-3D-Gelände"
+  ],
+  "Wyniki wyszukiwania celu": [
+    "Destination search results",
+    "Suchergebnisse für das Ziel"
+  ],
+  "Wyniki wyszukiwania przystanku": [
+    "Stop search results",
+    "Suchergebnisse für Zwischenziele"
+  ],
+  "Wyniki wyszukiwania startu": [
+    "Start search results",
+    "Suchergebnisse für den Start"
+  ],
+  "Wysiłek oceń na podstawie długości, podejść i profilu.": [
+    "Assess effort using distance, ascent and the elevation profile.",
+    "Beurteile den Aufwand anhand von Länge, Aufstiegen und Höhenprofil."
+  ],
+  "Wysokości nie pasują do sieci tras.": [
+    "Elevations do not match the route network.",
+    "Die Höhendaten passen nicht zum Wegenetz."
+  ],
+  "Wysokości niedostępne": [
+    "Elevation unavailable",
+    "Höhendaten nicht verfügbar"
+  ],
+  "Wysokości niedostępne. Dystanse odcinków są dostępne.": [
+    "Elevation unavailable. Section distances are available.",
+    "Höhendaten nicht verfügbar. Abschnittslängen sind verfügbar."
+  ],
+  "Wysokości od ok. {{0}} do {{1}} m n.p.m. {{2}}": [
+    "Elevations from approximately {{0}} to {{1}} m above sea level. {{2}}",
+    "Höhen von etwa {{0}} bis {{1}} m ü. M. {{2}}"
+  ],
+  "Wysokości poza zakresem regionu.": [
+    "Elevations outside the region’s range.",
+    "Höhendaten außerhalb des Regionsbereichs."
+  ],
+  "Wysokości przybliżone z modelu terenu": [
+    "Approximate elevations from the terrain model",
+    "Ungefähre Höhen aus dem Geländemodell"
+  ],
+  "Wysokości tras: Copernicus GLO-30 DSM": [
+    "Route elevations: Copernicus GLO-30 DSM",
+    "Tourhöhen: Copernicus GLO-30 DSM"
+  ],
+  "Wysokości ze śladu GPX": [
+    "Elevations from the GPX track",
+    "Höhen aus dem GPX-Track"
+  ],
+  "Wysokość nad terenem": [
+    "Height above terrain",
+    "Höhe über Gelände"
+  ],
+  "Wyszukaj miejsce lub wybierz je na mapie.": [
+    "Search for a place or choose it on the map.",
+    "Suche einen Ort oder wähle ihn auf der Karte."
+  ],
+  "Wyszukaj nowe miejsce…": [
+    "Search for a new place…",
+    "Neuen Ort suchen…"
+  ],
+  "Wyznacz trasę i uzupełnij poprawnie godzinę wyjścia oraz minuty przerw.": [
+    "Calculate a route and enter a valid departure time and break duration.",
+    "Berechne eine Tour und gib eine gültige Startzeit und Pausendauer ein."
+  ],
+  "Wyznacz trasę, aby zobaczyć profil i odcinki.": [
+    "Calculate a route to see its profile and sections.",
+    "Berechne eine Tour, um Profil und Abschnitte zu sehen."
+  ],
+  "Wyznaczanie trasy po sieci szlaków…": [
+    "Calculating route along the trail network…",
+    "Tour im Wegenetz wird berechnet…"
+  ],
+  "Własna trasa GPX": [
+    "Custom GPX route",
+    "Eigene GPX-Tour"
+  ],
+  "Właściciel strony musi skonfigurować usługę terenu.": [
+    "The site owner needs to configure the terrain service.",
+    "Der Websitebetreiber muss den Geländedienst konfigurieren."
+  ],
+  "Z Karpacza i Szklarskiej Poręby do schronisk, wodospadów i na grzbiet. Wybierz konkretną propozycję, sprawdź jej przebieg i dopasuj punkty w planerze.": [
+    "From Karpacz and Szklarska Poręba to huts, waterfalls and ridges. Choose a hike, check its route and adjust points in the planner.",
+    "Von Karpacz und Szklarska Poręba zu Hütten, Wasserfällen und Bergkämmen. Wähle eine Tour, prüfe ihren Verlauf und passe die Punkte im Planer an."
+  ],
+  "Z Kuźnic do Murowańca": [
+    "Kuźnice to Murowaniec",
+    "Von Kuźnice zum Murowaniec"
+  ],
+  "Z Wang na Polanę": [
+    "Wang to Polana",
+    "Von Wang zur Polana"
+  ],
+  "Z Wang na Polanę — trasa z Karpacza": [
+    "Wang to Polana — route from Karpacz",
+    "Von Wang zur Polana — Tour ab Karpacz"
+  ],
+  "Z Wang przez Słonecznik, Odrodzenie i Szrenicę do centrum Szklarskiej Poręby.": [
+    "From Wang via Słonecznik, Odrodzenie and Szrenica to central Szklarska Poręba.",
+    "Von Wang über Słonecznik, Odrodzenie und Szrenica ins Zentrum von Szklarska Poręba."
+  ],
+  "Z centrum do Kamieńczyka": [
+    "Town centre to Kamieńczyk",
+    "Vom Zentrum zum Kamieńczyk"
+  ],
+  "ZMIEŃ MIEJSCE": [
+    "CHANGE LOCATION",
+    "ORT ÄNDERN"
+  ],
+  "ZMIEŃ {{0}}: {{1}}": [
+    "CHANGE {{0}}: {{1}}",
+    "{{0}} ÄNDERN: {{1}}"
+  ],
+  "ZNAJDŹ SWÓJ KIERUNEK": [
+    "FIND YOUR DIRECTION",
+    "FINDE DEIN ZIEL"
+  ],
+  "ZOBACZ TRASĘ Z INNEJ STRONY": [
+    "SEE YOUR ROUTE FROM ANOTHER ANGLE",
+    "DEINE TOUR AUS EINER ANDEREN PERSPEKTIVE"
+  ],
+  "Zachód słońca:": [
+    "Sunset:",
+    "Sonnenuntergang:"
+  ],
+  "Zainstaluj aplikację": [
+    "Install app",
+    "App installieren"
+  ],
+  "Zakończ wybieranie": [
+    "Finish selecting",
+    "Auswahl beenden"
+  ],
+  "Zakończenie": [
+    "Finish",
+    "Ziel"
+  ],
+  "Zaktualizowano zapis trasy.": [
+    "Saved route updated.",
+    "Gespeicherte Tour aktualisiert."
+  ],
+  "Zamień start i cel": [
+    "Swap start and destination",
+    "Start und Ziel tauschen"
+  ],
+  "Zamknij i wróć do strony głównej": [
+    "Close and return to home",
+    "Schließen und zur Startseite"
+  ],
+  "Zamknij instalację": [
+    "Close installation",
+    "Installation schließen"
+  ],
+  "Zamknij szczegóły obiektu": [
+    "Close place details",
+    "Ortsdetails schließen"
+  ],
+  "Zamknij warstwy": [
+    "Close layers",
+    "Ebenen schließen"
+  ],
+  "Zamknij wybór pasma": [
+    "Close mountain range selection",
+    "Gebirgsauswahl schließen"
+  ],
+  "Zamknięcia i komunikaty": [
+    "Closures and notices",
+    "Sperrungen und Hinweise"
+  ],
+  "Zapis na tym urządzeniu i dla tego adresu strony.": [
+    "Saved on this device for this website address.",
+    "Auf diesem Gerät für diese Webadresse gespeichert."
+  ],
+  "Zapis na tym urządzeniu, w tej przeglądarce i dla tego adresu strony. Pobierz kopię przed czyszczeniem danych lub zmianą urządzenia.": [
+    "Saved on this device, in this browser and for this website address. Download a backup before clearing data or switching devices.",
+    "Auf diesem Gerät, in diesem Browser und für diese Webadresse gespeichert. Lade vor dem Löschen von Daten oder einem Gerätewechsel eine Sicherung herunter."
+  ],
+  "Zapisana jako: {{0}}.": [
+    "Saved as: {{0}}.",
+    "Gespeichert als: {{0}}."
+  ],
+  "Zapisano nową trasę na tym urządzeniu.": [
+    "New route saved on this device.",
+    "Neue Tour auf diesem Gerät gespeichert."
+  ],
+  "Zapisano w Moich trasach": [
+    "Saved in My routes",
+    "Unter Meine Touren gespeichert"
+  ],
+  "Zapisany punkt": [
+    "Saved point",
+    "Gespeicherter Punkt"
+  ],
+  "Zapisy i połączenia z usługami": [
+    "Storage and service connections",
+    "Speicherung und Dienste"
+  ],
+  "Zapisz jako nową": [
+    "Save as new",
+    "Als neu speichern"
+  ],
+  "Zapisz trasę": [
+    "Save route",
+    "Tour speichern"
+  ],
+  "Zapisz w Moich trasach": [
+    "Save to My routes",
+    "Unter Meine Touren speichern"
+  ],
+  "Zaplanowana trasa": [
+    "Planned route",
+    "Geplante Tour"
+  ],
+  "Zaplanuj dojście z parkingu i sprawdź zasady wejścia do BdPN. Wiatr, oblodzenie i widoczność na szczycie mogą różnić się od warunków w miejscowości. Dostępność sprawdzaj w komunikacie parku.": [
+    "Plan the approach from the car park and check BdPN entry rules. Wind, ice and visibility on the summit may differ from conditions in town. Check access in park notices.",
+    "Plane den Zustieg vom Parkplatz und prüfe die Zugangsregeln des BdPN. Wind, Eis und Sicht auf dem Gipfel können sich von den Bedingungen im Ort unterscheiden. Prüfe die Zugänglichkeit in den Parkmitteilungen."
+  ],
+  "Zaplanuj transport powrotny lub podział wyjścia na etapy. Otwarcie schronisk, noclegi i godziny połączeń nie są rezerwowane ani sprawdzane automatycznie. Przed wyjściem porównaj pogodę dla obu pasm.": [
+    "Plan return transport or split the hike into stages. Hut opening, accommodation and transport times are not booked or checked automatically. Compare weather for both mountain ranges before departure.",
+    "Plane den Rücktransport oder teile die Tour in Etappen. Hüttenöffnungen, Übernachtungen und Fahrzeiten werden nicht automatisch gebucht oder geprüft. Vergleiche vor dem Start das Wetter beider Gebirge."
+  ],
+  "Zaplanuj trasę": [
+    "Plan a route",
+    "Tour planen"
+  ],
+  "Zaplanuj trasę w Tatrach, Bieszczadach, Karkonoszach i Izerach. Porównaj propozycje wycieczek, sprawdź pogodę, obejrzyj teren w 3D i zapisz GPX.": [
+    "Plan hikes in the Tatras, Bieszczady, Karkonosze and Izery Mountains. Compare suggestions, check weather, explore 3D terrain and save a GPX.",
+    "Plane Wanderungen in der Tatra, den Bieszczady, dem Riesengebirge und Isergebirge. Vergleiche Vorschläge, prüfe das Wetter, erkunde das Gelände in 3D und speichere GPX-Tracks."
+  ],
+  "Zaplanuj trasę, a potem nadaj jej nazwę.": [
+    "Plan a route, then give it a name.",
+    "Plane eine Tour und gib ihr anschließend einen Namen."
+  ],
+  "Zaplanuj w wybranym paśmie": [
+    "Plan in this mountain range",
+    "In diesem Gebirge planen"
+  ],
+  "Zaplanuj własną trasę ↗": [
+    "Plan your own route ↗",
+    "Eigene Tour planen ↗"
+  ],
+  "Zbyt wiele punktów GPX (maksymalnie 12 000).": [
+    "Too many GPX points (maximum 12,000).",
+    "Zu viele GPX-Punkte (höchstens 12.000)."
+  ],
+  "Zdjęcia Cesium są niedostępne. Wyświetlamy OSM; sprawdź dostęp do World Imagery na koncie Cesium ion.": [
+    "Cesium imagery is unavailable. Showing OSM; check World Imagery access in your Cesium ion account.",
+    "Cesium-Bilder nicht verfügbar. OSM wird angezeigt; prüfe den World-Imagery-Zugang im Cesium-ion-Konto."
+  ],
+  "Zdjęcia i teren 3D: Cesium World Imagery i Cesium ion, z atrybucją widoczną w mapie.": [
+    "Imagery and 3D terrain: Cesium World Imagery and Cesium ion, with attribution shown in the map.",
+    "Bilder und 3D-Gelände: Cesium World Imagery und Cesium ion; Quellenangaben in der Karte."
+  ],
+  "Zdjęcie tła:": [
+    "Background photo:",
+    "Hintergrundfoto:"
+  ],
+  "Zejścia": [
+    "Descent",
+    "Abstieg"
+  ],
+  "Zejście do wąwozu może podlegać osobnym opłatom, godzinom i ograniczeniom. Sprawdź informacje zarządcy przed wyjściem. Do czasu marszu dodaj zwiedzanie, kolejkę do wejścia i przerwy.": [
+    "The gorge descent may have separate charges, opening hours and restrictions. Check the operator’s information before departure. Add sightseeing, entrance queues and breaks to your walking time.",
+    "Für den Abstieg in die Schlucht können separate Gebühren, Öffnungszeiten und Einschränkungen gelten. Prüfe vor dem Start die Betreiberinformationen. Addiere Besichtigung, Wartezeiten und Pausen zur Gehzeit."
+  ],
+  "Zgłoś problem": [
+    "Report a problem",
+    "Problem melden"
+  ],
+  "Zielony: łagodnie · żółty: umiarkowanie · czerwony: stromo. Dane wysokości GPX mogą być niedokładne.": [
+    "Green: gentle · yellow: moderate · red: steep. GPX elevations may be inaccurate.",
+    "Grün: flach · Gelb: mäßig · Rot: steil. GPX-Höhen können ungenau sein."
+  ],
+  "Zmiana miejsca anulowana.": [
+    "Location change cancelled.",
+    "Ortsänderung abgebrochen."
+  ],
+  "Zmiana regionu wymaga nowej sesji planera.": [
+    "Changing region requires a new planner session.",
+    "Ein Regionswechsel erfordert eine neue Planersitzung."
+  ],
+  "Zmień miejsce": [
+    "Change location",
+    "Ort ändern"
+  ],
+  "Zmień miejsce punktu {{0}}: {{1}}": [
+    "Change location of point {{0}}: {{1}}",
+    "Ort von Punkt {{0}} ändern: {{1}}"
+  ],
+  "Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.": [
+    "Click a name to change the place. Drag its numbered handle or use the arrows. In a ready route, the first point is the start and the last is the destination.",
+    "Klicke auf einen Namen, um den Ort zu ändern. Ziehe den nummerierten Griff oder nutze die Pfeile. Bei einer fertigen Tour ist der erste Punkt der Start und der letzte das Ziel."
+  ],
+  "Znajdź obiekt": [
+    "Find a place",
+    "Ort suchen"
+  ],
+  "Znajdź pomysł na wycieczkę": [
+    "Find a hike idea",
+    "Wanderidee finden"
+  ],
+  "Znajdź propozycje": [
+    "Find suggestions",
+    "Vorschläge finden"
+  ],
+  "Znajdź swój": [
+    "Find your",
+    "Finde deinen"
+  ],
+  "Znajdź trasę ↗": [
+    "Find a route ↗",
+    "Tour finden ↗"
+  ],
+  "Znajdź wycieczkę dla mnie": [
+    "Find a hike for me",
+    "Wanderung für mich finden"
+  ],
+  "Zobacz go w 3D.": [
+    "See it in 3D.",
+    "Sieh ihn in 3D."
+  ],
+  "Zobacz mapę": [
+    "View map",
+    "Karte ansehen"
+  ],
+  "Zobacz, jak to działa ↗": [
+    "See how it works ↗",
+    "So funktioniert es ↗"
+  ],
+  "Zwiń lub rozwiń dolną kartę": [
+    "Collapse or expand bottom card",
+    "Untere Karte ein- oder ausklappen"
+  ],
+  "albo użyj przycisku „Zgłoś problem” w atlasie. Zgłoszenie w aplikacji nie jest zmianą oficjalnej mapy ani komunikatem do służb ratunkowych.": [
+    "or use “Report a problem” in the atlas. An app report does not change the official map or contact emergency services.",
+    "oder nutze „Problem melden“ im Atlas. Eine App-Meldung ändert weder die offizielle Karte noch benachrichtigt sie Rettungsdienste."
+  ],
+  "brak wysokości": [
+    "no elevation",
+    "keine Höhendaten"
+  ],
+  "etapów": [
+    "stages",
+    "Etappen"
+  ],
+  "miejscowości": [
+    "towns",
+    "Orte"
+  ],
+  "następny szlak.": [
+    "next trail.",
+    "nächsten Weg."
+  ],
+  "ostrzeżenia IMGW": [
+    "IMGW warnings",
+    "IMGW-Warnungen"
+  ],
+  "podejść": [
+    "ascent",
+    "Aufstieg"
+  ],
+  "postęp": [
+    "progress",
+    "Fortschritt"
+  ],
+  "propozycję": [
+    "suggestion",
+    "Vorschlag"
+  ],
+  "przeglądowa": [
+    "overview",
+    "Übersicht"
+  ],
+  "przejścia A → B": [
+    "A → B routes",
+    "Streckentouren A → B"
+  ],
+  "punktów": [
+    "points",
+    "Punkte"
+  ],
+  "skały": [
+    "rocks",
+    "Felsen"
+  ],
+  "szlaków": [
+    "trails",
+    "Wege"
+  ],
+  "widok nieruchomy — obróć mapę podczas pomiaru": [
+    "static view — rotate the map during measurement",
+    "statische Ansicht — drehe die Karte während der Messung"
+  ],
+  "wyłączone · pamięć warstwy zwolniona.": [
+    "off · layer memory released.",
+    "aus · Ebenenspeicher freigegeben."
+  ],
+  "zejść": [
+    "descent",
+    "Abstieg"
+  ],
+  "{{0}} OSM · szczegółowość {{1}} · dopasowana do widoku.{{2}}": [
+    "{{0}} OSM · detail {{1}} · adjusted to view.{{2}}",
+    "{{0}} OSM · Detailstufe {{1}} · an Ansicht angepasst.{{2}}"
+  ],
+  "{{0}} Ponów": [
+    "{{0}} Retry",
+    "{{0}} Erneut versuchen"
+  ],
+  "{{0}} Przywróć ostatni szkic": [
+    "{{0}} Restore last draft",
+    "{{0}} Letzten Entwurf wiederherstellen"
+  ],
+  "{{0}} Zamknij pętlę": [
+    "{{0}} Close loop",
+    "{{0}} Runde schließen"
+  ],
+  "{{0}} Zobacz trasę w 3D": [
+    "{{0}} View route in 3D",
+    "{{0}} Tour in 3D ansehen"
+  ],
+  "{{0}} km · podejścia {{1}} · czas z przerwami ok. {{2}}": [
+    "{{0}} km · ascent {{1}} · about {{2}} including breaks",
+    "{{0}} km · Aufstieg {{1}} · ca. {{2}} mit Pausen"
+  ],
+  "{{0}} propozycji w Karkonoszach, Izerach, Tatrach i Bieszczadach. Poznaj punkty oraz logistykę, a potem dopasuj plan do siebie.": [
+    "{{0}} suggestions in the Karkonosze, Izery Mountains, Tatras and Bieszczady. Explore waypoints and logistics, then tailor your plan.",
+    "{{0}} Vorschläge im Riesengebirge, Isergebirge, in der Tatra und den Bieszczady. Lerne Punkte und Anreise kennen und passe deine Tour an."
+  ],
+  "{{0}} wariantów nie udało się obliczyć. Możesz ponowić.": [
+    "Could not calculate {{0}} variants. You can retry.",
+    "{{0}} Varianten konnten nicht berechnet werden. Du kannst es erneut versuchen."
+  ],
+  "{{0}}: około {{1}} km. Sprawdź start, punkty wycieczki, logistykę {{2}} i otwórz wariant w planerze 3D.": [
+    "{{0}}: approximately {{1}} km. Check the start, waypoints and {{2}} logistics, then open the variant in the 3D planner.",
+    "{{0}}: etwa {{1}} km. Prüfe Start, Tourpunkte und {{2}}-Organisation und öffne die Variante im 3D-Planer."
+  ],
+  "· do odwołania / bez daty końca": [
+    "· until further notice / no end date",
+    "· bis auf Weiteres / ohne Enddatum"
+  ],
+  "· następnego dnia": [
+    "· next day",
+    "· am nächsten Tag"
+  ],
+  "· w źródle do": [
+    "· source valid until",
+    "· laut Quelle bis"
+  ],
+  "· wyjście": [
+    "· departure",
+    "· Start"
+  ],
+  "· wymagany internet dla podkładów": [
+    "· internet required for map imagery",
+    "· Internet für Kartenbilder erforderlich"
+  ],
+  "Ścieżka nawigacji": [
+    "Breadcrumb navigation",
+    "Brotkrumennavigation"
+  ],
+  "Ślad GPX": [
+    "GPX track",
+    "GPX-Track"
+  ],
+  "Ślad GPX · profil wysokości · symulacja 3D": [
+    "GPX track · elevation profile · 3D playback",
+    "GPX-Track · Höhenprofil · 3D-Wiedergabe"
+  ],
+  "Śledź": [
+    "Follow",
+    "Folgen"
+  ],
+  "Śnieżka": [
+    "Śnieżka",
+    "Śnieżka"
+  ],
+  "Śnieżka przez Strzechę": [
+    "Śnieżka via Strzecha",
+    "Śnieżka über Strzecha"
+  ],
+  "Śnieżka z Karpacza — przez Strzechę i Samotnię": [
+    "Śnieżka from Karpacz — via Strzecha and Samotnia",
+    "Śnieżka ab Karpacz — über Strzecha und Samotnia"
+  ],
+  "Śnieżka · Szrenica · Karpacz": [
+    "Śnieżka · Szrenica · Karpacz",
+    "Śnieżka · Szrenica · Karpacz"
+  ],
+  "Śnieżka → Szrenica": [
+    "Śnieżka → Szrenica",
+    "Śnieżka → Szrenica"
+  ],
+  "Śnieżne Kotły": [
+    "Śnieżne Kotły",
+    "Śnieżne Kotły"
+  ],
+  "Śnieżne Kotły · Karkonosze": [
+    "Śnieżne Kotły · Karkonosze",
+    "Śnieżne Kotły · Riesengebirge"
+  ],
+  "Świeradów → Karpacz przez Szrenicę": [
+    "Świeradów → Karpacz via Szrenica",
+    "Świeradów → Karpacz über Szrenica"
+  ],
+  "Świeradów → Szklarska przez Stóg": [
+    "Świeradów → Szklarska via Stóg",
+    "Świeradów → Szklarska über Stóg"
+  ],
+  "Świeradów-Zdrój": [
+    "Świeradów-Zdrój",
+    "Świeradów-Zdrój"
+  ],
+  "Świeradów-Zdrój · centrum": [
+    "Świeradów-Zdrój · town centre",
+    "Świeradów-Zdrój · Zentrum"
+  ],
+  "Świeradów-Zdrój, Stóg Izerski, Smrek i przejście w stronę Szrenicy. Poznaj propozycje z powrotem do startu oraz dłuższy wariant A → B.": [
+    "Świeradów-Zdrój, Stóg Izerski, Smrek and the crossing towards Szrenica. Explore loops and a longer A → B option.",
+    "Świeradów-Zdrój, Stóg Izerski, Smrek und die Überquerung zur Szrenica. Entdecke Rundtouren und eine längere Streckentour."
+  ],
+  "Źródła i godziny danych": [
+    "Data sources and timestamps",
+    "Datenquellen und Zeitangaben"
+  ],
+  "Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.": [
+    "Data originates from Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB, Poland). IMGW-PIB data has been processed.",
+    "Die Daten stammen vom Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB, Polen). Die Daten des IMGW-PIB wurden verarbeitet."
+  ],
+  "Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane zostały przetworzone.": [
+    "Data originates from Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB, Poland). The data has been processed.",
+    "Die Daten stammen vom Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB, Polen). Die Daten wurden verarbeitet."
+  ],
+  "Źródło: IMGW-PIB": [
+    "Source: IMGW-PIB",
+    "Quelle: IMGW-PIB"
+  ],
+  "Żaden": [
+    "None",
+    "Keine"
+  ],
+  "Żwawe": [
+    "Brisk",
+    "Zügig"
+  ],
+  "Żółty": [
+    "Yellow",
+    "Gelb"
+  ],
+  "żółty": [
+    "yellow",
+    "gelb"
+  ],
+  "— domyślnie": [
+    "— default",
+    "— Standard"
+  ],
+  "— formularz Google, otwiera się w nowej karcie": [
+    "— Google form, opens in a new tab",
+    "— Google-Formular, öffnet in einem neuen Tab"
+  ],
+  "— mapa i podgląd 3D | TRAILVISION": [
+    "— map and 3D preview | TRAILVISION",
+    "— Karte und 3D-Vorschau | TRAILVISION"
+  ],
+  "— trasy piesze, mapa i podgląd 3D | TRAILVISION": [
+    "— hiking routes, map and 3D preview | TRAILVISION",
+    "— Wanderungen, Karte und 3D-Vorschau | TRAILVISION"
+  ],
+  "„Moje trasy” są zapisane lokalnie: w tej przeglądarce, na tym urządzeniu i dla danego adresu strony. Nie wymagają konta i nie synchronizują się automatycznie. Użyj „Pobierz kopię”, a na drugim urządzeniu „Wczytaj kopię”. Zachowaj też oryginalny GPX.": [
+    "“My routes” are stored locally: in this browser, on this device and for this website address. No account is needed and routes do not sync automatically. Use “Download backup”, then “Load backup” on your other device. Keep the original GPX too.",
+    "„Meine Touren“ werden lokal gespeichert: in diesem Browser, auf diesem Gerät und für diese Webadresse. Kein Konto nötig, keine automatische Synchronisierung. Nutze „Sicherung herunterladen“ und auf dem anderen Gerät „Sicherung laden“. Bewahre auch die ursprüngliche GPX-Datei auf."
+  ],
+  "↻ Ponów odczyt lokalnego katalogu": [
+    "↻ Retry local catalogue",
+    "↻ Lokalen Katalog erneut laden"
+  ],
+  "⌂ Obserwatorium na Śnieżce": [
+    "⌂ Śnieżka Observatory",
+    "⌂ Observatorium auf der Śnieżka"
+  ],
+  "▶ Odtwórz": [
+    "▶ Play",
+    "▶ Abspielen"
+  ],
+  "◎ Śledź turystę": [
+    "◎ Follow hiker",
+    "◎ Wanderer folgen"
+  ],
+  "⚡ Bezpośrednia": [
+    "⚡ Direct",
+    "⚡ Direkt"
+  ],
+  "🎬 Filmowa (płynna)": [
+    "🎬 Cinematic (smooth)",
+    "🎬 Filmisch (flüssig)"
+  ],
+  "🏘 Miejscowości": [
+    "🏘 Towns",
+    "🏘 Orte"
+  ],
+  "🚡 Wyciągi i koleje": [
+    "🚡 Lifts and cable cars",
+    "🚡 Lifte und Seilbahnen"
+  ],
+  "🥾 Oznaczenia szlaków": [
+    "🥾 Trail markings",
+    "🥾 Wegmarkierungen"
+  ],
+  "🪨 Skały i formacje": [
+    "🪨 Rocks and formations",
+    "🪨 Felsen und Formationen"
+  ],
+  "Trasy": [
+    "Routes",
+    "Touren"
+  ],
+  "Zapisz": [
+    "Save",
+    "Speichern"
+  ],
+  "Anuluj": [
+    "Cancel",
+    "Abbrechen"
+  ],
+  "Informacje": [
+    "Information",
+    "Informationen"
+  ],
+  "Panorama": [
+    "Panorama",
+    "Panorama"
+  ],
+  "Pasmo": [
+    "Range",
+    "Gebirge"
+  ],
+  "Turysta": [
+    "Hiker",
+    "Wanderer"
+  ],
+  "Warstwy": [
+    "Layers",
+    "Ebenen"
+  ],
+  "Zaplanuj": [
+    "Plan",
+    "Planen"
+  ],
+  "Odkrywaj": [
+    "Explore",
+    "Entdecken"
+  ],
+  "Zainstaluj": [
+    "Install",
+    "Installieren"
+  ],
+  "Karkonosze": [
+    "Karkonosze",
+    "Riesengebirge"
+  ],
+  "Izery": [
+    "Izery Mountains",
+    "Isergebirge"
+  ],
+  "Tatry": [
+    "Tatras",
+    "Tatra"
+  ],
+  "KARKONOSZE · IZERY · TATRY · BIESZCZADY": [
+    "KARKONOSZE · IZERY MOUNTAINS · TATRAS · BIESZCZADY",
+    "RIESENGEBIRGE · ISERGEBIRGE · TATRA · BIESZCZADY"
+  ],
+  "01 / PLANUJ": [
+    "01 / PLAN",
+    "01 / PLANEN"
+  ],
+  "02 / ZOBACZ": [
+    "02 / PREVIEW",
+    "02 / ANSEHEN"
+  ],
+  "03 / ZACHOWAJ": [
+    "03 / SAVE",
+    "03 / SPEICHERN"
+  ],
+  "ODKRYWAJ": [
+    "EXPLORE",
+    "ENTDECKEN"
+  ],
+  "Schemat przebiegu: {{0}}": [
+    "Route outline: {{0}}",
+    "Tourverlauf: {{0}}"
+  ],
+  "Karkonoszach": [
+    "the Karkonosze",
+    "dem Riesengebirge"
+  ],
+  "Izerach": [
+    "the Izery Mountains",
+    "dem Isergebirge"
+  ],
+  "Tatrach": [
+    "the Tatras",
+    "der Tatra"
+  ],
+  "Bieszczadach": [
+    "the Bieszczady",
+    "den Bieszczady"
+  ],
+  "Przygotowujemy mapę: {{0}}…": [
+    "Preparing map: {{0}}…",
+    "Karte wird vorbereitet: {{0}}…"
+  ],
+  "0{{0}} / ODKRYWAJ": [
+    "0{{0}} / EXPLORE",
+    "0{{0}} / ENTDECKEN"
+  ],
+  "/ ODKRYWAJ": [
+    "/ EXPLORE",
+    "/ ENTDECKEN"
+  ],
+  "TRAILVISION — atlas górski 3D. Ilustracja górskich grzbietów.": [
+    "TRAILVISION — 3D mountain atlas. Mountain ridge illustration.",
+    "TRAILVISION — 3D-Bergatlas. Illustration von Bergkämmen."
+  ],
+  "O TRAILVISION — dane mapowe, zapisy tras i kontakt": [
+    "About TRAILVISION — map data, saved routes and contact",
+    "Über TRAILVISION — Kartendaten, gespeicherte Touren und Kontakt"
+  ],
+  "O projekcie i danych": [
+    "About and data",
+    "Projekt und Daten"
+  ],
+  "(formularz Google, nowa karta)": [
+    "(Google form, new tab)",
+    "(Google-Formular, neuer Tab)"
+  ],
+  "· kompresja i kadrowanie.": [
+    "· compressed and cropped.",
+    "· komprimiert und zugeschnitten."
+  ],
+  "Wodospad Szklarki i Chybotek — trasa ze Szklarskiej": [
+    "Szklarka Waterfall and Chybotek — route from Szklarska",
+    "Szklarka-Wasserfall und Chybotek — Tour ab Szklarska"
+  ],
+  "GÓRY IZERSKIE": [
+    "IZERY MOUNTAINS",
+    "ISERGEBIRGE"
+  ],
+  "KARKONOSZE": [
+    "KARKONOSZE",
+    "RIESENGEBIRGE"
+  ],
+  "TATRY": [
+    "TATRAS",
+    "TATRA"
+  ],
+  "GPX w 3D": [
+    "GPX in 3D",
+    "GPX in 3D"
+  ],
+  "O projekcie": [
+    "About",
+    "Über das Projekt"
+  ],
+  "O ATLASIE": [
+    "ABOUT THE ATLAS",
+    "ÜBER DEN ATLAS"
+  ],
+  "Pogoda:": [
+    "Weather:",
+    "Wetter:"
+  ],
+  "i oznaczone prognozy": [
+    "and labelled forecasts",
+    "und gekennzeichnete Prognosen"
+  ],
+  "oficjalnego komunikatu turystycznego": [
+    "the official visitor notice",
+    "der offiziellen Besucherinformation"
+  ],
+  "ATLAS / REGIONY": [
+    "ATLAS / REGIONS",
+    "ATLAS / REGIONEN"
+  ],
+  "· kompresja i kadrowanie; wersje po zmianach na tej samej licencji.": [
+    "· compressed and cropped; modified versions use the same licence.",
+    "· komprimiert und zugeschnitten; Änderungen unter derselben Lizenz."
+  ],
+  "Komunikat TPN ↗": [
+    "TPN notices ↗",
+    "TPN-Mitteilungen ↗"
+  ],
+  "Zasady TANAP ↗": [
+    "TANAP rules ↗",
+    "TANAP-Regeln ↗"
+  ],
+  "Komunikat BdPN ↗": [
+    "BdPN notices ↗",
+    "BdPN-Mitteilungen ↗"
+  ],
+  "wybranego wariantu": [
+    "of the selected option",
+    "der gewählten Variante"
+  ],
+  "ZOBACZ, ZANIM RUSZYSZ": [
+    "PREVIEW BEFORE YOU GO",
+    "VOR DEM START ANSEHEN"
+  ],
+  "CEL": [
+    "DESTINATION",
+    "ZIEL"
+  ],
+  "START": [
+    "START",
+    "START"
+  ],
+  "Duplikuj": [
+    "Duplicate",
+    "Duplizieren"
+  ],
+  "Dystans": [
+    "Distance",
+    "Strecke"
+  ],
+  "Czarny": [
+    "Black",
+    "Schwarz"
+  ],
+  "Czerwony": [
+    "Red",
+    "Rot"
+  ],
+  "Zielony": [
+    "Green",
+    "Grün"
+  ],
+  "Niebieski": [
+    "Blue",
+    "Blau"
+  ],
+  "Hybryda": [
+    "Hybrid",
+    "Hybrid"
+  ],
+  "Mapa OSM": [
+    "OSM map",
+    "OSM-Karte"
+  ],
+  "Satelita": [
+    "Satellite",
+    "Satellit"
+  ],
+  "Koniec GPX": [
+    "GPX finish",
+    "GPX-Ziel"
+  ],
+  "Start GPX": [
+    "GPX start",
+    "GPX-Start"
+  ],
+  "Nawierzchnia": [
+    "Surface",
+    "Untergrund"
+  ],
+  "Nawierzchnie": [
+    "Surfaces",
+    "Untergründe"
+  ],
+  "Obiekt": [
+    "Place",
+    "Ort"
+  ],
+  "Obiekt 3D": [
+    "3D model",
+    "3D-Modell"
+  ],
+  "Punkt": [
+    "Point",
+    "Punkt"
+  ],
+  "Przez": [
+    "Via",
+    "Über"
+  ],
+  "Schronisko": [
+    "Mountain hut",
+    "Berghütte"
+  ],
+  "Spokojne": [
+    "Relaxed",
+    "Gemütlich"
+  ],
+  "Standardowe": [
+    "Standard",
+    "Normal"
+  ],
+  "Szczyt": [
+    "Summit",
+    "Gipfel"
+  ],
+  "Szczyty": [
+    "Summits",
+    "Gipfel"
+  ],
+  "Szlaki": [
+    "Trails",
+    "Wege"
+  ],
+  "Trasa A → B": [
+    "A → B route",
+    "Streckentour A → B"
+  ],
+  "Trasa GPX": [
+    "GPX route",
+    "GPX-Tour"
+  ],
+  "Wariant": [
+    "Variant",
+    "Variante"
+  ],
+  "Teren 3D aktywny": [
+    "3D terrain active",
+    "3D-Gelände aktiv"
+  ],
+  "Teren 3D nie jest skonfigurowany.": [
+    "3D terrain is not configured.",
+    "3D-Gelände ist nicht eingerichtet."
+  ],
+  "Wybierz GPX lub plan z mapy": [
+    "Choose GPX or a map plan",
+    "GPX oder Kartenplan wählen"
+  ],
+  "brak danych": [
+    "no data",
+    "keine Daten"
+  ],
+  "etap": [
+    "stage",
+    "Etappe"
+  ],
+  "etapy": [
+    "stages",
+    "Etappen"
+  ],
+  "lokalna": [
+    "local",
+    "lokal"
+  ],
+  "regionalna": [
+    "regional",
+    "regional"
+  ],
+  "punkt": [
+    "point",
+    "Punkt"
+  ],
+  "punkty": [
+    "points",
+    "Punkte"
+  ],
+  "propozycje": [
+    "suggestions",
+    "Vorschläge"
+  ],
+  "szczyty": [
+    "summits",
+    "Gipfel"
+  ],
+  "przyroda i atrakcje": [
+    "nature and attractions",
+    "Natur und Sehenswürdigkeiten"
+  ],
+  "nawierzchni": [
+    "surfaces",
+    "Untergründe"
+  ],
+  "nieznane": [
+    "unknown",
+    "unbekannt"
+  ],
+  "Porywy": [
+    "Gusts",
+    "Böen"
+  ],
+  "Przygotowywanie": [
+    "Preparing",
+    "Vorbereitung"
+  ],
+  "Sprawdzono": [
+    "Checked",
+    "Geprüft"
+  ],
+  "Stacja:": [
+    "Station:",
+    "Station:"
+  ],
+  "Temp.": [
+    "Temp.",
+    "Temp."
+  ],
+  "Temperatura:": [
+    "Temperature:",
+    "Temperatur:"
+  ],
+  "Warstwa KPN sprawdzona:": [
+    "KPN layer checked:",
+    "KPN-Ebene geprüft:"
+  ],
+  "Wiatr": [
+    "Wind",
+    "Wind"
+  ],
+  "Wiatr:": [
+    "Wind:",
+    "Wind:"
+  ],
+  "wiatr": [
+    "wind",
+    "Wind"
+  ],
+  "wybranego miejsca": [
+    "the selected place",
+    "des gewählten Ortes"
+  ],
+  "wybranych miejsc": [
+    "the selected places",
+    "der gewählten Orte"
+  ],
+  "prognoza modelowa MET Norway": [
+    "MET Norway model forecast",
+    "MET-Norway-Modellprognose"
+  ],
+  "Bukowe Berdo z Mucznego": [
+    "Bukowe Berdo from Muczne",
+    "Bukowe Berdo ab Muczne"
+  ],
+  "Kasprowy Wierch przez Murowaniec": [
+    "Kasprowy Wierch via Murowaniec",
+    "Kasprowy Wierch über Murowaniec"
+  ],
+  "Morskie Oko z Palenicy": [
+    "Morskie Oko from Palenica",
+    "Morskie Oko ab Palenica"
+  ],
+  "Palenica → schronisko Roztoka": [
+    "Palenica → Roztoka hut",
+    "Palenica → Roztoka-Hütte"
+  ],
+  "Dodaj przystanek": [
+    "Add stop",
+    "Zwischenziel hinzufügen"
+  ],
+  "Cofnij": [
+    "Undo",
+    "Rückgängig"
+  ],
+  "TWOJA WYPRAWA": [
+    "YOUR HIKE",
+    "DEINE WANDERUNG"
+  ],
+  "TWOJA TRASA": [
+    "YOUR ROUTE",
+    "DEINE TOUR"
+  ],
+  "Marsz: ok. {{0}}{{1}}. {{2}}": [
+    "Walking: about {{0}}{{1}}. {{2}}",
+    "Gehzeit: ca. {{0}}{{1}}. {{2}}"
+  ],
+  "· przerwy: {{0}}": [
+    "· breaks: {{0}}",
+    "· Pausen: {{0}}"
+  ],
+  "Marsz: ok. {{0}} · bez przerw{{1}}": [
+    "Walking: about {{0}} · excluding breaks{{1}}",
+    "Gehzeit: ca. {{0}} · ohne Pausen{{1}}"
+  ],
+  "· ok. {{0}} z przerwami": [
+    "· about {{0}} including breaks",
+    "· ca. {{0}} mit Pausen"
+  ],
+  "· dotarcie ok. {{0}}{{1}}": [
+    "· arrival around {{0}}{{1}}",
+    "· Ankunft gegen {{0}}{{1}}"
+  ],
+  "· zapis {{0}}": [
+    "· saved {{0}}",
+    "· gespeichert {{0}}"
+  ],
+  "{{0}} km · ↑ {{1}} m · ok. {{2}} z przerwami": [
+    "{{0}} km · ↑ {{1}} m · about {{2}} including breaks",
+    "{{0}} km · ↑ {{1}} m · ca. {{2}} mit Pausen"
+  ],
+  "{{0}} · zapis {{1}}": [
+    "{{0}} · saved {{1}}",
+    "{{0}} · gespeichert {{1}}"
+  ],
+  "{{0}}. {{1}}": [
+    "{{0}}. {{1}}",
+    "{{0}}. {{1}}"
+  ],
+  "{{0}} Wybierz na mapie": [
+    "{{0}} Choose on map",
+    "{{0}} Auf der Karte wählen"
+  ],
+  "{{0}} Dodaj przystanek": [
+    "{{0}} Add stop",
+    "{{0}} Zwischenziel hinzufügen"
+  ],
+  "{{0}} Cofnij": [
+    "{{0}} Undo",
+    "{{0}} Rückgängig"
+  ],
+  ". Przeliczono wiatr na km/h i wybrano termin prognozy.": [
+    ". Wind converted to km/h; forecast time selected.",
+    ". Wind in km/h umgerechnet und Prognosezeit ausgewählt."
+  ],
+  "10 godzin": [
+    "10 hours",
+    "10 Stunden"
+  ],
+  "12 godzin": [
+    "12 hours",
+    "12 Stunden"
+  ],
+  "14 godzin": [
+    "14 hours",
+    "14 Stunden"
+  ],
+  "16 godzin": [
+    "16 hours",
+    "16 Stunden"
+  ],
+  "2 godziny": [
+    "2 hours",
+    "2 Stunden"
+  ],
+  "30 minut": [
+    "30 minutes",
+    "30 Minuten"
+  ],
+  "4 godziny": [
+    "4 hours",
+    "4 Stunden"
+  ],
+  "6 godzin": [
+    "6 hours",
+    "6 Stunden"
+  ],
+  "60 minut": [
+    "60 minutes",
+    "60 Minuten"
+  ],
+  "8 godzin": [
+    "8 hours",
+    "8 Stunden"
+  ],
+  "6 miejsc · pomiary i prognozy": [
+    "6 places · observations and forecasts",
+    "6 Orte · Messungen und Prognosen"
+  ],
+  "· 6 miejsc": [
+    "· 6 places",
+    "· 6 Orte"
+  ],
+  "Kamera 2.0": [
+    "Camera 2.0",
+    "Kamera 2.0"
+  ],
+  "Komputer": [
+    "Computer",
+    "Computer"
+  ],
+  "Kondycja": [
+    "Fitness",
+    "Kondition"
+  ],
+  "OD CZEGO ZACZNIEMY?": [
+    "WHERE SHALL WE START?",
+    "WO BEGINNEN WIR?"
+  ],
+  "Oznaczenia 3D": [
+    "3D markers",
+    "3D-Markierungen"
+  ],
+  "PRZYSTANEK": [
+    "STOP",
+    "ZWISCHENZIEL"
+  ],
+  "Skala": [
+    "Scale",
+    "Maßstab"
+  ],
+  "Szczyty, schroniska i miejsca po drodze.": [
+    "Summits, huts and places along the way.",
+    "Gipfel, Hütten und Orte entlang des Weges."
+  ],
+  "Szlaki OSM:": [
+    "OSM trails:",
+    "OSM-Wege:"
+  ],
+  "TEREN 3D": [
+    "3D TERRAIN",
+    "3D-GELÄNDE"
+  ],
+  "TRAILVISION na telefonie": [
+    "TRAILVISION on your phone",
+    "TRAILVISION auf dem Smartphone"
+  ],
+  "TRASA DEMONSTRACYJNA": [
+    "DEMO ROUTE",
+    "DEMO-TOUR"
+  ],
+  "Wszystkie": [
+    "All",
+    "Alle"
+  ],
+  "czarny": [
+    "black",
+    "schwarz"
+  ],
+  "czerwony": [
+    "red",
+    "rot"
+  ],
+  "niebieski": [
+    "blue",
+    "blau"
+  ],
+  "zielony": [
+    "green",
+    "grün"
+  ],
+  "i": [
+    "and",
+    "und"
+  ],
+  "komunikat KPN": [
+    "KPN notices",
+    "KPN-Mitteilung"
+  ],
+  "m n.p.m.": [
+    "m above sea level",
+    "m ü. M."
+  ],
+  "↺ Reset": [
+    "↺ Reset",
+    "↺ Zurücksetzen"
+  ],
+  "≋ Poziomice (20 m)": [
+    "≋ Contours (20 m)",
+    "≋ Höhenlinien (20 m)"
+  ],
+  "⌂ Schroniska i budowle": [
+    "⌂ Huts and buildings",
+    "⌂ Hütten und Gebäude"
+  ],
+  "━━ Plan": [
+    "━━ Plan",
+    "━━ Tour"
+  ],
+  "━━ Trasa GPX": [
+    "━━ GPX route",
+    "━━ GPX-Tour"
+  ],
+  "⛰ Szczyty": [
+    "⛰ Summits",
+    "⛰ Gipfel"
+  ],
+  "✨ Inteligentne etykiety": [
+    "✨ Smart labels",
+    "✨ Intelligente Beschriftungen"
+  ],
+  "🌡 Nachylenie zboczy": [
+    "🌡 Slope angle",
+    "🌡 Hangneigung"
+  ],
+  "🌲 Przyroda i obiekty szlakowe": [
+    "🌲 Nature and trail features",
+    "🌲 Natur und Wegobjekte"
+  ],
+  "👁 Punkty widokowe": [
+    "👁 Viewpoints",
+    "👁 Aussichtspunkte"
+  ],
+  "🖱 Wolna kamera": [
+    "🖱 Free camera",
+    "🖱 Freie Kamera"
+  ],
+  "🗺 Mapa OSM": [
+    "🗺 OSM map",
+    "🗺 OSM-Karte"
+  ],
+  "🛰 Hybryda OSM + Satelita": [
+    "🛰 OSM + Satellite hybrid",
+    "🛰 OSM + Satellit hybrid"
+  ],
+  "🛰 Satelita": [
+    "🛰 Satellite",
+    "🛰 Satellit"
+  ],
+  "🧭 Ekspozycja zboczy": [
+    "🧭 Slope aspect",
+    "🧭 Hangexposition"
+  ],
+  "🪨 Typ nawierzchni": [
+    "🪨 Surface type",
+    "🪨 Untergrundtyp"
+  ],
+  "· zapisany GPX": [
+    "· saved GPX",
+    "· gespeicherter GPX-Track"
+  ],
+  "{{0}} · zapisany GPX": [
+    "{{0}} · saved GPX",
+    "{{0}} · gespeicherter GPX-Track"
+  ]
+}

@@ -7,6 +7,7 @@
 - [Praca nad projektem](DEVELOPMENT.md)
 - [Audyt techniczny](AUDYT-TECHNICZNY.md)
 - [Scenariusz prób użytkowników](TESTY-BETA-5.9.2.md)
+- [Języki PL, EN i DE](JEZYKI.md)
 - [Publiczna beta i PWA](PUBLICZNA-BETA-PWA.md)
 - [Wydajność mapy i danych](PERFORMANCE-2026-10-19.md)
 

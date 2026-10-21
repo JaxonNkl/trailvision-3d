@@ -1,3 +1,4 @@
+import {languageControl} from './i18n/runtime.mjs';
 import {ACTIVE_REGION,regionUrl} from './activeRegion.mjs';
 import {REGIONS} from './regionCatalog.mjs';
 import { icon } from './icons';
@@ -11,6 +12,12 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const header=document.createElement('header');header.className='atlas-header';
  header.innerHTML=`<a class="atlas-brand" href="/" aria-label="TRAILVISION — strona główna">${icon('mountain')}<span>TRAILVISION<small>ATLAS GÓRSKI · <span class="beta-label">BETA</span></small></span></a><nav class="mode-nav" aria-label="Tryb aplikacji"><button data-mode="discover">${icon('compass')}<span>Odkrywaj</span></button><button data-mode="plan" aria-pressed="true">${icon('route')}<span>Zaplanuj</span></button><button data-mode="playback">${icon('play')}<span>Podgląd 3D</span></button></nav><div class="atlas-region"><span class="atlas-region-name"><span class="region-dot"></span>${ACTIVE_REGION.name} <span class="region-divider">/</span><small>${ACTIVE_REGION.countries||"PL · CZ"}</small></span><a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScS2OWz0gu-HgyWxWh4R0GcZ86pt1cVJXwIsrTICrJI3wQ_TQ/viewform" target="_blank" rel="noopener noreferrer">Zgłoś problem<span class="sr-only"> — formularz Google, otwiera się w nowej karcie</span></a></div>`;
  document.querySelector('#app')!.append(header);
+ languageControl(header.querySelector('.atlas-region')!);
+ document.addEventListener('trailvision:language',()=>{
+  const labels={discover:'Odkrywaj',plan:'Zaplanuj',playback:'Podgląd 3D'};
+  header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>{button.querySelector('span')!.textContent=labels[button.dataset.mode as Mode];});
+ });
+
  const sheetToggle=document.createElement('button');sheetToggle.id='sheet-toggle';sheetToggle.setAttribute('aria-label','Zwiń lub rozwiń dolną kartę');sheetToggle.setAttribute('aria-expanded','true');sheetToggle.innerHTML='<span class="sheet-handle"></span>';
  const peek=document.createElement('div');peek.className='sheet-peek-content';peek.innerHTML='<div><span class="eyebrow">TWÓJ PLAN</span><strong id="sheet-peek-title">Zaplanuj trasę</strong></div><button id="sheet-expand" class="icon-button" aria-label="Rozwiń planowanie">'+icon('up')+'</button>';
  panel.prepend(sheetToggle,peek);

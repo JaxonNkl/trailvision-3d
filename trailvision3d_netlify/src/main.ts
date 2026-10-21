@@ -44,7 +44,7 @@ const el = (id: string) => document.getElementById(id)!;
 function section(title: string, selectors: string[], open = false) {
   const details = document.createElement("details");
   details.className = "panel-section";
-  details.dataset.section = title === "Mapa i warstwy" ? "layers" : "camera";
+  details.dataset.section = selectors.includes(".layer-controls") ? "layers" : "camera";
   details.open = open;
   const summary = document.createElement("summary");
   summary.textContent = title;
@@ -1405,7 +1405,7 @@ el("showslope").addEventListener("change", drawRoute);
       : missingElevations ? `Brak wysokości dla ${missingElevations} punktów — profil zawiera przybliżenia.`
       : "Wysokości ze śladu GPX";
     importedGpx = {points:next, elevation:missingElevations < next.length, name:file.name.replace(/\.gpx$/i,""), summary};
-    el("gpx-filename").textContent=file.name;
+    el("gpx-filename").setAttribute("translate","no");el("gpx-filename").textContent=file.name;
     (el("use-gpx") as HTMLButtonElement).disabled=false;
     (el("remove-gpx") as HTMLButtonElement).disabled=false;
     selectPlaybackRoute(next, importedGpx.elevation, "gpx", importedGpx.name, summary, false);
@@ -2047,7 +2047,7 @@ function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"pl
   playbackSave.setDraft(source==="plan"?planner.savedDraft():createGpxPreviewDraft(points,elevation,name,summary));
   playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
-  el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
+  el("route-name").setAttribute("translate","no");el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
   el("route-summary").textContent=summary;
   (el("showslope") as HTMLInputElement).disabled=!elevation;
   (el("showslope") as HTMLInputElement).checked=false;
@@ -2072,13 +2072,13 @@ el("use-gpx").onclick=()=>{if(importedGpx)selectPlaybackRoute(importedGpx.points
 el("use-plan").onclick=()=>{if(!planner.play()){atlasUi.setMode("plan");el("plan-status").textContent="Wybierz start i cel, a potem odtwórz plan.";}};
 el("remove-gpx").onclick=()=>{
   ++importRevision;importedGpx=undefined;(el("gpxfile") as HTMLInputElement).value="";
-  el("gpx-filename").textContent="Nie wybrano pliku";
+  el("gpx-filename").removeAttribute("translate");el("gpx-filename").textContent="Nie wybrano pliku";
   (el("use-gpx") as HTMLButtonElement).disabled=true;(el("remove-gpx") as HTMLButtonElement).disabled=true;
   if(activeRoute==="gpx"){
     playbackSave.setDraft(undefined);
     playing=false;fraction=0;activeRoute=null;routeElevationAvailable=false;pts=[];distances=[];total=0;
     if(viewer){viewer.camera.cancelFlight();releaseCamera();drawRoute();for(const entity of [startMarker,finishMarker,walker])if(entity)entity.show=false;}
-    el("route-name").textContent="Wybierz trasę";el("route-kind").textContent="BRAK AKTYWNEJ TRASY";
+    el("route-name").removeAttribute("translate");el("route-name").textContent="Wybierz trasę";el("route-kind").textContent="BRAK AKTYWNEJ TRASY";
     el("route-summary").textContent="Wczytaj GPX lub odtwórz własny plan z mapy.";el("play").textContent="▶ Odtwórz";
     for(const id of ["play","reset","drone","hiker","overview","follow","seek","showslope"]) (el(id) as HTMLButtonElement).disabled=true;
     update();
@@ -2100,7 +2100,7 @@ const planner = createPlanner({
     ++importRevision;
     importedGpx={points,elevation:record.track.hasElevation,name:record.name,summary:record.track.summary};
     (el('gpxfile') as HTMLInputElement).value='';
-    el('gpx-filename').textContent=record.name+' · zapisany GPX';
+    el('gpx-filename').setAttribute('translate','no');el('gpx-filename').textContent=record.name+' · zapisany GPX';
     for(const id of ['use-gpx','remove-gpx'])(el(id) as HTMLButtonElement).disabled=false;
     selectPlaybackRoute(points,importedGpx.elevation,'gpx',record.name,importedGpx.summary,false);
   },
