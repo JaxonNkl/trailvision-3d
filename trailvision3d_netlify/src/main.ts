@@ -22,7 +22,8 @@ import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
 import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy } from "./poiPolicy.mjs";
-import { createMapStartup } from "./mapStartup.mjs";
+import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
+import {createDeferredLabels} from './deferredLabels.mjs';
 import { installPlaybackSave } from "./playbackSave";
 import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
@@ -484,6 +485,13 @@ const places: Poi[] = [
 type PoiDisplay = { place: Poi; entity: Cesium.Entity; model?: Cesium.Entity };
 const poiEntities: PoiDisplay[] = [];
 const osmPoiEntities: Cesium.Entity[] = [];
+const poiLabels=createDeferredLabels({setVisible:(label:Cesium.LabelGraphics,visible:boolean)=>setGraphicVisibility(label,visible)});
+function addCatalogEntity(options:Cesium.Entity.ConstructorOptions){
+  const {label,...graphics}=options;
+  const entity=viewer.entities.add(graphics);
+  if(label)poiLabels.register(entity,label);
+  return entity;
+}
 let osmPoiLoaded = false;
 let osmPoiLoading = false;
 // Dodatkowe obiekty z OSM: schroniska, hotele górskie i koleje linowe.
@@ -533,7 +541,7 @@ async function loadOsmPoiLabels() {
         )
       )
         continue;
-      const e = viewer.entities.add({
+      const e = addCatalogEntity({
         name: (lift ? "Wyciąg / kolej: " : "Schronisko / obiekt: ") + name,
         show: false,
         position: Cesium.Cartesian3.fromDegrees(lon, lat),
@@ -724,7 +732,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
         : category === "towns"
           ? "#f9f9ff"
           : "#d5ddd7";
-    const entity = viewer.entities.add({
+    const entity = addCatalogEntity({
       name,
       show: false,
       position: Cesium.Cartesian3.fromDegrees(lon, lat),
@@ -1147,7 +1155,7 @@ function refreshPlaces() {
     ).checked;
     const visible = enabled && chosenAdditional.has(e);
     e.show = visible;
-    if (e.label) selectLabel(e,visible);
+    if (poiLabels.supports(e)) selectLabel(e,visible);
     if (e.point) setGraphicVisibility(e.point,visible);
   }
   // Inteligentne etykiety: najbliższe obiekty każdej włączonej kategorii.
@@ -1186,7 +1194,7 @@ function refreshPlaces() {
     )) {
       const visible = enabled && chosenExtended.has(x.entity);
       x.entity.show = visible;
-      if (x.entity.label)
+      if (poiLabels.supports(x.entity))
         selectLabel(x.entity,visible);
     }
   }
@@ -1227,7 +1235,7 @@ function refreshPlaces() {
     for (const entity of candidates) {
       if (
         !entity.show ||
-        !entity.label ||
+        !poiLabels.supports(entity) ||
         !labelVisibility.get(entity)
       )
         continue;
@@ -1248,7 +1256,7 @@ function refreshPlaces() {
         ),
       );
       if (!screen) continue;
-      const text = entity.label.text?.getValue(viewer.clock.currentTime) || "";
+      const text = poiLabels.text(entity,viewer.clock.currentTime);
       const w = Math.min(300, Math.max(70, text.length * 7 + 18)),
         h = 32;
       if (
@@ -1268,7 +1276,7 @@ function refreshPlaces() {
       occupied.push({ x: screen.x, y: screen.y, w, h });
     }
   }
-  for(const [entity,visible] of labelVisibility)if(entity.label)setGraphicVisibility(entity.label,visible);
+  for(const [entity,visible] of labelVisibility)poiLabels.set(entity,visible && entity.show);
 }
 for (const id of [
   "showpeaks",
@@ -1859,8 +1867,10 @@ async function start() {
     }});
     let resourcesSettled=false;
     void Promise.allSettled([imageryStartup,activateTerrain()]).then(()=>{resourcesSettled=true;});
+    const startupPulse=createStartupRenderPulse({requestRender:()=>viewer.scene.requestRender()});
     const removeStartup=viewer.scene.postRender.addEventListener(()=>{
-      if(!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){viewer.scene.requestRender();return;}
+      if(!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){startupPulse.schedule();return;}
+      startupPulse.dispose();
       refreshPlaces();
       el("map").classList.remove("map-preparing");
       el("map-loading").hidden=true;

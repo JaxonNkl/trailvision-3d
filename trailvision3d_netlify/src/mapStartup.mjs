@@ -15,3 +15,13 @@ export function createMapStartup({now, settleMs=450, maxWaitMs=12000, afterRevea
   }
  };
 }
+
+// Tile/provider events already request frames. Only keep a coalesced low-rate
+// pulse for the quiet-period/deadline checks, rather than a 60 FPS loading loop.
+export function createStartupRenderPulse({requestRender,setTimer=setTimeout,clearTimer=clearTimeout,delayMs=100}){
+ let timer,disposed=false;
+ return {
+  schedule(){if(disposed||timer!==undefined)return;timer=setTimer(()=>{timer=undefined;if(!disposed)requestRender();},delayMs);},
+  dispose(){disposed=true;if(timer!==undefined)clearTimer(timer);timer=undefined;},
+ };
+}
