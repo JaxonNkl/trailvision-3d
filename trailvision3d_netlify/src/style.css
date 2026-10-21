@@ -149,3 +149,8 @@
 @media(max-width:700px){#region-picker{right:12px;top:150px;max-height:calc(100dvh - 230px);overflow:auto}}
 
 .assistant-park-link{display:inline-block;color:var(--accent);margin:4px 14px 12px 0;font-size:12px}
+
+/* Keep the same language control reachable in the app and the mountain picker. */
+.language-control{display:inline-flex;align-items:center;flex-shrink:0}.language-control select{font:inherit;font-weight:600;font-size:12px;min-height:36px;max-width:132px;padding:6px 8px;background:#202b2b;color:#eef2ea;border:1px solid #50615c;border-radius:8px;cursor:pointer}.language-control select:focus-visible{outline:2px solid #90dec9;outline-offset:3px}.mountain-picker>.language-control{margin-top:16px}.atlas-header{gap:12px}.atlas-header .language-control{margin-left:auto}
+@media(max-width:1000px){.atlas-header .atlas-region-name{display:none}}
+@media(max-width:700px){.atlas-header .language-control select{max-width:66px;font-size:11px;padding:5px}.atlas-header{gap:6px}.atlas-brand small{display:none}.mode-nav button{min-width:0}.mode-nav{flex:1;min-width:0}.mode-nav button span{font-size:11px}}

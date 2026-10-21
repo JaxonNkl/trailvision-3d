@@ -2,6 +2,9 @@ import './style.css';
 import './install';
 import {MOUNTAIN_CHOICES,needsMountainChoice,mountainUrl} from './mapEntry.mjs';
 import {regionFromSearch} from './activeRegion.mjs';
+import {initializeLanguage,languageControl} from './i18n/runtime.mjs';
+async function boot(){
+await initializeLanguage();
 const root=document.querySelector<HTMLDivElement>('#app')!;
 root.dataset.shellReadyMs=String(Math.round(performance.now()));
 if(needsMountainChoice(location.search)){
@@ -9,11 +12,12 @@ if(needsMountainChoice(location.search)){
  const dialog=root.querySelector<HTMLDialogElement>('dialog')!;
  dialog.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
-  const links=Array.from(dialog.querySelectorAll<HTMLAnchorElement>('a[href]'));
+  const links=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button,select'));
   const first=links[0],last=links[links.length-1];
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
  });
+ languageControl(dialog);
  dialog.showModal();
  dialog.addEventListener('cancel',event=>{event.preventDefault();dialog.close();root.querySelector<HTMLButtonElement>('#choose-mountains')!.focus();});
  root.querySelector<HTMLButtonElement>('#choose-mountains')!.onclick=()=>dialog.showModal();
@@ -27,3 +31,6 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{
  });
 }));
 }
+
+}
+void boot();

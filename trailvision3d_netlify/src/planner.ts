@@ -291,7 +291,7 @@ export function createPlanner(options: Options) {
     displayPoints.forEach((p, i) => {
       const li = document.createElement("li");li.dataset.waypointIndex=String(i);
       const text = document.createElement("button");text.type='button';text.className='waypoint-name';
-      text.setAttribute('aria-label',`Zmień miejsce punktu ${i+1}: ${p.name}`);text.title='Zmień miejsce';
+      text.setAttribute('translate','no');text.setAttribute('aria-label',`Zmień miejsce punktu ${i+1}: ${p.name}`);text.title='Zmień miejsce';
       text.onclick=()=>beginEdit(i);
       text.textContent = `${pendingEnd===p?"Cel":i === 0 ? "Start" : destinationSet && i === points.length - 1 ? "Cel" : "Przez"}: ${p.name}`;
       const note = document.createElement("small");

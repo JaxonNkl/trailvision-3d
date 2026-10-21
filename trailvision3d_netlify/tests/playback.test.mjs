@@ -8,7 +8,7 @@ import {createGpxPreviewDraft} from '../src/playbackSaveState.mjs';
 const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const planner=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8');
 function fixture(){
- const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,click(){this.clicked=true;}});return elements.get(id);};
+ const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,attributes:{},setAttribute(name,value){this.attributes[name]=value;},removeAttribute(name){delete this.attributes[name];},getAttribute(name){return this.attributes[name]??null;},click(){this.clicked=true;}});return elements.get(id);};
  const context=vm.createContext({el,createGpxPreviewDraft,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
  const handlers=main.slice(main.indexOf('function selectPlaybackRoute('),main.indexOf('let atlasUi: ReturnType'));
  const play=planner.slice(planner.indexOf('  function play() {'),planner.indexOf('  el("plan-use").onclick = play;'));
@@ -39,7 +39,7 @@ test('map plan replaces imported GPX in simulation and GPX remains selectable',(
  assert.equal(f.run('hidden'),1);
  assert.equal(f.run('previewSavedDraft===previewDraft'),true);
  f.el('use-gpx').onclick();assert.equal(f.run('previewSavedDraft.kind'),'gpx');assert.equal(f.run('previewSavedDraft.track.points[0][0]'),1);assert.equal(f.run('activeRoute'),'gpx');assert.equal(f.run('pts[0][0]'),1);
- assert.equal(f.el('route-kind').textContent,'TWOJA TRASA GPX');
+ assert.equal(f.el('route-kind').textContent,'TWOJA TRASA GPX');assert.equal(f.el('route-name').getAttribute('translate'),'no');
 });
 test('removing active GPX stops animation, clears points, disables playback and permits reimport',()=>{
  const f=fixture();f.run('playing=true');f.el('gpxfile').value='same.gpx';f.el('remove-gpx').onclick();

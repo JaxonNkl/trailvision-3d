@@ -67,3 +67,7 @@
 @media(prefers-reduced-motion:reduce){.mountain-photo{transform:none!important;will-change:auto}}
 
 .hero-regions{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}.hero-regions a{padding:9px 13px;border:1px solid #d5e6cd55;background:#15231fc9;border-radius:100px;font-size:12px;color:#eff5ec;min-height:40px;display:inline-flex;align-items:center}.hero-regions a:hover{border-color:#9ce5ca}.region-2{background:radial-gradient(ellipse at 100% 10%,#53768833,transparent 65%),#1b2621}.region-3{background:radial-gradient(ellipse at 100% 10%,#9a865533,transparent 65%),#1b2621}#pasma{scroll-margin-top:24px}.assistant-park-link{display:inline-block;color:var(--accent);margin:4px 14px 12px 0;font-size:12px}
+
+.language-nav{display:flex;gap:4px;align-items:center;flex-shrink:0}.language-nav a{padding:8px 7px;font-size:12px;border:1px solid transparent;border-radius:6px}.language-nav a[aria-current]{border-color:#8bdac5;color:#a3efd9}.site-header{flex-wrap:wrap;gap:12px}.site-header>nav:first-of-type{flex-wrap:wrap;gap:12px}@media(max-width:700px){.site-header>.language-nav{margin-left:auto}.site-header>nav:first-of-type{order:3;width:100%;justify-content:flex-start;gap:10px}.site-header>nav:first-of-type .button{margin-left:auto}.site-header>.language-nav a{padding:8px 6px}.site-header{gap:8px}}
+
+.site-header .language-nav a[data-language]{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px}
