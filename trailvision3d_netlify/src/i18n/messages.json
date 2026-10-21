@@ -4510,5 +4510,9 @@
   "{{0}} · zapisany GPX": [
     "{{0}} · saved GPX",
     "{{0}} · gespeicherter GPX-Track"
+  ],
+  "Pomiar · IMGW-PIB": [
+    "Observation · IMGW-PIB",
+    "Messung · IMGW-PIB"
   ]
 }

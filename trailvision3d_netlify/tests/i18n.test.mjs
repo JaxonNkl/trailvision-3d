@@ -50,3 +50,10 @@ test('translated PWA manifests retain identity, scope and matching launch langua
  const original=JSON.parse(readFileSync(new URL('../public/manifest.webmanifest',import.meta.url)));
  for(const lang of ['en','de']){const manifest=JSON.parse(readFileSync(new URL('../public/manifest-'+lang+'.webmanifest',import.meta.url)));assert.equal(manifest.id,original.id);assert.equal(manifest.scope,original.scope);assert.equal(manifest.lang,lang);assert.equal(manifest.start_url,'/mapa/?lang='+lang);assert.deepEqual(manifest.icons,original.icons);}
 });
+
+test('live weather distinguishes translated station observations from model forecasts',()=>{
+ const en=createTranslator(messages,'en'),de=createTranslator(messages,'de');
+ assert.equal(en.text('Pomiar · IMGW-PIB'),'Observation · IMGW-PIB');
+ assert.equal(de.text('Pomiar · IMGW-PIB'),'Messung · IMGW-PIB');
+ assert.equal(de.text('Prognoza na teraz · MET Norway'),'Aktuelle Vorhersage · MET Norway');
+});
