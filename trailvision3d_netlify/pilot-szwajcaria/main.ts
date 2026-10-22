@@ -5,6 +5,7 @@ const el=(id:string)=>document.getElementById(id)!;
 let language=languageFrom(location.search) as Lang;
 const text=(key:keyof typeof COPY.pl)=>COPY[language][key];
 let viewer:Viewer|undefined,trailLayer:ImageryLayer|undefined,started=false,starting=false,terrainState:'preparing'|'ready'|'unavailable'|'failed'='preparing',trailState:'off'|'ready'|'error'='off',imageFailed=false;
+let disposePlanner:(()=>void)|undefined;
 const languageSelect=el('language') as HTMLSelectElement,open=el('open-pilot') as HTMLButtonElement,quality=el('quality') as HTMLSelectElement,trails=el('swiss-trails') as HTMLInputElement;
 el('regio-credit').textContent=REGIO_CREDIT;
 function labels(){
@@ -15,7 +16,7 @@ function labels(){
  el('trail-state').textContent=text(trailState==='error'?'layerError':trailState==='ready'?'trailReady':'trailOff');
  const back=document.querySelector<HTMLAnchorElement>('.back')!;back.href='/mapa/?lang='+language;
 }
-languageSelect.onchange=()=>{language=languageSelect.value as Lang;const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);labels();};labels();
+languageSelect.onchange=()=>{language=languageSelect.value as Lang;const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);labels();window.dispatchEvent(new CustomEvent('pilot-language',{detail:language}));};labels();
 function fail(){terrainState='failed';document.body.dataset.terrain='failed';el('pilot-state').hidden=false;el('retry').hidden=false;labels();}
 function timeout<T>(work:Promise<T>,milliseconds:number){return new Promise<T>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Timeout')),milliseconds);work.then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});});}
 async function start(){
@@ -52,8 +53,9 @@ async function start(){
   viewer.scene.renderError.addEventListener(()=>{terrainState='failed';document.body.dataset.terrain='failed';el('retry').hidden=false;labels();});
   let sawTiles=false;
   viewer.scene.globe.tileLoadProgressEvent.addEventListener((pending:number)=>{if(pending)sawTiles=true;else if(sawTiles&&!document.body.dataset.settledMs)document.body.dataset.settledMs=String(Math.round(performance.now()-begun));});
+  disposePlanner=(await import('./planner')).setupPlanner(viewer,C,language);
   (el('pilot-views') as HTMLFieldSetElement).disabled=false;quality.disabled=false;trails.disabled=false;started=true;document.body.dataset.terrain=terrainState;document.body.dataset.readyMs=String(Math.round(performance.now()-begun));labels();
  }catch{viewer?.destroy();viewer=undefined;fail();}finally{starting=false;}
 }
 open.onclick=()=>void start();el('retry').onclick=()=>location.reload();
-window.addEventListener('pagehide',()=>{if(viewer&&!viewer.isDestroyed())viewer.destroy();},{once:true});
+window.addEventListener('pagehide',()=>{disposePlanner?.();if(viewer&&!viewer.isDestroyed())viewer.destroy();},{once:true});

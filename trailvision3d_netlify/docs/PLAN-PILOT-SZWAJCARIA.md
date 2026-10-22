@@ -40,3 +40,27 @@ Stan weryfikacji: 22.10.2026. Zakres: region Jungfrau, Grindelwald–Lauterbrunn
 - Symulowana awaria źródła terenu (HTTP 503) pokazuje „Teren 3D niedostępny. Wyświetlamy płaski podkład.”, zamiast fałszywego komunikatu aktywnego 3D.
 - Nie wykonano pomiaru FPS, testu obciążenia ani pełnej walidacji terenowej. Czas pierwszego opróżnienia kolejki kafli nie potwierdza pełnej docelowej jakości widoku.
 - Istniejące ostrzeżenie Vite o wielkości Cesium pozostaje. Główny pakiet mapy nie urósł: raport 4 473 018 B; pilot ładuje współdzielony silnik dopiero po otwarciu.
+
+## Etap planowania — 22.10.2026
+
+Akceptacja obrazu przez użytkownika uruchomiła etap regionalnego routingu. Nadal jest to osobny podgląd w PR #32, bez zmiany regionów produkcyjnego planera.
+
+- Obszar grafu: 7.85–8.13°E / 46.55–46.70°N, doliny Grindelwaldu i Lauterbrunnen z okolicami Kleine Scheidegg, Wengen, Mürren, Männlichen i First. To nie cała Szwajcaria ani cała panorama Jungfrau. Punkty z mapy poza obszarem zwracają jawny komunikat.
+- Oficjalny GeoPackage Wanderwege, opublikowany 28.07.2026: https://data.geo.admin.ch/ch.swisstopo.swisstlm3d-wanderwege/swisstlm3d-wanderwege/swisstlm3d-wanderwege_2056_5728.gpkg.zip . SHA-256 archiwum w audycie. Pobrane pełne źródło nie jest publikowane w aplikacji.
+- Katalog obiektów swissTLM3D 2.4, luty 2026: https://www.swisstopo.admin.ch/dam/de/sd-web/A3kQ2dAgenqG/2025-03 . `richtungsgetrennt` opisuje kierunki ruchu pojazdów, a nie potwierdzone piesze ograniczenia kierunkowe. Pilot przyjmuje dwukierunkowość szlaków i informuje o tym. `stufe` opisuje pionowy poziom skrzyżowań, nie trudność.
+- GLAMOS (2026), Swiss Glacier Inventory 2023, release 2026: https://doi.glamos.ch/data/inventory/inventory_sgi2023_r2026.html . Licencja CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Obrysy z lat 2021–2024 przetworzono w maskę wyłączeń z buforem 20 m. Jest to ostrożnościowe wyłączenie, nie aktualny stan lodu i śniegu ani potwierdzenie braku zagrożeń. Źródło, przetworzenie i licencja są wskazane w panelu i eksporcie GPX.
+- Sieć zawiera 83 130 węzłów i 3538 geometrii źródłowych. Pobierany skompresowany plik ma 1 300 504 B; rozpakowany 3 458 212 B. Ładowanie następuje dopiero przy kompletnym wyborze startu i celu, w oddzielnym Workerze z kontrolą sumy i limitu rozpakowania.
+- Bez upraszczania źródłowej geometrii. Łączą się wyłącznie tożsame końce XYZ z kluczem milimetrowym. Nie dodajemy skrzyżowań płaskich, prostych łączników ani mostów przez przerwy. Dwa tryby grafu: piesze, lub piesze + górskie (domyślnie, jawnie pokazane). Szlaki alpejskie, nieznane kategorie, ograniczenia inne niż `Keine`, drogi w budowie i niezweryfikowane typy jak `Markierte Spur` są wyłączone. Brak połączenia po filtracji jest poprawnym wynikiem, nie powodem do dodania skrótu.
+- Wysokości są oryginalne w układzie LN02 / EPSG:5728; nie oznaczamy ich jako EGM2008 ani elipsoidalnych. Statystyki używają współdzielonego wygładzania 50 m i modelu czasu z produkcyjnej aplikacji. Renderowana linia jest przyklejona do terenu; wysokości źródłowe nie są bezpośrednio traktowane jako wysokości elipsoidalne Cesium.
+- UI PL/EN/DE: 2–8 punktów, katalog miejsc z oficjalnego SearchServer gazetteer (weryfikacja 22.10.2026, nazwy miejsc nie są gwarancją dokładnego wejścia na peron), wybór na mapie, zmiana kolejności, kategorie, dystans, podejście/zejście, tempo, osobne przerwy i eksport GPX z właściwymi źródłami. Dopasowania do szlaku do 250 m są jawnie pokazane.
+- Brak potwierdzonych danych zamknięć, kierunkowości pieszej, SAC i zasad psów. Nie zapisujemy jeszcze szwajcarskich planów do produkcyjnego formatu Moich tras, nie dodajemy Szwajcarii do katalogu publicznego ani SEO, nie publikujemy automatycznie.
+- Reprodukcja: `tools/prepare_swiss_pilot.py`, pyproj 3.6.1 i shapely 2.0.7; dwa sprawdzone archiwa oraz rozpakowane GeoPackage w katalogu źródeł. Wyniki i zasady filtracji: `docs/SWISS-GRAPH-AUDIT.json`.
+
+### Wyniki etapu planowania
+
+- `npm run check`: 320/320 testów, strict TypeScript, build, kontrola 72 stron SEO i trzech dotychczasowych zbudowanych Workerów oraz Pages Functions przeszły. Główny pakiet mapy 4 473 278 B; pozostaje dotychczasowe ostrzeżenie Cesium, nie jest to pomiar pamięci ani FPS.
+- Osobny zbudowany Swiss Worker: trasa Grindelwald–Lauterbrunnen 22 968 m, odczyt wysokości LN02, błąd poza obszarem i odrzucenie uszkodzonego gzip — poprawne.
+- Regresja przygotowania danych: przecięcie maski lodowca, kategoria alpejska, wspinaczka i niezweryfikowany typ drogi są odrzucane.
+- Chrome/WebGL: start/cel, 23 km między dolinami, dodanie i zmiana kolejności przystanku, wybór punktu na mapie, kategorie, tempo/przerwy, GPX, usunięcie trasy, trzy języki i brak połączenia bez starej linii — poprawne. Graf został pobrany jeden raz podczas całej sesji, a przed dwoma punktami nie był pobierany. Jedna linia i dwa znaczniki dla trasy bez przystanków, zwalniane po wyczyszczeniu.
+- Rozmiary 1440×900, 390×844 i 844×390: poprawne przewijanie panelu, dostęp do GPX, brak poziomego przepełnienia i kadrowanie w widocznej części mapy. Są to rozmiary przeglądarki, nie fizyczne telefony.
+- Nie wykonano audytu terenowego, nie potwierdzono otwarcia szlaków ani prawnych pieszych reguł kierunkowych. Planowanie ma charakter testowy i nie jest rekomendacją bezpieczeństwa.

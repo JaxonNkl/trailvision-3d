@@ -1,0 +1,40 @@
+{
+  "format": "swiss-pilot-v1",
+  "version": "jungfrau-swisstlm3d-2026-07-28-v1",
+  "bbox": [
+    7.85,
+    46.55,
+    8.13,
+    46.7
+  ],
+  "verticalDatum": "LN02 (EPSG:5728)",
+  "file": "swiss-graph-c9b3cde62f2a.json.gz",
+  "hash": "c9b3cde62f2a5c8315d9818b91efb90999e03957fcde99ba085de154ce4e4926",
+  "bytes": 3458212,
+  "compressedBytes": 1300504,
+  "nodeCount": 83130,
+  "pathCount": 3538,
+  "sourceSha256": "fb87b78c3b169fbd7655fa47dd8fb7985bf27abc01471c99e9ceba377b7c4f57",
+  "glacierSha256": "ecef353d4b70f760eda83c6131e5345a2fd999527ea560b0bda4b7c27823f9fb",
+  "categories": {
+    "0": 2539,
+    "1": 999
+  },
+  "excluded": {
+    "restricted-or-unknown": 208,
+    "boundary": 113,
+    "alpine-or-unknown": 40,
+    "unreviewed-path-type": 32
+  },
+  "topology": "Only source XYZ endpoints, millimetre key; no crossing or gap joins",
+  "directions": "Bidirectional walking assumption; vehicle richtungsgetrennt is not pedestrian direction",
+  "mask": "GLAMOS SGI2023 2021–2024 outlines buffered by 20 m; derived exclusion mask, not current ice/snow status",
+  "sources": [
+    "https://data.geo.admin.ch/ch.swisstopo.swisstlm3d-wanderwege/swisstlm3d-wanderwege/swisstlm3d-wanderwege_2056_5728.gpkg.zip",
+    "https://doi.glamos.ch/data/inventory/inventory_sgi2023_r2026.html"
+  ],
+  "attribution": [
+    "©swisstopo; FEDRO, Schweizer Wanderwege, SchweizMobil, cantons",
+    "GLAMOS (2026). Swiss Glacier Inventory 2023, release 2026, Glacier Monitoring Switzerland. CC BY 4.0; outlines processed into a 20 m exclusion buffer."
+  ]
+}
