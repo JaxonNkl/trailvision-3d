@@ -102,7 +102,7 @@ export class WalkingGraph {
     }
     return { id: best, point: this.point(best), distance };
   }
-  route(start, end) {
+  route(start, end, blocked) {
     if (!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<0||start>=this.nodeCount||end>=this.nodeCount)
       throw Error("Nieprawidłowy punkt sieci.");
     if (start === end) return [start];
@@ -122,6 +122,7 @@ export class WalkingGraph {
         return path.reverse();
       }
       for (let edge=this.offsets[node];edge<this.offsets[node+1];edge++) {
+        if(blocked?.has(edge))continue;
         const next=this.targets[edge],length=this.lengths[edge];
         const candidate = g + length;
         if (candidate < cost[next]) {
@@ -139,11 +140,11 @@ export class WalkingGraph {
       "Brak połączenia w lokalnej sieci między tymi punktami. Zmień punkt lub dodaj inny punkt pośredni.",
     );
   }
-  plan(ids) {
+  plan(ids, blocked) {
     if (ids.length < 2) throw Error("Wybierz start i cel.");
     let path = [];const legs=[];
     for (let i = 1; i < ids.length; i++) {
-      const leg = this.route(ids[i - 1], ids[i]);
+      const leg = this.route(ids[i - 1], ids[i], blocked);
       if (path.length + leg.length - (i === 1 ? 0 : 1) > 12000)
         throw Error(
           "Plan jest zbyt rozległy. Skróć trasę (limit 12 000 punktów).",

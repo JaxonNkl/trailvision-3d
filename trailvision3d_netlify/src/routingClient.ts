@@ -12,6 +12,6 @@ export async function createRoutingClient(regionId=DEFAULT_REGION_ID,{signal}:{s
   const {version,regionId:loadedRegion}=await rpc.call('load',region.id);
   if(loadedRegion!==region.id||version!==region.routingVersion)throw Error('Sieć tras nie pasuje do wybranego regionu.');
   if(signal?.aborted)throw Error('Wczytywanie regionu zostało przerwane.');
-  return {version,regionId:region.id,dispose,isAvailable:rpc.isAvailable,nearest:(point:number[])=>rpc.call('nearest',point),plan:(ids:number[])=>rpc.call('plan',ids)};
+  return {version,regionId:region.id,dispose,isAvailable:rpc.isAvailable,nearest:(point:number[])=>rpc.call('nearest',point),plan:(ids:number[],restrictions?:any)=>rpc.call('plan',ids,restrictions)};
  }catch(error){dispose();throw error;}
 }

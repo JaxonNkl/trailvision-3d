@@ -44,7 +44,15 @@ try{
  assert.ok(plan.result.distance>route.min&&plan.result.distance<route.max);
  assert.equal(plan.result.hasElevation,true);assert.equal(plan.result.elevationDatum,'EGM2008');
  assert.ok(plan.result.points.every(p=>Number.isFinite(p[2])&&p[3]>25&&p[3]<60));
+ const dogData={format:'osm-dog-v1',regionId,routingVersion:loaded.result.version,records:[{id:'fixture',name:'Synthetic blocked route for regression',reason:'OSM: dog=no',kind:'closed',from:null,to:null,paths:[plan.result.points.map(p=>p.slice(0,2))]}]};
+ const restricted=await receive(20,{id:20,method:'plan',args:[[a.result.id,b.result.id],{dogData}]});
+ if(restricted.result){
+  assert.ok(restricted.result.avoidedEdges>0);
+  const excluded=new Set();for(let i=1;i<plan.result.ids.length;i++){const x=plan.result.ids[i-1],y=plan.result.ids[i];excluded.add(x+','+y);excluded.add(y+','+x);}
+  for(let i=1;i<restricted.result.ids.length;i++)assert.ok(!excluded.has(restricted.result.ids[i-1]+','+restricted.result.ids[i]),'Blocked edge was used');
+ }else assert.match(restricted.error,/pominięciem/);
+ const unchanged=await receive(21,{id:21,method:'plan',args:[[a.result.id,b.result.id]]});assert.deepEqual(unchanged.result.ids,plan.result.ids,'Avoidance must not change the underlying graph');
  const bad=await receive(5,{id:5,method:'nearest',args:[[14,50]]});assert.match(bad.error,/poza/);
- console.log('Built worker: '+regionId+', snapping, route '+Math.round(plan.result.distance)+' m, error reply — OK');
+ console.log('Built worker: '+regionId+', snapping, route '+Math.round(plan.result.distance)+' m, restriction mask, unchanged graph, error reply — OK');
  }
 }finally{await worker.terminate();}

@@ -12,6 +12,8 @@ export function createRegionalRoutingService(resolveRegion,load){
     if(!region){region=selected;handle=createRoutingService(()=>load(region));}
    }
    if(!handle)throw Error('Najpierw wczytaj region do planowania.');
+   if(message.method==='plan'&&message.args?.[1]?.data?.regionId!==undefined&&message.args[1].data.regionId!==region.id)throw Error('Ograniczenia nie pasują do wybranego regionu.');
+   if(message.method==='plan'&&message.args?.[1]?.dogData?.regionId!==undefined&&message.args[1].dogData.regionId!==region.id)throw Error('Zasady dla psów nie pasują do wybranego regionu.');
    const reply=await handle(message);
    if(message.method==='load'&&reply.result)reply.result={...reply.result,regionId:region.id};
    return reply;
