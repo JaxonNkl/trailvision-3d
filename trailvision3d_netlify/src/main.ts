@@ -153,12 +153,14 @@ let cinematic = true,
 let cameraTarget: Cesium.Cartesian3 | undefined,
   cameraHeading: number | undefined,
   cameraPitch: number | undefined,
-  cameraRange: number | undefined;
+  cameraRange: number | undefined,
+  cameraGround: number | undefined;
 function clearCameraSmoothing() {
   cameraTarget = undefined;
   cameraHeading = undefined;
   cameraPitch = undefined;
   cameraRange = undefined;
+  cameraGround = undefined;
 }
 function releaseCamera() {
   freeCamera = true;
@@ -235,16 +237,18 @@ function focusOnWalker(dt = 1 / 60) {
       : (cameraHeading ?? 0);
   const cartographic = Cesium.Cartographic.fromDegrees(p[0], p[1]);
   const terrainHeight = viewer.scene.globe.getHeight(cartographic);
-  if (terrainReady && !routeElevationAvailable && terrainHeight === undefined)
-    return;
-  const ground = terrainReady ? (terrainHeight ?? (p[2]+(p[3]||0))) : 0;
+  // Missing tiles must not freeze tracking at the previous location. Keep a
+  // wide, elevated view until terrain arrives; route elevation stays unknown.
+  const waitingForTerrain = terrainReady && !routeElevationAvailable && terrainHeight === undefined;
+  const ground = terrainReady ? (terrainHeight ?? (routeElevationAvailable ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
+  cameraGround = ground;
   const desiredTarget = Cesium.Cartesian3.fromDegrees(
     p[0],
     p[1],
     ground + (mode === "hiker" ? 2.3 : 35),
   );
-  const desiredPitch = Cesium.Math.toRadians(mode === "hiker" ? -8 : -32);
-  const desiredRange = mode === "hiker" ? 32 : 430;
+  const desiredPitch = Cesium.Math.toRadians(waitingForTerrain ? -45 : mode === "hiker" ? -8 : -32);
+  const desiredRange = waitingForTerrain ? 8000 : mode === "hiker" ? 32 : 430;
   // Regulacja 1..10: wyższa wartość oznacza spokojniejsze przejścia.
   // Filtr zależy od dt, więc działa podobnie na ekranach 30/60/120 Hz.
   const response = cinematic ? 3.5 - (smoothness - 1) * 0.32 : 100;
@@ -260,12 +264,10 @@ function focusOnWalker(dt = 1 / 60) {
     cameraPitch = desiredPitch;
     cameraRange = desiredRange;
   } else {
-    cameraTarget = Cesium.Cartesian3.lerp(
-      cameraTarget,
-      desiredTarget,
-      alpha,
-      cameraTarget,
-    );
+    // Anchor to the current point every frame. Translational easing creates
+    // kilometre-scale lag on long routes at ×16 and lets the marker leave view.
+    cameraTarget = Cesium.Cartesian3.clone(desiredTarget, cameraTarget);
+    if(waitingForTerrain){cameraRange=desiredRange;cameraPitch=desiredPitch;}
     // Interpolacja kąta po najkrótszym łuku, również przy przejściu 359° -> 0°.
     const diff = Math.atan2(
       Math.sin(desiredHeading - cameraHeading),
