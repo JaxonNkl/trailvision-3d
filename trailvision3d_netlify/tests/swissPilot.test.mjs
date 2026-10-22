@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {COPY,TERRAIN_URL,IMAGE_LAYER,TRAIL_LAYER,VIEWS,PILOT_BOUNDS,QUALITY,tileUrl,terrainProbeValid,languageFrom,REGIO_CREDIT} from '../pilot-szwajcaria/config.mjs';
+import {COPY,TERRAIN_URL,IMAGE_LAYER,TRAIL_LAYER,VIEWS,PILOT_BOUNDS,QUALITY,tileUrl,terrainProbeValid,languageFrom,REGIO_CREDIT,OFFICIAL_MAP} from '../pilot-szwajcaria/config.mjs';
 test('Swiss pilot uses official projected product tiles without third-party background imagery',()=>{
  assert.match(tileUrl(IMAGE_LAYER),/^https:\/\/wmts.geo.admin.ch\/1.0.0\/ch.swisstopo.swissimage-product\/default\/current\/3857\/\{z\}\/\{x\}\/\{y\}\.jpeg$/);
  assert.match(tileUrl(TRAIL_LAYER),/swisstlm3d-wanderwege.*png$/);assert.throws(()=>tileUrl('unreviewed-provider'));
+ assert.deepEqual(new URLSearchParams(new URL(OFFICIAL_MAP).hash.split('?')[1]).get('layers').split(';'),[TRAIL_LAYER,'ch.astra.wanderland-sperrungen_umleitungen']);
  assert.match(TERRAIN_URL,/terrain.3d\/v1\/20250101\/$/);assert.match(REGIO_CREDIT,/TINITALY/);assert.match(REGIO_CREDIT,/Baden-Württemberg/);
 });
 test('terrain readiness requires two real, finite, nonzero regional samples',()=>{

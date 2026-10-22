@@ -12,7 +12,7 @@ export const VIEWS={
 };
 export const QUALITY={balanced:{error:2,resolution:1,cache:100},detail:{error:1.25,resolution:1.25,cache:160}};
 export const REGIO_CREDIT='Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0; RGEAlti, Institut National de l’information géographique et forestière, données originales tétéchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023';
-export const OFFICIAL_MAP='https://map.geo.admin.ch/#/map?lang=en&center=2642000,1162000&z=8&topic=ech&layers=ch.swisstopo.swisstlm3d-wanderwege,ch.astra.wanderland-sperrungen_umleitungen&bgLayer=ch.swisstopo.pixelkarte-farbe';
+export const OFFICIAL_MAP='https://map.geo.admin.ch/#/map?lang=en&center=2642000,1162000&z=8&topic=ech&layers=ch.swisstopo.swisstlm3d-wanderwege;ch.astra.wanderland-sperrungen_umleitungen&bgLayer=ch.swisstopo.pixelkarte-farbe';
 export function tileUrl(layer){
  if(![IMAGE_LAYER,TRAIL_LAYER].includes(layer))throw Error('Unknown pilot layer');
  return `https://wmts.geo.admin.ch/1.0.0/${layer}/default/current/3857/{z}/{x}/{y}.${layer===IMAGE_LAYER?'jpeg':'png'}`;
