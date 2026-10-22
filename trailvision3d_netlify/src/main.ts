@@ -1,3 +1,4 @@
+import {installRestrictions} from './restrictionsUi';
 import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRate,playbackTimeLabel} from './playbackTiming.mjs';
 
 import type { createTrailRenderer } from "./trailRenderer";
@@ -2044,6 +2045,7 @@ profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
   activeRoute=source;pts=points;routeElevationAvailable=elevation;
+  playbackRestrictionsMount.hidden=source!=="gpx";playbackRestrictions.update();if(source==="gpx")void playbackRestrictions.refresh();
   playbackSave.setDraft(source==="plan"?planner.savedDraft():createGpxPreviewDraft(points,elevation,name,summary));
   playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
@@ -2075,6 +2077,7 @@ el("remove-gpx").onclick=()=>{
   el("gpx-filename").removeAttribute("translate");el("gpx-filename").textContent="Nie wybrano pliku";
   (el("use-gpx") as HTMLButtonElement).disabled=true;(el("remove-gpx") as HTMLButtonElement).disabled=true;
   if(activeRoute==="gpx"){
+    playbackRestrictionsMount.hidden=true;
     playbackSave.setDraft(undefined);
     playing=false;fraction=0;activeRoute=null;routeElevationAvailable=false;pts=[];distances=[];total=0;
     if(viewer){viewer.camera.cancelFlight();releaseCamera();drawRoute();for(const entity of [startMarker,finishMarker,walker])if(entity)entity.show=false;}
@@ -2133,6 +2136,8 @@ for (const [id, role] of [
   };
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
+const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
+const playbackRestrictions=installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
 // Reserve the weather card before its deferred module arrives: no panel jump.
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';

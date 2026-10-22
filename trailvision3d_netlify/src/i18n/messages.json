@@ -4514,5 +4514,285 @@
   "Pomiar · IMGW-PIB": [
     "Observation · IMGW-PIB",
     "Messung · IMGW-PIB"
+  ],
+  "Omijaj dopasowane zamknięcia": [
+    "Avoid matched closures",
+    "Zugeordnete Sperrungen meiden"
+  ],
+  "Mapa nie jest jeszcze gotowa.": [
+    "The map is not ready yet.",
+    "Die Karte ist noch nicht bereit."
+  ],
+  "Brak aktualnej warstwy ograniczeń.": [
+    "No current restriction layer is available.",
+    "Keine aktuelle Einschränkungsebene verfügbar."
+  ],
+  "Warstwa przekracza limit szczegółów. Sprawdź mapę źródłową.": [
+    "This layer exceeds the detail limit. Check the source map.",
+    "Diese Ebene überschreitet das Detaillimit. Bitte die Quellkarte prüfen."
+  ],
+  "Brak geometrii w aktualnej warstwie. To nie potwierdza otwarcia wszystkich szlaków.": [
+    "The current layer contains no geometry. This does not confirm that all trails are open.",
+    "Die aktuelle Ebene enthält keine Geometrie. Das bestätigt nicht, dass alle Wege offen sind."
+  ],
+  "Łososiowy: zamknięcie lub OSM dog=no · bursztynowy: utrudnienie. Zasięg według źródła.": [
+    "Salmon: closure or OSM dog=no · amber: obstacle. Coverage follows the source.",
+    "Lachsfarben: Sperrung oder OSM dog=no · bernsteinfarben: Behinderung. Abdeckung gemäß Quelle."
+  ],
+  "Łososiowy: zamknięcie · bursztynowy: utrudnienie. Zasięg według źródła.": [
+    "Salmon: closure · amber: obstacle. Coverage follows the source.",
+    "Lachsfarben: Sperrung · bernsteinfarben: Behinderung. Abdeckung gemäß Quelle."
+  ],
+  "Nie udało się wyświetlić ograniczeń.": [
+    "Restrictions could not be displayed.",
+    "Einschränkungen konnten nicht angezeigt werden."
+  ],
+  "Zasady wejścia z psem": [
+    "Rules for hiking with a dog",
+    "Regeln für Wanderungen mit Hund"
+  ],
+  "Nie potwierdzono zgody na przejście z psem po całej trasie. Planer omija dokładnie dopasowane odcinki OSM dog=no; brak oznaczenia nie oznacza zgody.": [
+    "Dog access has not been confirmed for the entire route. The planner avoids exactly matched OSM dog=no sections; a missing tag does not mean permission.",
+    "Die Mitnahme eines Hundes ist nicht für die gesamte Route bestätigt. Der Planer meidet exakt zugeordnete OSM-Abschnitte mit dog=no; eine fehlende Kennzeichnung bedeutet keine Erlaubnis."
+  ],
+  "W pobliżu trasy: OSM dog=no": [
+    "Near the route: OSM dog=no",
+    "In Routennähe: OSM dog=no"
+  ],
+  "Brak trafienia w dostępnych oznaczeniach OSM dla psów. Zasady parku nadal obowiązują.": [
+    "No matches in the available OSM dog tags. Park rules still apply.",
+    "Keine Treffer in den verfügbaren OSM-Hundekennzeichnungen. Die Parkregeln gelten weiterhin."
+  ],
+  "Oznaczenia OSM pochodzą z lokalnej kopii danych, nie z bieżącego komunikatu parku.": [
+    "OSM tags come from the local data snapshot, not a current park notice.",
+    "OSM-Kennzeichnungen stammen aus dem lokalen Datenstand, nicht aus einer aktuellen Parkmeldung."
+  ],
+  "Oznaczenia OSM dla psów są niedostępne. Nie potwierdzono przebiegu dozwolonego dla psa.": [
+    "OSM dog tags are unavailable. A dog-permitted route has not been confirmed.",
+    "OSM-Hundekennzeichnungen sind nicht verfügbar. Eine für Hunde erlaubte Route ist nicht bestätigt."
+  ],
+  "KPN: pies na smyczy. Park wyłącza 10 odcinków; sprawdź ich przebieg na oficjalnej mapie. Zasady KPN nie obejmują całych Izerów ani czeskiej strony.": [
+    "KPN: dogs must be on a leash. Ten sections are excluded; check their extent on the official map. KPN rules do not cover all of the Izera Mountains or the Czech side.",
+    "KPN: Hunde müssen an die Leine. Zehn Abschnitte sind ausgenommen; deren Verlauf auf der offiziellen Karte prüfen. Die KPN-Regeln gelten nicht für das gesamte Isergebirge oder die tschechische Seite."
+  ],
+  "Odcinki wyłączone: Polana–Słonecznik; Pielgrzymy–Odrodzenie; Ścieżka nad Reglami; Jaworowa Łąka–Koralowa Ścieżka; Petrówka; Wodospad Kamieńczyka; Kocioł Łomniczki; Michałowice–szlak ku Przełęczy pod Śmielcem; Betonowy Most–Nad Łomniczką; Skalny Stół–Przełęcz Okraj. Dokładne granice: mapa KPN.": [
+    "Excluded sections: Polana–Słonecznik; Pielgrzymy–Odrodzenie; Ścieżka nad Reglami; Jaworowa Łąka–Koralowa Ścieżka; Petrówka; Wodospad Kamieńczyka; Kocioł Łomniczki; Michałowice–trail towards Przełęcz pod Śmielcem; Betonowy Most–Nad Łomniczką; Skalny Stół–Przełęcz Okraj. Exact boundaries: KPN map.",
+    "Ausgenommene Abschnitte: Polana–Słonecznik; Pielgrzymy–Odrodzenie; Ścieżka nad Reglami; Jaworowa Łąka–Koralowa Ścieżka; Petrówka; Wodospad Kamieńczyka; Kocioł Łomniczki; Michałowice–Weg Richtung Przełęcz pod Śmielcem; Betonowy Most–Nad Łomniczką; Skalny Stół–Przełęcz Okraj. Genaue Grenzen: KPN-Karte."
+  ],
+  "Zasady po stronie czeskiej · KRNAP": [
+    "Czech-side rules · KRNAP",
+    "Regeln auf tschechischer Seite · KRNAP"
+  ],
+  "Czasowe zakazy wstępu do lasów": [
+    "Temporary forest access bans",
+    "Vorübergehende Waldbetretungsverbote"
+  ],
+  "TPN: zwykłe psy nie mogą wchodzić na większość szlaków. Wyjątki na smyczy: droga dnem Doliny Chochołowskiej do schroniska i Droga pod Reglami. Wyjście dalej z doliny wymaga osobnego sprawdzenia.": [
+    "TPN: ordinary pet dogs are prohibited on most trails. Leashed exceptions: the valley-floor track in Dolina Chochołowska as far as the hut, and Droga pod Reglami. Continuing beyond the valley requires a separate check.",
+    "TPN: Normale Haushunde sind auf den meisten Wegen verboten. Ausnahmen mit Leine: der Weg am Talboden der Dolina Chochołowska bis zur Hütte und die Droga pod Reglami. Weiterführende Wege müssen gesondert geprüft werden."
+  ],
+  "Słowacka część ma osobne zasady TANAP. Nie potwierdzono tutaj dopuszczenia psów.": [
+    "The Slovak side has separate TANAP rules. Dog access has not been confirmed here.",
+    "Für die slowakische Seite gelten eigene TANAP-Regeln. Die Mitnahme von Hunden ist hier nicht bestätigt."
+  ],
+  "Szlaki i ograniczenia · TANAP": [
+    "Trails and restrictions · TANAP",
+    "Wege und Einschränkungen · TANAP"
+  ],
+  "BdPN dopuszcza zwykłe psy na wyznaczonych odcinkach: Przełęcz Wyżniańska–Pod Małą Rawką; Nasiczne lub Bereżki–Przysłup Caryński; Tarnawa Niżna–Dźwiniacz Górny. Pozostałe szlaki parku mają zakaz. Zasady nie oznaczają zakazu w całych Bieszczadach.": [
+    "BdPN permits ordinary pet dogs on designated sections: Przełęcz Wyżniańska–Pod Małą Rawką; Nasiczne or Bereżki–Przysłup Caryński; Tarnawa Niżna–Dźwiniacz Górny. Other park trails prohibit dogs. This is not a ban throughout the Bieszczady Mountains.",
+    "BdPN erlaubt normale Haushunde auf ausgewiesenen Abschnitten: Przełęcz Wyżniańska–Pod Małą Rawką; Nasiczne oder Bereżki–Przysłup Caryński; Tarnawa Niżna–Dźwiniacz Górny. Auf anderen Parkwegen sind Hunde verboten. Das ist kein Verbot für die gesamten Bieszczady."
+  ],
+  "Stan opisu zasad: 22.10.2026. Psy asystujące i ratownicze podlegają osobnym przepisom. Dopuszczenie psa nie oznacza, że szlak jest otwarty.": [
+    "Rules reviewed: 22 October 2026. Assistance and rescue dogs are subject to separate rules. Dog permission does not mean the trail is open.",
+    "Regeln geprüft: 22.10.2026. Für Assistenz- und Rettungshunde gelten eigene Vorschriften. Eine Hundeerlaubnis bedeutet nicht, dass der Weg offen ist."
+  ],
+  "Wybierz prawidłową datę.": [
+    "Choose a valid date.",
+    "Ein gültiges Datum wählen."
+  ],
+  "Wybierz trasę, aby porównać cały jej przebieg z dostępną warstwą ograniczeń.": [
+    "Choose a route to compare its entire course with the available restriction layer.",
+    "Eine Route wählen, um ihren gesamten Verlauf mit der verfügbaren Einschränkungsebene abzugleichen."
+  ],
+  "Uwaga na przebiegu trasy": [
+    "Warning along the route",
+    "Achtung auf der Route"
+  ],
+  "Dostępność niepotwierdzona": [
+    "Access unconfirmed",
+    "Zugänglichkeit unbestätigt"
+  ],
+  "Rozwiń kartę, aby sprawdzić dostępne komunikaty.": [
+    "Expand this card to check available notices.",
+    "Diese Karte aufklappen, um verfügbare Meldungen zu prüfen."
+  ],
+  "Nie udało się potwierdzić aktualnych ograniczeń. Sprawdź źródło parku.": [
+    "Current restrictions could not be confirmed. Check the park source.",
+    "Aktuelle Einschränkungen konnten nicht bestätigt werden. Die Parkquelle prüfen."
+  ],
+  "Odczyt źródła:": [
+    "Source retrieved:",
+    "Quelle abgerufen:"
+  ],
+  "Nie znaleziono zgłoszenia blisko przebiegu. Nie jest to potwierdzenie otwarcia całej trasy.": [
+    "No notice was found near the route. This does not confirm that the entire route is open.",
+    "Keine Meldung in Routennähe gefunden. Das bestätigt nicht, dass die gesamte Route offen ist."
+  ],
+  "Zgłoszone zamknięcie": [
+    "Reported closure",
+    "Gemeldete Sperrung"
+  ],
+  "Zgłoszone utrudnienie": [
+    "Reported obstacle",
+    "Gemeldete Behinderung"
+  ],
+  "Bez daty początku": [
+    "No start date",
+    "Kein Anfangsdatum"
+  ],
+  "Do odwołania / brak daty końca": [
+    "Until further notice / no end date",
+    "Bis auf Weiteres / kein Enddatum"
+  ],
+  "Nie rozpoznano pełnego harmonogramu. Sprawdź dni i godziny w źródle.": [
+    "The full schedule could not be interpreted. Check days and hours at the source.",
+    "Der vollständige Zeitplan konnte nicht ausgewertet werden. Tage und Uhrzeiten in der Quelle prüfen."
+  ],
+  "Aktualny komunikat nie potwierdza przyszłej dostępności. Dla innego dnia pokazujemy znane terminy, bez automatycznych objazdów.": [
+    "A current notice cannot confirm future access. For another day we show known dates, without automatic detours.",
+    "Eine aktuelle Meldung bestätigt keine künftige Zugänglichkeit. Für andere Tage zeigen wir bekannte Termine ohne automatische Umwege."
+  ],
+  "Nie udało się porównać całego przebiegu. Dostępność niepotwierdzona.": [
+    "The entire route could not be compared. Access is unconfirmed.",
+    "Die gesamte Route konnte nicht abgeglichen werden. Zugänglichkeit unbestätigt."
+  ],
+  "Ostrzeżenia dotyczą sąsiedztwa do 80 m. Omijanie wymaga jednoznacznego dopasowania do sieci w granicach 6 m; część ograniczeń wymaga ręcznego sprawdzenia.": [
+    "Warnings cover proximity within 80 m. Avoidance requires an unambiguous network match within 6 m; some restrictions require manual checking.",
+    "Warnungen berücksichtigen eine Nähe bis 80 m. Umgehungen erfordern eine eindeutige Netzzuordnung innerhalb von 6 m; einige Einschränkungen müssen manuell geprüft werden."
+  ],
+  "To oryginalny ślad GPX. Sprawdzenie nie zmienia jego przebiegu.": [
+    "This is the original GPX track. Checking does not change its course.",
+    "Dies ist die ursprüngliche GPX-Spur. Die Prüfung verändert ihren Verlauf nicht."
+  ],
+  "Sprawdzanie ograniczeń…": [
+    "Checking restrictions…",
+    "Einschränkungen werden geprüft…"
+  ],
+  "Odczytano dostępne dane. Zakres opisano powyżej.": [
+    "Available data retrieved. Coverage is described above.",
+    "Verfügbare Daten abgerufen. Die Abdeckung ist oben beschrieben."
+  ],
+  "Dostępność niepotwierdzona.": [
+    "Access is unconfirmed.",
+    "Zugänglichkeit unbestätigt."
+  ],
+  "Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.": [
+    "KPN layer. Other land managers, the entire Izera Mountains and local Czech notices are outside its scope.",
+    "KPN-Ebene. Andere Gebietsverwalter, das gesamte Isergebirge und lokale tschechische Meldungen sind nicht vollständig erfasst."
+  ],
+  "Tatrzański Park Narodowy · Geoportal TATRY": [
+    "Tatra National Park · Geoportal TATRY",
+    "Tatra-Nationalpark · Geoportal TATRY"
+  ],
+  "Warstwa zamknięć i utrudnień TPN. Nie obejmuje słowackiego TANAP ani wszystkich ograniczeń sezonowych i nocnych.": [
+    "TPN closure and obstacle layer. It does not cover Slovak TANAP or all seasonal and night restrictions.",
+    "TPN-Ebene für Sperrungen und Behinderungen. Sie erfasst weder den slowakischen TANAP noch alle saisonalen und nächtlichen Einschränkungen."
+  ],
+  "Brak automatycznej warstwy zamknięć BdPN. Dostępność niepotwierdzona.": [
+    "No automated BdPN closure layer is available. Access is unconfirmed.",
+    "Keine automatische BdPN-Sperrungsebene verfügbar. Zugänglichkeit unbestätigt."
+  ],
+  "Zamknięcie zgłoszone przez KPN": [
+    "Closure reported by KPN",
+    "Vom KPN gemeldete Sperrung"
+  ],
+  "Niepełne dane ograniczeń": [
+    "Incomplete restriction data",
+    "Unvollständige Einschränkungsdaten"
+  ],
+  "Nieprawidłowa geometria ograniczeń": [
+    "Invalid restriction geometry",
+    "Ungültige Einschränkungsgeometrie"
+  ],
+  "Za duża warstwa ograniczeń": [
+    "Restriction layer is too large",
+    "Einschränkungsebene zu groß"
+  ],
+  "Nieznany status TPN": [
+    "Unknown TPN status",
+    "Unbekannter TPN-Status"
+  ],
+  "Nieprawidłowa data sprawdzenia": [
+    "Invalid check date",
+    "Ungültiges Prüfdatum"
+  ],
+  "Nieprawidłowa warstwa ograniczeń": [
+    "Invalid restriction layer",
+    "Ungültige Einschränkungsebene"
+  ],
+  "Nieprawidłowe ograniczenie": [
+    "Invalid restriction",
+    "Ungültige Einschränkung"
+  ],
+  "Dane zasad dla psów nie pasują do sieci.": [
+    "Dog access data does not match the network.",
+    "Hundezugangsdaten passen nicht zum Wegenetz."
+  ],
+  "Za duża warstwa ograniczeń do wyznaczenia objazdu.": [
+    "Restriction layer is too large to calculate a detour.",
+    "Einschränkungsebene zu groß für eine Umwegberechnung."
+  ],
+  "Nie znaleziono połączenia z pominięciem dopasowanych zamknięć. Zmień punkty trasy i sprawdź komunikat parku.": [
+    "No connection was found avoiding matched closures. Change the route points and check the park notice.",
+    "Keine Verbindung unter Umgehung zugeordneter Sperrungen gefunden. Routenpunkte ändern und die Parkmeldung prüfen."
+  ],
+  "Idę z psem": [
+    "Hiking with a dog",
+    "Mit Hund unterwegs"
+  ],
+  "Ograniczenia na trasie": [
+    "Route restrictions",
+    "Einschränkungen auf der Route"
+  ],
+  "Sprawdź przed wyjściem": [
+    "Check before setting off",
+    "Vor dem Aufbruch prüfen"
+  ],
+  "Data sprawdzenia": [
+    "Check date",
+    "Prüfdatum"
+  ],
+  "Pokaż ograniczenia na mapie": [
+    "Show restrictions on the map",
+    "Einschränkungen auf der Karte zeigen"
+  ],
+  "Odśwież ograniczenia": [
+    "Refresh restrictions",
+    "Einschränkungen aktualisieren"
+  ],
+  "Z psem · KPN": [
+    "With a dog · KPN",
+    "Mit Hund · KPN"
+  ],
+  "Z psem · TPN": [
+    "With a dog · TPN",
+    "Mit Hund · TPN"
+  ],
+  "Z psem · BdPN": [
+    "With a dog · BdPN",
+    "Mit Hund · BdPN"
+  ],
+  "Wybierz prawidłową datę sprawdzenia ograniczeń.": [
+    "Choose a valid restriction check date.",
+    "Ein gültiges Datum zur Prüfung der Einschränkungen wählen."
+  ],
+  "Ograniczenia nie pasują do wybranego regionu.": [
+    "Restrictions do not match the selected region.",
+    "Die Einschränkungen passen nicht zur gewählten Region."
+  ],
+  "Zasady dla psów nie pasują do wybranego regionu.": [
+    "Dog rules do not match the selected region.",
+    "Die Hunderegeln passen nicht zur gewählten Region."
   ]
 }

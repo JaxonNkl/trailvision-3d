@@ -27,6 +27,7 @@ function fixture(){
  ${play}
  const previewDraft={ready:true,points:[]};let previewSavedDraft;
  const playbackSave={setDraft(draft){previewSavedDraft=draft;}};
+ const playbackRestrictionsMount={hidden:true},playbackRestrictions={update(){},refresh:async()=>{}};
  const planner={play,hasPoints:()=>true,savedDraft:()=>previewDraft};
  ${handlers}
  `,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText,context);

@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/weather","/api/trail-status"],"exclude":[]}
+{"version":1,"include":["/api/weather","/api/trail-status","/api/trail-restrictions"],"exclude":[]}

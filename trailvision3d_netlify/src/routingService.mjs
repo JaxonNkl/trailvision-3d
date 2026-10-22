@@ -1,5 +1,6 @@
 import {WalkingGraph} from './routing.mjs';
 import {elevatedPlan} from './graphElevations.mjs';
+import {restrictionEdgeMask} from './restrictionRouting.mjs';
 export function createRoutingService(load){
  let pending;
  async function network(){
@@ -9,7 +10,12 @@ export function createRoutingService(load){
  return async function handle({id,method,args=[]}){
   try{
    const graph=await network();
-   const result=method==='load'?{version:graph.version}:method==='nearest'?graph.nearest(...args):method==='plan'?elevatedPlan(graph.plan(...args),graph.elevations):(()=>{throw Error('Nieznana operacja planowania.');})();
+   let result;
+   if(method==='plan'){
+    const blocked=restrictionEdgeMask(graph,args[1]);
+    try{result=elevatedPlan(graph.plan(args[0],blocked),graph.elevations);result.avoidedEdges=blocked.size;}
+    catch(error){if(blocked.size)throw Error('Nie znaleziono połączenia z pominięciem dopasowanych zamknięć. Zmień punkty trasy i sprawdź komunikat parku.');throw error;}
+   }else result=method==='load'?{version:graph.version}:method==='nearest'?graph.nearest(...args):(()=>{throw Error('Nieznana operacja planowania.');})();
    return {id,result};
   }catch(error){return {id,error:error instanceof Error?error.message:String(error)};}
  };

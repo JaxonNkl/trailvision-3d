@@ -1,3 +1,6 @@
+import {installRestrictions} from './restrictionsUi';
+import {loadTrailRestrictions,loadDogAccess} from './trailRestrictionsClient';
+import {validDay} from './trailRestrictions.mjs';
 import {ACTIVE_REGION,regionUrl} from "./activeRegion.mjs";
 import {DEFAULT_REGION_ID,assertPlanRegion} from './regionCatalog.mjs';
 import { WALKING_PACES, walkingEstimate, missingHeightNote } from './walkingTime.mjs';
@@ -48,6 +51,7 @@ export function createPlanner(options: Options) {
  <p id="plan-order-hint" class="waypoint-order-hint" hidden>Zmień miejsce, klikając nazwę. Przeciągnij uchwyt z numerem lub użyj strzałek. W gotowej trasie pierwszy punkt to start, ostatni to cel.</p><ol id="plan-points" class="waypoint-list"></ol>
  <div class="route-tools"><button id="plan-undo" class="text-button">${icon('undo')} Cofnij</button><button id="plan-redo" class="text-button">${icon('arrow')} Ponów</button><button id="plan-loop" class="text-button">${icon('loop')} Zamknij pętlę</button><button id="plan-clear" class="icon-button" aria-label="Wyczyść plan" title="Wyczyść plan">${icon('trash')}</button></div>
  <section id="plan-trip" class="trip-card" aria-label="Podsumowanie wyprawy" hidden><div class="trip-card-heading"><span class="eyebrow">TWOJA WYPRAWA</span><strong id="trip-endpoints"></strong></div><div class="trip-highlights"><span>Czas z przerwami<strong id="trip-duration">—</strong></span><span>Dotarcie około<strong id="trip-arrival">—</strong></span></div><p id="trip-note"></p><details class="trip-settings"><summary>Tempo, wyjście i przerwy</summary><div class="trip-inputs"><label for="trip-pace">Tempo marszu<select id="trip-pace">${Object.entries(WALKING_PACES).map(([id,p])=>`<option value="${id}" ${id==='normal'?'selected':''}>${p.name}</option>`).join('')}</select></label><label for="trip-departure">Wyjście<input id="trip-departure" type="time" value="08:00" required></label><label for="trip-breaks">Przerwy łącznie (min)<input id="trip-breaks" type="number" min="0" max="1440" step="1" inputmode="numeric" value="0" required></label></div><p>Godziny lokalne. Przerwy doliczamy do całej wyprawy, bez przypisywania do etapów.</p></details><p id="trip-validation" role="status"></p></section>
+ <section id="plan-restrictions-mount" aria-label="Ograniczenia na trasie"></section>
  <div id="plan-profile-mount"></div><section id="trip-brief-mount" aria-label="Odprawa przed wyjściem" hidden></section>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
  <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
@@ -91,6 +95,7 @@ export function createPlanner(options: Options) {
   let elevationGeneration=0;
   let elevationPending=false;
   let revision = 0;
+  let restrictionUi:ReturnType<typeof installRestrictions>|undefined;
   let fitAfterRevision:number|undefined;
   let entities: Cesium.Entity[] = [];
   let drawingVisible = true;
@@ -341,7 +346,7 @@ export function createPlanner(options: Options) {
     el("plan-down").textContent =
       result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
-    renderTiming();
+    renderTiming();restrictionUi?.update();
     draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();
   }
   function updateProfile(){const stats=profileAnalysis?{...profileAnalysis,legs:profileAnalysis.legs.map((leg:any)=>({...leg,minutes:walkingEstimate(leg,currentSchedule().pace)?.minutes}))}:undefined;profileUi?.update(result,stats,points.map(p=>p.name));}
@@ -362,9 +367,15 @@ export function createPlanner(options: Options) {
     }
     try {
       status("Wyznaczanie trasy po sieci szlaków…");
-      const network = await loadGraph();
+      const [network,accessData] = await Promise.all([loadGraph(),loadTrailRestrictions(ACTIVE_REGION.id)]);
       if (current !== revision) return;
-      const planned = await network.plan(points.map((p) => p.id));
+      restrictionUi?.setData(accessData);
+      const access=restrictionUi?.settings();
+      if(access&&!validDay(access.day))throw Error('Wybierz prawidłową datę sprawdzenia ograniczeń.');
+      const dogData=access?.dog?await loadDogAccess(ACTIVE_REGION.id):undefined;
+      if(current!==revision)return;
+      restrictionUi?.setDogData(dogData);
+      const planned = await network.plan(points.map((p) => p.id),access?{data:access.avoid?accessData:undefined,day:access.day,dogData}:undefined);
       if(current!==revision)return;
       result=planned;profileAnalysis=analyseRoute(result,{smooth:Boolean(result.elevationSource)});
       if(result.hasElevation){result.up=profileAnalysis.up;result.down=profileAnalysis.down;}
@@ -575,11 +586,16 @@ export function createPlanner(options: Options) {
       }catch(error){if(ticket===operation)status(error instanceof Error?error.message:String(error));throw error;}
     },
   });
+  let lastAccess={day:"",avoid:true,dog:false};
+  restrictionUi=installRestrictions(el('plan-restrictions-mount'),{points:()=>result?.points,viewer:options.viewer,changed:(next,force)=>{if(force||next.day!==lastAccess.day||next.avoid!==lastAccess.avoid||next.dog!==lastAccess.dog){lastAccess={day:next.day,avoid:next.avoid,dog:next.dog};void calculate();}}});
+  lastAccess=restrictionUi.settings();
   render();
   async function previewTrip(waypoints:{point:number[];name:string}[]){
     const network=await loadGraph();const snapped=[];
     for(const waypoint of waypoints)snapped.push(await network.nearest(waypoint.point));
-    return network.plan(snapped.map(p=>p.id));
+    const accessData=await loadTrailRestrictions(ACTIVE_REGION.id),access=restrictionUi?.settings();
+    const dogData=access?.dog?await loadDogAccess(ACTIVE_REGION.id):undefined;
+    return network.plan(snapped.map(p=>p.id),access?{data:access.avoid?accessData:undefined,day:access.day,dogData}:undefined);
   }
   async function openTrip(waypoints:{point:number[];name:string}[],schedule:any){
     if(pointQueue.pending)return false;

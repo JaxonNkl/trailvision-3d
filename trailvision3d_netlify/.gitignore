@@ -19,6 +19,7 @@ dist/
 public/data/routing-binary.json
 public/data/routing-csr-*.bin*
 public/data/surface-display*.json
+/public/data/dog-access.json
 
 /public/data/routing-elevations.json
 
