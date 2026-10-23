@@ -872,8 +872,8 @@
     "Ziel"
   ],
   "Miejscowości": [
-    "Towns and villages",
-    "Ortschaften"
+    "Towns",
+    "Orte"
   ],
   "Miejscowość": [
     "Town or village",
@@ -4926,5 +4926,133 @@
   "Berneński Oberland — Jungfrau, Kandersteg, Adelboden i Meiringen 3D | TRAILVISION": [
     "Bernese Oberland — Jungfrau, Kandersteg, Adelboden and Meiringen 3D | TRAILVISION",
     "Berner Oberland — Jungfrau, Kandersteg, Adelboden und Meiringen 3D | TRAILVISION"
+  ],
+  "INSTRUKCJA / MAPA 3D": [
+    "GUIDE / 3D MAP",
+    "ANLEITUNG / 3D-KARTE"
+  ],
+  "Twoja pierwsza trasa.": [
+    "Your first route.",
+    "Deine erste Tour."
+  ],
+  "Krok po kroku.": [
+    "Step by step.",
+    "Schritt für Schritt."
+  ],
+  "Wybierz pasmo, ustaw punkty i obejrzyj przebieg w 3D. Instrukcja działa na telefonie i komputerze.": [
+    "Choose a mountain range, set your route points and view the route in 3D. This guide works on phones and computers.",
+    "Wähle ein Gebirge, lege Start und Ziel fest und sieh dir die Route in 3D an. Diese Anleitung funktioniert auf Smartphone und Computer."
+  ],
+  "1. Wybierz pasmo i trasę": [
+    "1. Choose a region and route",
+    "1. Gebirge und Route wählen"
+  ],
+  "Otwórz mapę i wybierz pasmo górskie. W „Zaplanuj” wpisz punkt startu i cel albo wskaż je na mapie. Dodawaj przystanki, jeśli chcesz; możesz zmienić ich kolejność.": [
+    "Open the map and choose a mountain range. In “Plan”, enter a start and destination or select them on the map. Add stops if you like; you can change their order.",
+    "Öffne die Karte und wähle ein Gebirge. Gib unter „Planen“ Start und Ziel ein oder tippe auf die Karte. Füge bei Bedarf Zwischenstopps hinzu und ändere ihre Reihenfolge."
+  ],
+  "2. Zobacz trasę": [
+    "2. View your route",
+    "2. Route ansehen"
+  ],
+  "Po ustawieniu punktów wybierz „Zobacz trasę w 3D”. Naciśnij „Odtwórz”, aby śledzić trasę, albo „Cała trasa”, aby dopasować cały przebieg do ekranu. W podglądzie zmienisz kamerę: Dron, Turysta lub Wolna kamera.": [
+    "After setting your points, choose “View route in 3D”. Press “Play” to follow the route, or “Full route” to fit it on screen. Change the camera to Drone, Hiker or Free camera.",
+    "Wenn Start und Ziel feststehen, wähle „Route in 3D ansehen“. Mit „Abspielen“ verfolgst du die Route; „Gesamte Route“ zeigt den vollständigen Verlauf. Wähle zwischen Drohne, Wanderer und freier Kamera."
+  ],
+  "3. Ustaw mapę po swojemu": [
+    "3. Set up your map",
+    "3. Karte einstellen"
+  ],
+  "Otwórz „Warstwy”, aby zmienić podkład: Hybryda, Satelita lub Mapa OSM. Włączaj tylko potrzebne oznaczenia, na przykład miejscowości, szczyty lub szlaki. Wiele warstw naraz może spowolnić mapę.": [
+    "Open “Layers” to choose Hybrid, Satellite or OSM map. Turn on only the details you need, such as towns, peaks or trails. Too many layers can slow the map down.",
+    "Öffne „Ebenen“, um Hybrid, Satellit oder OSM-Karte zu wählen. Aktiviere nur die Hinweise, die du brauchst, etwa Orte, Gipfel oder Wege. Viele Ebenen können die Karte verlangsamen."
+  ],
+  "4. Zapisz lub wgraj GPX": [
+    "4. Save a route or upload GPX",
+    "4. Route speichern oder GPX laden"
+  ],
+  "W „Moich trasach” zapisz plan, wróć do niego później albo pobierz kopię. Gotowy plik GPX wgrasz w zakładce „Podgląd 3D”. Zapisane trasy są przechowywane na tym urządzeniu i nie synchronizują się automatycznie.": [
+    "Save your plan in “My routes”, open it later or download a copy. Upload a GPX file in “3D preview”. Saved routes stay on this device and are not synced automatically.",
+    "Speichere deinen Plan unter „Meine Routen“, öffne ihn später erneut oder lade eine Kopie herunter. Eine GPX-Datei kannst du unter „3D-Vorschau“ laden. Gespeicherte Routen bleiben auf diesem Gerät und werden nicht automatisch synchronisiert."
+  ],
+  "Mapa i podkłady wymagają internetu. Dystans, czas i wysokości są szacunkowe. Przed wyjściem sprawdź pogodę i oficjalne komunikaty zarządców szlaków.": [
+    "The map and basemaps need an internet connection. Distance, time and elevation are estimates. Check the weather and official trail notices before you set off.",
+    "Karte und Kartenhintergründe benötigen eine Internetverbindung. Distanz, Zeit und Höhenangaben sind Schätzungen. Prüfe vor der Tour das Wetter und offizielle Wegmeldungen."
+  ],
+  "Jak korzystać z mapy": [
+    "How to use the map",
+    "Kartenanleitung"
+  ],
+  "Widok planera: wybór punktów i trasa na mapie": [
+    "Planner view: choosing route points on the map",
+    "Planeransicht: Start, Ziel und Route auf der Karte"
+  ],
+  "Widok warstw mapy i trybów kamery": [
+    "Map layers and camera options",
+    "Kartenebenen und Kameraoptionen"
+  ],
+  "Wpisz start i cel albo wybierz punkty na mapie. Gdy są co najmniej dwa punkty, planer wyznacza trasę.": [
+    "Enter a start and destination, or select them on the map. The planner creates a route when it has at least two points.",
+    "Gib Start und Ziel ein oder wähle die Punkte auf der Karte. Sobald mindestens zwei Punkte gesetzt sind, berechnet der Planer eine Route."
+  ],
+  "＋ Dodaj przystanek": [
+    "＋ Add a stop",
+    "＋ Zwischenstopp hinzufügen"
+  ],
+  "Zobacz trasę w 3D": [
+    "View route in 3D",
+    "Route in 3D ansehen"
+  ],
+  "☷  Warstwy": [
+    "☷  Layers",
+    "☷  Ebenen"
+  ],
+  "NAJCZĘSTSZE WARSTWY": [
+    "COMMON LAYERS",
+    "HÄUFIGE EBENEN"
+  ],
+  "Oznaczenia szlaków": [
+    "Trail markings",
+    "Wegmarkierungen"
+  ],
+  "Szczyty i schroniska": [
+    "Peaks and huts",
+    "Gipfel und Hütten"
+  ],
+  "WIDOK 3D": [
+    "3D VIEW",
+    "3D-ANSICHT"
+  ],
+  "▶ Odtwórz  ·  Dron  ·  Turysta": [
+    "▶ Play  ·  Drone  ·  Hiker",
+    "▶ Abspielen  ·  Drohne  ·  Wanderer"
+  ],
+  "Cała trasa pokazuje pełny przebieg": [
+    "Full route fits the whole route on screen",
+    "Gesamte Route zeigt den vollständigen Verlauf"
+  ],
+  "Hybryda · Satelita · Mapa OSM": [
+    "Hybrid · Satellite · OSM map",
+    "Hybrid · Satellit · OSM-Karte"
+  ],
+  "Jak korzystać z mapy 3D? Prosta instrukcja | TRAILVISION": [
+    "How to use the 3D map: a simple guide | TRAILVISION",
+    "So nutzt du die 3D-Karte: einfache Anleitung | TRAILVISION"
+  ],
+  "Krótka instrukcja planowania trasy, warstw i podglądu 3D w TRAILVISION. Ilustrowane ekrany po polsku, angielsku i niemiecku.": [
+    "A short guide to route planning, map layers and 3D preview in TRAILVISION, with illustrated screens in Polish, English and German.",
+    "Kurzanleitung zur Routenplanung, Kartenebenen und 3D-Vorschau in TRAILVISION mit illustrierten Ansichten auf Polnisch, Englisch und Deutsch."
+  ],
+  "Instrukcja mapy": [
+    "Map guide",
+    "Kartenanleitung"
+  ],
+  "Wyświetlenie przybliżone, bez danych osobowych.": [
+    "Approximate count; no personal data is stored.",
+    "Ungefähre Zahl; es werden keine personenbezogenen Daten gespeichert."
+  ],
+  "Otwórz mapę ↗": [
+    "Open the map ↗",
+    "Karte öffnen ↗"
   ]
 }
