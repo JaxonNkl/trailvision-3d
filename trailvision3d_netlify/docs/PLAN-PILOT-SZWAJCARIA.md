@@ -78,3 +78,11 @@ Akceptacja obrazu przez użytkownika uruchomiła etap regionalnego routingu. Nad
 - Chrome/WebGL: strona główna → region → planer → Grindelwald–Lauterbrunnen (22.97 km) → zapis → ponowne otwarcie → podgląd 3D. Zapis kategorii pieszej i odtworzenie wyboru po otwarciu, PL/EN/DE oraz 1440×900, 390×844 i 844×390 — poprawne; zero błędów JS/HTTP w tym przebiegu i jedno pobranie grafu. Test rozmiaru okna nie zastępuje fizycznego telefonu.
 - Poprzedni pilot (punkty, kolejność, GPX, mapa, języki) przeszedł regresję. Test kamery dotychczasowego regionu przy ×2 i ×16: po 28 próbek, zero utraty znacznika z ekranu.
 - Publikacja tylko do podglądu PR32. Brak merge i zmian produkcji.
+
+
+## Skrócenie pierwszego planu — 23.10.2026
+
+- Przybliżony prostokątny zasięg danych można wyświetlić i objąć kamerą; opis wyraźnie nazywa go zasięgiem orientacyjnym. Punkty poza obwiednią odpadają przed zmianą trasy i podają komunikat, gdzie planowanie działa. Najbliższy szlak nadal musi spełnić limit dopasowania 250 m.
+- Start można wskazać jednym dotknięciem dla Grindelwaldu, Lauterbrunnen lub Wengen. Po pierwszym zapisie wybiera się cel; przycisk blokuje się podczas zapisu punktu, aby szybkie podwójne dotknięcie nie nadpisało startu. Po skompletowaniu dwóch punktów skróty chowają się.
+- Krótki opis kategorii wyjaśnia zakres szlaków pieszych i górskich. Przypomina, że kategorie nie są stopniem SAC ani gwarancją łatwości; treść zmienia się wraz z językiem. Szczegółowy zakres i niepotwierdzone warunki pozostały w rozwijanej informacji.
+- Sprawdzenie: dodatkowy test granic bbox oraz pełny przebieg Chrome/WebGL z granicą, szybkim start/cel, ochroną planu przy próbie dodania punktu poza obszarem, przełączeniem objaśnień PL/EN/DE, zapisem i podglądem 3D. Ostateczny wynik opisany przy kolejnym zatwierdzonym buildzie.

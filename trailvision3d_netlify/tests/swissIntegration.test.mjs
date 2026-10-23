@@ -30,3 +30,6 @@ test('public Swiss terrain can be validated without an ion token',async()=>{
 test('homepage and Swiss region page link to the integrated planner with accurate coverage and photo licence',()=>{
  const pages=sitePages(),home=homePage(),swiss=pages.get('/swiss-alps/');assert.ok(home.includes('href="/swiss-alps/"'));assert.ok(swiss.includes('/mapa/?region=swiss-alps'));assert.ok(swiss.includes('nie obejmuje całej Szwajcarii'));assert.ok(swiss.includes('Lauterbrunnen'));assert.ok(swiss.includes('by-sa/4.0/'));assert.ok(swiss.includes('Oleg.o.lyamin'));assert.doesNotMatch(home,/assets\/main-|cesiumStatic/);assert.match(mountainUrl('swiss-alps'),/region=swiss-alps/);assert.ok(pages.get('/en/swiss-alps/').includes('Two valleys. Your plan.'));assert.ok(pages.get('/de/swiss-alps/').includes('Zwei Täler. Dein Plan.'));
 });
+
+import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from '../src/swissUx.mjs';
+test('Swiss coverage validates before routing without changing plans',()=>{const [w,s,e,n]=SWISS_BOUNDS;for(const point of [[w,s],[e,n],[8.03,46.62]])assert.equal(insideSwissPilot(point),true);for(const point of [[w-0.001,s],[e,n+0.001],[15,50],[NaN,46.6],null,[]])assert.equal(insideSwissPilot(point),false);for(const language of ['pl','en','de']){assert.ok(SWISS_UX[language].outside.includes('Grindelwald'));assert.ok(SWISS_UX[language].mountain.includes('SAC'));}});
