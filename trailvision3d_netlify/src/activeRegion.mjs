@@ -5,12 +5,13 @@ export function regionFromSearch(search=''){
  const id=new URLSearchParams(search).get('region');
  return REGIONS.find(region=>region.id===id)||getRegion(DEFAULT_REGION_ID);
 }
-export function activeMountainId(search=''){
+const currentSearch=()=>typeof location==='undefined'?'':location.search;
+export function activeMountainId(search=currentSearch()){
  const region=regionFromSearch(search),params=new URLSearchParams(search),requested=params.get('pasmo');
  if(region.id===DEFAULT_REGION_ID)return requested==='izery'?'izery':'karkonosze';
  return region.id;
 }
-export function activeMountainName(search=''){
+export function activeMountainName(search=currentSearch()){
  const id=activeMountainId(search),choice=MOUNTAIN_CHOICES.find(item=>item.id===id);
  return t(choice?.name||regionFromSearch(search).name);
 }
@@ -20,6 +21,6 @@ export function regionUrl(id){
  if(['pl','en','de'].includes(language))params.set('lang',language);
  return '/mapa/?'+params.toString();
 }
-const currentSearch=typeof location==='undefined'?'':location.search;
-export const ACTIVE_REGION=regionFromSearch(currentSearch);
-export const ACTIVE_MOUNTAIN_ID=activeMountainId(currentSearch);
+const initialSearch=currentSearch();
+export const ACTIVE_REGION=regionFromSearch(initialSearch);
+export const ACTIVE_MOUNTAIN_ID=activeMountainId(initialSearch);
