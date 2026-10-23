@@ -30,6 +30,13 @@ test('Karkonosze and Izery stay separate map choices while sharing their verifie
  assert.equal(activeMountainId('?region=karkonosze-izery&pasmo=izery'),'izery');
  assert.equal(activeMountainId('?region=karkonosze-izery'),'karkonosze');
  assert.equal(activeMountainName('?region=karkonosze-izery&pasmo=izery'),'Góry Izerskie');
+ const previous=Object.getOwnPropertyDescriptor(globalThis,'location');
+ try{
+  Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?region=karkonosze-izery&pasmo=izery'}});
+  assert.equal(activeMountainId(),'izery');assert.equal(activeMountainName(),'Góry Izerskie');
+ }finally{
+  if(previous)Object.defineProperty(globalThis,'location',previous);else delete globalThis.location;
+ }
  const atlas=readFileSync(new URL('../src/atlasUi.ts',import.meta.url),'utf8');
  assert.match(atlas,/MOUNTAIN_CHOICES\\.map\\(choice=>`<a href="\\$\\{mountainUrl\\(choice\\.id/);
 });
