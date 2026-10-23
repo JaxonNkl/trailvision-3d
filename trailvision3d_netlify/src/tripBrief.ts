@@ -1,4 +1,4 @@
-import {ACTIVE_REGION} from './activeRegion.mjs';
+import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID} from './activeRegion.mjs';
 import {weatherPlaces,weatherTime} from './weatherData.mjs';
 import {metres} from './routing.mjs';
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
@@ -6,8 +6,9 @@ import {formatDuration,analyseRoute} from './routeProfile.mjs';
 import {sunsetMinutes,clockLabel,daylightAdvice} from './tripChoices.mjs';
 import {matchingClosures,KPN_STATUS_URL} from './trailStatus.mjs';
 import {loadTripConditions,type Conditions} from './tripConditions';
+import {currentLocale} from './i18n/runtime.mjs';
 export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
- const WEATHER_PLACES=weatherPlaces(ACTIVE_REGION.id);
+ const WEATHER_PLACES=weatherPlaces(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
  const details=document.createElement('details');details.className='trip-brief';details.innerHTML='<summary>Odprawa przed wyjściem <span>Warunki, dostępność i powrót</span></summary><div data-brief-body></div><button type="button" data-refresh>Odśwież warunki</button><p data-status role="status"></p>';
  mount.append(details);const body=details.querySelector<HTMLElement>('[data-brief-body]')!,status=details.querySelector<HTMLElement>('[data-status]')!,refresh=details.querySelector<HTMLButtonElement>('[data-refresh]')!;
  let data:Conditions|undefined,busy=false;
@@ -17,9 +18,9 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
  function render(){
   const {route,schedule,pending}=snapshot();mount.hidden=!route||pending;if(!route||pending)return;
   body.replaceChildren();const timing=tripTiming(route,schedule.departure,schedule.breakMinutes,schedule.pace),analysis=analyseRoute(route),point=route.points[Math.floor(route.points.length/2)];
-  heading('Plan na dziś');paragraph(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'full'}).format(new Date()));
+  heading('Plan na dziś');paragraph(new Intl.DateTimeFormat(currentLocale(),{timeZone:'Europe/Warsaw',dateStyle:'full'}).format(new Date()));
   paragraph(`${(route.distance/1000).toFixed(1)} km · podejścia ${Number.isFinite(route.up)?Math.round(route.up)+' m':'nieznane'} · czas z przerwami ok. ${formatDuration(timing?.total)}`);
-  const nowClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+  const nowClock=new Intl.DateTimeFormat(currentLocale(),{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   if(timing?.validDeparture&&schedule.departure<nowClock)paragraph('Podana godzina wyjścia na dziś już minęła. Ustaw właściwą godzinę przed oceną powrotu i zapasu światła.');
   paragraph(`Wyjście ${schedule.departure} · powrót około ${arrivalLabel(timing)}. Szacunek nie uwzględnia pogody, oblodzenia ani utrudnień.`);
   const sunset=sunsetMinutes(new Date(),point[0],point[1]);paragraph('Zachód słońca: '+(sunset===null?'brak danych':clockLabel(sunset)+' (orientacyjnie)'));paragraph(daylightAdvice(timing,sunset));
@@ -33,7 +34,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
    const nearby=WEATHER_PLACES.map(place=>({...place,distance:Math.min(...route.points.filter((_:any,i:number)=>i%Math.max(1,Math.floor(route.points.length/500))===0).map((p:number[])=>metres(p,[place.lon,place.lat])))})).filter(p=>p.distance<=8000).sort((a,b)=>a.distance-b.distance).slice(0,6);
    if(!nearby.length)paragraph('Brak punktu pogodowego blisko tej trasy.');
    for(const place of nearby){const row=data.weather.places.find((r:any)=>r.id===place.id);if(!row||row.kind==='unavailable'){paragraph(place.name+': brak aktualnych danych.');continue;}
-    const metric=(m:any,unit:string)=>m&&Number.isFinite(m.value)&&Number.isFinite(Date.parse(m.time))&&Math.abs(Date.now()-Date.parse(m.time))<=2*3600000?`${Math.round(m.value)}${unit} · ${weatherTime(m.time)}`:'brak danych';
+    const metric=(m:any,unit:string)=>m&&Number.isFinite(m.value)&&Number.isFinite(Date.parse(m.time))&&Math.abs(Date.now()-Date.parse(m.time))<=2*3600000?`${Math.round(m.value)}${unit} · ${weatherTime(m.time,currentLocale())}`:'brak danych';
     paragraph(`${place.name} · ${Math.round(place.distance/100)/10} km od trasy · ${row.kind==='observation'?'pomiar IMGW-PIB':'prognoza modelowa MET Norway'}. Temperatura ${metric(row.temperature,'°C')}; wiatr ${metric(row.wind,' km/h')}${row.gust?'; porywy '+metric(row.gust,' km/h'):''}.`);
    }
   }
@@ -45,8 +46,8 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   const fresh=data?.status?.state==='available'&&Number.isFinite(Date.parse(data.status.fetchedAt))&&Date.now()-Date.parse(data.status.fetchedAt)<10*60000&&Date.parse(data.status.fetchedAt)<=Date.now()+60000;
   if(fresh){try{
    const hits=matchingClosures(route.points,data!.status.closures);
-   paragraph('Warstwa KPN sprawdzona: '+new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'short',timeStyle:'short'}).format(new Date(data!.status.fetchedAt))+'.');
-   if(hits.length){paragraph('Uwaga: plan przebiega blisko zgłoszonego zamknięcia. Zmień przebieg i sprawdź dokładne oznaczenia na mapie KPN.');for(const hit of hits)paragraph(hit.name+(hit.to?' · w źródle do '+new Date(hit.to).toLocaleDateString('pl-PL'): ' · do odwołania / bez daty końca'));}
+   paragraph('Warstwa KPN sprawdzona: '+new Intl.DateTimeFormat(currentLocale(),{timeZone:'Europe/Warsaw',dateStyle:'short',timeStyle:'short'}).format(new Date(data!.status.fetchedAt))+'.');
+   if(hits.length){paragraph('Uwaga: plan przebiega blisko zgłoszonego zamknięcia. Zmień przebieg i sprawdź dokładne oznaczenia na mapie KPN.');for(const hit of hits)paragraph(hit.name+(hit.to?' · w źródle do '+new Date(hit.to).toLocaleDateString(currentLocale()): ' · do odwołania / bez daty końca'));}
    else paragraph('W warstwie KPN nie znaleziono zamknięcia w pobliżu przebiegu. To nie potwierdza, że cała trasa jest otwarta.');
   }catch{paragraph('Nie udało się porównać przebiegu z warstwą KPN. Dostępność niepotwierdzona.');}}
   else paragraph(data?'Nie udało się potwierdzić aktualnych zamknięć KPN. Sprawdź komunikat źródłowy.':'Aktualne zamknięcia zostaną sprawdzone po rozwinięciu odprawy.');
@@ -55,9 +56,10 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   }else{paragraph('Nie potwierdzono automatycznie dostępności szlaków. Sprawdź zamknięcia sezonowe, ograniczenia nocne i trudność techniczną.');for(const source of ACTIVE_REGION.links||[])link(source.name,source.url);link('Ostrzeżenia IMGW','https://meteo.imgw.pl/');}
 
  }
- async function load(force=false){if(busy||mount.hidden||!details.getClientRects().length)return;busy=true;refresh.disabled=true;status.textContent='Sprawdzanie pogody i zamknięć…';try{data=await loadTripConditions(force);render();status.textContent='Sprawdzono '+weatherTime(new Date(data.checkedAt).toISOString())+'. Brakujące dane oznaczono w odprawie.';}finally{busy=false;refresh.disabled=false;}}
+ async function load(force=false){if(busy||mount.hidden||!details.getClientRects().length)return;busy=true;refresh.disabled=true;status.textContent='Sprawdzanie pogody i zamknięć…';try{data=await loadTripConditions(force);render();status.textContent='Sprawdzono '+weatherTime(new Date(data.checkedAt).toISOString(),currentLocale())+'. Brakujące dane oznaczono w odprawie.';}finally{busy=false;refresh.disabled=false;}}
  details.addEventListener('toggle',()=>{if(details.open)void load();});refresh.onclick=()=>void load(true);
  const timer=setInterval(()=>{if(details.open&&!document.hidden&&!mount.hidden)void load(true);},300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&details.open)void load();});
- render();return {update:render,destroy:()=>clearInterval(timer)};
+ document.addEventListener('trailvision:language',render);
+ render();return {update:render,destroy:()=>{clearInterval(timer);document.removeEventListener('trailvision:language',render);}};
 }
