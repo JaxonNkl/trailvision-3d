@@ -2134,7 +2134,6 @@ const planner = createPlanner({
   activate: (points, hasElevation) => selectPlaybackRoute(points as Pt[], hasElevation, "plan", "Zaplanowana trasa", hasElevation ? "Wysokości przybliżone z modelu terenu" : "Plan po lokalnej sieci OSM · bez danych wysokości", true),
 });
 if(isSwiss){
- const button=document.getElementById("trip-assistant-toggle");if(button)button.hidden=true;
  document.querySelector(".credit")!.innerHTML='©swisstopo · SWISSIMAGE / Terrain 3D · GLAMOS SGI2023 · <a href="/data/swiss-pilot/sources.txt" target="_blank" rel="noopener">Źródła i warunki</a> · wymagany internet';
 }
 for (const [id, role] of [
