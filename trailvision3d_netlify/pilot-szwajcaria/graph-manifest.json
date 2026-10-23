@@ -1,19 +1,19 @@
 {
   "format": "swiss-pilot-v1",
-  "version": "jungfrau-swisstlm3d-2026-07-28-v1",
+  "version": "bernese-oberland-swisstlm3d-2026-07-28-v1",
   "bbox": [
-    7.85,
-    46.55,
-    8.13,
-    46.7
+    7.45,
+    46.35,
+    8.45,
+    46.82
   ],
   "verticalDatum": "LN02 (EPSG:5728)",
-  "file": "swiss-graph-c9b3cde62f2a.json.gz",
-  "hash": "c9b3cde62f2a5c8315d9818b91efb90999e03957fcde99ba085de154ce4e4926",
-  "bytes": 3458212,
-  "compressedBytes": 1300504,
-  "nodeCount": 83130,
-  "pathCount": 3538,
+  "file": "swiss-graph-f23d03e7cf44.json.gz",
+  "hash": "f23d03e7cf4456f11e8209986f0fa13570efb0fba0861c4f83e8e5e4566143cf",
+  "bytes": 36097673,
+  "compressedBytes": 13166388,
+  "nodeCount": 854992,
+  "pathCount": 29245,
   "sourceSha256": "fb87b78c3b169fbd7655fa47dd8fb7985bf27abc01471c99e9ceba377b7c4f57",
   "glacierSha256": "ecef353d4b70f760eda83c6131e5345a2fd999527ea560b0bda4b7c27823f9fb"
 }

@@ -9,7 +9,7 @@ test('recommendations and entry links never route another region through the act
  assert.throws(()=>getTripCatalog('../other'));assert.equal(resolveTripEntry('?region=tatry&trasa=bieszczady-tarnica'),undefined);
 });
 test('Swiss route ideas respect trail category, base, and A-to-B time gate',()=>{
- const c=getTripCatalog('swiss-alps');assert.equal(c.bases.length,3);assert.equal(c.local.length,9);assert.equal(c.regional.length,9);
+ const c=getTripCatalog('swiss-alps');assert.equal(c.bases.length,6);assert.equal(c.local.length,10);assert.equal(c.regional.length,11);
  for(const base of c.bases){
   const hiking=tripCandidates(base.id,6,'any','swiss-alps','hiking'),mountain=tripCandidates(base.id,6,'any','swiss-alps','mountain');
   assert.ok(hiking.every(t=>t.categories.includes('hiking')),base.id);assert.ok(mountain.every(t=>t.categories.includes('mountain')),base.id);
@@ -18,7 +18,9 @@ test('Swiss route ideas respect trail category, base, and A-to-B time gate',()=>
  }
  assert.equal(tripCandidates('lauterbrunnen',6,'any','swiss-alps','hiking').length,0);
  assert.equal(tripCandidates('grindelwald',8,'any','swiss-alps','mountain').length,3);
- assert.equal(tripCandidates('grindelwald',12,'oneway','swiss-alps','hiking').length,1);
+ assert.equal(tripCandidates('grindelwald',12,'oneway','swiss-alps','hiking').length,0);
+ assert.equal(tripCandidates('kandersteg',12,'oneway','swiss-alps','hiking').length,1);
+ assert.equal(tripCandidates('meiringen',12,'oneway','swiss-alps','mountain').length,1);
 });
 test('every Swiss route suggestion snaps and follows connected source edges in its advertised category',async()=>{
  const zlib=await import('node:zlib'),manifest=(await import('../pilot-szwajcaria/graph-manifest.json',{with:{type:'json'}})).default;

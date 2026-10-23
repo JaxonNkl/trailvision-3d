@@ -5,7 +5,7 @@ export const MOUNTAIN_CHOICES=Object.freeze([
  {id:'karkonosze',regionId:DEFAULT_REGION_ID,name:'Karkonosze',detail:'Śnieżka · Szrenica · Karpacz'},
  {id:'izery',regionId:DEFAULT_REGION_ID,name:'Góry Izerskie',detail:'Stóg Izerski · Hala Izerska · Świeradów-Zdrój'},
  {id:'tatry',regionId:'tatry',name:'Tatry',detail:'Dolina Kościeliska · Morskie Oko · Kasprowy Wierch'},
- {id:'swiss-alps',regionId:'swiss-alps',name:'Alpy Szwajcarskie',detail:'Grindelwald · Lauterbrunnen · Jungfrau'},
+ {id:'swiss-alps',regionId:'swiss-alps',name:'Alpy Szwajcarskie',detail:'Berneński Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen'},
  {id:'bieszczady',regionId:'bieszczady',name:'Bieszczady',detail:'Tarnica · połoniny · Bukowe Berdo'},
 ]);
 

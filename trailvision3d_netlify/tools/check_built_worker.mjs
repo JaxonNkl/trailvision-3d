@@ -12,9 +12,10 @@ const cases={
  'karkonosze-izery':{a:[15.3332153,50.9093388],b:[15.3038222,50.8910033],min:3000,max:5000},
  tatry:{a:[19.9805,49.2695],b:[20.0066,49.2433],min:4000,max:5500},
  bieszczady:{a:[22.6808,49.0658],b:[22.7265,49.0744],min:4000,max:5500},
+ 'swiss-alps':{a:[7.6756,46.495],b:[7.5628,46.4935],min:10000,max:35000,swiss:true},
 };
 const route=cases[regionId];assert.ok(route,'Unsupported test region');
-const bundle=readdirSync(root+'/dist/assets').find(n=>/^routingWorker-.*\.js$/.test(n));
+const bundle=readdirSync(root+'/dist/assets').find(n=>(route.swiss?/^swissRoutingWorker-.*\.js$/:/^routingWorker-.*\.js$/).test(n));
 assert.ok(bundle,'Build the app first');
 const boot=`
 const {parentPort}=await import('node:worker_threads');
@@ -22,7 +23,7 @@ const {readFile}=await import('node:fs/promises');
 const {gunzipSync}=await import('node:zlib');
 globalThis.self={postMessage:data=>parentPort.postMessage(data)};
 let dataReads=0;
-globalThis.fetch=async url=>{dataReads++;let content=await readFile(${JSON.stringify(root+'/dist')}+url.split('?')[0]);if(url.endsWith('.gz'))content=gunzipSync(content);if(${JSON.stringify(corrupt)}&&url.includes('routing-csr-coordinates-'))content[0]^=255;return {ok:true,json:async()=>JSON.parse(content.toString()),arrayBuffer:async()=>content.buffer.slice(content.byteOffset,content.byteOffset+content.byteLength)};};
+globalThis.fetch=async url=>{dataReads++;let content=await readFile(${JSON.stringify(root+'/dist')}+url.split('?')[0]);if(url.endsWith('.gz')&&!url.includes('/swiss-pilot/'))content=gunzipSync(content);if(${JSON.stringify(corrupt)}&&url.includes('routing-csr-coordinates-'))content[0]^=255;return {ok:true,json:async()=>JSON.parse(content.toString()),arrayBuffer:async()=>content.buffer.slice(content.byteOffset,content.byteOffset+content.byteLength)};};
 await import(${JSON.stringify(pathToFileURL(root+'/dist/assets/'+bundle).href)});
 parentPort.on('message',data=>data.method==='readCount'?parentPort.postMessage({id:data.id,result:dataReads}):self.onmessage({data}));
 parentPort.postMessage({ready:true});
@@ -34,10 +35,11 @@ worker.on('error',error=>{console.error(error);process.exitCode=1;});
 const receive=(key,send)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Worker timeout')),30000);tasks.set(key,value=>{clearTimeout(timer);resolve(value);});if(send)worker.postMessage(send);});
 try{
  await receive('ready');
- const unknown=await receive(10,{id:10,method:'load',args:['not-prepared']});assert.match(unknown.error,/jeszcze dostępny/);
- assert.equal((await receive(11,{id:11,method:'readCount'})).result,0,'Unknown regions must not download the default graph');
+ if(!route.swiss){const unknown=await receive(10,{id:10,method:'load',args:['not-prepared']});assert.match(unknown.error,/jeszcze dostępny/);assert.equal((await receive(11,{id:11,method:'readCount'})).result,0,'Unknown regions must not download the default graph');}
  const loaded=await receive(1,{id:1,method:'load',args:[regionId]});
  if(corrupt){assert.match(loaded.error,/niekompletne|nieaktualne/);console.log('Built worker: mismatched data hash rejected — OK');}else{assert.equal(loaded.result.regionId,regionId);
+ if(route.swiss){const a=await receive(2,{id:2,method:'nearest',args:[route.a,'mountain']}),b=await receive(3,{id:3,method:'nearest',args:[route.b,'mountain']});const plan=await receive(4,{id:4,method:'planIds',args:[[a.result.id,b.result.id],'mountain']});assert.ok(plan.result.distance>route.min&&plan.result.distance<route.max);assert.equal(plan.result.elevationDatum,'LN02');assert.equal(plan.result.hasElevation,true);assert.ok(plan.result.points.every(p=>p.length===3&&Number.isFinite(p[2])));assert.equal((await receive(5,{id:5,method:'nearest',args:[[9,47],'mountain']})).error,'OUTSIDE');assert.equal((await receive(6,{id:6,method:'readCount'})).result,1);console.log('Built Swiss worker: Berner Oberland, source snapping, route '+Math.round(plan.result.distance)+' m, LN02 heights, bounded graph — OK');}
+ else {
  const a=await receive(2,{id:2,method:'nearest',args:[route.a]});
  const b=await receive(3,{id:3,method:'nearest',args:[route.b]});
  const plan=await receive(4,{id:4,method:'plan',args:[[a.result.id,b.result.id]]});
@@ -54,5 +56,6 @@ try{
  const unchanged=await receive(21,{id:21,method:'plan',args:[[a.result.id,b.result.id]]});assert.deepEqual(unchanged.result.ids,plan.result.ids,'Avoidance must not change the underlying graph');
  const bad=await receive(5,{id:5,method:'nearest',args:[[14,50]]});assert.match(bad.error,/poza/);
  console.log('Built worker: '+regionId+', snapping, route '+Math.round(plan.result.distance)+' m, restriction mask, unchanged graph, error reply — OK');
+ }
  }
 }finally{await worker.terminate();}

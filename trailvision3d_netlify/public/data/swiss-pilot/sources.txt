@@ -1,5 +1,5 @@
-TRAILVISION — Swiss Alps regional pilot
-Network and place names: ©swisstopo. swissTLM3D Wanderwege, published 28 July 2026; gazetteer reviewed 22 October 2026. Partners: FEDRO, Schweizer Wanderwege, SchweizMobil and cantons.
+TRAILVISION — Bernese Oberland regional route-planning pilot
+Route graph: Berner Oberland, 7.45–8.45°E / 46.35–46.82°N. Network and place names: ©swisstopo. swissTLM3D Wanderwege, published 28 July 2026; gazetteer reviewed 22 October 2026. Partners: FEDRO, Schweizer Wanderwege, SchweizMobil and cantons. Only source-connected paths are joined; features crossing the graph bounds and unreviewed path types are excluded. The bounding box does not imply continuous route coverage.
 https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices
 Imagery: ©swisstopo SWISSIMAGE. Terrain: swisstopo Terrain 3D, generation 20250101.
 Additional terrain credits:
