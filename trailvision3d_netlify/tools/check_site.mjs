@@ -27,6 +27,13 @@ assert.ok(!sitemap.includes('/mapa/'));assert.ok(!sitemap.includes('/404'));
 assert.match(readFileSync(root+'/robots.txt','utf8'),/Sitemap: https:\/\/trailvision\.pl\/sitemap\.xml/);
 assert.match(readFileSync(root+'/404.html','utf8'),/noindex,follow/);
 assert.match(readFileSync(root+'/mapa/index.html','utf8'),/noindex,follow/);
+for(const [path,language] of [['/poradnik/mapy/','pl'],['/en/poradnik/mapy/','en'],['/de/poradnik/mapy/','de']]){
+ const html=readFileSync(root+path+'index.html','utf8');
+ assert.match(html,/map-guide-gallery[\s\S]*<svg[\s\S]*<svg/,'Map guide needs two screen illustrations: '+path);
+ assert.match(html,/data-visit-count/,'Visit count missing from public page: '+path);
+ assert.match(html,new RegExp('<html lang="'+language+'">'),'Guide language mismatch: '+path);
+}
+assert.ok(existsSync(root+'/visit-counter.js'),'Visit counter client missing');
 assert.ok(statSync(root+'/site.css').size<25000);assert.ok(statSync(root+'/site-entry.js').size<1500);
 assert.ok(readFileSync(root+'/images/trailvision-share.png').subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')));
 console.log('SEO verified:',pages.size,'static pages, unique metadata, JSON-LD, links, sitemap and lightweight entry');
