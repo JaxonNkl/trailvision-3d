@@ -48,7 +48,7 @@ test('provider failure leaves weather unavailable without breaking the response 
 });
 test('only explicit weather and restriction APIs invoke Pages Functions; map assets remain static',async()=>{
  const {readFile}=await import('node:fs/promises');const routes=JSON.parse(await readFile(new URL('../public/_routes.json',import.meta.url),'utf8'));
- assert.deepEqual(routes.include,['/api/weather','/api/trail-status','/api/trail-restrictions']);assert.deepEqual(routes.exclude,[]);
+ assert.deepEqual(routes.include,['/api/weather','/api/trail-status','/api/trail-restrictions','/api/visits']);assert.deepEqual(routes.exclude,[]);
 });
 
 test('regional weather uses only its own stations and labels missing observations as model forecasts',async()=>{
