@@ -22,6 +22,11 @@ test('translation switches back through canonical messages including dynamic slo
  assert.equal(de.text(' Zapisz trasę '),' Tour speichern ');
  assert.equal(de.text('Śnieżka'),'Śnieżka');
 });
+test('planner expandable controls translate their isolated text nodes in English and German',()=>{
+ const en=createTranslator(messages,'en'),de=createTranslator(messages,'de');
+ assert.equal(en.text('Więcej opcji'),'More options');assert.equal(de.text('Więcej opcji'),'Weitere Optionen');
+ assert.equal(en.text('Przywróć ostatni szkic'),'Restore last draft');assert.equal(de.text('Przywróć ostatni szkic'),'Letzten Entwurf wiederherstellen');
+});
 test('language selection is explicit, has Polish fallback and preserves region and route query',()=>{
  const url=new URL('https://trailvision.pl/mapa/?region=tatry&trasa=tatry-ornak&lang=de#profile');
  assert.equal(languageFromUrl(url,'en'),'de');assert.equal(url.searchParams.get('trasa'),'tatry-ornak');
