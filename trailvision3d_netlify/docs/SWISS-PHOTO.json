@@ -1,0 +1,13 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Lauterbrunnen_valley_from_Wengen.jpg",
+  "author": "Oleg.o.lyamin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "resize, portrait crop, WebP compression; derivatives under CC BY-SA 4.0",
+  "originalSha256": "38fbd646fc8cc4fe4c8fada0e0da50c57134bcde38ebdf6b329f04d5abe1f62a",
+  "files": {
+    "swiss-alps-landscape-1920.webp": 378724,
+    "swiss-alps-landscape-3840.webp": 1173702,
+    "swiss-alps-portrait-960.webp": 244634
+  }
+}

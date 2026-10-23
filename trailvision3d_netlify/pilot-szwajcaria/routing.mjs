@@ -30,7 +30,7 @@ export function createSwissGraph(source,mode){
  return {graph,original,snap,categories};
 }
 export function planSwissRoute(network,source,points){
- if(!Array.isArray(points)||points.length<2||points.length>8)throw Error('INVALID');
+ if(!Array.isArray(points)||points.length<2||points.length>12)throw Error('INVALID');
  const snapped=points.map(p=>network.snap(p));let plan;
  if(snapped.some(s=>network.graph.component[s.id]!==network.graph.component[snapped[0].id]))throw Error('NO_PATH');
  try{plan=network.graph.plan(snapped.map(p=>p.id));}catch{throw Error('NO_PATH');}
@@ -38,17 +38,24 @@ export function planSwissRoute(network,source,points){
  const stats=analyseRoute({...plan,points:elevated,hasElevation:true},{smooth:true});
  const categoryMetres=[0,0];
  for(let i=1;i<plan.ids.length;i++){const a=plan.ids[i-1],b=plan.ids[i],key=a<b?a+':'+b:b+':'+a;categoryMetres[network.categories.get(key)||0]+=metres(elevated[i-1],elevated[i]);}
- return {points:elevated,distance:stats.distance,up:stats.up,down:stats.down,legs:stats.legs,categoryMetres,snapped,verticalDatum:source.verticalDatum,source:'©swisstopo · swissTLM3D Wanderwege',version:source.version,availability:'unknown',sac:'unknown',dogs:'unknown',direction:'bidirectional-assumption'};
+ return {points:elevated,distance:stats.distance,up:stats.up,down:stats.down,legs:stats.legs,categoryMetres,snapped:snapped.map(p=>({...p,id:network.original[p.id]})),ids:plan.ids.map(id=>network.original[id]),hasElevation:true,elevationState:'ready',elevationSource:'swissTLM3D Wanderwege',elevationDatum:'LN02',verticalDatum:source.verticalDatum,source:'©swisstopo · swissTLM3D Wanderwege',version:source.version,availability:'unknown',sac:'unknown',dogs:'unknown',direction:'bidirectional-assumption'};
 }
 export function createSwissRoutingService(load){
  let pending;const networks=new Map();
  async function source(){if(!pending)pending=Promise.resolve().then(load).catch(error=>{pending=undefined;throw error;});return pending;}
  return async function handle({id,method,args=[]}){
   try{
-   if(!['load','plan'].includes(method))throw Error('INVALID');
+   if(!['load','nearest','plan','planIds'].includes(method))throw Error('INVALID');
    const data=await source();let result;
-   if(method==='load')result={version:data.version,bbox:data.bbox};
-   else {const [points,mode]=args;if(!MODES.includes(mode))throw Error('INVALID');if(!networks.has(mode))networks.set(mode,createSwissGraph(data,mode));result=planSwissRoute(networks.get(mode),data,points);}
+   if(method==='load')result={version:data.version,bbox:data.bbox,regionId:'swiss-alps'};
+   else {
+    const [input,mode]=args;if(!MODES.includes(mode))throw Error('INVALID');if(!networks.has(mode))networks.set(mode,createSwissGraph(data,mode));const network=networks.get(mode);
+    if(method==='nearest'){const snapped=network.snap(input);result={...snapped,id:network.original[snapped.id]};}
+    else {
+     if(method==='planIds'&&(!Array.isArray(input)||input.some(id=>!Number.isInteger(id)||id<0||id>=data.nodes.length)))throw Error('INVALID');
+     const points=method==='planIds'?input.map(id=>data.nodes[id].slice(0,2)):input;result=planSwissRoute(network,data,points);
+    }
+   }
    return {id,result};
   }catch(error){return {id,error:error instanceof Error&&['DATA','INVALID','OUTSIDE','NO_TRAIL','NO_PATH'].includes(error.message)?error.message:'DATA'};}
  };

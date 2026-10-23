@@ -9,7 +9,7 @@ const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const planner=fs.readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8');
 function fixture(){
  const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',value:'',disabled:false,attributes:{},setAttribute(name,value){this.attributes[name]=value;},removeAttribute(name){delete this.attributes[name];},getAttribute(name){return this.attributes[name]??null;},click(){this.clicked=true;}});return elements.get(id);};
- const context=vm.createContext({el,createGpxPreviewDraft,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
+ const context=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:true,el,createGpxPreviewDraft,Cesium:{Cartesian3:{fromDegrees:(...p)=>p},ConstantProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},ConstantPositionProperty:class{constructor(value){this.value=value;}setValue(value){this.value=value;}},Matrix4:{IDENTITY:[]}}});
  const handlers=main.slice(main.indexOf('function selectPlaybackRoute('),main.indexOf('let atlasUi: ReturnType'));
  const play=planner.slice(planner.indexOf('  function play() {'),planner.indexOf('  el("plan-use").onclick = play;'));
  vm.runInContext(ts.transpileModule(`

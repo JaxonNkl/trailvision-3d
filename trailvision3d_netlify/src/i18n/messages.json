@@ -4794,5 +4794,137 @@
   "Zasady dla psów nie pasują do wybranego regionu.": [
     "Dog rules do not match the selected region.",
     "Die Hunderegeln passen nicht zur gewählten Region."
+  ],
+  "Alpy Szwajcarskie": [
+    "Swiss Alps",
+    "Schweizer Alpen"
+  ],
+  "Przygotowywanie zdjęć SWISSIMAGE…": [
+    "Preparing SWISSIMAGE imagery…",
+    "SWISSIMAGE wird vorbereitet…"
+  ],
+  "SWISSIMAGE · teren 3D: swisstopo": [
+    "SWISSIMAGE · 3D terrain: swisstopo",
+    "SWISSIMAGE · 3D-Gelände: swisstopo"
+  ],
+  "Część zdjęć SWISSIMAGE jest niedostępna.": [
+    "Some SWISSIMAGE tiles are unavailable.",
+    "Einige SWISSIMAGE-Kacheln sind nicht verfügbar."
+  ],
+  "Zdjęcia SWISSIMAGE niedostępne. Wyświetlamy OSM.": [
+    "SWISSIMAGE unavailable. Showing OSM.",
+    "SWISSIMAGE nicht verfügbar. OSM wird angezeigt."
+  ],
+  "Plan gotowy. Profil: swissTLM3D · LN02 · wartości przybliżone.": [
+    "Route ready. Profile: swissTLM3D · LN02 · approximate values.",
+    "Route bereit. Profil: swissTLM3D · LN02 · Näherungswerte."
+  ],
+  "swissTLM3D · LN02 · profil przybliżony.": [
+    "swissTLM3D · LN02 · approximate profile.",
+    "swissTLM3D · LN02 · angenähertes Profil."
+  ],
+  "©swisstopo · dostępność szlaków niepotwierdzona.": [
+    "©swisstopo · trail access unconfirmed.",
+    "©swisstopo · Begehbarkeit unbestätigt."
+  ],
+  "Źródła i warunki": [
+    "Sources and terms",
+    "Quellen und Bedingungen"
+  ],
+  "Część szwajcarskich szlaków jest niedostępna.": [
+    "Some Swiss trail tiles are unavailable.",
+    "Einige Schweizer Wegkacheln sind nicht verfügbar."
+  ],
+  "Żółty: piesze · czerwony: górskie · niebieski: alpejskie. Kategorie nie są oceną SAC.": [
+    "Yellow: hiking · red: mountain · blue: alpine. Categories are not SAC grades.",
+    "Gelb: Wanderwege · rot: Bergwanderwege · blau: Alpinwanderwege. Kategorien sind keine SAC-Grade."
+  ],
+  "Dolina Grindelwaldu": [
+    "Grindelwald valley",
+    "Grindelwaldtal"
+  ],
+  "Dolina Lauterbrunnen": [
+    "Lauterbrunnen valley",
+    "Lauterbrunnental"
+  ],
+  "Przełęcz między dolinami": [
+    "Pass between the valleys",
+    "Pass zwischen den Tälern"
+  ],
+  "KARKONOSZE · IZERY · TATRY · BIESZCZADY · ALPY": [
+    "KARKONOSZE · JIZERA · TATRAS · BIESZCZADY · ALPS",
+    "RIESENGEBIRGE · ISERGEBIRGE · TATRA · BIESZCZADY · ALPEN"
+  ],
+  "Wybierz Karkonosze, Izery, Tatry, Bieszczady lub szwajcarski pilot Grindelwald–Lauterbrunnen. Zobacz teren w 3D i zapisz plan, do którego chcesz wrócić.": [
+    "Choose Karkonosze, the Jizera Mountains, Tatras, Bieszczady or the Swiss Grindelwald–Lauterbrunnen pilot. Explore 3D terrain and save your plan.",
+    "Wähle Riesengebirge, Isergebirge, Tatra, Bieszczady oder den Schweizer Pilot Grindelwald–Lauterbrunnen. Entdecke das 3D-Gelände und speichere deinen Plan."
+  ],
+  "Wybierz góry. Znajdź swój kierunek.": [
+    "Choose your mountains. Find your direction.",
+    "Wähle deine Berge. Finde deinen Weg."
+  ],
+  "Pilot Grindelwald–Lauterbrunnen: zaplanuj przejście po szlakach, zobacz teren 3D i zapisz własną trasę.": [
+    "Grindelwald–Lauterbrunnen pilot: plan a hike on trails, explore 3D terrain and save your route.",
+    "Pilot Grindelwald–Lauterbrunnen: Wanderung auf Wegen planen, 3D-Gelände entdecken und Route speichern."
+  ],
+  "Dostępny jest obszar dwóch dolin w regionie Jungfrau, z Wengen, Mürren, Kleine Scheidegg, Männlichen i First. To regionalny pilot; nie obejmuje całej Szwajcarii.": [
+    "The pilot covers two valleys in the Jungfrau region, with Wengen, Mürren, Kleine Scheidegg, Männlichen and First. It does not cover all of Switzerland.",
+    "Der Pilot umfasst zwei Täler der Jungfrau-Region mit Wengen, Mürren, Kleine Scheidegg, Männlichen und First. Er deckt nicht die gesamte Schweiz ab."
+  ],
+  "SZWAJCARIA / PILOT JUNGFRAU": [
+    "SWITZERLAND / JUNGFRAU PILOT",
+    "SCHWEIZ / PILOT JUNGFRAU"
+  ],
+  "Dwie doliny. Twój plan.": [
+    "Two valleys. Your plan.",
+    "Zwei Täler. Dein Plan."
+  ],
+  "Otwórz planer Alp ↗": [
+    "Open the Alps planner ↗",
+    "Alpenplaner öffnen ↗"
+  ],
+  "Dolina Lauterbrunnen z Wengen · Alpy Szwajcarskie": [
+    "Lauterbrunnen valley from Wengen · Swiss Alps",
+    "Lauterbrunnental von Wengen · Schweizer Alpen"
+  ],
+  "Gdzie działa szwajcarski pilot?": [
+    "Where does the Swiss pilot work?",
+    "Wo funktioniert der Schweizer Pilot?"
+  ],
+  "Zaplanuj przejście w swoim tempie": [
+    "Plan a hike at your pace",
+    "Plane deine Wanderung in deinem Tempo"
+  ],
+  "Wybierz start, cel i przystanki. Dopuszczaj szlaki piesze lub piesze i górskie, sprawdź przewyższenia oraz czas z przerwami. Zapisz plan w Moich trasach, odtwórz go w 3D albo pobierz GPX.": [
+    "Choose a start, finish and stops. Allow hiking or hiking and mountain trails, check ascent and time with breaks. Save in My routes, play it in 3D or download GPX.",
+    "Start, Ziel und Zwischenhalte wählen. Wanderwege oder zusätzlich Bergwanderwege erlauben, Höhenmeter und Zeit mit Pausen prüfen. Unter Meine Routen speichern, in 3D abspielen oder GPX herunterladen."
+  ],
+  "Sprawdź warunki przed wyjściem": [
+    "Check conditions before setting out",
+    "Prüfe die Verhältnisse vor dem Aufbruch"
+  ],
+  "Szlaki alpejskie i wspinaczkowe są wyłączone z planowania. Kategorie szlaków nie są oceną SAC. Bieżące zamknięcia, piesze ograniczenia kierunkowe i zasady psów pozostają niepotwierdzone. Dostępność sprawdzaj w oficjalnych komunikatach i na oznakowaniu w terenie.": [
+    "Alpine and climbing routes are excluded. Trail categories are not SAC grades. Current closures, pedestrian direction rules and dog access remain unconfirmed. Check official notices and local signs.",
+    "Alpin- und Kletterwege sind ausgeschlossen. Wegkategorien sind keine SAC-Grade. Aktuelle Sperrungen, Richtungsregeln für Fussgänger und Hunderegeln sind unbestätigt. Offizielle Meldungen und örtliche Beschilderung prüfen."
+  ],
+  "Oficjalna mapa Szwajcarii ↗": [
+    "Official Swiss map ↗",
+    "Offizielle Schweizer Karte ↗"
+  ],
+  "Źródła i warunki ↗": [
+    "Sources and terms ↗",
+    "Quellen und Bedingungen ↗"
+  ],
+  "Zdjęcia i teren: swisstopo SWISSIMAGE / Terrain 3D. Sieć szlaków: swissTLM3D Wanderwege, stan publikacji 28.07.2026. Obrysy GLAMOS SGI2023 wykorzystano jako ostrożnościową maskę wyłączeń lodowców. To nie potwierdza aktualnego stanu lodu i śniegu.": [
+    "Imagery and terrain: swisstopo SWISSIMAGE / Terrain 3D. Trails: swissTLM3D Wanderwege, published 28 July 2026. GLAMOS SGI2023 outlines provide a conservative glacier exclusion mask, not current ice or snow conditions.",
+    "Bilder und Gelände: swisstopo SWISSIMAGE / Terrain 3D. Wegnetz: swissTLM3D Wanderwege, veröffentlicht am 28.07.2026. GLAMOS-SGI2023-Umrisse dienen als vorsichtige Gletscherausschlussmaske, nicht als aktueller Eis- oder Schneebericht."
+  ],
+  "Alpy Szwajcarskie — Grindelwald, Lauterbrunnen i planer 3D | TRAILVISION": [
+    "Swiss Alps — Grindelwald, Lauterbrunnen and 3D planner | TRAILVISION",
+    "Schweizer Alpen — Grindelwald, Lauterbrunnen und 3D-Planer | TRAILVISION"
+  ],
+  "Alpy": [
+    "Alps",
+    "Alpen"
   ]
 }

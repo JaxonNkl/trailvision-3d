@@ -64,3 +64,17 @@ Akceptacja obrazu przez użytkownika uruchomiła etap regionalnego routingu. Nad
 - Chrome/WebGL: start/cel, 23 km między dolinami, dodanie i zmiana kolejności przystanku, wybór punktu na mapie, kategorie, tempo/przerwy, GPX, usunięcie trasy, trzy języki i brak połączenia bez starej linii — poprawne. Graf został pobrany jeden raz podczas całej sesji, a przed dwoma punktami nie był pobierany. Jedna linia i dwa znaczniki dla trasy bez przystanków, zwalniane po wyczyszczeniu.
 - Rozmiary 1440×900, 390×844 i 844×390: poprawne przewijanie panelu, dostęp do GPX, brak poziomego przepełnienia i kadrowanie w widocznej części mapy. Są to rozmiary przeglądarki, nie fizyczne telefony.
 - Nie wykonano audytu terenowego, nie potwierdzono otwarcia szlaków ani prawnych pieszych reguł kierunkowych. Planowanie ma charakter testowy i nie jest rekomendacją bezpieczeństwa.
+
+
+## Integracja na gałęzi testowej — 23.10.2026
+
+- Główny wybór regionów zawiera Alpy Szwajcarskie (wyłącznie zakres Grindelwald–Lauterbrunnen z manifestu). Ten region korzysta bezpośrednio z SWISSIMAGE i Terrain 3D swisstopo, bez tokenu ion. Pozostałe regiony zachowują swoich dostawców.
+- Współdzielony Swiss Worker obsługuje główny planer. Stabilne identyfikatory węzłów źródłowych pozwalają zmieniać kategorię bez pomylenia węzłów między grafami. Oryginalny pilot pozostaje dostępny.
+- Moje trasy zachowują region i kategorię. Opcjonalne pole routingOptions.swissCategory jest zgodne z formatem 3; domyślne mountain jest kanonizowane do braku pola, aby zachować deduplikację. Nie zmieniono klucza localStorage, limitu ani importu starszych formatów.
+- Plan można zapisać, otworzyć i odtworzyć w dotychczasowym podglądzie 3D. Wysokości LN02 opisują profil; kamera i znaczniki używają terenu Cesium, bez traktowania LN02 jako wysokości elipsoidalnej. Przy braku próbek terenu kamera pozostaje wysoko.
+- Kategorie piesze/górskie i zakres pilota są jawne. Zamknięcia, piesza kierunkowość, SAC i zasady psów nadal są nieznane. Nie uruchamiamy polskich danych parkowych ani pogody dla regionu szwajcarskiego. Oficjalny link do komunikatów i pełna atrybucja są dostępne z mapy.
+- Strona główna i strona /swiss-alps/ prowadzą do zintegrowanego planera. Strona regionu ma lekkie responsywne zdjęcie Lauterbrunnen (Oleg.o.lyamin, CC BY-SA 4.0; szczegóły w SWISS-PHOTO.json) i istniejący efekt ruchu tła. Cesium nadal nie ładuje się na stronach katalogu.
+- Kontrole: 326/326 testów Node, strict TypeScript, build, 75 stron SEO, trzy dotychczasowe zbudowane Workery i trzy Pages Functions oraz Swiss built Worker przeszły. Ostrzeżenie rozmiaru silnika Cesium pozostaje; nie mierzono FPS ani RAM.
+- Chrome/WebGL: strona główna → region → planer → Grindelwald–Lauterbrunnen (22.97 km) → zapis → ponowne otwarcie → podgląd 3D. Zapis kategorii pieszej i odtworzenie wyboru po otwarciu, PL/EN/DE oraz 1440×900, 390×844 i 844×390 — poprawne; zero błędów JS/HTTP w tym przebiegu i jedno pobranie grafu. Test rozmiaru okna nie zastępuje fizycznego telefonu.
+- Poprzedni pilot (punkty, kolejność, GPX, mapa, języki) przeszedł regresję. Test kamery dotychczasowego regionu przy ×2 i ×16: po 28 próbek, zero utraty znacznika z ekranu.
+- Publikacja tylko do podglądu PR32. Brak merge i zmian produkcji.

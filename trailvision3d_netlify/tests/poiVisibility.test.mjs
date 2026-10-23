@@ -15,7 +15,7 @@ test('region overview never exposes detailed POIs, even with smart labels disabl
 test('all loading batches create nature entities hidden before yielding or registering them',async()=>{
  const added=[];let batches=0;
  class Value{constructor(...args){this.args=args;}}
- const c=vm.createContext({
+ const c=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:true,
   setTimeout(fn){batches++;assert.ok(added.every(e=>e.show===false&&e.label.show===false));fn();},
   Cesium:{Cartesian3:{fromDegrees:(...p)=>p},Color:{fromCssColorString:s=>s,fromBytes:(...p)=>p,BLACK:'#000'},Cartesian2:Value,VerticalOrigin:{BOTTOM:0},HeightReference:{CLAMP_TO_GROUND:0}},
   viewer:{entities:{add(config){assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;}}},
@@ -36,7 +36,7 @@ test('hand-authored peak and hut points obey overview visibility, including non-
  const fn=source.slice(source.indexOf('function refreshPlaces()'),source.indexOf('for (const id of [\n  "showpeaks"'));
  for(const smart of [true,false]){
   const items=['peak','hut'].map(type=>({place:{type},entity:{show:true,point:{show:true},label:{show:true}}}));
-  const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:65000}},clock:{},scene:{requestRender(){}}},
+  const c=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:true,viewer:{camera:{positionWC:{},positionCartographic:{height:65000}},clock:{},scene:{requestRender(){}}},
    poiLabels:labelStore(),
   refreshOrientationTowns(){},el:id=>({checked:id==='smartlabels'?smart:true}),poiPolicy,poiEntities:items,osmPoiEntities:[],extendedPoiEntities:[],osmGroups:{viewpoints:[]},placeWorld:()=>({}),overlaysEnabled:()=>true,
    Cesium:{Cartesian3:{distance:()=>1000}},setGraphicVisibility:(graphic,visible)=>{graphic.show=visible;}
@@ -52,7 +52,7 @@ test('collision-hidden labels are not toggled on and off at every refresh',()=>{
  class Property{constructor(value){this.value=value;this.changes=0;}getValue(){return this.value;}setValue(value){if(this.value!==value)this.changes++;this.value=value;}}
  const entity=()=>({show:false,position:{getValue:()=>({})},label:{show:new Property(false),text:new Property('Test')}});
  const a=entity(),b=entity();
- const c=vm.createContext({viewer:{camera:{positionWC:{},positionCartographic:{height:1000}},clock:{},scene:{requestRender(){},globe:{getHeight:()=>1000}},canvas:{clientWidth:1200,clientHeight:800}},
+ const c=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:true,viewer:{camera:{positionWC:{},positionCartographic:{height:1000}},clock:{},scene:{requestRender(){},globe:{getHeight:()=>1000}},canvas:{clientWidth:1200,clientHeight:800}},
   poiLabels:labelStore(),
   refreshOrientationTowns(){},el:()=>({checked:true}),poiPolicy,poiEntities:[],osmPoiEntities:[],extendedPoiEntities:[{category:'rocks',entity:a},{category:'rocks',entity:b}],osmGroups:{viewpoints:[]},overlaysEnabled:()=>true,terrainReady:true,
   Cesium:{Cartesian3:{distance:()=>1000,fromRadians:()=>({})},Cartographic:{fromCartesian:()=>({})},SceneTransforms:{worldToWindowCoordinates:()=>({x:600,y:400})}},

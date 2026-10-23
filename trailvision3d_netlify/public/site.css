@@ -71,3 +71,5 @@
 .language-nav{display:flex;gap:4px;align-items:center;flex-shrink:0}.language-nav a{padding:8px 7px;font-size:12px;border:1px solid transparent;border-radius:6px}.language-nav a[aria-current]{border-color:#8bdac5;color:#a3efd9}.site-header{flex-wrap:wrap;gap:12px}.site-header>nav:first-of-type{flex-wrap:wrap;gap:12px}@media(max-width:700px){.site-header>.language-nav{margin-left:auto}.site-header>nav:first-of-type{order:3;width:100%;justify-content:flex-start;gap:10px}.site-header>nav:first-of-type .button{margin-left:auto}.site-header>.language-nav a{padding:8px 6px}.site-header{gap:8px}}
 
 .site-header .language-nav a[data-language]{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px}
+
+.mountain-region .page-intro .button.primary{color:#f3f2e8}

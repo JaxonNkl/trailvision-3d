@@ -9,6 +9,7 @@ export const REGIONS=Object.freeze([Object.freeze({
  // Preserve the existing verified cache on upgrades.
  routingCache:'trailvision-routing-cache',elevationCache:'trailvision-elevation-cache',
 }),...[
+ {id:'swiss-alps',name:'Alpy Szwajcarskie',bbox:[7.85,46.55,8.13,46.70],routingVersion:'jungfrau-swisstlm3d-2026-07-28-v1',countries:'CH · Grindelwald–Lauterbrunnen',opening:{longitude:8.005,latitude:46.575,height:2300,heading:165,pitch:-32,range:18000}},
  {id:'tatry',name:'Tatry',bbox:[19.45,49.0,20.5,49.45],routingVersion:'tatry-2026-10-18-v1',countries:'PL · SK',
   opening:{longitude:19.9817,latitude:49.2319,height:2030,heading:330,pitch:-24,range:15000},
   links:[{name:'Komunikat TPN',url:'https://tpn.gov.pl/komunikat-turystyczny'},{name:'Zasady TANAP',url:'https://www.tanap.sk/pesia-turistika/'}]},

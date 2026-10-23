@@ -30,6 +30,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  discoverPane.append(search);
  const suggestions:Record<string,string[][]>={
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
+  'swiss-alps':[['Grindelwald','Dolina Grindelwaldu'],['Lauterbrunnen','Dolina Lauterbrunnen'],['Kleine Scheidegg','Przełęcz między dolinami']],
   tatry:[['Kasprowy Wierch','Na głównej grani Tatr'],['Morskie Oko','Jezioro w Dolinie Rybiego Potoku'],['Murowaniec','Schronisko na Hali Gąsienicowej']],
   bieszczady:[['Tarnica','Najwyższy szczyt polskich Bieszczadów'],['Chatka Puchatka','Schron na Połoninie Wetlińskiej'],['Wielka Rawka','Panorama połonin']],
  };
@@ -46,7 +47,8 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  advanced.append(el('terrain-connection-status').parentElement!,layerSection.querySelector('.terrain-controls')!,layerSection.querySelector('.poi-controls')!);
  const legend=layerSection.querySelector('.map-legend')!;basic.append(legend);
  const trails=basic.querySelector<HTMLInputElement>('#osm-trails')!;
- installTrailColorUi(trails);
+ if(ACTIVE_REGION.id!=='swiss-alps')installTrailColorUi(trails);
+ else {legend.textContent='Żółty: piesze · czerwony: górskie · niebieski: alpejskie. Kategorie nie są oceną SAC.';for(const id of ['osm-surface','osm-viewpoints']){const control=advanced.querySelector<HTMLInputElement>('#'+id)!;control.disabled=true;control.closest('label')!.hidden=true;} }
  const showLegend=()=>{(legend as HTMLElement).hidden=!trails.checked;};trails.addEventListener('change',showLegend);showLegend();
  const summary=layerSection.querySelector('summary')!;layerSection.replaceChildren(summary,basic,advanced);
  const health=el('terrain-health');health.classList.add('map-health');document.querySelector('#app')!.append(health);
