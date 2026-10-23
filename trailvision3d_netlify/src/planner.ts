@@ -633,8 +633,9 @@ export function createPlanner(options: Options) {
   if(!isSwiss)restrictionUi=installRestrictions(el('plan-restrictions-mount'),{points:()=>result?.points,viewer:options.viewer,changed:(next,force)=>{if(force||next.day!==lastAccess.day||next.avoid!==lastAccess.avoid||next.dog!==lastAccess.dog){lastAccess={day:next.day,avoid:next.avoid,dog:next.dog};void calculate();}}});
   if(restrictionUi)lastAccess=restrictionUi.settings();
   render();
-  async function previewTrip(waypoints:{point:number[];name:string}[]){
-    const network=await loadGraph();const snapped=[];
+  async function previewTrip(waypoints:{point:number[];name:string}[],swissCategory?:string){
+    if(isSwiss&&swissCategory&&['hiking','mountain'].includes(swissCategory)){category.value=swissCategory;graph?.setCategory?.(swissCategory);updateSwissLabels();}
+    const network=await loadGraph();if(isSwiss&&swissCategory)network.setCategory?.(swissCategory);const snapped=[];
     for(const waypoint of waypoints)snapped.push(await network.nearest(waypoint.point));
     const accessData=await loadTrailRestrictions(ACTIVE_REGION.id),access=restrictionUi?.settings();
     const dogData=access?.dog?await loadDogAccess(ACTIVE_REGION.id):undefined;
@@ -642,7 +643,9 @@ export function createPlanner(options: Options) {
   }
   async function openTrip(waypoints:{point:number[];name:string}[],schedule:any){
     if(pointQueue.pending)return false;
+    if(isSwiss&&['hiking','mountain'].includes(schedule?.swissCategory)){category.value=schedule.swissCategory;graph?.setCategory?.(schedule.swissCategory);updateSwissLabels();}
     const ticket=++operation,network=await loadGraph(),snapped:Waypoint[]=[];
+    if(isSwiss&&schedule?.swissCategory)network.setCategory?.(schedule.swissCategory);
     for(const waypoint of waypoints){const p=await network.nearest(waypoint.point);if(ticket!==operation)return false;snapped.push({...p,name:waypoint.name});}
     if(ticket!==operation)return false;
     reveal();if(!commitPlan({points:snapped,destinationSet:true,pendingEnd:undefined,schedule:normaliseSchedule(schedule)}))void calculate();
