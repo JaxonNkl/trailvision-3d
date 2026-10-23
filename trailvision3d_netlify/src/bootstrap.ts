@@ -1,7 +1,7 @@
 import './style.css';
 import './install';
 import {MOUNTAIN_CHOICES,needsMountainChoice,mountainUrl} from './mapEntry.mjs';
-import {regionFromSearch} from './activeRegion.mjs';
+import {activeMountainName} from './activeRegion.mjs';
 import {initializeLanguage,languageControl} from './i18n/runtime.mjs';
 async function boot(){
 await initializeLanguage();
@@ -22,7 +22,7 @@ if(needsMountainChoice(location.search)){
  dialog.addEventListener('cancel',event=>{event.preventDefault();dialog.close();root.querySelector<HTMLButtonElement>('#choose-mountains')!.focus();});
  root.querySelector<HTMLButtonElement>('#choose-mountains')!.onclick=()=>dialog.showModal();
 }else{
-root.innerHTML='<section class="startup" aria-label="Uruchamianie mapy"><div class="startup-logo">△ TRAILVISION</div><h1>Twoja następna wyprawa</h1><p role="status">Przygotowujemy mapę: '+regionFromSearch(location.search).name+'…</p><button type="button" hidden>Spróbuj ponownie</button></section>';
+root.innerHTML='<section class="startup" aria-label="Uruchamianie mapy"><div class="startup-logo">△ TRAILVISION</div><h1>Twoja następna wyprawa</h1><p role="status">Przygotowujemy mapę: '+activeMountainName()+'…</p><button type="button" hidden>Spróbuj ponownie</button></section>';
 // Give the lightweight shell a paint before downloading/evaluating the 3D app.
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  void import('./main').catch(()=>{
