@@ -1,5 +1,6 @@
 // Optimized derivatives retain each photograph's original licence.
 export const REGION_PHOTOS={
+ 'swiss-alps':{author:'Oleg.o.lyamin',file:'Lauterbrunnen valley from Wengen.jpg',location:'Dolina Lauterbrunnen z Wengen · Alpy Szwajcarskie',width:4272,height:2403,license:'4.0'},
  izery:{author:'Mars 2002',file:'Jizerka-Panorama-2008.jpg',location:'Jizerka · Góry Izerskie',width:4524,height:1954},
  tatry:{author:'Michal Klajban',file:'Vysoké Tatry, výhled z vrcholu Rysy, září 2011 (30).JPG',location:'Widok z Rysów · Tatry',width:4000,height:3000},
  bieszczady:{author:'Lech_Darski',file:'Bieszczady. Widok na Połoninę Caryńską z Połoniny Małej Rawki. - panoramio.jpg',location:'Połonina Caryńska z Małej Rawki · Bieszczady',width:5184,height:2350},
@@ -12,5 +13,5 @@ export function photoScene(id){
 export function photoCredit(id){
  const photo=REGION_PHOTOS[id];
  if(!photo)return '';
- return `<p class="photo-credit">Zdjęcie tła: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file.replaceAll(' ','_'))}" target="_blank" rel="noopener noreferrer">${photo.author} / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · kompresja i kadrowanie; wersje po zmianach na tej samej licencji. <a href="/images/${id}-landscape-3840.webp">Pobierz zdjęcie</a></p>`;
+ return `<p class="photo-credit">Zdjęcie tła: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file.replaceAll(' ','_'))}" target="_blank" rel="noopener noreferrer">${photo.author} / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/${photo.license||'3.0'}/" target="_blank" rel="noopener noreferrer">CC BY-SA ${photo.license||'3.0'}</a> · kompresja i kadrowanie; wersje po zmianach na tej samej licencji. <a href="/images/${id}-landscape-3840.webp">Pobierz zdjęcie</a></p>`;
 }

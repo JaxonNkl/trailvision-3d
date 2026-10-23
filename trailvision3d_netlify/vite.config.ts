@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     manifest: true,
     rollupOptions: {
-      input: { main: "index.html", map: "mapa/index.html", modelPreview: "model-preview.html" },
+      input: { main: "index.html", map: "mapa/index.html", modelPreview: "model-preview.html", swissPilot: "pilot-szwajcaria/index.html" },
       output: {
         // Keep pure shader strings and math/geometry separate from the engine.
         // Avoid splitting interdependent Scene/Renderer classes across chunks.

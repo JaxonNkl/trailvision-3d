@@ -36,7 +36,7 @@ test('build translation preserves identifiers, types, user names and data fields
  assert.match(output,/name: 'Śnieżka'/);assert.ok(output.includes("p.name === 'Obserwatorium na Śnieżce'"));assert.match(output,/textContent = item.name/);assert.ok(output.includes('__tvT("Zapisz tras\\u0119")'));assert.match(output,/__tvTT/);assert.match(output,/type Mode = 'plan' \| 'playback'/);
 });
 test('public English and German pages are complete static alternatives with reciprocal SEO links',()=>{
- const pages=sitePages();assert.equal(pages.size,72);
+ const pages=sitePages();assert.equal(pages.size,75);
  for(const [path,html] of pages){const lang=path.startsWith('/en/')?'en':path.startsWith('/de/')?'de':'pl';assert.ok(html.includes('<html lang="'+lang+'">'));for(const alternate of ['pl','en','de','x-default'])assert.ok(html.includes('hreflang="'+alternate+'"'));assert.ok(html.includes('rel="canonical" href="'+ORIGIN+path+'"'));if(lang!=='pl'){assert.ok(!html.includes('>Zaplanuj trasę<'));assert.ok(html.includes('lang='+lang));}}
  assert.match(pages.get('/en/'),/Your mountains/);assert.match(pages.get('/de/'),/Deine Berge/);
 });

@@ -6,11 +6,11 @@ import ts from 'typescript';
 import {Cartesian3,Cartographic,Math as CesiumMath,HeadingPitchRange} from 'cesium';
 const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const focus=source.slice(source.indexOf('function focusOnWalker('),source.indexOf('\nfunction update() {'));
-function fixture({length=120000,rate=16,fps=60,smooth=10,terrain=true,elevated=true,ground=1100}={}){
+function fixture({length=120000,rate=16,fps=60,smooth=10,terrain=true,elevated=true,ellipsoidal=true,ground=1100}={}){
  let terrainHeight=ground;const calls=[];
  const sample=f=>[15+f*.8,50.7+Math.sin(f*24)*.02,1200,40];
  const viewer={scene:{globe:{getHeight:()=>terrainHeight}},camera:{lookAt(target,offset){calls.push({target:Cartesian3.clone(target),heading:offset.heading,pitch:offset.pitch,range:offset.range});}}};
- const context=vm.createContext({viewer,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
+ const context=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:ellipsoidal,viewer,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
  vm.runInContext(`let activeRoute='gpx',mode='drone',freeCamera=false,fraction=.1,total=${length},terrainReady=${terrain},routeElevationAvailable=${elevated},cinematic=true,smoothness=${smooth};let cameraTarget,cameraHeading,cameraPitch,cameraRange,cameraGround;`+ts.transpileModule(focus,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {calls,sample,run:code=>vm.runInContext(code,context),height:value=>{terrainHeight=value;},step(){vm.runInContext(`fraction=Math.min(1,fraction+${rate/300/fps});focusOnWalker(${1/fps});`,context);return sample(vm.runInContext('fraction',context));}};
 }
@@ -39,4 +39,9 @@ test('GPX heights remain the camera fallback when terrain tiles have not arrived
 test('hiker mode follows without lag and free camera/overview remain under user control',()=>{
  const f=fixture();f.run("mode='hiker'");const p=f.step();assert.ok(Cartesian3.distance(f.calls.at(-1).target,Cartesian3.fromDegrees(p[0],p[1],1102.3))<.000001);assert.equal(f.calls.at(-1).range,32);
  for(const code of ["freeCamera=true","freeCamera=false;mode='overview'","mode='drone';activeRoute=null"]){const count=f.calls.length;f.run(code);f.step();assert.equal(f.calls.length,count);}
+});
+
+test('LN02 source heights are not used as ellipsoidal camera fallback while Swiss terrain is missing',()=>{
+ const f=fixture({ground:undefined,elevated:true,ellipsoidal:false});f.height(undefined);f.step();assert.equal(f.calls.at(-1).range,8000);
+ f.height(2000);f.step();assert.ok(f.calls.at(-1).range<8000);
 });

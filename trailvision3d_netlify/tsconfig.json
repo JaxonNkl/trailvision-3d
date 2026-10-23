@@ -25,6 +25,8 @@
     "src/**/*.json",
     "public/data/routing.json",
     "public/data/trail-display.json",
-    "vite.config.ts"
+    "vite.config.ts",
+    "pilot-szwajcaria/**/*.ts",
+    "pilot-szwajcaria/**/*.mjs"
   ]
 }

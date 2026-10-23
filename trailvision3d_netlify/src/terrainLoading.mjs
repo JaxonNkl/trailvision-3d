@@ -4,10 +4,10 @@ export async function withTimeout(operation,milliseconds=15000){
  try{return await Promise.race([Promise.resolve().then(operation),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('terrain-timeout')),milliseconds);})]);}
  finally{clearTimeout(timer);}
 }
-export async function loadTerrain({token,create,validate,timeout=15000}){
- if(!token?.trim())return {state:'missing',message:'Teren 3D nie jest skonfigurowany.'};
+export async function loadTerrain({token,create,validate,timeout=15000,publicService=false}){
+ if(!publicService&&!token?.trim())return {state:'missing',message:'Teren 3D nie jest skonfigurowany.'};
  try{
-  const provider=await withTimeout(async()=>{const value=await create(token.trim());if(validate)await validate(value);return value;},timeout);
+  const provider=await withTimeout(async()=>{const value=await create(token?.trim()||'');if(validate)await validate(value);return value;},timeout);
   return {state:'ready',provider,message:'Teren 3D aktywny'};
  }catch(error){
   const denied=[401,403].includes(error?.statusCode)||[401,403].includes(error?.response?.status);

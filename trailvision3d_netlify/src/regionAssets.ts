@@ -1,5 +1,6 @@
 const loaders:Record<string,()=>Promise<any>>={
  'karkonosze-izery':()=>import('./datasets/assetsKarkonosze'),
+ 'swiss-alps':()=>import('./datasets/assetsSwiss'),
  'tatry':()=>import('./datasets/assetsTatry'),
  'bieszczady':()=>import('./datasets/assetsBieszczady'),
 };

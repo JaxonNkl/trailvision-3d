@@ -1,3 +1,8 @@
+import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from './swissUx.mjs';
+import {PLACES} from '../pilot-szwajcaria/route-copy.mjs';
+import {swissGpx} from '../pilot-szwajcaria/routing.mjs';
+import {ROUTE_COPY} from '../pilot-szwajcaria/route-copy.mjs';
+import {currentLanguage} from './i18n/runtime.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {loadTrailRestrictions,loadDogAccess} from './trailRestrictionsClient';
 import {validDay} from './trailRestrictions.mjs';
@@ -63,6 +68,39 @@ export function createPlanner(options: Options) {
     '<span>Kliknij na mapie, aby dodać punkt trasy.</span><button id="plan-done">Zakończ wybieranie</button>';
   document.querySelector("#app")!.append(banner);
   const el = (id: string) => document.getElementById(id)!;
+  const isSwiss=ACTIVE_REGION.id==='swiss-alps';
+  const category=document.createElement('select');category.id='swiss-route-category';
+  for(const value of ['mountain','hiking']){const option=document.createElement('option');option.value=value;category.append(option);}
+  const swissQuick=document.createElement('section'),quickHeading=document.createElement('strong');
+  const swissCopy=()=>SWISS_UX[currentLanguage() as keyof typeof SWISS_UX]||SWISS_UX.pl;
+  let coverage:Cesium.Entity|undefined;let updateSwissLabels=()=>{};
+  function showCoverage(focus=false){
+    const viewer=options.viewer();if(!isSwiss||!viewer)return;
+    const [w,s,e,n]=SWISS_BOUNDS;
+    if(!coverage)coverage=viewer.entities.add({name:swissCopy().boundary,polyline:{positions:Cesium.Cartesian3.fromDegreesArray([w,s,e,s,e,n,w,n,w,s]),width:2,clampToGround:true,material:Cesium.Color.fromCssColorString('#e9c47c').withAlpha(0.85)}});
+    if(focus){options.pause();viewer.camera.flyTo({destination:Cesium.Rectangle.fromDegrees(w,s,e,n),duration:0.7});}
+    viewer.scene.requestRender();
+  }
+  if(isSwiss){
+   const mount=el('plan-restrictions-mount'),label=document.createElement('label'),caption=document.createElement('span'),note=document.createElement('p'),link=document.createElement('a'),description=document.createElement('p'),details=document.createElement('details'),summary=document.createElement('summary'),scope=document.createElement('div'),scopeText=document.createElement('strong'),coverageButton=document.createElement('button'),unknown=document.createElement('p');
+   mount.className='swiss-planning-intro';mount.setAttribute('translate','no');
+   label.className='select-label';label.append(caption,category);description.id='swiss-category-help';description.className='swiss-category-help';category.setAttribute('aria-describedby',description.id);
+   note.className='swiss-routing-note';link.href='https://map.geo.admin.ch/#/map?lang=en&center=2642000,1162000&z=8&topic=ech&layers=ch.swisstopo.swisstlm3d-wanderwege;ch.astra.wanderland-sperrungen_umleitungen';link.target='_blank';link.rel='noopener noreferrer';
+   coverageButton.type='button';coverageButton.id='swiss-coverage';coverageButton.onclick=()=>showCoverage(true);scope.className='swiss-coverage-row';scope.append(scopeText,coverageButton);unknown.className='swiss-access-note';
+   details.append(summary,note,link);mount.append(scope,label,description,unknown,details);
+   const fields=el('plan-start-input').closest('.route-fields')!;fields.before(mount,swissQuick);swissQuick.className='swiss-quick-start';swissQuick.setAttribute('translate','no');swissQuick.append(quickHeading);
+   const choices=document.createElement('div');choices.className='swiss-quick-choices';swissQuick.append(choices);
+   for(const place of PLACES.filter(p=>['grindelwald','lauterbrunnen','wengen'].includes(p.id))){const button=document.createElement('button');button.type='button';button.dataset.swissPlace=place.id;button.textContent=place.id==='grindelwald'?'Grindelwald':place.name;button.onclick=async()=>{mapSelection.stop();await add(place.point,button.textContent!,points.length?'end':'start');};choices.append(button);}
+   const labels=()=>{const copy=ROUTE_COPY[currentLanguage() as keyof typeof ROUTE_COPY]||ROUTE_COPY.pl,ux=swissCopy();scopeText.textContent=ux.scope;coverageButton.textContent=ux.coverage;caption.textContent=copy.mode;for(const option of category.options)option.textContent=copy[option.value as 'hiking'|'mountain'];description.textContent=ux[category.value as 'hiking'|'mountain'];unknown.textContent=ux.unknown;summary.textContent=ux.details;note.textContent=copy.scope+' '+copy.unknown;link.textContent=currentLanguage()==='de'?'Offizielle Karte':currentLanguage()==='en'?'Official map':'Oficjalna mapa';updateSwissQuick();};
+   updateSwissLabels=labels;category.addEventListener('change',labels);document.addEventListener('trailvision:language',labels);
+   // Run once state has been initialized below; no network request or camera change.
+   queueMicrotask(labels);document.addEventListener('atlas:places-ready',()=>showCoverage());
+   document.querySelector('.route-disclaimer')!.textContent='©swisstopo · dostępność szlaków niepotwierdzona.';
+  }
+  function updateSwissQuick(){if(!isSwiss)return;swissQuick.hidden=points.length>=2;quickHeading.textContent=points.length?swissCopy().end:swissCopy().start;for(const button of swissQuick.querySelectorAll<HTMLButtonElement>('button')){const place=PLACES.find(p=>p.id===button.dataset.swissPlace)!;button.disabled=Boolean(pointQueue.pending)||points.some(p=>Math.hypot(p.point[0]-place.point[0],p.point[1]-place.point[1])<0.0001);}}
+  const selectedRoutingOptions=()=>isSwiss&&category.value==='hiking'?{routingOptions:{swissCategory:'hiking'}}:{};
+  function restoreCategory(record:any){if(isSwiss){category.value=record.routingOptions?.swissCategory||'mountain';graph?.setCategory?.(category.value);updateSwissLabels();}}
+  category.onchange=()=>{pointQueue.cancel();pendingLabels.clear();++operation;graph?.setCategory?.(category.value);void calculate();};
   const enabled = el("plan-enabled") as HTMLInputElement;
   let graph: any;
   let graphRequest: Promise<any> | undefined;
@@ -74,6 +112,7 @@ export function createPlanner(options: Options) {
   let operation=0;
   const pendingLabels=new Map<string,{id:number;name:string}>();let choice=0;
   const pointQueue=createPointQueue((count:number)=>{
+    updateSwissQuick();
     el('plan-pending').hidden=!count;
     (el('plan-use') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
@@ -145,7 +184,7 @@ export function createPlanner(options: Options) {
     if (!graphRequest) {
       status("Przygotowujemy szlaki do planowania. Pierwsze wczytanie może potrwać chwilę.");
       graphRequest = createRoutingClient(ACTIVE_REGION.id)
-        .then(client=>{graph=client;return graph;})
+        .then(client=>{graph=client;if(isSwiss)graph.setCategory(category.value);return graph;})
         .catch((error) => {
           graphRequest = undefined;
           throw error;
@@ -172,6 +211,7 @@ export function createPlanner(options: Options) {
     el('plan-edit-input').setAttribute('aria-expanded','false');
   }
   function syncFields(){
+    updateSwissQuick();
     const start=el('plan-start-input') as HTMLInputElement,end=el('plan-end-input') as HTMLInputElement;
     if(document.activeElement!==start)start.value=pendingLabels.get('start')?.name||points[0]?.name||'';
     if(document.activeElement!==end)end.value=pendingLabels.get('end')?.name||pendingEnd?.name||(destinationSet?points.at(-1)?.name||'':'');
@@ -269,7 +309,7 @@ export function createPlanner(options: Options) {
         key,
         JSON.stringify({
           version: graph?.version,
-          regionId:graph?.regionId??ACTIVE_REGION.id,
+          regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),
           schedule:lastValidSchedule,
           destinationSet,
           pendingEnd:pendingEnd?{point:pendingEnd.point,name:pendingEnd.name}:undefined,
@@ -382,7 +422,7 @@ export function createPlanner(options: Options) {
       render();
       if(fitAfterRevision===current){fitAfterRevision=undefined;fit();}
       status("Plan gotowy. Fioletowa linia pokazuje przebieg po sieci.");
-      if(result.hasElevation)status('Plan gotowy. Profil: Copernicus GLO-30 (DSM) · wartości przybliżone.');
+      if(result.hasElevation)status(isSwiss?'Plan gotowy. Profil: swissTLM3D · LN02 · wartości przybliżone.':'Plan gotowy. Profil: Copernicus GLO-30 (DSM) · wartości przybliżone.');
       else if (options.terrain() && options.viewer())void fetchElevations(result,current);
       else status('Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.');
     } catch (error) {
@@ -418,6 +458,7 @@ export function createPlanner(options: Options) {
     show = true,
     current:()=>boolean = ()=>true,
   ) {
+    if(isSwiss&&!insideSwissPilot(point)){status(swissCopy().outside);return false;}
     const target=editingIndex,id=++choice;
     if(role==='edit'&&target===undefined){status('Wybierz punkt, który chcesz zmienić.');return false;}
     if(!options.viewer()){status('Poczekaj na uruchomienie mapy.');return false;}
@@ -485,7 +526,7 @@ export function createPlanner(options: Options) {
 
   el("plan-export").onclick = () => {
     if (!result||pointQueue.pending) return;
-    const blob = new Blob([toGpx(result.points)], {
+    const blob = new Blob([isSwiss?swissGpx(result):toGpx(result.points)], {
       type: "application/gpx+xml",
     });
     const url = URL.createObjectURL(blob);
@@ -504,6 +545,7 @@ export function createPlanner(options: Options) {
         return;
       }
       assertPlanRegion(stored,ACTIVE_REGION.id);
+      restoreCategory(stored);
       const schedule=normaliseSchedule(stored.schedule);
       const network = await loadGraph();
       const restored: Waypoint[] = [];
@@ -562,7 +604,7 @@ export function createPlanner(options: Options) {
       if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
     },
   });
-  const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
+  const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
     draft:savedDraft,
@@ -572,6 +614,7 @@ export function createPlanner(options: Options) {
       assertPlanRegion(record,ACTIVE_REGION.id);
       pointQueue.cancel();pendingLabels.clear();const ticket=++operation;mapSelection.stop();closeEditor();reveal();
       try{
+        restoreCategory(record);
         const schedule=normaliseSchedule(record.schedule);
         const network=await loadGraph();if(ticket!==operation)return false;
         const restored:Waypoint[]=[];
@@ -587,8 +630,8 @@ export function createPlanner(options: Options) {
     },
   });
   let lastAccess={day:"",avoid:true,dog:false};
-  restrictionUi=installRestrictions(el('plan-restrictions-mount'),{points:()=>result?.points,viewer:options.viewer,changed:(next,force)=>{if(force||next.day!==lastAccess.day||next.avoid!==lastAccess.avoid||next.dog!==lastAccess.dog){lastAccess={day:next.day,avoid:next.avoid,dog:next.dog};void calculate();}}});
-  lastAccess=restrictionUi.settings();
+  if(!isSwiss)restrictionUi=installRestrictions(el('plan-restrictions-mount'),{points:()=>result?.points,viewer:options.viewer,changed:(next,force)=>{if(force||next.day!==lastAccess.day||next.avoid!==lastAccess.avoid||next.dog!==lastAccess.dog){lastAccess={day:next.day,avoid:next.avoid,dog:next.dog};void calculate();}}});
+  if(restrictionUi)lastAccess=restrictionUi.settings();
   render();
   async function previewTrip(waypoints:{point:number[];name:string}[]){
     const network=await loadGraph();const snapped=[];

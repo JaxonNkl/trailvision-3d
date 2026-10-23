@@ -7,6 +7,7 @@ export function capturePreviewDraft(draft){
  if(!draft)return;
  return {...draft,points:draft.points.map(p=>({name:p.name,point:[...p.point]})),
   track:draft.track?{...draft.track,points:draft.track.points.map(p=>[...p])}:undefined,
+  routingOptions:draft.routingOptions?{...draft.routingOptions}:undefined,
   schedule:draft.schedule?{...draft.schedule}:undefined,stats:draft.stats?{...draft.stats}:undefined};
 }
 export function findPreviewRecord(library,draft){

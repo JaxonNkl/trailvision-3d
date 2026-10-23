@@ -6,6 +6,9 @@ import type { createSurfaceRenderer } from "./surfaceRenderer";
 import {ACTIVE_REGION} from "./activeRegion.mjs";
 import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
 import {loadRegionAssets} from "./regionAssets";
+const isSwiss=ACTIVE_REGION.id==='swiss-alps';
+let regionalAssets:any,swissTrailLayer:Cesium.ImageryLayer|undefined;
+let routeHeightsEllipsoidal=true;
 let trailDisplayManifest:any,surfaceDisplayManifest:any;
 import * as Cesium from "cesium";
 
@@ -240,8 +243,8 @@ function focusOnWalker(dt = 1 / 60) {
   const terrainHeight = viewer.scene.globe.getHeight(cartographic);
   // Missing tiles must not freeze tracking at the previous location. Keep a
   // wide, elevated view until terrain arrives; route elevation stays unknown.
-  const waitingForTerrain = terrainReady && !routeElevationAvailable && terrainHeight === undefined;
-  const ground = terrainReady ? (terrainHeight ?? (routeElevationAvailable ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
+  const waitingForTerrain = terrainReady && (!routeElevationAvailable||!routeHeightsEllipsoidal) && terrainHeight === undefined;
+  const ground = terrainReady ? (terrainHeight ?? ((routeElevationAvailable&&routeHeightsEllipsoidal) ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
   cameraGround = ground;
   const desiredTarget = Cesium.Cartesian3.fromDegrees(
     p[0],
@@ -578,7 +581,7 @@ async function loadOsmPoiLabels() {
         lon,
         elevation:
           t.ele && Number.isFinite(Number(t.ele)) ? Number(t.ele) : undefined,
-        source: "OpenStreetMap · lokalny katalog",
+        source: isSwiss?"swisstopo · lokalny katalog nazw":"OpenStreetMap · lokalny katalog",
         entity: e,
       });
     }
@@ -602,6 +605,7 @@ let extendedPoiLoading = false;
 const extendedPoiReady = new Set<ExtendedPoiCategory>();
 const localOsmRequests = new Map<string, Promise<any[]>>();
 function loadLocalOsm(category: string): Promise<any[]> {
+  if(isSwiss)return Promise.resolve(regionalAssets?.catalog?.[category]||[]);
   let pending = localOsmRequests.get(category);
   if (!pending) {
     pending = fetch(ACTIVE_REGION.dataPath+category+".json")
@@ -644,7 +648,7 @@ function addOrientationTowns(){
       heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY,
     }});
     orientationEntities.push({...town,entity});
-    registerObject({name:town.name,category:"Miejscowość",lat:town.lat,lon:town.lon,source:"OpenStreetMap · lokalny katalog",entity});
+    registerObject({name:town.name,category:"Miejscowość",lat:town.lat,lon:town.lon,source:isSwiss?"swisstopo · lokalny katalog nazw":"OpenStreetMap · lokalny katalog",entity});
   }
 }
 function refreshOrientationTowns(){
@@ -773,7 +777,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
       lon,
       elevation:
         t.ele && Number.isFinite(Number(t.ele)) ? Number(t.ele) : undefined,
-      source: "OpenStreetMap · lokalny katalog",
+      source: isSwiss?"swisstopo · lokalny katalog nazw":"OpenStreetMap · lokalny katalog",
       entity,
     });
   }
@@ -1560,6 +1564,11 @@ function showOsmGroup(group: string, show: boolean) {
     }
     return;
   }
+  if(group==='trails'&&isSwiss){
+    if(swissTrailLayer&&viewer){viewer.imageryLayers.remove(swissTrailLayer,true);swissTrailLayer=undefined;}
+    if(show&&overlaysEnabled()&&viewer){const provider=new Cesium.UrlTemplateImageryProvider({url:regionalAssets.swiss.tileUrl(regionalAssets.swiss.TRAIL_LAYER),tilingScheme:new Cesium.WebMercatorTilingScheme(),rectangle:Cesium.Rectangle.fromDegrees(...regionalAssets.swiss.SWISS_BOUNDS as [number,number,number,number]),maximumLevel:18,credit:'©swisstopo · FEDRO / Schweizer Wanderwege / SchweizMobil / Kantone'});swissTrailLayer=viewer.imageryLayers.addImageryProvider(provider);provider.errorEvent.addEventListener(()=>{el('terrain-status').textContent='Część szwajcarskich szlaków jest niedostępna.';});}
+    viewer?.scene.requestRender();return;
+  }
   if(group==='trails'){
     if(!show||!overlaysEnabled()){trailRenderer?.setEnabled(false);return;}
     if(trailRenderer){trailRenderer.setEnabled(true);return;}
@@ -1667,7 +1676,7 @@ async function buildOsmFeatures() {
               tags.ele && Number.isFinite(Number(tags.ele))
                 ? Number(tags.ele)
                 : undefined,
-            source: "OpenStreetMap · lokalny katalog",
+            source: isSwiss?"swisstopo · lokalny katalog nazw":"OpenStreetMap · lokalny katalog",
             entity: viewpoint,
           });
         }
@@ -1693,25 +1702,25 @@ async function activateTerrain(){
     const token=Cesium.Ion.defaultAccessToken;
     (el("terrain-retry") as HTMLButtonElement).disabled=true;
     setTerrainStatus("Wczytywanie rzeźby terenu 3D…");
-    const result=await loadTerrain({token,create:()=>Cesium.createWorldTerrainAsync({requestVertexNormals:true}),validate:async(provider:Cesium.TerrainProvider)=>{
+    const result=await loadTerrain({token,publicService:isSwiss,create:()=>isSwiss?Cesium.CesiumTerrainProvider.fromUrl(regionalAssets.swiss.TERRAIN_URL,{requestVertexNormals:true,credit:"©swisstopo · swissALTI3D / swissALTIRegio"}):Cesium.createWorldTerrainAsync({requestVertexNormals:true}),validate:async(provider:Cesium.TerrainProvider)=>{
       const samples=await Cesium.sampleTerrainMostDetailed(provider,[
-        Cesium.Cartographic.fromDegrees(15.7397073,50.7363626),
-        Cesium.Cartographic.fromDegrees(15.3038222,50.8910033),
+        Cesium.Cartographic.fromDegrees(isSwiss?8.035:15.7397073,isSwiss?46.624:50.7363626),
+        Cesium.Cartographic.fromDegrees(isSwiss?7.947:15.3038222,isSwiss?46.578:50.8910033),
       ]);
-      if(!samples.every(p=>Number.isFinite(p.height)&&p.height>600&&p.height<2000))throw Error("Brak wysokości terenu dla regionu");
+      if(!samples.every(p=>Number.isFinite(p.height)&&p.height>(isSwiss?100:600)&&p.height<(isSwiss?5000:2000)))throw Error("Brak wysokości terenu dla regionu");
     }});
     if(result.state!=="ready"){
       // A retry failure must not discard a previously working terrain provider.
       setTerrainStatus(result.message,terrainReady,true);
       el("message").textContent=result.message+(result.state==="missing"?" Właściciel strony musi skonfigurować usługę terenu.":" Mapa pozostaje dostępna.");
-      (el("terrain-retry") as HTMLButtonElement).disabled=!token;
+      (el("terrain-retry") as HTMLButtonElement).disabled=!isSwiss&&!token;
       return;
     }
     terrainErrorRemove?.();
     viewer.terrainProvider=result.provider;
     terrainReady=true;
     const globe=viewer.scene.globe;
-    globe.enableLighting=true;globe.dynamicAtmosphereLighting=false;
+    globe.enableLighting=!isSwiss;globe.dynamicAtmosphereLighting=false;
     globe.maximumScreenSpaceError=matchMedia("(max-width:700px)").matches?3:2;
     const local=Cesium.Transforms.eastNorthUpToFixedFrame(Cesium.Cartesian3.fromDegrees(15.45,50.8));
     const direction=Cesium.Matrix4.multiplyByPointAsVector(local,new Cesium.Cartesian3(-.4,.5,-.8),new Cesium.Cartesian3());
@@ -1729,13 +1738,13 @@ async function activateTerrain(){
     });
     applyModelPlacement();refreshPlaces();planner.terrainChanged();clearCameraSmoothing();
     viewer.scene.requestRender();
-  })().finally(()=>{terrainRequest=undefined;(el("terrain-retry") as HTMLButtonElement).disabled=!Cesium.Ion.defaultAccessToken;});
+  })().finally(()=>{terrainRequest=undefined;(el("terrain-retry") as HTMLButtonElement).disabled=!isSwiss&&!Cesium.Ion.defaultAccessToken;});
   return terrainRequest;
 }
 el("terrain-retry").onclick=()=>void activateTerrain();
 async function start() {
   try {
-    const assets=await loadRegionAssets(ACTIVE_REGION.id);
+    const assets=await loadRegionAssets(ACTIVE_REGION.id);regionalAssets=assets;
     trailDisplayManifest=assets.trail;surfaceDisplayManifest=assets.surface;orientationPlaces=assets.orientation;
     if(ACTIVE_REGION.id!==DEFAULT_REGION_ID)places.length=0;
     const terrain = new Cesium.EllipsoidTerrainProvider();
@@ -1761,14 +1770,15 @@ async function start() {
     osmLayer=new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"}));
     viewer.imageryLayers.add(osmLayer);osmLayer.show=(el("layer") as HTMLSelectElement).value==="map";
     imageryStatus.textContent="Przygotowywanie zdjęć Cesium World Imagery…";
+    if(isSwiss)imageryStatus.textContent="Przygotowywanie zdjęć SWISSIMAGE…";
     const useOsm=()=>{const select=el("layer") as HTMLSelectElement;select.value="map";select.dispatchEvent(new Event("change"));};
     // Loading imagery must not delay the map, planner or independent terrain startup.
-    const imageryStartup=withTimeout(()=>Cesium.createWorldImageryAsync({style:Cesium.IonWorldImageryStyle.AERIAL}),10000).then(provider=>{
+    const imageryStartup=withTimeout(()=>isSwiss?Promise.resolve(new Cesium.UrlTemplateImageryProvider({url:regionalAssets.swiss.tileUrl(regionalAssets.swiss.IMAGE_LAYER),tilingScheme:new Cesium.WebMercatorTilingScheme(),rectangle:Cesium.Rectangle.fromDegrees(...regionalAssets.swiss.SWISS_BOUNDS as [number,number,number,number]),maximumLevel:20,credit:"©swisstopo · SWISSIMAGE"})):Cesium.createWorldImageryAsync({style:Cesium.IonWorldImageryStyle.AERIAL}),10000).then(provider=>{
       satelliteLayer=new Cesium.ImageryLayer(provider);viewer.imageryLayers.add(satelliteLayer,0);
       const value=(el("layer") as HTMLSelectElement).value;satelliteLayer.show=value!=="map";osmLayer.show=value==="map";
-      imageryStatus.textContent="Cesium World Imagery · teren 3D: Cesium World Terrain";
-      provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{error.retry=false;imageryStatus.textContent="Nie pobrano części zdjęć Cesium. Sprawdź połączenie lub wybierz OSM.";const code=(error.error as {statusCode?:number}|undefined)?.statusCode;if(code===401||code===403)useOsm();});
-    }).catch(()=>{imageryStatus.textContent="Zdjęcia Cesium są niedostępne. Wyświetlamy OSM; sprawdź dostęp do World Imagery na koncie Cesium ion.";useOsm();});
+      imageryStatus.textContent=isSwiss?"SWISSIMAGE · teren 3D: swisstopo":"Cesium World Imagery · teren 3D: Cesium World Terrain";
+      provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{error.retry=false;imageryStatus.textContent="Nie pobrano części zdjęć Cesium. Sprawdź połączenie lub wybierz OSM.";const code=(error.error as {statusCode?:number}|undefined)?.statusCode;if(isSwiss)imageryStatus.textContent="Część zdjęć SWISSIMAGE jest niedostępna.";if(code===401||code===403)useOsm();});
+    }).catch(()=>{imageryStatus.textContent="Zdjęcia Cesium są niedostępne. Wyświetlamy OSM; sprawdź dostęp do World Imagery na koncie Cesium ion.";if(isSwiss)imageryStatus.textContent="Zdjęcia SWISSIMAGE niedostępne. Wyświetlamy OSM.";useOsm();});
     // Cesium's recommended resolution avoids rendering at phone DPR 3–4.
     viewer.useBrowserRecommendedResolution=true;
     viewer.scene.globe.preloadSiblings=false;
@@ -1829,6 +1839,7 @@ async function start() {
     addOrientationTowns();
     addPlaces();
     const loadCatalog=()=>void Promise.allSettled([loadOsmPoiLabels(),loadExtendedPoi()]).then(()=>{
+      if(isSwiss)el("osm-poi-status").textContent="swisstopo · lokalny katalog nazw";
       searchCatalogReady=true;app.dataset.catalogReadyMs=String(Math.round(performance.now()));
       document.dispatchEvent(new Event('atlas:places-ready'));
     });
@@ -1882,7 +1893,7 @@ async function start() {
     });
     const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
       removeWeatherPaint();
-      setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
+      if(!isSwiss)setTimeout(()=>{void import("./weatherPanel").then(({installWeatherPanel})=>installWeatherPanel()).catch(()=>{});},1500);
     });
   } catch (err) {
     el("map").classList.remove("map-preparing");
@@ -2046,8 +2057,9 @@ window.addEventListener("resize", ()=>{profile();if(viewer)refreshPlaces();});
 profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
+  routeHeightsEllipsoidal=!(isSwiss&&source==="plan");
   activeRoute=source;pts=points;routeElevationAvailable=elevation;
-  playbackRestrictionsMount.hidden=source!=="gpx";playbackRestrictions.update();if(source==="gpx")void playbackRestrictions.refresh();
+  playbackRestrictionsMount.hidden=isSwiss||source!=="gpx";playbackRestrictions?.update();if(source==="gpx")void playbackRestrictions?.refresh();
   playbackSave.setDraft(source==="plan"?planner.savedDraft():createGpxPreviewDraft(points,elevation,name,summary));
   playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
@@ -2121,6 +2133,10 @@ const planner = createPlanner({
   },
   activate: (points, hasElevation) => selectPlaybackRoute(points as Pt[], hasElevation, "plan", "Zaplanowana trasa", hasElevation ? "Wysokości przybliżone z modelu terenu" : "Plan po lokalnej sieci OSM · bez danych wysokości", true),
 });
+if(isSwiss){
+ const button=document.getElementById("trip-assistant-toggle");if(button)button.hidden=true;
+ document.querySelector(".credit")!.innerHTML='©swisstopo · SWISSIMAGE / Terrain 3D · GLAMOS SGI2023 · <a href="/data/swiss-pilot/sources.txt" target="_blank" rel="noopener">Źródła i warunki</a> · wymagany internet';
+}
 for (const [id, role] of [
   ["poi-plan-start", "start"],
   ["poi-plan-via", "append"],
@@ -2139,11 +2155,11 @@ for (const [id, role] of [
 atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:()=>{if(viewer)showOverview(1);},onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
-const playbackRestrictions=installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
+const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
 // Reserve the weather card before its deferred module arrives: no panel jump.
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>Pogoda w górach<small>Przygotowywanie pogody…</small></span></div>';
-document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
+if(!isSwiss)document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
 if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
 
 let tripAssistant:ReturnType<typeof import('./tripAssistant')['installTripAssistant']>|undefined;

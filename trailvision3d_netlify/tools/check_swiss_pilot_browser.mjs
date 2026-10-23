@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const modulePath=process.env.PLAYWRIGHT_MODULE;
+if(!modulePath)throw Error('Set PLAYWRIGHT_MODULE to an installed Playwright module.');
+const {chromium}=await import(modulePath.startsWith('/')?pathToFileURL(modulePath).href:modulePath);
+const base=process.argv[2]||'http://127.0.0.1:4185';
+import fs from 'node:fs/promises';
+const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{}),args:['--use-angle=metal']});
+const page=await browser.newPage({viewport:{width:1440,height:900}});const errors=[],responses=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(/geo.admin.ch/.test(r.url()))responses.push({url:r.url(),status:r.status()});});
+await page.goto(base+'/pilot-szwajcaria/');await page.waitForTimeout(1000);const initialRequests=responses.length;
+await page.locator('#open-pilot').click();await page.waitForFunction(()=>!!document.body.dataset.terrain,null,{timeout:90000});await page.waitForTimeout(15000);
+await page.screenshot({path:'/tmp/swiss-desktop.png'});
+const ready=await page.evaluate(()=>({terrain:document.body.dataset.terrain,readyMs:document.body.dataset.readyMs,settledMs:document.body.dataset.settledMs,status:document.querySelector('#pilot-state').textContent,overflow:document.documentElement.scrollWidth>innerWidth}));
+const beforeTrails=responses.filter(r=>r.url.includes('wanderwege')).length;await page.locator('#swiss-trails').check();await page.waitForTimeout(6000);const trails=await page.locator('#trail-state').textContent();await page.screenshot({path:'/tmp/swiss-trails.png'});await page.locator('#swiss-trails').uncheck();
+await page.locator('#language').selectOption('de');const german=await page.locator('h1').textContent();await page.locator('#language').selectOption('en');const english=await page.locator('h1').textContent();await page.locator('#language').selectOption('pl');
+await page.locator('[data-view="grindelwald"]').click();await page.waitForTimeout(2500);await page.locator('#quality').selectOption('detail');await page.waitForTimeout(2500);
+for(const [name,width,height] of [['portrait',390,844],['landscape',844,390]]){await page.setViewportSize({width,height});await page.waitForTimeout(2000);await page.screenshot({path:'/tmp/swiss-'+name+'.png'});ready[name]=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,panel:document.querySelector('.pilot-panel').getBoundingClientRect().toJSON()}));}
+assert.equal(initialRequests,0);assert.equal(ready.terrain,'ready');assert.equal(beforeTrails,0);assert.equal(ready.overflow,false);assert.equal(ready.portrait.overflow,false);assert.equal(ready.landscape.overflow,false);assert.equal(german,'Die Alpen, ganz nah.');assert.equal(english,'The Alps, up close.');assert.deepEqual(errors,[]);assert.equal(responses.filter(r=>r.status>=400).length,0);assert.ok(responses.some(r=>r.url.includes('wanderwege')));
+const result={initialRequests,ready,beforeTrails,trails,german,english,errors,requests:responses.length,failed:responses.filter(r=>r.status>=400),terrainRequests:responses.filter(r=>r.url.includes('terrain.3d')).length,imageRequests:responses.filter(r=>r.url.includes('swissimage-product')).length,trailRequests:responses.filter(r=>r.url.includes('wanderwege')).length};
+await fs.writeFile('/tmp/swiss-browser-result.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+const failedPage=await browser.newPage();await failedPage.route('https://3d.geo.admin.ch/**',r=>r.fulfill({status:503,body:'unavailable'}));await failedPage.goto(base+'/pilot-szwajcaria/');await failedPage.locator('#open-pilot').click();await failedPage.waitForFunction(()=>!!document.body.dataset.terrain,null,{timeout:40000});assert.equal(await failedPage.evaluate(()=>document.body.dataset.terrain),'unavailable');assert.match(await failedPage.locator('#pilot-state').textContent(),/płaski/);console.log('Terrain failure: explicit flat fallback — OK');await browser.close();
