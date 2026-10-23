@@ -167,7 +167,7 @@
 
 .map-tool.map-help{text-decoration:none}.map-tool .help-mark{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:13px;font-weight:700;line-height:1}.map-visit-count{font-size:8px;color:#d6dbd3;margin-left:8px;white-space:nowrap}@media(max-width:700px){.map-visit-count{position:fixed;left:10px;bottom:26px;z-index:3;margin:0;padding:3px 6px;border-radius:5px;background:#182221cc;font-size:8px}}
 
-/* Keep the help link aligned with the map toolbar controls. */
-.map-tool.map-help{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:max-content;white-space:nowrap;color:var(--text)}
+/* Make the guide link match the map toolbar buttons on desktop and mobile. */
+.map-tool.map-help{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:max-content;min-height:42px;padding:10px 14px;border:1px solid #ffffff24;border-radius:10px;background:#1a2225eb;box-shadow:0 5px 18px #0003;backdrop-filter:blur(12px);font:inherit;font-size:11px;font-weight:550;text-decoration:none;white-space:nowrap;color:var(--text)}
 .map-tool.map-help:visited{color:var(--text)}
-@media(max-width:700px){.map-tool span:not(.help-mark){display:none}}
+@media(max-width:700px){.map-tool span:not(.help-mark){display:none}.map-tool.map-help{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:10px}}
