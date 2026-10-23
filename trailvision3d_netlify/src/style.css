@@ -166,3 +166,8 @@
 @media(max-width:700px){.panel:not(.sheet-peek):has(.route-field input:not(:placeholder-shown),.via-field input:not(:placeholder-shown)){height:calc(100dvh - 145px);max-height:calc(100dvh - 145px)}}
 
 .map-tool.map-help{text-decoration:none}.map-tool .help-mark{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:13px;font-weight:700;line-height:1}.map-visit-count{font-size:8px;color:#d6dbd3;margin-left:8px;white-space:nowrap}@media(max-width:700px){.map-visit-count{position:fixed;left:10px;bottom:26px;z-index:3;margin:0;padding:3px 6px;border-radius:5px;background:#182221cc;font-size:8px}}
+
+/* Keep the help link aligned with the map toolbar controls. */
+.map-tool.map-help{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:max-content;white-space:nowrap;color:var(--text)}
+.map-tool.map-help:visited{color:var(--text)}
+@media(max-width:700px){.map-tool span:not(.help-mark){display:none}}
