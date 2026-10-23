@@ -26,7 +26,7 @@ export function installTripAssistant(options:Options){
  async function search(){
   if(busy)return;
   const ticket=++generation,current=()=>ticket===generation;
-  const base=get<HTMLSelectElement>('[name=base]').value,hours=Number(get<HTMLSelectElement>('[name=hours]').value),fitness=get<HTMLSelectElement>('[name=fitness]').value,breakMinutes=Number(get<HTMLSelectElement>('[name=breaks]').value),pace=get<HTMLSelectElement>('[name=pace]').value,type=get<HTMLSelectElement>('[name=type]').value,departure=get<HTMLInputElement>('[name=departure]').value;category=swiss?get<HTMLSelectElement>('[name=swissCategory]').value:undefined;
+  const base=get<HTMLSelectElement>('[name=base]').value,hours=Number(get<HTMLSelectElement>('[name=hours]').value),fitness=get<HTMLSelectElement>('[name=fitness]').value,breakMinutes=Number(get<HTMLSelectElement>('[name=breaks]').value),pace=get<HTMLSelectElement>('[name=pace]').value,type=get<HTMLSelectElement>('[name=type]').value,departure=get<HTMLInputElement>('[name=departure]').value,category=swiss?get<HTMLSelectElement>('[name=swissCategory]').value:undefined;
   if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(departure)){status.textContent='Podaj godzinę wyjścia.';return;}
   results.replaceChildren();controls(true);status.textContent='Przygotowujemy warianty i sprawdzamy wysokości…';
   try{
