@@ -35,9 +35,10 @@ export function getTripCatalog(regionId='karkonosze-izery'){
  if(!Object.hasOwn(REGIONAL_CATALOG,regionId))throw Error('Nieznany region propozycji.');
  return REGIONAL_CATALOG[regionId];
 }
-export function tripCandidates(base,hours,type='any',regionId='karkonosze-izery'){
+export function tripCandidates(base,hours,type='any',regionId='karkonosze-izery',category){
  const {local:localTrips,regional:regionalTrips}=getTripCatalog(regionId);
- const local=type==='oneway'?[]:localTrips.filter(t=>t.base===base);
- const regional=type==='return'||hours<10?[]:regionalTrips.filter(t=>t.base===base).map(t=>({...t,oneWay:true}));
+ const matchesCategory=t=>!category||!t.categories||t.categories.includes(category);
+ const local=type==='oneway'?[]:localTrips.filter(t=>t.base===base&&matchesCategory(t));
+ const regional=type==='return'||hours<10?[]:regionalTrips.filter(t=>t.base===base&&matchesCategory(t)).map(t=>({...t,oneWay:true}));
  return [...local,...regional];
 }
