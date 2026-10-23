@@ -2907,6 +2907,10 @@
     "More than a line on a map",
     "Mehr als eine Linie auf der Karte"
   ],
+  "Więcej opcji": [
+    "More options",
+    "Weitere Optionen"
+  ],
   "Więcej opcji {{0}}": [
     "More options {{0}}",
     "Weitere Optionen {{0}}"
@@ -3606,6 +3610,10 @@
   "{{0}} Przywróć ostatni szkic": [
     "{{0}} Restore last draft",
     "{{0}} Letzten Entwurf wiederherstellen"
+  ],
+  "Przywróć ostatni szkic": [
+    "Restore last draft",
+    "Letzten Entwurf wiederherstellen"
   ],
   "{{0}} Zamknij pętlę": [
     "{{0}} Close loop",
