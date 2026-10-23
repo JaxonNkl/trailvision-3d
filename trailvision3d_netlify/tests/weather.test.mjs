@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WEATHER_PLACES,weatherPlaces,observation,forecast,weatherTime} from '../src/weatherData.mjs';
+import {WEATHER_PLACES,weatherPlaces,weatherPlacesIfAvailable,observation,forecast,weatherTime} from '../src/weatherData.mjs';
 import {cachedWeather,weatherResponse} from '../server/weatherService.mjs';
 const now=Date.parse('2026-10-18T10:00:00Z');
 const place=WEATHER_PLACES.find(x=>x.id==='sniezka');
@@ -9,6 +9,11 @@ test('Karkonosze and Izery receive separate forecast subsets from the shared Sud
  assert.deepEqual(weatherPlaces('karkonosze-izery','izery').map(p=>p.id),['swieradow','stog']);
  assert.equal(weatherPlaces('karkonosze-izery','izery').find(p=>p.id==='stog').station,null);
  assert.equal(weatherPlaces('tatry','tatry').length,6);
+});
+test('unsupported regions have no optional weather places without throwing during map startup',()=>{
+ assert.deepEqual(weatherPlacesIfAvailable('swiss-alps','swiss-alps'),[]);
+ assert.deepEqual(weatherPlacesIfAvailable('swiss-alps').map(p=>p.id),[]);
+ assert.throws(()=>weatherPlaces('swiss-alps','swiss-alps'),/Nieznany region pogody/);
 });
 const row={kod_stacji:place.station,nazwa_stacji:'ŚNIEŻKA',temperatura_powietrza:'0',temperatura_powietrza_data:'2026-10-18 09:10:00',wiatr_srednia_predkosc:'10',wiatr_srednia_predkosc_data:'2026-10-18 09:30:00',wiatr_poryw_10min:'23',wiatr_poryw_10min_data:'2026-10-15 00:00:00'};
 const met={properties:{meta:{updated_at:'2026-10-18T08:00:00Z'},timeseries:[{time:'2026-10-18T10:00:00Z',data:{instant:{details:{air_temperature:3,wind_speed:4}}}}]}};

@@ -35,6 +35,10 @@ export function weatherPlaces(regionId='karkonosze-izery',mountainId=regionId){
  const places=REGIONAL_WEATHER[regionId],rangeIds=regionId==='karkonosze-izery'?RANGE_WEATHER_IDS[mountainId]:undefined;
  return rangeIds?places.filter(place=>rangeIds.includes(place.id)):places;
 }
+/** Return no places for regions without configured weather coverage. */
+export function weatherPlacesIfAvailable(regionId='karkonosze-izery',mountainId=regionId){
+ return Object.hasOwn(REGIONAL_WEATHER,regionId)?weatherPlaces(regionId,mountainId):[];
+}
 export function forecastAllowed(regionId,place){return regionId!=='karkonosze-izery'||['szrenica','stog'].includes(place.id);}
 export function finiteWeather(value,min,max){
  if(value===null||value===undefined||String(value).trim()==='')return null;

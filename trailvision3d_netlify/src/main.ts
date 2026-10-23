@@ -5,7 +5,7 @@ import type { createTrailRenderer } from "./trailRenderer";
 import type { createSurfaceRenderer } from "./surfaceRenderer";
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID} from "./activeRegion.mjs";
 import {t} from './i18n/runtime.mjs';
-import {weatherPlaces} from './weatherData.mjs';
+import {weatherPlacesIfAvailable} from './weatherData.mjs';
 import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
 import {loadRegionAssets} from "./regionAssets";
 const isSwiss=ACTIVE_REGION.id==='swiss-alps';
@@ -2171,7 +2171,7 @@ const playbackRestrictionsMount=document.createElement('section');playbackRestri
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
 // Reserve the weather card before its deferred module arrives: no panel jump.
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
-const weatherCount=weatherPlaces(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID).length;
+const weatherCount=weatherPlacesIfAvailable(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID).length;
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>'+t('Pogoda w górach')+'<small>'+t('{{0}} miejsc · pomiary i prognozy').replace('{{0}}',String(weatherCount))+'</small></span></div>';
 if(!isSwiss)document.querySelector('.planner-scroll .view-heading')!.after(weatherPlaceholder);
 if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
