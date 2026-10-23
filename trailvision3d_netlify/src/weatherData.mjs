@@ -25,10 +25,15 @@ export const REGIONAL_WEATHER={
   {id:'wielka-rawka',name:'Wielka Rawka',station:null,lat:49.1000,lon:22.5758,altitude:1304},
  ],
 };
+const RANGE_WEATHER_IDS=Object.freeze({
+ karkonosze:Object.freeze(['karpacz','szklarska','szrenica','sniezka']),
+ izery:Object.freeze(['swieradow','stog']),
+});
 /** @returns {typeof WEATHER_PLACES} */
-export function weatherPlaces(regionId='karkonosze-izery'){
+export function weatherPlaces(regionId='karkonosze-izery',mountainId=regionId){
  if(!Object.hasOwn(REGIONAL_WEATHER,regionId))throw Error('Nieznany region pogody.');
- return REGIONAL_WEATHER[regionId];
+ const places=REGIONAL_WEATHER[regionId],rangeIds=regionId==='karkonosze-izery'?RANGE_WEATHER_IDS[mountainId]:undefined;
+ return rangeIds?places.filter(place=>rangeIds.includes(place.id)):places;
 }
 export function forecastAllowed(regionId,place){return regionId!=='karkonosze-izery'||['szrenica','stog'].includes(place.id);}
 export function finiteWeather(value,min,max){
@@ -64,7 +69,7 @@ export function forecast(place,body,now=Date.now()){
  if(!temperature&&!wind)return null;
  return {id:place.id,name:place.name,kind:'forecast',source:'MET Norway',temperature,wind,gust,validAt:entry.time,updatedAt};
 }
-export function weatherTime(value){
+export function weatherTime(value,locale='pl-PL'){
  if(!Number.isFinite(Date.parse(value)))return '—';
- return new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
+ return new Intl.DateTimeFormat(locale,{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
 }

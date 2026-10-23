@@ -18,9 +18,48 @@ export async function initializeLanguage(){
  if(language!=='pl')try{await dictionary();}catch{language='pl';}
  translator=createTranslator(messages,language);document.documentElement.lang=language;
  try{localStorage.setItem(PREFERENCE,language);}catch{}
- updateLinks();
+ updateLinks();observeDynamicContent();
 }
 const protectedNodes='script,style,code,textarea,[translate="no"],.cesium-viewer,.saved-route-name,#poi-name,#object-results,#trip-endpoints,.waypoint-name';
+function translateTextNode(node){
+ const parent=node.parentElement;if(!parent||parent.closest(protectedNodes))return;
+ const source=translator.canonical(node.nodeValue),next=translator.text(source);
+ if(next!==node.nodeValue)node.nodeValue=next;
+}
+function translateElement(element){
+ if(element.matches('.waypoint-name')){
+  const match=element.textContent.match(/^(Start|Cel|Przez|Destination|Ziel|Via|Über): (.*)$/s);
+  if(match){const label=translator.text(translator.canonical(match[1]));if(label!==match[1])element.textContent=label+': '+match[2];}
+ }
+ if(element.closest(protectedNodes))return;
+ for(const name of ['title','aria-label','placeholder','alt'])if(element.hasAttribute(name)){
+  const source=translator.canonical(element.getAttribute(name)),next=translator.text(source);
+  if(next!==element.getAttribute(name))element.setAttribute(name,next);
+ }
+}
+function translateSubtree(root){
+ if(root.nodeType===Node.TEXT_NODE){translateTextNode(root);return;}
+ if(root.nodeType!==Node.ELEMENT_NODE)return;
+ if(root.closest(protectedNodes))return;
+ translateElement(root);
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(node.nodeType===Node.TEXT_NODE)translateTextNode(node);
+  else translateElement(node);
+ }
+}
+function observeDynamicContent(){
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==='characterData')translateTextNode(record.target);
+   else if(record.type==='attributes')translateElement(record.target);
+   else for(const node of record.addedNodes)translateSubtree(node);
+  }
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder','alt']});
+ translateSubtree(document.body);
+}
 function translateCurrentDom(previous){
  // Only the authored role prefix changes; the point name remains byte-for-byte.
  for(const button of document.querySelectorAll('.waypoint-name')){

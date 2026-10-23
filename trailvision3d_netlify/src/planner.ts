@@ -6,7 +6,7 @@ import {currentLanguage} from './i18n/runtime.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {loadTrailRestrictions,loadDogAccess} from './trailRestrictionsClient';
 import {validDay} from './trailRestrictions.mjs';
-import {ACTIVE_REGION,regionUrl} from "./activeRegion.mjs";
+import {ACTIVE_REGION,activeMountainName,regionUrl} from "./activeRegion.mjs";
 import {DEFAULT_REGION_ID,assertPlanRegion} from './regionCatalog.mjs';
 import { WALKING_PACES, walkingEstimate, missingHeightNote } from './walkingTime.mjs';
 import { normaliseSchedule } from './savedRoutes.mjs';
@@ -40,7 +40,7 @@ export function createPlanner(options: Options) {
   shell.className = "panel-section planner-shell";
   shell.setAttribute("aria-label","Planowanie trasy");
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
- <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>${ACTIVE_REGION.name} · ${ACTIVE_REGION.countries||"PL · CZ"}.</p></div>
+ <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>${activeMountainName()} · ${ACTIVE_REGION.countries||"PL · CZ"}.</p></div>
 <p class="plan-intro">Wpisz start i cel lub wskaż je na mapie.</p>
  <button id="trip-assistant-toggle" class="trip-assistant-entry" type="button" aria-expanded="false">Znajdź wycieczkę dla mnie <span>Czas, kondycja i porównanie wariantów</span></button><section id="trip-assistant-mount" aria-label="Propozycje wycieczek" hidden></section><div id="my-routes-mount"></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>

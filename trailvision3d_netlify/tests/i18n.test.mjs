@@ -22,6 +22,23 @@ test('translation switches back through canonical messages including dynamic slo
  assert.equal(de.text(' Zapisz trasę '),' Tour speichern ');
  assert.equal(de.text('Śnieżka'),'Śnieżka');
 });
+test('planner expandable controls translate their isolated text nodes in English and German',()=>{
+ const en=createTranslator(messages,'en'),de=createTranslator(messages,'de');
+ assert.equal(en.text('Więcej opcji'),'More options');assert.equal(de.text('Więcej opcji'),'Weitere Optionen');
+ assert.equal(en.text('Przywróć ostatni szkic'),'Restore last draft');assert.equal(de.text('Przywróć ostatni szkic'),'Letzten Entwurf wiederherstellen');
+});
+test('Izery discovery, OSM status and the selected animation speed are translated in both UI languages',()=>{
+ const en=createTranslator(messages,'en'),de=createTranslator(messages,'de');
+ assert.equal(en.text('Góry Izerskie'),'Izery');assert.equal(de.text('Góry Izerskie'),'Isergebirge');
+ assert.equal(en.text('Odkrywaj')+' '+en.text('Góry Izerskie'),'Explore Izery');assert.equal(de.text('Odkrywaj')+' '+de.text('Góry Izerskie'),'Entdecken Isergebirge');
+ for(const source of ['Szczyt Gór Izerskich','Polana i schronisko','Szczyt na granicy polsko-czeskiej']){assert.notEqual(en.text(source),source);assert.notEqual(de.text(source),source);}
+ assert.equal(en.text('×2 — domyślnie'),'×2 — default');assert.equal(de.text('×2 — domyślnie'),'×2 — Standard');
+ assert.equal(en.text('Lokalny OSM: {{0}} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.').replace('{{0}}','42'),'Local OSM: 42 viewpoints. Trails and surfaces load independently.');
+ assert.equal(de.text('Lokalny OSM: {{0}} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.').replace('{{0}}','42'),'Lokales OSM: 42 Aussichtspunkte. Wege und Oberflächen werden unabhängig geladen.');
+ const status=tx=>tx.text('Lokalny OSM · {{0}}').replace('{{0}}',[['skały',236],['miejscowości',344],['przyroda i atrakcje',3373]].map(([label,count])=>tx.text(label)+': '+count).join(' · '));
+ assert.equal(status(en),'Local OSM · rocks: 236 · towns: 344 · nature and attractions: 3373');
+ assert.equal(status(de),'Lokales OSM · Felsen: 236 · Orte: 344 · Natur und Sehenswürdigkeiten: 3373');
+});
 test('language selection is explicit, has Polish fallback and preserves region and route query',()=>{
  const url=new URL('https://trailvision.pl/mapa/?region=tatry&trasa=tatry-ornak&lang=de#profile');
  assert.equal(languageFromUrl(url,'en'),'de');assert.equal(url.searchParams.get('trasa'),'tatry-ornak');

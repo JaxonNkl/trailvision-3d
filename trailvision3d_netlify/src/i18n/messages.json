@@ -560,7 +560,7 @@
     "Isergebirge"
   ],
   "Góry Izerskie": [
-    "Izery Mountains",
+    "Izery",
     "Isergebirge"
   ],
   "Hala Gąsienicowa": [
@@ -2907,6 +2907,10 @@
     "More than a line on a map",
     "Mehr als eine Linie auf der Karte"
   ],
+  "Więcej opcji": [
+    "More options",
+    "Weitere Optionen"
+  ],
   "Więcej opcji {{0}}": [
     "More options {{0}}",
     "Weitere Optionen {{0}}"
@@ -3606,6 +3610,10 @@
   "{{0}} Przywróć ostatni szkic": [
     "{{0}} Restore last draft",
     "{{0}} Letzten Entwurf wiederherstellen"
+  ],
+  "Przywróć ostatni szkic": [
+    "Restore last draft",
+    "Letzten Entwurf wiederherstellen"
   ],
   "{{0}} Zamknij pętlę": [
     "{{0}} Close loop",
@@ -5050,6 +5058,54 @@
   "Wyświetlenie przybliżone, bez danych osobowych.": [
     "Approximate count; no personal data is stored.",
     "Ungefähre Zahl; es werden keine personenbezogenen Daten gespeichert."
+  ],
+  "Lokalny OSM": [
+    "Local OSM",
+    "Lokales OSM"
+  ],
+  "Lokalny OSM · {{0}}": [
+    "Local OSM · {{0}}",
+    "Lokales OSM · {{0}}"
+  ],
+  "OSM: pobieranie — {{0}}…": [
+    "OSM: loading — {{0}}…",
+    "OSM: {{0}} wird geladen…"
+  ],
+  "Lokalny OSM: {{0}} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.": [
+    "Local OSM: {{0}} viewpoints. Trails and surfaces load independently.",
+    "Lokales OSM: {{0}} Aussichtspunkte. Wege und Oberflächen werden unabhängig geladen."
+  ],
+  "OSM: {{0}}. Nie pobrano: {{1}}. Kliknij „Ponów”.": [
+    "OSM: {{0}}. Could not load: {{1}}. Select Retry.",
+    "OSM: {{0}}. Nicht geladen: {{1}}. Wähle „Erneut versuchen“ aus."
+  ],
+  "Polana i schronisko": [
+    "Mountain meadow and hut",
+    "Hochwiese und Berghütte"
+  ],
+  "Szczyt Gór Izerskich": [
+    "Izery summit",
+    "Gipfel im Isergebirge"
+  ],
+  "Szczyt na granicy polsko-czeskiej": [
+    "Summit on the Polish-Czech border",
+    "Gipfel an der polnisch-tschechischen Grenze"
+  ],
+  "×{{0}} — domyślnie": [
+    "×{{0}} — default",
+    "×{{0}} — Standard"
+  ],
+  "{{0}} miejsc": [
+    "{{0}} places",
+    "{{0}} Orte"
+  ],
+  "{{0}} miejsc · pomiary i prognozy": [
+    "{{0}} places · observations and forecasts",
+    "{{0}} Orte · Messungen und Vorhersagen"
+  ],
+  "{{0}} miejsc · rozwiń, aby sprawdzić dane": [
+    "{{0}} places · expand to check conditions",
+    "{{0}} Orte · aufklappen für aktuelle Daten"
   ],
   "Otwórz mapę ↗": [
     "Open the map ↗",
