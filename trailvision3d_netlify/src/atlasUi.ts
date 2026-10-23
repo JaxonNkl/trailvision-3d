@@ -30,7 +30,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  discoverPane.append(search);
  const suggestions:Record<string,string[][]>={
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
-  'swiss-alps':[['Grindelwald','Dolina Grindelwaldu'],['Lauterbrunnen','Dolina Lauterbrunnen'],['Kleine Scheidegg','Przełęcz między dolinami']],
+  'swiss-alps':[['Grindelwald','Dolina Grindelwaldu'],['Lauterbrunnen','Dolina Lauterbrunnen'],['Kandersteg','Kandersteg'],['Adelboden','Adelboden'],['Meiringen','Meiringen'],['Kleine Scheidegg','Przełęcz między dolinami']],
   tatry:[['Kasprowy Wierch','Na głównej grani Tatr'],['Morskie Oko','Jezioro w Dolinie Rybiego Potoku'],['Murowaniec','Schronisko na Hali Gąsienicowej']],
   bieszczady:[['Tarnica','Najwyższy szczyt polskich Bieszczadów'],['Chatka Puchatka','Schron na Połoninie Wetlińskiej'],['Wielka Rawka','Panorama połonin']],
  };

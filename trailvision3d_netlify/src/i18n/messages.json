@@ -4855,29 +4855,9 @@
     "KARKONOSZE · JIZERA · TATRAS · BIESZCZADY · ALPS",
     "RIESENGEBIRGE · ISERGEBIRGE · TATRA · BIESZCZADY · ALPEN"
   ],
-  "Wybierz Karkonosze, Izery, Tatry, Bieszczady lub szwajcarski pilot Grindelwald–Lauterbrunnen. Zobacz teren w 3D i zapisz plan, do którego chcesz wrócić.": [
-    "Choose Karkonosze, the Jizera Mountains, Tatras, Bieszczady or the Swiss Grindelwald–Lauterbrunnen pilot. Explore 3D terrain and save your plan.",
-    "Wähle Riesengebirge, Isergebirge, Tatra, Bieszczady oder den Schweizer Pilot Grindelwald–Lauterbrunnen. Entdecke das 3D-Gelände und speichere deinen Plan."
-  ],
   "Wybierz góry. Znajdź swój kierunek.": [
     "Choose your mountains. Find your direction.",
     "Wähle deine Berge. Finde deinen Weg."
-  ],
-  "Pilot Grindelwald–Lauterbrunnen: zaplanuj przejście po szlakach, zobacz teren 3D i zapisz własną trasę.": [
-    "Grindelwald–Lauterbrunnen pilot: plan a hike on trails, explore 3D terrain and save your route.",
-    "Pilot Grindelwald–Lauterbrunnen: Wanderung auf Wegen planen, 3D-Gelände entdecken und Route speichern."
-  ],
-  "Dostępny jest obszar dwóch dolin w regionie Jungfrau, z Wengen, Mürren, Kleine Scheidegg, Männlichen i First. To regionalny pilot; nie obejmuje całej Szwajcarii.": [
-    "The pilot covers two valleys in the Jungfrau region, with Wengen, Mürren, Kleine Scheidegg, Männlichen and First. It does not cover all of Switzerland.",
-    "Der Pilot umfasst zwei Täler der Jungfrau-Region mit Wengen, Mürren, Kleine Scheidegg, Männlichen und First. Er deckt nicht die gesamte Schweiz ab."
-  ],
-  "SZWAJCARIA / PILOT JUNGFRAU": [
-    "SWITZERLAND / JUNGFRAU PILOT",
-    "SCHWEIZ / PILOT JUNGFRAU"
-  ],
-  "Dwie doliny. Twój plan.": [
-    "Two valleys. Your plan.",
-    "Zwei Täler. Dein Plan."
   ],
   "Otwórz planer Alp ↗": [
     "Open the Alps planner ↗",
@@ -4919,12 +4899,32 @@
     "Imagery and terrain: swisstopo SWISSIMAGE / Terrain 3D. Trails: swissTLM3D Wanderwege, published 28 July 2026. GLAMOS SGI2023 outlines provide a conservative glacier exclusion mask, not current ice or snow conditions.",
     "Bilder und Gelände: swisstopo SWISSIMAGE / Terrain 3D. Wegnetz: swissTLM3D Wanderwege, veröffentlicht am 28.07.2026. GLAMOS-SGI2023-Umrisse dienen als vorsichtige Gletscherausschlussmaske, nicht als aktueller Eis- oder Schneebericht."
   ],
-  "Alpy Szwajcarskie — Grindelwald, Lauterbrunnen i planer 3D | TRAILVISION": [
-    "Swiss Alps — Grindelwald, Lauterbrunnen and 3D planner | TRAILVISION",
-    "Schweizer Alpen — Grindelwald, Lauterbrunnen und 3D-Planer | TRAILVISION"
-  ],
   "Alpy": [
     "Alps",
     "Alpen"
+  ],
+  "Wybierz Karkonosze, Izery, Tatry, Bieszczady lub Berneński Oberland w Alpach Szwajcarskich. Zobacz teren w 3D i zapisz plan, do którego chcesz wrócić.": [
+    "Choose Karkonosze, the Jizera Mountains, Tatras, Bieszczady or the Bernese Oberland in the Swiss Alps. Explore 3D terrain and save your plan.",
+    "Wähle Riesengebirge, Isergebirge, Tatra, Bieszczady oder das Berner Oberland in den Schweizer Alpen. Entdecke das 3D-Gelände und speichere deinen Plan."
+  ],
+  "Berneński Oberland: zaplanuj przejście po szlakach Jungfrau, Kanderstegu, Adelboden i Meiringen, zobacz teren 3D i zapisz własną trasę.": [
+    "Bernese Oberland: plan a hike on trails in the Jungfrau region, Kandersteg, Adelboden and Meiringen, explore 3D terrain and save your route.",
+    "Berner Oberland: Wanderungen in der Jungfrau-Region, Kandersteg, Adelboden und Meiringen planen, 3D-Gelände erkunden und Routen speichern."
+  ],
+  "Routing obejmuje Berneński Oberland: doliny Grindelwaldu i Lauterbrunnen oraz okolice Kanderstegu, Adelboden i Meiringen. To regionalny etap rozszerzenia, nie cała Szwajcaria. Dostępność szlaków, ograniczenia, trudność SAC i zasady psów pozostają niepotwierdzone.": [
+    "Routing covers the Bernese Oberland: the Grindelwald and Lauterbrunnen valleys and the areas around Kandersteg, Adelboden and Meiringen. This is a regional expansion, not all of Switzerland. Trail access, restrictions, SAC grades and dog access remain unconfirmed.",
+    "Die Routenplanung umfasst das Berner Oberland: die Täler von Grindelwald und Lauterbrunnen sowie die Umgebung von Kandersteg, Adelboden und Meiringen. Dies ist eine regionale Erweiterung, nicht die ganze Schweiz. Begehbarkeit, Einschränkungen, SAC-Schwierigkeit und Hunderegeln sind unbestätigt."
+  ],
+  "SZWAJCARIA / BERNEŃSKI OBERLAND": [
+    "SWITZERLAND / BERNESE OBERLAND",
+    "SCHWEIZ / BERNER OBERLAND"
+  ],
+  "Od dolin Jungfrau po Oberland.": [
+    "From the Jungfrau valleys across the Oberland.",
+    "Von den Jungfrau-Tälern durch das Berner Oberland."
+  ],
+  "Berneński Oberland — Jungfrau, Kandersteg, Adelboden i Meiringen 3D | TRAILVISION": [
+    "Bernese Oberland — Jungfrau, Kandersteg, Adelboden and Meiringen 3D | TRAILVISION",
+    "Berner Oberland — Jungfrau, Kandersteg, Adelboden und Meiringen 3D | TRAILVISION"
   ]
 }

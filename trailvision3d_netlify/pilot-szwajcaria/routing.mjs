@@ -60,7 +60,7 @@ export function createSwissRoutingService(load){
   }catch(error){return {id,error:error instanceof Error&&['DATA','INVALID','OUTSIDE','NO_TRAIL','NO_PATH'].includes(error.message)?error.message:'DATA'};}
  };
 }
-export function swissGpx(route,name='TRAILVISION — Jungfrau'){
+export function swissGpx(route,name='TRAILVISION — Berneński Oberland'){
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  return '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="TRAILVISION" xmlns="http://www.topografix.com/GPX/1/1"><metadata><desc>©swisstopo — swissTLM3D Wanderwege. Heights LN02 (EPSG:5728). GLAMOS SGI2023 CC BY 4.0: derived glacier exclusion buffer. Availability, SAC and dog access unknown. Test route; verify locally.</desc></metadata><trk><name>'+escape(name)+'</name><trkseg>'+route.points.map(p=>'<trkpt lat="'+p[1]+'" lon="'+p[0]+'"><ele>'+p[2]+'</ele></trkpt>').join('')+'</trkseg></trk></gpx>';
 }
