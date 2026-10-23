@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {sitePages,homePage,escape,ORIGIN} from '../site/render.mjs';
 import {PUBLIC_TRIPS,REGIONS} from '../site/catalog.mjs';
 import {resolveTripEntry} from '../src/routeEntry.mjs';
+import {mountainUrl} from '../src/mapEntry.mjs';
 test('public route pages exist as crawlable HTML with distinct titles and matching planner entries',()=>{
  const pages=sitePages();assert.equal(pages.size,78);const titles=new Set();
- for(const trip of PUBLIC_TRIPS){const path='/trasy/'+trip.slug+'/',html=pages.get(path);assert.ok(html);assert.match(html,/<h1>[^<]+<\/h1>/);assert.ok(html.includes(escape(trip.title)));const regionId=REGIONS.find(r=>r.id===trip.region).mapRegion;assert.ok(html.includes('/mapa/?region='+regionId+'&amp;trasa='+trip.id));assert.equal(resolveTripEntry('?region='+regionId+'&trasa='+trip.id).points.length,trip.points.length);titles.add(html.match(/<title>(.*?)<\/title>/)[1]);assert.ok(html.includes(ORIGIN+path));}
+ for(const trip of PUBLIC_TRIPS){const path='/trasy/'+trip.slug+'/',html=pages.get(path);assert.ok(html);assert.match(html,/<h1>[^<]+<\/h1>/);assert.ok(html.includes(escape(trip.title)));const regionId=REGIONS.find(r=>r.id===trip.region).mapRegion;assert.ok(html.includes(escape(mountainUrl(trip.region,'?trasa='+encodeURIComponent(trip.id)))));assert.equal(resolveTripEntry('?region='+regionId+'&trasa='+trip.id).points.length,trip.points.length);titles.add(html.match(/<title>(.*?)<\/title>/)[1]);assert.ok(html.includes(ORIGIN+path));}
  assert.equal(titles.size,16);for(const region of REGIONS){const html=pages.get('/'+region.id+'/');assert.ok(html.includes('/mapa/?region='+region.mapRegion));assert.ok(homePage().includes('href="/'+region.id+'/"'));}
 });
 test('route links accept only catalogue ids and never expose mutable catalogue points',()=>{
