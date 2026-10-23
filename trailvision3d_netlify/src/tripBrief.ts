@@ -1,5 +1,5 @@
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID} from './activeRegion.mjs';
-import {weatherPlaces,weatherTime} from './weatherData.mjs';
+import {weatherPlacesIfAvailable,weatherTime} from './weatherData.mjs';
 import {metres} from './routing.mjs';
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
 import {formatDuration,analyseRoute} from './routeProfile.mjs';
@@ -8,7 +8,7 @@ import {matchingClosures,KPN_STATUS_URL} from './trailStatus.mjs';
 import {loadTripConditions,type Conditions} from './tripConditions';
 import {currentLocale} from './i18n/runtime.mjs';
 export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
- const WEATHER_PLACES=weatherPlaces(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
+ const WEATHER_PLACES=weatherPlacesIfAvailable(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
  const details=document.createElement('details');details.className='trip-brief';details.innerHTML='<summary>Odprawa przed wyjściem <span>Warunki, dostępność i powrót</span></summary><div data-brief-body></div><button type="button" data-refresh>Odśwież warunki</button><p data-status role="status"></p>';
  mount.append(details);const body=details.querySelector<HTMLElement>('[data-brief-body]')!,status=details.querySelector<HTMLElement>('[data-status]')!,refresh=details.querySelector<HTMLButtonElement>('[data-refresh]')!;
  let data:Conditions|undefined,busy=false;
@@ -28,7 +28,8 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   if(analysis.elevated){let steep=0;for(let i=1;i<route.points.length;i++){const d=metres(route.points[i-1],route.points[i]);if(d>=10)steep=Math.max(steep,Math.abs(route.points[i][2]-route.points[i-1][2])/d*100);}paragraph(`Wysokości od ok. ${Math.round(analysis.min!)} do ${Math.round(analysis.max!)} m n.p.m. ${steep>=20?'Model terenu wskazuje miejscami strome odcinki.':'Wysiłek oceń na podstawie długości, podejść i profilu.'}`);}else paragraph('Brak danych wysokości — podejścia i ocena nachylenia są nieznane.');
   paragraph('Profil terenu nie określa trudności technicznej ani stanu nawierzchni. Sprawdź opis odcinków i komunikaty zarządców.');
   heading('Pogoda na teraz w okolicy trasy');
-  if(!data)paragraph('Rozwiń odprawę, aby pobrać aktualne dane.');
+  if(!WEATHER_PLACES.length)paragraph('Brak zintegrowanych danych pogodowych dla Alp Szwajcarskich. Sprawdź oficjalną prognozę przed wyjściem.');
+  else if(!data)paragraph('Rozwiń odprawę, aby pobrać aktualne dane.');
   else if(!Array.isArray(data.weather?.places))paragraph('Pogoda chwilowo niedostępna. Nie potwierdzono warunków.');
   else{
    const nearby=WEATHER_PLACES.map(place=>({...place,distance:Math.min(...route.points.filter((_:any,i:number)=>i%Math.max(1,Math.floor(route.points.length/500))===0).map((p:number[])=>metres(p,[place.lon,place.lat])))})).filter(p=>p.distance<=8000).sort((a,b)=>a.distance-b.distance).slice(0,6);
@@ -38,9 +39,11 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
     paragraph(`${place.name} · ${Math.round(place.distance/100)/10} km od trasy · ${row.kind==='observation'?'pomiar IMGW-PIB':'prognoza modelowa MET Norway'}. Temperatura ${metric(row.temperature,'°C')}; wiatr ${metric(row.wind,' km/h')}${row.gust?'; porywy '+metric(row.gust,' km/h'):''}.`);
    }
   }
-  paragraph('Dane dotyczą wskazanych punktów i obecnego terminu, nie całej trasy ani godziny przyszłego wyjścia.');
-  link('Źródło: IMGW-PIB','https://danepubliczne.imgw.pl/');link('MET Norway · CC BY 4.0','https://api.met.no/doc/License');
-  paragraph('Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane zostały przetworzone.');
+  if(WEATHER_PLACES.length){
+   paragraph('Dane dotyczą wskazanych punktów i obecnego terminu, nie całej trasy ani godziny przyszłego wyjścia.');
+   link('Źródło: IMGW-PIB','https://danepubliczne.imgw.pl/');link('MET Norway · CC BY 4.0','https://api.met.no/doc/License');
+   paragraph('Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane zostały przetworzone.');
+  }
   heading('Zamknięcia i komunikaty');
   if(ACTIVE_REGION.id==='karkonosze-izery'){
   const fresh=data?.status?.state==='available'&&Number.isFinite(Date.parse(data.status.fetchedAt))&&Date.now()-Date.parse(data.status.fetchedAt)<10*60000&&Date.parse(data.status.fetchedAt)<=Date.now()+60000;
