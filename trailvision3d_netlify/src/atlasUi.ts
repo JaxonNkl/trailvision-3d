@@ -1,4 +1,4 @@
-import {languageControl,currentLanguage} from './i18n/runtime.mjs';
+import {languageControl,currentLanguage,t} from './i18n/runtime.mjs';
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID,activeMountainName} from './activeRegion.mjs';
 import {MOUNTAIN_CHOICES,mountainUrl} from './mapEntry.mjs';
 import { icon } from './icons';
@@ -31,7 +31,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const discoverPane=document.createElement('section');discoverPane.className='workspace-pane discover-pane';discoverPane.setAttribute('aria-label','Odkrywanie miejsc');
  const planner=document.querySelector('.planner-shell')!;planPane.append(planner);
  const search=document.querySelector('.object-search')!;
- discoverPane.innerHTML=`<div class="view-heading"><span class="eyebrow">${ACTIVE_REGION.countries||"PL · CZ"}</span><h1>Odkrywaj<br>${activeMountainName()}</h1><p>Szczyty, schroniska i miejsca po drodze.</p></div>`;
+ discoverPane.innerHTML=`<div class="view-heading"><span class="eyebrow">${ACTIVE_REGION.countries||"PL · CZ"}</span><h1>${t('Odkrywaj')}<br>${activeMountainName()}</h1><p>${t('Szczyty, schroniska i miejsca po drodze.')}</p></div>`;
  discoverPane.append(search);
  const suggestions:Record<string,string[][]>={
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
@@ -40,7 +40,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
   tatry:[['Kasprowy Wierch','Na głównej grani Tatr'],['Morskie Oko','Jezioro w Dolinie Rybiego Potoku'],['Murowaniec','Schronisko na Hali Gąsienicowej']],
   bieszczady:[['Tarnica','Najwyższy szczyt polskich Bieszczadów'],['Chatka Puchatka','Schron na Połoninie Wetlińskiej'],['Wielka Rawka','Panorama połonin']],
  };
- const suggested=document.createElement('div');suggested.className='suggested-places';suggested.innerHTML=`<span class="eyebrow">OD CZEGO ZACZNIEMY?</span>${(suggestions[ACTIVE_MOUNTAIN_ID]||suggestions[ACTIVE_REGION.id]).map(([name,description])=>`<button data-place="${name}"><span class="place-icon">${icon('mountain')}</span><span>${name}<small>${description}</small></span>${icon('arrow')}</button>`).join('')}`;
+ const suggested=document.createElement('div');suggested.className='suggested-places';suggested.innerHTML=`<span class="eyebrow">OD CZEGO ZACZNIEMY?</span>${(suggestions[ACTIVE_MOUNTAIN_ID]||suggestions[ACTIVE_REGION.id]).map(([name,description])=>`<button data-place="${name}"><span class="place-icon">${icon('mountain')}</span><span>${name}<small>${t(description)}</small></span>${icon('arrow')}</button>`).join('')}`;
  discoverPane.append(suggested);suggested.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.onclick=()=>{const input=el('object-search') as HTMLInputElement;input.value=button.dataset.place!;input.dispatchEvent(new Event('input'));input.focus();});
  const layerSection=document.querySelector('[data-section="layers"]') as HTMLDetailsElement;layerSection.open=true;
  const layerPanel=document.createElement('aside');layerPanel.id='map-settings';layerPanel.hidden=true;layerPanel.setAttribute('aria-label','Warstwy mapy');layerPanel.innerHTML=`<div class="popover-heading"><h2>Twoja mapa</h2><button id="layers-close" class="icon-button" aria-label="Zamknij warstwy">${icon('close')}</button></div>`;layerPanel.append(layerSection);layerSection.querySelector("summary")!.after(el("terrain-connection-status").parentElement!);document.querySelector('#app')!.append(layerPanel);
