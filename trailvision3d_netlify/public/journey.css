@@ -131,3 +131,22 @@
  .journey-region .region-description-short{display:block;max-width:310px;margin-bottom:12px;font-size:13px}
  .scenic-journey .journey-chapter{padding-block:48px}
 }
+
+/* Route discovery uses the same static catalogue, with optional filtering. */
+.route-discovery{overflow-anchor:none}
+.route-discovery [hidden]{display:none!important}
+.route-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.route-filters button{font:inherit;font-size:12px;color:var(--text);background:#11221ff2;border:1px solid #c9e2d155;border-radius:100px;padding:12px 18px;min-height:44px;cursor:pointer}
+.route-filters button[aria-pressed="true"]{background:#91e0ca;color:#12241e;border-color:#91e0ca;font-weight:650}
+.route-filters button:focus-visible,.route-show-more:focus-visible{outline:3px solid #f3e1b6;outline-offset:4px}
+.route-results-count{font-size:12px;color:var(--muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.discovery-facts{display:flex;flex-wrap:wrap;gap:14px 24px;margin:20px 0 0;padding:18px 0;border-top:1px solid var(--line)}
+.discovery-facts div{display:flex;flex-direction:column;gap:6px}
+.discovery-facts dt{font-size:11px;color:var(--muted)}
+.discovery-facts dd{font-size:14px;margin:0;font-weight:550}
+.discovery-action{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-size:13px;color:var(--accent);border-top:1px solid var(--line);padding-top:14px}
+.route-show-more{margin:24px 0 0;background:#11221ff2;color:var(--text);cursor:pointer;font:inherit;font-size:13px}
+.route-data-note{max-width:680px;margin-top:20px;color:var(--muted)}
+.route-empty{padding:32px;border:1px solid var(--line);border-radius:16px;background:#11221ff5}
+.route-empty h3{font-size:26px}.route-empty p{max-width:660px;color:var(--muted)}
+@media(max-width:700px){.route-filters{gap:8px 6px}.route-filters button{padding:11px 14px;font-size:11px}.route-show-more{width:100%;justify-content:center}.route-empty{padding:24px}}
