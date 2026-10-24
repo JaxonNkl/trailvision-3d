@@ -17,8 +17,8 @@ test('home and route catalogue keep complete, localized, directly linked content
    for(const asset of ['journey.css','site-transitions.css','mountain-scroll.js']){
     assert.ok(html.includes('/'+asset));assert.ok(existsSync(new URL('../public/'+asset,import.meta.url)));
    }
-   assert.ok(html.includes('href="'+prefix+'/#pasma"'));
-   assert.ok(html.includes('href="'+prefix+'/trasy/"'));
+   const header=html.slice(html.indexOf('<header'),html.indexOf('</header>'));
+   for(const section of ['pasma','trasy','poradnik'])assert.ok(header.includes('href="'+prefix+'/#'+section+'"'));
    assert.match(html,/CC BY-SA 4.0/);
    assert.doesNotMatch(html,/<canvas|cesiumStatic|src\/bootstrap|assets\/main-/);
   }
@@ -28,6 +28,19 @@ test('home and route catalogue keep complete, localized, directly linked content
   if(language!=='pl')for(const source of Object.keys(JOURNEY_MESSAGES)){
    if(pages.get('/').includes('>'+source+'<'))assert.ok(!home.includes('>'+source+'<'),'Untranslated '+language+': '+source);
   }
+ }
+});
+
+test('home navigation targets real inline sections while full route and guide pages remain available',()=>{
+ const pages=sitePages();
+ for(const prefix of ['', '/en', '/de']){
+  const html=pages.get(prefix+'/');
+  for(const id of ['pasma','trasy','poradnik'])assert.ok(html.includes('id="'+id+'"'));
+  const shortcuts=html.match(/<nav class="journey-shortcuts"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(shortcuts.includes('href="'+prefix+'/#trasy"'));
+  assert.ok(html.includes('href="'+prefix+'/trasy/"'));
+  assert.ok(html.includes('href="'+prefix+'/poradnik/mapy/"'));
+  assert.ok(pages.has(prefix+'/trasy/'));assert.ok(pages.has(prefix+'/poradnik/mapy/'));
  }
 });
 
