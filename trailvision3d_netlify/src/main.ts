@@ -35,6 +35,7 @@ import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
 import {createPlaybackProfile} from "./playbackProfile.mjs";
 import {APP_VERSION} from "./appVersion.mjs";
+import {advanceCameraHeading,cameraLookAhead,cameraGroundHeight} from './cameraMotion.mjs';
 
 type Pt = [number, number, number, number?];
 let pts: Pt[] = ACTIVE_REGION.id===DEFAULT_REGION_ID ? route as Pt[] : [];
@@ -161,12 +162,14 @@ let cameraTarget: Cesium.Cartesian3 | undefined,
   cameraPitch: number | undefined,
   cameraRange: number | undefined,
   cameraGround: number | undefined;
+let cameraHeadingVelocity=0;
 function clearCameraSmoothing() {
   cameraTarget = undefined;
   cameraHeading = undefined;
   cameraPitch = undefined;
   cameraRange = undefined;
   cameraGround = undefined;
+  cameraHeadingVelocity=0;
 }
 function releaseCamera() {
   freeCamera = true;
@@ -228,7 +231,7 @@ function focusOnWalker(dt = 1 / 60) {
   const p = sample(fraction);
   // Kierunek patrzenia obliczamy z dalszego odcinka trasy, co wygładza ostre
   // zakręty i eliminuje gwałtowne ruchy przy gęstych punktach GPX.
-  const aheadMeters = mode === "hiker" ? 35 : 160;
+  const aheadMeters = cameraLookAhead(mode,playing?total*playbackSpeed/BASE_DURATION_SECONDS:0);
   const fAhead = Math.min(1, fraction + aheadMeters / total);
   const behind = sample(
     Math.max(0, fraction - (mode === "hiker" ? 8 : 25) / total),
@@ -246,7 +249,9 @@ function focusOnWalker(dt = 1 / 60) {
   // Missing tiles must not freeze tracking at the previous location. Keep a
   // wide, elevated view until terrain arrives; route elevation stays unknown.
   const waitingForTerrain = terrainReady && (!routeElevationAvailable||!routeHeightsEllipsoidal) && terrainHeight === undefined;
-  const ground = terrainReady ? (terrainHeight ?? ((routeElevationAvailable&&routeHeightsEllipsoidal) ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
+  const rawGround = terrainReady ? (terrainHeight ?? ((routeElevationAvailable&&routeHeightsEllipsoidal) ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
+  const ground=cinematic&&mode==="drone"&&cameraGround!==undefined&&!waitingForTerrain
+    ? cameraGroundHeight(cameraGround,rawGround,dt) : rawGround;
   cameraGround = ground;
   const desiredTarget = Cesium.Cartesian3.fromDegrees(
     p[0],
@@ -258,7 +263,7 @@ function focusOnWalker(dt = 1 / 60) {
   // Regulacja 1..10: wyższa wartość oznacza spokojniejsze przejścia.
   // Filtr zależy od dt, więc działa podobnie na ekranach 30/60/120 Hz.
   const response = cinematic ? 3.5 - (smoothness - 1) * 0.32 : 100;
-  const alpha = 1 - Math.exp(-response * Math.min(Math.max(dt, 0), 0.1));
+  const alpha = cinematic ? 1 - Math.exp(-response * Math.min(Math.max(dt, 0), 0.1)) : 1;
   if (
     !cameraTarget ||
     cameraHeading === undefined ||
@@ -267,6 +272,7 @@ function focusOnWalker(dt = 1 / 60) {
   ) {
     cameraTarget = Cesium.Cartesian3.clone(desiredTarget);
     cameraHeading = desiredHeading;
+    cameraHeadingVelocity=0;
     cameraPitch = desiredPitch;
     cameraRange = desiredRange;
   } else {
@@ -274,12 +280,10 @@ function focusOnWalker(dt = 1 / 60) {
     // kilometre-scale lag on long routes at ×16 and lets the marker leave view.
     cameraTarget = Cesium.Cartesian3.clone(desiredTarget, cameraTarget);
     if(waitingForTerrain){cameraRange=desiredRange;cameraPitch=desiredPitch;}
-    // Interpolacja kąta po najkrótszym łuku, również przy przejściu 359° -> 0°.
-    const diff = Math.atan2(
-      Math.sin(desiredHeading - cameraHeading),
-      Math.cos(desiredHeading - cameraHeading),
-    );
-    cameraHeading += diff * alpha;
+    if(cinematic){
+      const heading=advanceCameraHeading(cameraHeading,cameraHeadingVelocity,desiredHeading,dt,smoothness);
+      cameraHeading=heading.angle;cameraHeadingVelocity=heading.velocity;
+    }else{cameraHeading=desiredHeading;cameraHeadingVelocity=0;}
     cameraPitch += (desiredPitch - cameraPitch) * alpha;
     cameraRange += (desiredRange - cameraRange) * alpha;
   }
