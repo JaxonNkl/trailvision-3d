@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import vm from 'node:vm';
+import {sitePages} from '../site/render.mjs';
+import {JOURNEY_MESSAGES} from '../site/journey.mjs';
+
+test('home and route catalogue keep complete, localized, directly linked content without the map engine',()=>{
+ const pages=sitePages();
+ for(const language of ['pl','en','de']){
+  const prefix=language==='pl'?'':'/'+language;
+  for(const path of ['/', '/trasy/']){
+   const html=pages.get(prefix+path);
+   assert.match(html,new RegExp('<html lang="'+language+'">'));
+   assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
+   assert.equal((html.match(/class="mountain-scene"/g)||[]).length,1);
+   for(const asset of ['journey.css','site-transitions.css','mountain-scroll.js']){
+    assert.ok(html.includes('/'+asset));assert.ok(existsSync(new URL('../public/'+asset,import.meta.url)));
+   }
+   const header=html.slice(html.indexOf('<header'),html.indexOf('</header>'));
+   for(const section of ['pasma','trasy','poradnik'])assert.ok(header.includes('href="'+prefix+'/#'+section+'"'));
+   assert.match(html,/CC BY-SA 4.0/);
+   assert.doesNotMatch(html,/<canvas|cesiumStatic|src\/bootstrap|assets\/main-/);
+  }
+  const home=pages.get(prefix+'/');
+  for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
+  assert.equal((home.match(/loading="lazy"/g)||[]).length,5);
+  if(language!=='pl')for(const source of Object.keys(JOURNEY_MESSAGES)){
+   if(pages.get('/').includes('>'+source+'<'))assert.ok(!home.includes('>'+source+'<'),'Untranslated '+language+': '+source);
+  }
+ }
+});
+
+test('home navigation targets real inline sections while full route and guide pages remain available',()=>{
+ const pages=sitePages();
+ for(const prefix of ['', '/en', '/de']){
+  const html=pages.get(prefix+'/');
+  for(const id of ['pasma','trasy','poradnik'])assert.ok(html.includes('id="'+id+'"'));
+  const shortcuts=html.match(/<nav class="journey-shortcuts"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(shortcuts.includes('href="'+prefix+'/#trasy"'));
+  assert.ok(html.includes('href="'+prefix+'/trasy/"'));
+  assert.ok(html.includes('href="'+prefix+'/poradnik/mapy/"'));
+  assert.ok(pages.has(prefix+'/trasy/'));assert.ok(pages.has(prefix+'/poradnik/mapy/'));
+ }
+});
+
+function motionFixture(withNavigation=false){
+ const listeners=new Map(),frames=new Map(),classes=new Set();let next=0,disconnected=false;
+ const reduced={matches:false,listeners:[],addEventListener(_,fn){this.listeners.push(fn);}};
+ const small={matches:false,addEventListener(){}};
+ const photo={style:{}},properties=new Map(),scene={style:{setProperty:(key,value)=>properties.set(key,value)}};
+ const sections=['pasma','trasy','poradnik'].map((id,index)=>({id,getBoundingClientRect:()=>({top:800+index*1000-context.scrollY,bottom:1800+index*1000-context.scrollY})}));
+ const links=sections.map(section=>({hash:'#'+section.id,attributes:new Map(),setAttribute(key,value){this.attributes.set(key,value);},removeAttribute(key){this.attributes.delete(key);}}));
+ const document={hidden:false,documentElement:{scrollHeight:10000},body:{matches:()=>true,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}},querySelector:selector=>selector==='.mountain-photo'?photo:selector==='.site-header'?{getBoundingClientRect:()=>({bottom:120})}:scene,querySelectorAll:selector=>!withNavigation?[]:selector==='main section[id]'?sections:selector==='.site-header>nav:first-of-type>a'?links:[],addEventListener:(name,fn)=>listeners.set(name,fn)};
+ const context={document,innerHeight:800,scrollY:0,matchMedia:query=>query.includes('reduced-motion')?reduced:small,requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),addEventListener:(name,fn)=>listeners.set(name,fn),IntersectionObserver:class{observe(){}unobserve(){}disconnect(){disconnected=true;}}};
+ context.window=context;vm.runInNewContext(readFileSync(new URL('../public/mountain-scroll.js',import.meta.url),'utf8'),context);
+ const flush=()=>{const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn());};
+ return {context,document,photo,properties,links,reduced,frames,classes,listeners,flush,disconnected:()=>disconnected};
+}
+test('descent coalesces scroll events, clamps progress and has no animation loop at rest',()=>{
+ const f=motionFixture();assert.equal(f.frames.size,1);f.flush();assert.equal(f.frames.size,0);
+ f.context.scrollY=1200;for(let i=0;i<20;i++)f.listeners.get('scroll')();assert.equal(f.frames.size,1);
+ f.flush();assert.equal(f.properties.get('--journey-progress'),'0.5000');assert.equal(f.frames.size,0);
+ f.context.scrollY=50000;f.listeners.get('scroll')();f.flush();assert.equal(f.properties.get('--journey-progress'),'1.0000');
+ f.listeners.get('scroll')();f.listeners.get('pagehide')();assert.equal(f.frames.size,0);
+});
+test('changing reduced-motion preference restores static content and stops photographic movement',()=>{
+ const f=motionFixture();f.flush();assert.ok(f.classes.has('motion-ready'));
+ f.reduced.matches=true;f.reduced.listeners.forEach(fn=>fn());f.flush();
+ assert.equal(f.photo.style.transform,'none');assert.equal(f.properties.get('--journey-progress'),'0');
+ assert.ok(!f.classes.has('motion-ready'));assert.ok(f.disconnected());assert.equal(f.frames.size,0);
+});
+
+test('section navigation follows scrolling in both directions, including reduced motion',()=>{
+ const f=motionFixture(true);f.flush();
+ const current=()=>f.links.filter(link=>link.attributes.has('aria-current')).map(link=>link.hash);
+ assert.deepEqual(current(),[]);
+ for(const [position,hash] of [[700,'#pasma'],[1700,'#trasy'],[2700,'#poradnik'],[700,'#pasma']]){
+  f.context.scrollY=position;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[hash]);
+ }
+ f.reduced.matches=true;f.context.scrollY=1700;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),['#trasy']);
+ f.context.scrollY=5000;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[]);assert.equal(f.frames.size,0);
+});
+test('guide precedes the planner promotion and all five compact summaries are localized',()=>{
+ const pages=sitePages();
+ for(const prefix of ['', '/en', '/de']){
+  const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="mapa"'));
+  assert.equal((html.match(/class="region-description-short"/g)||[]).length,5);
+  if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
+ }
+});

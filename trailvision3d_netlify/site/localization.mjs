@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
+import {JOURNEY_MESSAGES} from './journey.mjs';
 import {createTranslator,localeTag} from '../src/i18n/core.mjs';
-const messages=JSON.parse(readFileSync(new URL('../src/i18n/messages.json',import.meta.url),'utf8'));
+const messages={...JSON.parse(readFileSync(new URL('../src/i18n/messages.json',import.meta.url),'utf8')),...JOURNEY_MESSAGES};
 const ORIGIN='https://trailvision.pl';
 const quote=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=value=>value.replace(/&(amp|quot|#39|lt|gt);/g,(_,name)=>({amp:'&',quot:'"','#39':"'",lt:'<',gt:'>'}[name]));

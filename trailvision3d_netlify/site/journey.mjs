@@ -1,0 +1,84 @@
+// Public-site copy stays out of the map's JavaScript bundle.
+export const JOURNEY_MESSAGES={
+ 'Pasma':['Mountains','Gebirge'],
+ 'Wszystkie pasma':['All mountains','Alle Gebirge'],
+ 'Filtruj propozycje według pasma':['Filter route ideas by mountain range','Tourideen nach Gebirge filtern'],
+ 'Pokaż więcej tras':['Show more routes','Mehr Touren anzeigen'],
+ 'Pokaż mniej tras':['Show fewer routes','Weniger Touren anzeigen'],
+ 'propozycji':['route ideas','Tourideen'],
+ 'Dystans':['Distance','Strecke'],
+ 'Czas i podejścia':['Time and ascent','Dauer und Aufstieg'],
+ 'Sprawdź w planerze':['Check in the planner','Im Tourenplaner prüfen'],
+ 'Zobacz trasę':['View route','Tour ansehen'],
+ 'Wybierz pasmo. Porównaj propozycje i otwórz szczegóły wybranej trasy.':['Choose a mountain range. Compare route ideas and open the details of your chosen route.','Wähle ein Gebirge. Vergleiche Tourideen und öffne die Details deiner ausgewählten Tour.'],
+ 'Zaplanuj własną trasę w Alpach.':['Plan your own route in the Alps.','Plane deine eigene Tour in den Alpen.'],
+ 'Gotowe propozycje w tym katalogu obejmują polskie pasma. W Berneńskim Oberlandzie możesz wybrać własne punkty w planerze 3D.':['The ready-made ideas in this catalogue cover Polish mountain ranges. In the Bernese Oberland you can select your own points in the 3D planner.','Die fertigen Tourideen in diesem Katalog beziehen sich auf polnische Gebirge. Im Berner Oberland kannst du im 3D-Tourenplaner eigene Wegpunkte wählen.'],
+ 'Dystans dotyczy całego pokazanego wariantu. Czas, podejścia i profil sprawdzisz po wyznaczeniu trasy w planerze.':['The distance covers the complete route shown. Check time, ascent and elevation profile after calculating the route in the planner.','Die Strecke bezieht sich auf die gesamte dargestellte Tour. Dauer, Aufstieg und Höhenprofil findest du nach der Routenberechnung im Tourenplaner.'],
+ 'Schroniska, wodospady i górskie grzbiety.':['Mountain huts, waterfalls and ridges.','Berghütten, Wasserfälle und Bergkämme.'],
+ 'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.':['Świeradów-Zdrój, Stóg Izerski and Hala Izerska.','Świeradów-Zdrój, Stóg Izerski und Hala Izerska.'],
+ 'Doliny, jeziora i wysokogórskie szlaki.':['Valleys, lakes and high-mountain trails.','Täler, Seen und Hochgebirgswege.'],
+ 'Połoniny, Tarnica i Bukowe Berdo.':['Mountain meadows, Tarnica and Bukowe Berdo.','Bergwiesen, Tarnica und Bukowe Berdo.'],
+ 'Jungfrau, Kandersteg, Adelboden i Meiringen.':['Jungfrau, Kandersteg, Adelboden and Meiringen.','Jungfrau, Kandersteg, Adelboden und Meiringen.'],
+ 'Jak to działa':['Guide','Anleitung'],
+ 'Poradnik':['Guide','Anleitung'],
+ 'Odkrywaj TRAILVISION':['Explore TRAILVISION','TRAILVISION entdecken'],
+ 'Od grani do własnej drogi.':['From the ridge to your own path.','Vom Grat zu deinem eigenen Weg.'],
+ 'Przewiń. Znajdź swój kierunek.':['Scroll. Find your direction.','Scrollen. Deinen Weg finden.'],
+ 'Wybierz góry':['Choose your mountains','Wähle dein Gebirge'],
+ 'Znajdź trasę':['Find a route','Finde eine Tour'],
+ 'Zobacz w 3D':['See it in 3D','In 3D ansehen'],
+ '01 / WYBIERZ KIERUNEK':['01 / CHOOSE YOUR DIRECTION','01 / WÄHLE DEINEN WEG'],
+ '02 / ZNAJDŹ SWÓJ SZLAK':['02 / FIND YOUR TRAIL','02 / FINDE DEINEN WANDERWEG'],
+ '03 / RUSZAJ Z PLANEM':['03 / SET OFF WITH A PLAN','03 / MIT EINEM PLAN LOSGEHEN'],
+ 'Góry są bliżej, niż myślisz.':['The mountains are closer than you think.','Die Berge sind näher, als du denkst.'],
+ 'Najpierw wybierz miejsce. Resztę odkryjesz po drodze.':['Choose a place first. Discover the rest along the way.','Wähle zuerst einen Ort. Den Rest entdeckst du unterwegs.'],
+ 'Twój następny krok.':['Your next step.','Dein nächster Schritt.'],
+ 'Wybierz pomysł na wycieczkę albo ułóż własną drogę od początku.':['Choose an idea for a hike or plan your own route from scratch.','Wähle eine Touridee oder plane deinen eigenen Weg von Anfang an.'],
+ 'Poznaj trasę, zanim wyruszysz.':['Know your route before you go.','Lerne deine Tour kennen, bevor du losgehst.'],
+ 'Poznaj trasę,':['Know your route','Lerne deine Tour kennen,'],
+ 'zanim wyruszysz.':['before you go.','bevor du losgehst.'],
+ 'Tak. Obecna publiczna beta jest bezpłatna i nie wymaga zakładania konta.':['Yes. The current public beta is free and does not require an account.','Ja. Die aktuelle öffentliche Beta ist kostenlos und erfordert kein Konto.'],
+ 'Tak. Otwórz mapę w przeglądarce telefonu. Możesz też zainstalować aplikację ze strony.':['Yes. Open the map in your phone’s browser. You can also install the app from the website.','Ja. Öffne die Karte im Browser deines Smartphones. Du kannst die App auch über die Website installieren.'],
+ 'W pamięci przeglądarki na tym urządzeniu. Przed jej wyczyszczeniem pobierz kopię biblioteki.':['In this device’s browser storage. Download a library backup before clearing it.','Im Browserspeicher auf diesem Gerät. Lade eine Sicherung deiner Sammlung herunter, bevor du ihn löschst.'],
+ 'Nie. Przed wyjściem sprawdź aktualną pogodę i komunikaty zarządców szlaków.':['No. Check the latest weather and notices from trail authorities before setting off.','Nein. Prüfe vor dem Aufbruch das aktuelle Wetter und die Mitteilungen der zuständigen Stellen.'],
+ 'Zaplanuj start, cel i przystanki. Obejrzyj teren w 3D, a gotową trasę zachowaj na później.':['Plan your start, destination and stops. Explore the terrain in 3D and save your route for later.','Plane Start, Ziel und Zwischenstopps. Entdecke das Gelände in 3D und speichere deine Tour für später.'],
+ 'Otwórz planer 3D':['Open the 3D planner','3D-Tourenplaner öffnen'],
+ 'Masz plik GPX?':['Have a GPX file?','Du hast eine GPX-Datei?'],
+ 'Zdjęcia pasm i licencje':['Mountain photographs and licences','Gebirgsfotos und Lizenzen'],
+ 'Krajobraz prowadzi dalej. Ty wybierasz drogę.':['The landscape leads you on. You choose the path.','Die Landschaft führt dich weiter. Du wählst den Weg.'],
+ 'Wybierz pasmo lub przejdź od razu do planera.':['Choose a mountain range or go straight to the planner.','Wähle ein Gebirge oder gehe direkt zum Tourenplaner.'],
+ 'Odkryj góry. Zaplanuj swój szlak i zobacz go w 3D.':['Discover the mountains. Plan your trail and explore it in 3D.','Entdecke die Berge. Plane deinen Weg und sieh ihn dir in 3D an.'],
+ 'PORADNIK / TRZY PROSTE KROKI':['GUIDE / THREE SIMPLE STEPS','ANLEITUNG / DREI EINFACHE SCHRITTE'],
+ 'Od pomysłu do gotowej trasy.':['From an idea to a planned route.','Von der Idee zur fertigen Tour.'],
+ 'Zacznij tutaj. Szczegóły poznasz wtedy, gdy będą potrzebne.':['Start here. Explore the details when you need them.','Starte hier. Entdecke die Details, wenn du sie brauchst.'],
+ 'Wybierz pasmo i punkty.':['Choose your mountains and points.','Wähle Gebirge und Wegpunkte.'],
+ 'Otwórz mapę i wybierz pasmo. Wpisz start i cel albo wskaż je na mapie. Przystankami dopasujesz przebieg.':['Open the map and choose a mountain range. Enter your start and destination or select them on the map. Add stops to adjust the route.','Öffne die Karte und wähle ein Gebirge. Gib Start und Ziel ein oder wähle sie auf der Karte. Passe den Verlauf mit Zwischenstopps an.'],
+ 'Sprawdź przebieg w 3D.':['Preview the route in 3D.','Sieh dir die Tour in 3D an.'],
+ 'Porównaj dystans, szacowany czas i profil wysokości. Uruchom podgląd 3D, żeby lepiej poznać teren.':['Review the distance, estimated time and elevation profile. Play the 3D preview to get to know the terrain.','Prüfe Strecke, geschätzte Dauer und Höhenprofil. Starte die 3D-Vorschau, um das Gelände besser kennenzulernen.'],
+ 'Zapisz plan lub pobierz GPX.':['Save your plan or download GPX.','Speichere die Tour oder lade GPX herunter.'],
+ 'Zachowaj plan w „Moich trasach” na tym urządzeniu lub pobierz GPX. Przed wyjściem sprawdź pogodę i komunikaty o szlakach.':['Keep your plan in “My routes” on this device or download GPX. Check the weather and trail notices before setting off.','Speichere den Plan unter „Meine Touren“ auf diesem Gerät oder lade GPX herunter. Prüfe vor dem Aufbruch Wetter und Wegmitteilungen.'],
+ 'Pełna instrukcja obsługi mapy':['Full map guide','Vollständige Kartenanleitung'],
+};
+
+export function homeJourney({regions,trips,cards,regionMap,photoCredit}){
+ const summaries={'karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Jungfrau, Kandersteg, Adelboden i Meiringen.'};
+ const featured=[trips[1],trips.find(t=>t.id==='tatry-morskie-oko'),trips.find(t=>t.id==='bieszczady-tarnica')];
+ const ordered=[...featured,...trips.filter(t=>!featured.includes(t))];
+ return `<section class="hero journey-hero" aria-labelledby="journey-title">
+ <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> KARKONOSZE · IZERY · TATRY · BIESZCZADY · ALPY</p>
+ <h1>Twoje góry.<br>Twój szlak.<br><em>Twój plan.</em></h1>
+ <p class="hero-lead">Odkryj góry. Zaplanuj swój szlak i zobacz go w 3D.</p>
+ <div class="hero-actions"><a class="button primary" href="/mapa/">Otwórz planer 3D <span aria-hidden="true">↗</span></a><a class="text-link" href="#pasma">Wybierz góry <span aria-hidden="true">↓</span></a></div>
+ <p class="hero-note">Bezpłatna publiczna beta · bez zakładania konta</p></div>
+ <figure class="summit-note"><figcaption><span class="eyebrow">50°46′N · 15°33′E</span><strong id="journey-title">Od grani.<br>Do własnej drogi.</strong><span class="summit-location">Śnieżne Kotły · Karkonosze</span></figcaption></figure>
+ <div class="journey-hero-bottom"><a class="descent-link" href="#pasma">Przewiń. Znajdź swój kierunek. <span aria-hidden="true">↓</span></a>
+ <nav class="journey-shortcuts" aria-label="Odkrywaj TRAILVISION"><a href="#pasma"><span aria-hidden="true">01</span> Wybierz góry</a><a href="#trasy"><span aria-hidden="true">02</span> Znajdź trasę</a><a href="/mapa/"><span aria-hidden="true">03</span> Zobacz w 3D</a></nav></div>
+ </section>
+ <section class="section journey-chapter" id="pasma"><div class="section-heading journey-reveal"><div><p class="eyebrow">01 / WYBIERZ KIERUNEK</p><h2>Góry są bliżej, niż myślisz.</h2></div><p>Najpierw wybierz miejsce. Resztę odkryjesz po drodze.</p></div>
+ <div class="region-grid journey-regions">${regions.map((r,i)=>`<a class="region-card journey-region journey-reveal" href="/${r.id}/"><img src="/images/${r.id==='karkonosze'?'kotly-valley-1280':r.id+'-landscape-1920'}.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""><div class="journey-region-copy"><span class="eyebrow">0${i+1} / ODKRYWAJ</span><h3>${r.name}</h3><p class="region-description-full">${r.lead}</p><p class="region-description-short">${summaries[r.id]}</p><span class="text-link">Poznaj propozycje <b aria-hidden="true">↗</b></span></div></a>`).join('')}</div>
+ <details class="journey-credits"><summary>Zdjęcia pasm i licencje</summary>${regions.filter(r=>r.id!=='karkonosze').map(r=>photoCredit(r.id)).join('')}</details></section>
+ <section class="section journey-chapter" id="trasy"><div class="section-heading journey-reveal"><div><p class="eyebrow">02 / ZNAJDŹ SWÓJ SZLAK</p><h2>Twój następny krok.</h2></div><p>Wybierz pasmo. Porównaj propozycje i otwórz szczegóły wybranej trasy.</p></div><div class="route-discovery" data-route-discovery><div class="route-filters" role="group" aria-label="Filtruj propozycje według pasma" hidden><button type="button" data-region="all" aria-pressed="true" aria-controls="route-results">Wszystkie pasma</button>${regions.map(r=>`<button type="button" data-region="${r.id}" aria-pressed="false" aria-controls="route-results">${r.name}</button>`).join('')}</div><p class="route-results-count" role="status" aria-live="polite" aria-atomic="true" hidden><span data-shown>${trips.length}</span> / <span data-total>${trips.length}</span> <span>propozycji</span></p><div id="route-results">${cards(ordered,{discovery:true})}</div><div class="route-empty" hidden><h3>Zaplanuj własną trasę w Alpach.</h3><p>Gotowe propozycje w tym katalogu obejmują polskie pasma. W Berneńskim Oberlandzie możesz wybrać własne punkty w planerze 3D.</p><a class="button primary" href="${regionMap(regions.find(r=>r.id==='swiss-alps'))}">Otwórz planer 3D ↗</a></div><button class="button route-show-more" type="button" aria-controls="route-results" aria-expanded="false" hidden><span data-more-label>Pokaż więcej tras</span><span data-less-label hidden>Pokaż mniej tras</span> <span aria-hidden="true">↕</span></button><p class="fineprint route-data-note">Dystans dotyczy całego pokazanego wariantu. Czas, podejścia i profil sprawdzisz po wyznaczeniu trasy w planerze.</p></div><a class="button journey-all-routes" href="/trasy/">Wszystkie propozycje <span aria-hidden="true">↗</span></a></section>
+ <section id="poradnik" class="section journey-chapter journey-guide"><div class="section-heading journey-reveal"><div><p class="eyebrow">PORADNIK / TRZY PROSTE KROKI</p><h2>Od pomysłu do gotowej trasy.</h2></div><p>Zacznij tutaj. Szczegóły poznasz wtedy, gdy będą potrzebne.</p></div><div id="odkrywaj" class="feature-strip"><div><span>01</span><h3>Wybierz pasmo i punkty.</h3><p>Otwórz mapę i wybierz pasmo. Wpisz start i cel albo wskaż je na mapie. Przystankami dopasujesz przebieg.</p></div><div><span>02</span><h3>Sprawdź przebieg w 3D.</h3><p>Porównaj dystans, szacowany czas i profil wysokości. Uruchom podgląd 3D, żeby lepiej poznać teren.</p></div><div><span>03</span><h3>Zapisz plan lub pobierz GPX.</h3><p>Zachowaj plan w „Moich trasach” na tym urządzeniu lub pobierz GPX. Przed wyjściem sprawdź pogodę i komunikaty o szlakach.</p></div></div><div class="hero-actions journey-guide-actions"><a class="button" href="/poradnik/mapy/">Pełna instrukcja obsługi mapy <span aria-hidden="true">↗</span></a><a class="text-link" href="/poradnik/gpx-w-3d/">Masz plik GPX? ↗</a></div></section>
+ <section class="journey-planner journey-reveal" id="mapa"><div><p class="eyebrow">03 / RUSZAJ Z PLANEM</p><h2>Poznaj trasę,<br><em>zanim wyruszysz.</em></h2><p>Zaplanuj start, cel i przystanki. Obejrzyj teren w 3D, a gotową trasę zachowaj na później.</p><div class="hero-actions"><a class="button primary" href="/mapa/">Otwórz planer 3D <span aria-hidden="true">↗</span></a><a class="text-link" href="/poradnik/gpx-w-3d/">Masz plik GPX? ↗</a></div></div><nav class="hero-regions" aria-label="Zaplanuj w wybranym paśmie">${regions.map(r=>`<a href="${regionMap(r)}">${r.name} ↗</a>`).join('')}</nav></section>
+ <section class="section faq"><div><p class="eyebrow">PRZED PIERWSZĄ WYCIECZKĄ</p><h2>Warto wiedzieć.</h2></div><div><details><summary>Czy TRAILVISION jest bezpłatny?</summary><p>Tak. Obecna publiczna beta jest bezpłatna i nie wymaga zakładania konta.</p></details><details><summary>Czy mogę używać atlasu na telefonie?</summary><p>Tak. Otwórz mapę w przeglądarce telefonu. Możesz też zainstalować aplikację ze strony.</p></details><details><summary>Gdzie są zapisane moje trasy?</summary><p>W pamięci przeglądarki na tym urządzeniu. Przed jej wyczyszczeniem pobierz kopię biblioteki.</p></details><details><summary>Czy propozycja oznacza, że szlak jest otwarty?</summary><p>Nie. Przed wyjściem sprawdź aktualną pogodę i komunikaty zarządców szlaków.</p></details></div></section>`;
+}
