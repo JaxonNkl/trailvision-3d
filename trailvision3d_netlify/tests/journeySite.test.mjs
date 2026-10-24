@@ -44,16 +44,18 @@ test('home navigation targets real inline sections while full route and guide pa
  }
 });
 
-function motionFixture(){
+function motionFixture(withNavigation=false){
  const listeners=new Map(),frames=new Map(),classes=new Set();let next=0,disconnected=false;
  const reduced={matches:false,listeners:[],addEventListener(_,fn){this.listeners.push(fn);}};
  const small={matches:false,addEventListener(){}};
  const photo={style:{}},properties=new Map(),scene={style:{setProperty:(key,value)=>properties.set(key,value)}};
- const document={hidden:false,documentElement:{scrollHeight:10000},body:{matches:()=>true,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}},querySelector:selector=>selector==='.mountain-photo'?photo:scene,querySelectorAll:()=>[],addEventListener:(name,fn)=>listeners.set(name,fn)};
+ const sections=['pasma','trasy','poradnik'].map((id,index)=>({id,getBoundingClientRect:()=>({top:800+index*1000-context.scrollY,bottom:1800+index*1000-context.scrollY})}));
+ const links=sections.map(section=>({hash:'#'+section.id,attributes:new Map(),setAttribute(key,value){this.attributes.set(key,value);},removeAttribute(key){this.attributes.delete(key);}}));
+ const document={hidden:false,documentElement:{scrollHeight:10000},body:{matches:()=>true,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}},querySelector:selector=>selector==='.mountain-photo'?photo:selector==='.site-header'?{getBoundingClientRect:()=>({bottom:120})}:scene,querySelectorAll:selector=>!withNavigation?[]:selector==='main section[id]'?sections:selector==='.site-header>nav:first-of-type>a'?links:[],addEventListener:(name,fn)=>listeners.set(name,fn)};
  const context={document,innerHeight:800,scrollY:0,matchMedia:query=>query.includes('reduced-motion')?reduced:small,requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),addEventListener:(name,fn)=>listeners.set(name,fn),IntersectionObserver:class{observe(){}unobserve(){}disconnect(){disconnected=true;}}};
  context.window=context;vm.runInNewContext(readFileSync(new URL('../public/mountain-scroll.js',import.meta.url),'utf8'),context);
  const flush=()=>{const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn());};
- return {context,document,photo,properties,reduced,frames,classes,listeners,flush,disconnected:()=>disconnected};
+ return {context,document,photo,properties,links,reduced,frames,classes,listeners,flush,disconnected:()=>disconnected};
 }
 test('descent coalesces scroll events, clamps progress and has no animation loop at rest',()=>{
  const f=motionFixture();assert.equal(f.frames.size,1);f.flush();assert.equal(f.frames.size,0);
@@ -67,4 +69,23 @@ test('changing reduced-motion preference restores static content and stops photo
  f.reduced.matches=true;f.reduced.listeners.forEach(fn=>fn());f.flush();
  assert.equal(f.photo.style.transform,'none');assert.equal(f.properties.get('--journey-progress'),'0');
  assert.ok(!f.classes.has('motion-ready'));assert.ok(f.disconnected());assert.equal(f.frames.size,0);
+});
+
+test('section navigation follows scrolling in both directions, including reduced motion',()=>{
+ const f=motionFixture(true);f.flush();
+ const current=()=>f.links.filter(link=>link.attributes.has('aria-current')).map(link=>link.hash);
+ assert.deepEqual(current(),[]);
+ for(const [position,hash] of [[700,'#pasma'],[1700,'#trasy'],[2700,'#poradnik'],[700,'#pasma']]){
+  f.context.scrollY=position;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[hash]);
+ }
+ f.reduced.matches=true;f.context.scrollY=1700;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),['#trasy']);
+ f.context.scrollY=5000;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[]);assert.equal(f.frames.size,0);
+});
+test('guide precedes the planner promotion and all five compact summaries are localized',()=>{
+ const pages=sitePages();
+ for(const prefix of ['', '/en', '/de']){
+  const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="mapa"'));
+  assert.equal((html.match(/class="region-description-short"/g)||[]).length,5);
+  if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
+ }
 });

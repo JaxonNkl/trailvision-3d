@@ -5,7 +5,7 @@
 .journey-trace{position:absolute;right:5%;top:0;width:31%;height:110%;opacity:.24;color:#d4f3dc;transform:translate3d(0,calc(var(--journey-progress,0)*-5%),0);pointer-events:none}
 .journey-trace path{stroke-width:1;stroke-dasharray:.004 .012;opacity:.5}
 .journey-trace .journey-trace-progress{stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--journey-progress,0));opacity:.8;color:var(--accent)}
-.scenic-journey .site-header,.scenic-catalog .site-header{position:sticky;top:12px;z-index:20;min-height:78px;margin-top:12px;padding:12px 22px;border:1px solid #d7ece02e;border-radius:16px;background:#11221dea;box-shadow:0 8px 35px #06110e1a}
+.scenic-journey .site-header,.scenic-catalog .site-header{position:sticky;top:12px;z-index:20;min-height:78px;margin-top:12px;padding:12px 22px;border:1px solid #d7ece02e;border-radius:16px;background:#11221df7;box-shadow:0 8px 35px #06110e1a}
 .scenic-journey .hero{position:relative;min-height:max(680px,calc(100svh - 102px));grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding-bottom:104px;overflow:visible}
 .scenic-journey .hero-copy{padding:60px 0 40px}
 .scenic-journey .hero h1{font-size:clamp(64px,7.2vw,104px);line-height:.99;letter-spacing:-.065em;margin-bottom:28px}
@@ -117,4 +117,17 @@
  .journey-atmosphere,.journey-trace,.motion-ready .journey-reveal{transform:none!important;transition:none!important;opacity:1}
  .journey-trace{opacity:.12}.journey-trace-progress{display:none}
  .journey-region>img{transition:none}.journey-region:hover>img{transform:none}
+}
+
+/* Compact choice cards keep the guide within reach on phones. */
+.journey-region .region-description-short{display:none}
+.site-header>nav:first-of-type>a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+@media(max-width:600px){
+ .journey-regions{gap:12px}
+ .journey-region,.journey-region:nth-child(-n+2),.journey-region:last-child{min-height:220px}
+ .journey-region-copy{padding:22px}
+ .journey-region h3{font-size:29px;margin-block:10px}
+ .journey-region .region-description-full{display:none}
+ .journey-region .region-description-short{display:block;max-width:310px;margin-bottom:12px;font-size:13px}
+ .scenic-journey .journey-chapter{padding-block:48px}
 }

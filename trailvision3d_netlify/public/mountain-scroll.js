@@ -4,9 +4,21 @@
  const scene=document.querySelector('.mountain-scene');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:700px)');
  const journey=document.body.matches('.scenic-journey,.scenic-catalog');
- let frame=0,range=1;
+ const header=document.querySelector('.site-header');
+ const sections=journey?[...document.querySelectorAll('main section[id]')].filter(section=>['pasma','trasy','poradnik'].includes(section.id)):[];
+ const links=[...document.querySelectorAll('.site-header>nav:first-of-type>a')];
+ let active='',frame=0,range=1;
+ function updateNavigation(){
+  const marker=(header?.getBoundingClientRect().bottom||0)+innerHeight*.22;
+  let current='';
+  for(const section of sections){const box=section.getBoundingClientRect();if(box.top<=marker&&box.bottom>marker)current=section.id;}
+  if(current===active)return;active=current;
+  for(const link of links){if(link.hash==='#'+current&&current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
+ }
+
  function draw(){
   frame=0;if(document.hidden)return;
+  updateNavigation();
   if(reduced.matches){photo.style.transform='none';scene?.style.setProperty('--journey-progress','0');return;}
   const p=Math.min(1,Math.max(0,window.scrollY/range)),mobile=small.matches;
   photo.style.transform=`translate3d(${(-p*(mobile?1:3)).toFixed(3)}%,${(-p*(mobile?7:13)).toFixed(3)}%,0) scale(${(1+p*(mobile?.06:.15)).toFixed(4)})`;
