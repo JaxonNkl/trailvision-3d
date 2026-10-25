@@ -12,7 +12,7 @@ function fixture({length=120000,rate=16,fps=60,smooth=10,terrain=true,elevated=t
  let terrainHeight=ground;const calls=[];
  const sample=f=>[15+f*.8,50.7+Math.sin(f*24)*.02,1200,40];
  const viewer={scene:{globe:{getHeight:()=>terrainHeight}},camera:{lookAt(target,offset){calls.push({target:Cartesian3.clone(target),heading:offset.heading,pitch:offset.pitch,range:offset.range});}}};
- const context=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:ellipsoidal,viewer,createCameraViewBlend,stepCameraViewBlend,advanceCameraHeading,cameraLookAhead,cameraGroundHeight,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
+ const context=vm.createContext({framePlaybackPoint:()=>{},isSwiss:false,routeHeightsEllipsoidal:ellipsoidal,viewer,createCameraViewBlend,stepCameraViewBlend,advanceCameraHeading,cameraLookAhead,cameraGroundHeight,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
  vm.runInContext(`let playing=true,playbackSpeed=${rate},BASE_DURATION_SECONDS=300;let activeRoute='gpx',mode='drone',freeCamera=false,fraction=.1,total=${length},terrainReady=${terrain},routeElevationAvailable=${elevated},cinematic=true,smoothness=${smooth};let cameraHeadingVelocity=0,cameraViewBlend,cameraTargetHeight=35;let cameraTarget,cameraHeading,cameraPitch,cameraRange,cameraGround;`+ts.transpileModule(focus,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {calls,sample,run:code=>vm.runInContext(code,context),height:value=>{terrainHeight=value;},step(){vm.runInContext(`fraction=Math.min(1,fraction+${rate/300/fps});focusOnWalker(${1/fps});`,context);return sample(vm.runInContext('fraction',context));}};
 }

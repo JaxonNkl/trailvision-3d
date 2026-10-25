@@ -25,7 +25,7 @@ const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 function loop(){
  const queue=new Map();let next=0,draws=0;
  const context=vm.createContext({performance:{now:()=>100},requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},viewer:{scene:{requestRender(){draws++;}}},Cesium:{},sample:()=>[15,50,100],setEntityPosition(){},focusOnWalker(){},update(){},el:()=>({textContent:''})});
- const code=source.slice(source.indexOf('let lastUi = 0;'),source.indexOf('window.addEventListener("resize", ()=>{profile();'));
+ const code=source.slice(source.indexOf('let lastUi = 0;'),source.indexOf('window.addEventListener("resize",'));
  vm.runInContext('let cameraViewBlend;let last=0,playing=false,activeRoute="gpx",fraction=0,playbackSpeed=1,BASE_DURATION_SECONDS=1800,walker=undefined,freeCamera=true,mode="overview";'+ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {queue,run:code=>vm.runInContext(code,context),step:now=>{const [id,fn]=queue.entries().next().value;queue.delete(id);fn(now);},draws:()=>draws};
 }
