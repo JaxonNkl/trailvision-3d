@@ -5210,5 +5210,9 @@
   "Obowiązuje": [
     "Active",
     "Gültig"
+  ],
+  "Nie udało się odświeżyć. Pokazujemy ostatnio potwierdzone ostrzeżenia do czasu utraty ich aktualności.": [
+    "Refresh failed. Previously verified warnings are shown only while they remain current.",
+    "Aktualisierung fehlgeschlagen. Zuletzt bestätigte Warnungen werden nur angezeigt, solange sie noch aktuell sind."
   ]
 }
