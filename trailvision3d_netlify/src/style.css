@@ -175,3 +175,14 @@
 /* Explain why preview is unavailable beside its action, even on short screens. */
 .plan-summary[data-ready=false] #plan-status{display:block;margin-bottom:10px;font-size:12px;line-height:1.5}
 #plan-use[aria-busy=true]{opacity:.72;cursor:progress}
+
+.weather-panel>summary{position:relative}.weather-panel>summary:has([data-kpn-badge]:not([hidden]))>span:first-child{padding-right:66px}
+.weather-alert-badge{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:4px 7px;border:1px solid #ffc36b80;border-radius:7px;color:#ffcf8b;background:#80531833;font-size:11px;font-weight:750;white-space:nowrap}
+.weather-alert-badge[data-state=unavailable]{color:var(--muted);border-color:var(--line-strong);background:#ffffff08}
+.weather-park-notice{border:1px solid var(--line-strong);border-radius:10px;padding:12px;margin-bottom:14px;background:#ffffff03}
+.weather-park-notice[data-state=notice]{border-color:#ffc36b66;background:#80531814}.weather-park-notice>strong{font-size:12px}.weather-park-notice p{font-size:11px!important;line-height:1.6!important;margin:7px 0!important}.weather-park-notice ul{padding-left:18px;margin:10px 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.weather-park-notice>small{display:block;font-size:10px;color:var(--muted)}.weather-park-notice>a{display:inline-flex;align-items:center;min-height:44px;font-size:11px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.weather-alert-badge[data-imgw-badge]{right:68px}.weather-panel>summary:not(:has([data-kpn-badge]:not([hidden]))) [data-imgw-badge]{right:12px}
+.weather-panel>summary:has([data-imgw-badge]:not([hidden])):has([data-kpn-badge]:not([hidden]))>span:first-child{padding-right:118px}
+.weather-alert-badge[data-level="1"]{color:#ffe38a;border-color:#d9b64e99;background:#66501e55}.weather-alert-badge[data-level="2"]{color:#ffd0a6;border-color:#ee8e4499;background:#85471e55}.weather-alert-badge[data-level="3"]{color:#ffbabc;border-color:#e9636b99;background:#8b273455}
+.weather-park-notice li+li{margin-top:14px}.weather-park-notice li details{margin:5px 0 12px}.weather-park-notice li details>summary{cursor:pointer;min-height:36px;display:list-item;list-style-position:inside;font-size:11px;color:var(--accent)}.weather-park-notice li details p{white-space:pre-line}

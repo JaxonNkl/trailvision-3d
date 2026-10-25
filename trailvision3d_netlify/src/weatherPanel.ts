@@ -1,3 +1,5 @@
+import {installImgwWarnings} from './imgwWarningsUi';
+import {installKpnWeather} from './kpnWeatherUi';
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID} from './activeRegion.mjs';
 import {weatherPlaces,weatherTime} from './weatherData.mjs';
 import {t,currentLocale} from './i18n/runtime.mjs';
@@ -65,5 +67,7 @@ export function installWeatherPanel(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-fetchedAt>10*60000)void load();});
  setInterval(()=>{if(!document.hidden&&Date.now()-fetchedAt>10*60000)void load();},10*60000+Math.random()*30000);
  if(ACTIVE_REGION.links){const paragraph=document.createElement('p');paragraph.append('Komunikaty dla tego pasma: ');for(const link of ACTIVE_REGION.links){const a=document.createElement('a');a.href=link.url;a.textContent=link.name+' ';a.target='_blank';a.rel='noopener noreferrer';paragraph.append(a);}panel.querySelector('.weather-sources')!.lastElementChild!.replaceWith(paragraph);}
+ installKpnWeather(panel,ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
+ installImgwWarnings(panel,ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
  render();void load();
 }
