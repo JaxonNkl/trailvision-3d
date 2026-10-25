@@ -54,3 +54,10 @@ export function bufferedTrailBounds(box,region){
  const step=.04,pad=.04;
  return [Math.max(region[0],Math.floor((box[0]-pad)/step)*step),Math.max(region[1],Math.floor((box[1]-pad)/step)*step),Math.min(region[2],Math.ceil((box[2]+pad)/step)*step),Math.min(region[3],Math.ceil((box[3]+pad)/step)*step)];
 }
+
+// LOD is relative to terrain below the camera, not sea level. If the terrain
+// tile is not loaded yet, retain the previous safe absolute-height fallback.
+export function cameraGroundClearance(altitude,ground){
+ if(!Number.isFinite(altitude))return Infinity;
+ return Math.max(0,altitude-(Number.isFinite(ground)?ground:0));
+}

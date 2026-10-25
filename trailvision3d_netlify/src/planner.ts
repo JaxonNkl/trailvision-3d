@@ -1,3 +1,4 @@
+import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT} from './mapPresentation.mjs';
 import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from './swissUx.mjs';
 import {PLACES} from '../pilot-szwajcaria/route-copy.mjs';
 import {swissGpx} from '../pilot-szwajcaria/routing.mjs';
@@ -299,7 +300,7 @@ export function createPlanner(options: Options) {
           },
           label: {
             text: pendingEnd===p?"B":String(i + 1),
-            font: "bold 13px sans-serif",
+            font: MAP_LABEL_FONT,
             pixelOffset: new Cesium.Cartesian2(0, -24),
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
             showBackground: true,
@@ -621,7 +622,7 @@ export function createPlanner(options: Options) {
       const position=Cesium.Cartesian3.fromDegrees(point[0],point[1]);
       if(!profileMarker)profileMarker=viewer.entities.add({name:'Punkt profilu planowanej trasy',position,
         point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#91e0ca'),outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
-        label:{text:'',font:'12px sans-serif',showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
+        label:{text:'',font:MAP_LABEL_SMALL_FONT,showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
       profileMarker.position=position as any;
       profileMarker.label!.text=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m` as any;
       if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}

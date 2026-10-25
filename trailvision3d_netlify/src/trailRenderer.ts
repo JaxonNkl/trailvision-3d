@@ -1,5 +1,6 @@
 import * as Cesium from 'cesium';
 import {createTrailLayer} from './trailLayer.mjs';
+import {cameraGroundClearance} from './trailGeometry.mjs';
 export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>void,config:{manifest:any;dataPath?:string;pattern:RegExp;palette?:Record<string,string>;label?:string;subject?:string;overviewNote?:string;levelForView?:(view:any,current?:string)=>string}){
  const manifest=config.manifest;
  const scene=viewer.scene;
@@ -53,7 +54,7 @@ export function createLineRenderer(viewer:Cesium.Viewer,notify:(text:string)=>vo
  });
  function view(){
   const rectangle=viewer.camera.computeViewRectangle(scene.globe.ellipsoid);
-  return {bbox:rectangle?[rectangle.west,rectangle.south,rectangle.east,rectangle.north].map(Cesium.Math.toDegrees):manifest.bbox,height:viewer.camera.positionCartographic.height};
+  return {bbox:rectangle?[rectangle.west,rectangle.south,rectangle.east,rectangle.north].map(Cesium.Math.toDegrees):manifest.bbox,height:cameraGroundClearance(viewer.camera.positionCartographic.height,scene.globe.getHeight(viewer.camera.positionCartographic))};
  }
  let enabled=false,lastCheck=0,lastPosition:Cesium.Cartesian3|undefined,lastDirection:Cesium.Cartesian3|undefined;
  const changed=()=>{if(enabled)layer.schedule(view());};

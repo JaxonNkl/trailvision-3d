@@ -1,3 +1,4 @@
+export function imgwWarningsEnabled(region,mountain){return region==='karkonosze-izery'&&mountain==='karkonosze';}
 export const IMGW_WARNINGS_URL='https://danepubliczne.imgw.pl/api/data/warningsmeteo';
 export const IMGW_WARNING_COUNTY='0206'; // Powiat karkonoski: Dz.U. 2020 poz. 2260.
 const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});

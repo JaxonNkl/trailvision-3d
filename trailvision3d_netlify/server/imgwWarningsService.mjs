@@ -1,5 +1,5 @@
 import {IMGW_WARNINGS_URL,IMGW_WARNING_COUNTY,normaliseImgwWarnings} from '../src/imgwWarnings.mjs';
-import {boundedText} from './kpnWeatherService.mjs';
+import {boundedText} from './boundedText.mjs';
 const pending=new Map();
 export async function imgwWarningsResponse(request,{fetcher=fetch,cache,now=Date.now()}={}){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET'}});

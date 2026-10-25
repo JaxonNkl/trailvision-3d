@@ -647,10 +647,6 @@
     "Lake in Dolina Rybiego Potoku",
     "See in Dolina Rybiego Potoku"
   ],
-  "Jeśli nocujesz w centrum Karpacza, uwzględnij dojście lub transport do Wang i powrót po zakończeniu wycieczki. Sprawdź komunikat KPN, szczególnie przy planowaniu w warunkach zimowych.": [
-    "If you stay in central Karpacz, allow for the walk or transport to Wang and the return after your hike. Check the KPN notice, especially in winter.",
-    "Wenn du im Zentrum von Karpacz übernachtest, plane den Weg oder Transport nach Wang und die Rückfahrt nach der Tour ein. Prüfe besonders im Winter die KPN-Meldungen."
-  ],
   "Jeśli przeglądarka obsługuje instalację, użyj ikony instalacji przy pasku adresu lub odpowiedniej opcji w jej menu.": [
     "If your browser supports installation, use the install icon near the address bar or the relevant browser-menu option.",
     "Wenn dein Browser die Installation unterstützt, nutze das Installationssymbol an der Adressleiste oder die entsprechende Option im Browsermenü."
@@ -742,14 +738,6 @@
   "Kolory nachylenia trasy": [
     "Route gradient colours",
     "Farben der Wegsteigung"
-  ],
-  "Komunikat i mapa zamknięć KPN": [
-    "KPN notices and closure map",
-    "KPN-Meldungen und Sperrungskarte"
-  ],
-  "Komunikat turystyczny KPN ↗": [
-    "KPN visitor notice ↗",
-    "KPN-Touristenmeldung ↗"
   ],
   "Komunikaty Nadleśnictwa Świeradów": [
     "Świeradów Forest District notices",
@@ -1031,17 +1019,9 @@
     "The route could not be compared with the KPN layer. Access is unconfirmed.",
     "Der Verlauf konnte nicht mit der KPN-Ebene verglichen werden. Die Begehbarkeit ist unbestätigt."
   ],
-  "Nie udało się potwierdzić aktualnych zamknięć KPN. Sprawdź komunikat źródłowy.": [
-    "Current KPN closures could not be confirmed. Check the original notice.",
-    "Aktuelle KPN-Sperrungen konnten nicht bestätigt werden. Prüfe die Originalmeldung."
-  ],
   "Nie udało się przygotować propozycji. Sprawdź połączenie i spróbuj ponownie.": [
     "Suggestions could not be prepared. Check your connection and try again.",
     "Vorschläge konnten nicht vorbereitet werden. Prüfe deine Verbindung und versuche es erneut."
-  ],
-  "Nie udało się sprawdzić zamknięć KPN. Dostępność propozycji nie jest potwierdzona; sprawdź oficjalne komunikaty przed wyjściem.": [
-    "KPN closures could not be checked. Access for suggestions is unconfirmed; check official notices before setting off.",
-    "KPN-Sperrungen konnten nicht geprüft werden. Die Begehbarkeit der Vorschläge ist unbestätigt; prüfe die offiziellen Meldungen vor dem Aufbruch."
   ],
   "Nie udało się uruchomić mapy. Sprawdź internet i obsługę WebGL w przeglądarce.": [
     "The map could not start. Check internet access and WebGL support in your browser.",
@@ -1078,10 +1058,6 @@
   "Nie wybrano pliku": [
     "No file selected",
     "Keine Datei ausgewählt"
-  ],
-  "Nie zakładaj, że wyjście do wodospadu jest bezstopniowe lub dostępne dla wózka na całej długości. Katalog nie potwierdza dostępności technicznej. Przed wizytą sprawdź komunikaty KPN i warunki na dojściu.": [
-    "Do not assume the waterfall walk is step-free or fully wheelchair-accessible. The catalogue does not confirm accessibility. Check KPN notices and approach conditions before visiting.",
-    "Gehe nicht davon aus, dass der Weg zum Wasserfall stufenlos oder vollständig rollstuhlgerecht ist. Der Katalog bestätigt keine Barrierefreiheit. Prüfe die KPN-Meldungen und Zugangsbedingungen vor dem Besuch."
   ],
   "Nie zapisano zmian. Pamięć przeglądarki jest pełna lub niedostępna. Pobierz GPX bieżącej trasy.": [
     "Changes were not saved. Browser storage is full or unavailable. Download a GPX of the current route.",
@@ -2302,10 +2278,6 @@
   "Sprawdź działanie parkingów, bilety oraz bieżące zasady BdPN. Chatka Puchatka jest celem orientacyjnym; aplikacja nie potwierdza dostępności usług, schronienia ani noclegu.": [
     "Check parking, tickets and current BdPN rules. Chatka Puchatka is an indicative destination; the app does not confirm services, shelter or overnight accommodation.",
     "Prüfe Parkplätze, Tickets und aktuelle BdPN-Regeln. Chatka Puchatka ist ein Orientierungsziel; die App bestätigt weder Dienstleistungen noch Schutz- oder Übernachtungsmöglichkeiten."
-  ],
-  "Sprawdź ograniczenia także po czeskiej stronie oraz przygotuj wyposażenie do warunków w górach. Polski komunikat KPN nie obejmuje automatycznie wszystkich odcinków w Izerach i Czechach.": [
-    "Check restrictions on the Czech side too, and bring equipment for mountain conditions. Polish KPN notices do not automatically cover all sections in the Jizera Mountains or Czechia.",
-    "Prüfe auch Einschränkungen auf tschechischer Seite und nimm passende Bergausrüstung mit. Polnische KPN-Meldungen decken nicht automatisch alle Abschnitte im Isergebirge und in Tschechien ab."
   ],
   "Sprawdź podejścia, profil oraz godzinę powrotu. Krótszy dystans nie oznacza braku wysiłku: wyjście prowadzi z doliny w odkryte partie gór. Tempo marszu i odpoczynek zmieniają łączny czas.": [
     "Check ascent, profile and return time. A shorter distance is not effortless: this walk climbs from a valley into exposed mountain terrain. Pace and rest change the total duration.",
@@ -4439,10 +4411,6 @@
     "and",
     "und"
   ],
-  "komunikat KPN": [
-    "KPN notices",
-    "KPN-Mitteilung"
-  ],
   "m n.p.m.": [
     "m above sea level",
     "m ü. M."
@@ -4694,10 +4662,6 @@
   "Dostępność niepotwierdzona.": [
     "Access is unconfirmed.",
     "Zugänglichkeit unbestätigt."
-  ],
-  "Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.": [
-    "KPN layer. Other land managers, the entire Izera Mountains and local Czech notices are outside its scope.",
-    "KPN-Ebene. Andere Gebietsverwalter, das gesamte Isergebirge und lokale tschechische Meldungen sind nicht vollständig erfasst."
   ],
   "Tatrzański Park Narodowy · Geoportal TATRY": [
     "Tatra National Park · Geoportal TATRY",
@@ -5111,26 +5075,6 @@
     "Adding waypoints…",
     "Wegpunkte werden hinzugefügt…"
   ],
-  "Komunikaty pogodowe KPN": [
-    "KPN weather notices",
-    "Wetterhinweise des KPN"
-  ],
-  "KPN opublikował komunikat pogodowy": [
-    "KPN has published a weather notice",
-    "Der KPN hat einen Wetterhinweis veröffentlicht"
-  ],
-  "Status komunikatów KPN niedostępny": [
-    "KPN notice status unavailable",
-    "Status der KPN-Hinweise nicht verfügbar"
-  ],
-  "Brak wyróżnionego komunikatu pogodowego KPN": [
-    "No highlighted KPN weather notice",
-    "Kein hervorgehobener Wetterhinweis des KPN"
-  ],
-  "Sprawdzamy komunikat KPN…": [
-    "Checking the KPN notice…",
-    "KPN-Hinweis wird geprüft…"
-  ],
   "Sprawdzono stronę KPN: {{0}}": [
     "KPN page checked: {{0}}",
     "KPN-Seite geprüft: {{0}}"
@@ -5138,18 +5082,6 @@
   "Tekst oryginalny (PL). Termin ważności niepotwierdzony — sprawdź pełny komunikat przed wyjściem.": [
     "Original text (PL). Validity unconfirmed — read the full notice before setting off.",
     "Originaltext (PL). Gültigkeitsdauer unbestätigt — lies vor dem Aufbruch den vollständigen Hinweis."
-  ],
-  "Komunikat dotyczy terenu KPN. Brak wyróżnionego ostrzeżenia nie oznacza bezpiecznych warunków.": [
-    "The notice covers KPN territory. No highlighted warning does not mean conditions are safe.",
-    "Der Hinweis betrifft das Gebiet des KPN. Kein hervorgehobener Warnhinweis bedeutet nicht, dass die Bedingungen sicher sind."
-  ],
-  "Nie udało się potwierdzić komunikatów KPN. Sprawdź stronę parku.": [
-    "KPN notices could not be verified. Check the park website.",
-    "KPN-Hinweise konnten nicht bestätigt werden. Prüfe die Website des Parks."
-  ],
-  "Otwórz oficjalny komunikat KPN ↗": [
-    "Open the official KPN notice ↗",
-    "Offiziellen KPN-Hinweis öffnen ↗"
   ],
   "Oficjalne ostrzeżenia IMGW": [
     "Official IMGW warnings",
@@ -5214,5 +5146,41 @@
   "Nie udało się odświeżyć. Pokazujemy ostatnio potwierdzone ostrzeżenia do czasu utraty ich aktualności.": [
     "Refresh failed. Previously verified warnings are shown only while they remain current.",
     "Aktualisierung fehlgeschlagen. Zuletzt bestätigte Warnungen werden nur angezeigt, solange sie noch aktuell sind."
+  ],
+  "Jeśli nocujesz w centrum Karpacza, uwzględnij dojście lub transport do Wang i powrót po zakończeniu wycieczki. Sprawdź komunikat KPN, szczególnie przy planowaniu w warunkach zimowych.": [
+    "If you stay in central Karpacz, allow for the walk or transport to Wang and the return after your hike. Check the KPN notice, especially in winter.",
+    "Wenn du im Zentrum von Karpacz übernachtest, plane den Weg oder Transport nach Wang und die Rückfahrt nach der Tour ein. Prüfe besonders im Winter die KPN-Meldungen."
+  ],
+  "Komunikat i mapa zamknięć KPN": [
+    "KPN notices and closure map",
+    "KPN-Meldungen und Sperrungskarte"
+  ],
+  "Komunikat turystyczny KPN ↗": [
+    "KPN visitor notice ↗",
+    "KPN-Touristenmeldung ↗"
+  ],
+  "Nie udało się potwierdzić aktualnych zamknięć KPN. Sprawdź komunikat źródłowy.": [
+    "Current KPN closures could not be confirmed. Check the original notice.",
+    "Aktuelle KPN-Sperrungen konnten nicht bestätigt werden. Prüfe die Originalmeldung."
+  ],
+  "Nie udało się sprawdzić zamknięć KPN. Dostępność propozycji nie jest potwierdzona; sprawdź oficjalne komunikaty przed wyjściem.": [
+    "KPN closures could not be checked. Access for suggestions is unconfirmed; check official notices before setting off.",
+    "KPN-Sperrungen konnten nicht geprüft werden. Die Begehbarkeit der Vorschläge ist unbestätigt; prüfe die offiziellen Meldungen vor dem Aufbruch."
+  ],
+  "Nie zakładaj, że wyjście do wodospadu jest bezstopniowe lub dostępne dla wózka na całej długości. Katalog nie potwierdza dostępności technicznej. Przed wizytą sprawdź komunikaty KPN i warunki na dojściu.": [
+    "Do not assume the waterfall walk is step-free or fully wheelchair-accessible. The catalogue does not confirm accessibility. Check KPN notices and approach conditions before visiting.",
+    "Gehe nicht davon aus, dass der Weg zum Wasserfall stufenlos oder vollständig rollstuhlgerecht ist. Der Katalog bestätigt keine Barrierefreiheit. Prüfe die KPN-Meldungen und Zugangsbedingungen vor dem Besuch."
+  ],
+  "Sprawdź ograniczenia także po czeskiej stronie oraz przygotuj wyposażenie do warunków w górach. Polski komunikat KPN nie obejmuje automatycznie wszystkich odcinków w Izerach i Czechach.": [
+    "Check restrictions on the Czech side too, and bring equipment for mountain conditions. Polish KPN notices do not automatically cover all sections in the Jizera Mountains or Czechia.",
+    "Prüfe auch Einschränkungen auf tschechischer Seite und nimm passende Bergausrüstung mit. Polnische KPN-Meldungen decken nicht automatisch alle Abschnitte im Isergebirge und in Tschechien ab."
+  ],
+  "komunikat KPN": [
+    "KPN notices",
+    "KPN-Mitteilung"
+  ],
+  "Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.": [
+    "KPN layer. Other land managers, the entire Izera Mountains and local Czech notices are outside its scope.",
+    "KPN-Ebene. Andere Gebietsverwalter, das gesamte Isergebirge und lokale tschechische Meldungen sind nicht vollständig erfasst."
   ]
 }
