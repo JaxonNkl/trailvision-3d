@@ -26,6 +26,7 @@ import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
+import { playbackViewport, cameraPlaneOffset, PLAYBACK_INK } from "./playbackView.mjs";
 import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
@@ -231,6 +232,24 @@ const playbackProfile=createPlaybackProfile(el('profile'));
 function profile() {
   playbackProfile.render({points:pts,distances,total,fraction,active:Boolean(activeRoute),elevated:routeElevationAvailable,point:sample(fraction)});
 }
+let playbackViewportCache:ReturnType<typeof playbackViewport>|undefined;
+function playbackScreen(){
+  if(!viewer)return playbackViewport({width:1,height:1});
+  if(!playbackViewportCache){
+    const panel=document.querySelector('.panel') as HTMLElement|null;
+    const tools=document.querySelector('.map-tools');
+    playbackViewportCache=playbackViewport({width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
+      mobile:matchMedia('(max-width:700px)').matches,
+      panelRight:panel&&!panel.classList.contains('collapsed')?panel.getBoundingClientRect().right:0,
+      toolsBottom:tools?.getBoundingClientRect().bottom||84});
+  }
+  return playbackViewportCache;
+}
+function framePlaybackPoint(range:number){
+  if(!viewer)return;
+  const offset=cameraPlaneOffset(playbackScreen(),range,(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3);
+  viewer.camera.moveRight(offset.right);viewer.camera.moveUp(offset.up);
+}
 function focusOnWalker(dt = 1 / 60) {
   if (!viewer || !activeRoute || mode === "overview" || freeCamera) return;
   const p = sample(fraction);
@@ -299,6 +318,7 @@ function focusOnWalker(dt = 1 / 60) {
     cameraTarget,
     new Cesium.HeadingPitchRange(cameraHeading, cameraPitch, cameraRange),
   );
+  framePlaybackPoint(cameraRange??desiredRange);
 }
 function update() {
   viewer?.scene.requestRender();
@@ -1327,11 +1347,11 @@ function drawRoute() {
         show:workspaceMode==="playback" && activeRoute!==null,
         polyline: {
           positions: pts.map((p) => Cesium.Cartesian3.fromDegrees(p[0], p[1])),
-          width: 7,
+          width: PLAYBACK_INK.width,
           material: new Cesium.PolylineOutlineMaterialProperty({
-            color: Cesium.Color.CYAN,
-            outlineColor: Cesium.Color.fromCssColorString("#092b35"),
-            outlineWidth: 2,
+            color: Cesium.Color.fromCssColorString(PLAYBACK_INK.line),
+            outlineColor: Cesium.Color.fromCssColorString(PLAYBACK_INK.outline),
+            outlineWidth: PLAYBACK_INK.outlineWidth,
           }),
           zIndex: 20,
           clampToGround: true,
@@ -1359,11 +1379,11 @@ function drawRoute() {
           positions: pts
             .slice(begin, end + 1)
             .map((p) => Cesium.Cartesian3.fromDegrees(p[0], p[1])),
-          width: 8,
+          width: PLAYBACK_INK.width,
           material: new Cesium.PolylineOutlineMaterialProperty({
             color: Cesium.Color.fromCssColorString(color),
-            outlineColor: Cesium.Color.fromCssColorString("#092b35"),
-            outlineWidth: 2,
+            outlineColor: Cesium.Color.fromCssColorString(PLAYBACK_INK.outline),
+            outlineWidth: PLAYBACK_INK.outlineWidth,
           }),
           zIndex: 20,
           clampToGround: true,
@@ -1468,14 +1488,12 @@ function showOverview(duration = 1.5) {
     terrainReady && !routeElevationAvailable ? 6000 : 500,
     sphere.radius * 2.8,
   );
-  viewer.camera.flyToBoundingSphere(sphere, {
-    duration,
-    offset: new Cesium.HeadingPitchRange(
-      Cesium.Math.toRadians(0),
-      Cesium.Math.toRadians(-65),
-      range,
-    ),
-  });
+  const screen=playbackScreen(),fitRange=range*screen.fit,pitch=Cesium.Math.toRadians(-65);
+  const shift=cameraPlaneOffset(screen,fitRange,(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3);
+  const localShift=new Cesium.Cartesian3(shift.right,-Math.sin(pitch)*shift.up,Math.cos(pitch)*shift.up);
+  const worldShift=Cesium.Matrix4.multiplyByPointAsVector(Cesium.Transforms.eastNorthUpToFixedFrame(sphere.center),localShift,new Cesium.Cartesian3());
+  const framedSphere=new Cesium.BoundingSphere(Cesium.Cartesian3.add(sphere.center,worldShift,new Cesium.Cartesian3()),sphere.radius);
+  viewer.camera.flyToBoundingSphere(framedSphere, {duration,offset:new Cesium.HeadingPitchRange(0,pitch,fitRange)});
 }
 function selectOverviewCamera(duration = 1.1) {
   if (!viewer || !activeRoute) return;
@@ -1841,6 +1859,10 @@ async function start() {
     startMarker = viewer.entities.add({
       name: "Start",
       show:workspaceMode==="playback" && activeRoute!==null,
+      label:{text:"A",font:"bold 14px sans-serif",fillColor:Cesium.Color.WHITE,
+        showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#10241fee'),
+        backgroundPadding:new Cesium.Cartesian2(7,5),pixelOffset:new Cesium.Cartesian2(-24,-26),
+        heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
       position: Cesium.Cartesian3.fromDegrees((pts[0]||route[0])[0], (pts[0]||route[0])[1]),
       point: {
         pixelSize: 14,
@@ -1855,6 +1877,10 @@ async function start() {
     finishMarker = viewer.entities.add({
       name: "Meta",
       show:workspaceMode==="playback" && activeRoute!==null,
+      label:{text:"B",font:"bold 14px sans-serif",fillColor:Cesium.Color.WHITE,
+        showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#10241fee'),
+        backgroundPadding:new Cesium.Cartesian2(7,5),pixelOffset:new Cesium.Cartesian2(24,-26),
+        heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
       position: Cesium.Cartesian3.fromDegrees(finish[0], finish[1]),
       point: {
         pixelSize: 14,
@@ -1879,10 +1905,10 @@ async function start() {
       show:workspaceMode==="playback" && activeRoute!==null,
       position: Cesium.Cartesian3.fromDegrees((pts[0]||route[0])[0], (pts[0]||route[0])[1]),
       point: {
-        pixelSize: 19,
-        color: Cesium.Color.CYAN,
-        outlineColor: Cesium.Color.WHITE,
-        outlineWidth: 4,
+        pixelSize: 22,
+        color: Cesium.Color.WHITE,
+        outlineColor: Cesium.Color.fromCssColorString(PLAYBACK_INK.outline),
+        outlineWidth: 5,
         heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
@@ -2088,7 +2114,7 @@ function frame(now: number) {
   if(!playing&&activeRoute&&cameraViewBlend){focusOnWalker(dt);viewer?.scene.requestRender();}
   if((playing||cameraViewBlend)&&activeRoute)playbackFrame=requestAnimationFrame(frame);
 }
-window.addEventListener("resize", ()=>{profile();if(viewer)refreshPlaces();});
+window.addEventListener("resize", ()=>{playbackViewportCache=undefined;profile();if(viewer){refreshPlaces();if(activeRoute&&!freeCamera){if(mode==="overview")showOverview(0);else focusOnWalker();viewer.scene.requestRender();}}});
 profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
@@ -2239,3 +2265,7 @@ void start().then(async()=>{
  }catch{el('plan-feedback').textContent='Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.';}
 });
 
+
+// Invalidate only when layout changes; tracking frames reuse the cached rectangle.
+const playbackPanel=document.querySelector('.panel');
+if(playbackPanel)new MutationObserver(()=>{playbackViewportCache=undefined;}).observe(playbackPanel,{attributes:true,attributeFilter:['class']});
