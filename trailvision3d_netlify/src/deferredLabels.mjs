@@ -9,6 +9,10 @@ export function createDeferredLabels({setVisible}){
    const value=entity.label?.text??options.get(entity)?.text;
    return typeof value==='string'?value:value?.getValue(time)||'';
   },
+  font(entity,time){
+   const value=entity.label?.font??options.get(entity)?.font;
+   return typeof value==='string'?value:value?.getValue(time);
+  },
   set(entity,visible){
    const label=options.get(entity);
    if(label){

@@ -19,3 +19,8 @@ test('bundled landing catalogue includes the major towns on both sides of the ex
  const places=orientationTowns(JSON.parse(readFileSync(new URL('../src/orientation-towns.json',import.meta.url))));
  for(const name of ['Świeradów-Zdrój','Szklarska Poręba','Karpacz','Jelenia Góra','Harrachov','Liberec'])assert.ok(places.some(p=>p.name===name),name);
 });
+
+test('wide measured town names do not overlap even when character counts are short',()=>{
+ const towns=[{id:1,name:'WWW',kind:'town',distance:1,x:300,y:200,labelWidth:180},{id:2,name:'iii',kind:'town',distance:2,x:420,y:200,labelWidth:100}];
+ assert.deepEqual(selectTownLabels(towns,{width:1000,height:700}),[1]);
+});

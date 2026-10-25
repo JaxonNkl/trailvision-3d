@@ -1,3 +1,4 @@
+import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRate,playbackTimeLabel} from './playbackTiming.mjs';
 
@@ -525,6 +526,7 @@ const places: Poi[] = [
 type PoiDisplay = { place: Poi; entity: Cesium.Entity; model?: Cesium.Entity };
 const poiEntities: PoiDisplay[] = [];
 const osmPoiEntities: Cesium.Entity[] = [];
+const measureMapLabel=createLabelMeasure(document.createElement("canvas").getContext("2d"));
 const poiLabels=createDeferredLabels({setVisible:(label:Cesium.LabelGraphics,visible:boolean)=>setGraphicVisibility(label,visible)});
 function addCatalogEntity(options:Cesium.Entity.ConstructorOptions){
   const {label,...graphics}=options;
@@ -595,7 +597,7 @@ async function loadOsmPoiLabels() {
         label: {
           show: false,
           text: (lift ? "🚡 " : "⌂ ") + name,
-          font: "bold 13px system-ui",
+          font: MAP_LABEL_FONT,
           fillColor: Cesium.Color.WHITE,
           showBackground: true,
           backgroundColor: Cesium.Color.fromBytes(12, 25, 36, 210),
@@ -676,8 +678,8 @@ function addOrientationTowns(){
   for(const town of orientationTowns(orientationPlaces)){
     orientationIds.add(town.id);
     const entity=viewer.entities.add({name:town.name,position:Cesium.Cartesian3.fromDegrees(town.lon,town.lat),show:false,label:{
-      text:town.name,font:town.kind==="village"?"12px system-ui":"bold 14px system-ui",fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
-      style:Cesium.LabelStyle.FILL_AND_OUTLINE,outlineColor:Cesium.Color.fromCssColorString("#10191e"),outlineWidth:4,
+      text:town.name,font:town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT,fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
+      style:Cesium.LabelStyle.FILL,
       showBackground:true,backgroundColor:Cesium.Color.fromBytes(20,28,32,205),backgroundPadding:new Cesium.Cartesian2(5,3),
       heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY,
     }});
@@ -693,7 +695,7 @@ function refreshOrientationTowns(){
   const candidates=orientationEntities.flatMap(town=>{
     const world=Cesium.Cartesian3.fromDegrees(town.lon,town.lat,terrainReady?(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(town.lon,town.lat))??0):0);
     const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,world);
-    return screen?[{...town,x:screen.x,y:screen.y,distance:Cesium.Cartesian3.distance(viewer.camera.positionWC,world)}]:[];
+    return screen?[{...town,labelWidth:measureMapLabel(town.name,town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT)+10,x:screen.x,y:screen.y,distance:Cesium.Cartesian3.distance(viewer.camera.positionWC,world)}]:[];
   });
   const selected=new Set(enabled?selectTownLabels(candidates,{width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
     close:viewer.camera.positionCartographic.height<22000,
@@ -787,7 +789,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
       label: {
         show: false,
         text: symbol + " " + name + (peak && t.ele?` · ${t.ele} m`:""),
-        font: "12px system-ui",
+        font: MAP_LABEL_SMALL_FONT,
         fillColor: Cesium.Color.fromCssColorString(color),
         showBackground: true,
         backgroundColor: Cesium.Color.fromBytes(12, 25, 36, 200),
@@ -1038,7 +1040,7 @@ function addPlaces() {
       },
       label: {
         text: `${peak ? "▲" : "⌂"} ${place.name} · ${place.height ? place.height + " m" : "Karkonosze"}`,
-        font: "bold 14px system-ui",
+        font: MAP_LABEL_EMPHASIS_FONT,
         fillColor: Cesium.Color.WHITE,
         showBackground: true,
         backgroundColor: Cesium.Color.fromBytes(12, 25, 36, 205),
@@ -1299,7 +1301,7 @@ function refreshPlaces() {
       );
       if (!screen) continue;
       const text = poiLabels.text(entity,viewer.clock.currentTime);
-      const w = Math.min(300, Math.max(70, text.length * 7 + 18)),
+      const w = Math.max(70,measureMapLabel(text,poiLabels.font(entity,viewer.clock.currentTime))+18),
         h = 32;
       if (
         screen.x < 0 ||
@@ -1695,7 +1697,7 @@ async function buildOsmFeatures() {
             },
             label: {
               text: "👁 " + (tags.name || "Punkt widokowy"),
-              font: "13px sans-serif",
+              font: MAP_LABEL_FONT,
               style: Cesium.LabelStyle.FILL_AND_OUTLINE,
               fillColor: Cesium.Color.WHITE,
               outlineColor: Cesium.Color.BLACK,
@@ -1823,8 +1825,19 @@ async function start() {
       imageryStatus.textContent=isSwiss?"SWISSIMAGE · teren 3D: swisstopo":"Cesium World Imagery · teren 3D: Cesium World Terrain";
       provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{error.retry=false;imageryStatus.textContent="Nie pobrano części zdjęć Cesium. Sprawdź połączenie lub wybierz OSM.";const code=(error.error as {statusCode?:number}|undefined)?.statusCode;if(isSwiss)imageryStatus.textContent="Część zdjęć SWISSIMAGE jest niedostępna.";if(code===401||code===403)useOsm();});
     }).catch(()=>{imageryStatus.textContent="Zdjęcia Cesium są niedostępne. Wyświetlamy OSM; sprawdź dostęp do World Imagery na koncie Cesium ion.";if(isSwiss)imageryStatus.textContent="Zdjęcia SWISSIMAGE niedostępne. Wyświetlamy OSM.";useOsm();});
-    // Cesium's recommended resolution avoids rendering at phone DPR 3–4.
-    viewer.useBrowserRecommendedResolution=true;
+    // Retina-aware rendering with bounded supersampling; never reduce below CSS resolution.
+    viewer.useBrowserRecommendedResolution=false;
+    const updateResolution=()=>{
+      const {scale}=mapResolution(viewer.canvas.clientWidth,viewer.canvas.clientHeight,window.devicePixelRatio);
+      viewer.resolutionScale=scale;viewer.scene.requestRender();
+    };
+    let densityQuery:MediaQueryList;
+    const densityChanged=()=>{updateResolution();watchDensity();};
+    const watchDensity=()=>{densityQuery?.removeEventListener('change',densityChanged);densityQuery=matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);densityQuery.addEventListener('change',densityChanged,{once:true});};
+    updateResolution();watchDensity();
+    const resolutionObserver=new ResizeObserver(updateResolution);resolutionObserver.observe(viewer.canvas);
+    window.addEventListener('resize',updateResolution);
+    window.addEventListener('pagehide',()=>{resolutionObserver.disconnect();densityQuery.removeEventListener('change',densityChanged);window.removeEventListener('resize',updateResolution);},{once:true});
     viewer.scene.globe.preloadSiblings=false;
     const ctrl = viewer.scene.screenSpaceCameraController;
     ctrl.enableRotate = true;
@@ -1859,7 +1872,7 @@ async function start() {
     startMarker = viewer.entities.add({
       name: "Start",
       show:workspaceMode==="playback" && activeRoute!==null,
-      label:{text:"A",font:"bold 14px sans-serif",fillColor:Cesium.Color.WHITE,
+      label:{text:"A",font:MAP_LABEL_FONT,fillColor:Cesium.Color.WHITE,
         showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#10241fee'),
         backgroundPadding:new Cesium.Cartesian2(7,5),pixelOffset:new Cesium.Cartesian2(-24,-26),
         heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
@@ -1877,7 +1890,7 @@ async function start() {
     finishMarker = viewer.entities.add({
       name: "Meta",
       show:workspaceMode==="playback" && activeRoute!==null,
-      label:{text:"B",font:"bold 14px sans-serif",fillColor:Cesium.Color.WHITE,
+      label:{text:"B",font:MAP_LABEL_FONT,fillColor:Cesium.Color.WHITE,
         showBackground:true,backgroundColor:Cesium.Color.fromCssColorString('#10241fee'),
         backgroundPadding:new Cesium.Cartesian2(7,5),pixelOffset:new Cesium.Cartesian2(24,-26),
         heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
