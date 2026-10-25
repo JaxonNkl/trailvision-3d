@@ -5110,5 +5110,7 @@
   "Otwórz mapę ↗": [
     "Open the map ↗",
     "Karte öffnen ↗"
-  ]
+  ],
+  "Wyznaczanie trasy…": ["Calculating route…", "Route wird berechnet…"],
+  "Dodawanie punktów…": ["Adding waypoints…", "Wegpunkte werden hinzugefügt…"]
 }

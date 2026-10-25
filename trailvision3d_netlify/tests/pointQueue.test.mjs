@@ -40,6 +40,17 @@ test('a query entered before the place catalogue loads refreshes automatically w
  await item.click();await tick();assert.equal(f.stored().points[0].name,'Stóg Izerski');
 });
 
+test('one tap on mobile search results accepts start and destination without scrolling the route card into view',async()=>{
+ const places=[{name:'Karpacz',point:[15.76,50.77]},{name:'Szrenica',point:[15.51,50.79]}];
+ const f=plannerFixture({placeSearch:q=>places.filter(place=>place.name.toLowerCase().includes(q.toLowerCase()))});
+ await f.search('start','Karpacz');
+ assert.deepEqual(f.stored().points.map(point=>point.name),['Karpacz']);
+ await f.search('end','Szrenica');
+ assert.deepEqual(f.stored().points.map(point=>point.name),['Karpacz','Szrenica']);
+ assert.equal(f.el('plan-trip').scrolled,undefined);
+ assert.equal(f.el('plan-use').disabled,false);
+});
+
 test('retry recovers a terminated planning Worker without losing chosen places',async()=>{
  let clients=0,healthy=true;
  const f=plannerFixture({routingClient:async()=>{const first=++clients===1;return {version:'test',isAvailable:()=>!first||healthy,nearest:async point=>({id:point[0]===15.3?1:2,point:[...point],distance:0}),plan:async()=>{if(first){healthy=false;throw Error('Planowanie zostało przerwane.');}return {distance:100,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]};}};}});
@@ -49,4 +60,24 @@ test('retry recovers a terminated planning Worker without losing chosen places',
 test('retry of a route error reuses a healthy Worker and hides the retry action on clear',async()=>{
  let clients=0,attempts=0;const f=plannerFixture({routingClient:async()=>{clients++;return {version:'test',isAvailable:()=>true,nearest:async point=>({id:1,point:[...point],distance:0}),plan:async()=>{if(++attempts===1)throw Error('Błąd trasy');return {distance:100,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]};}};}});
  await f.add([15.3,50.9],'A','start');await f.add([15.4,50.9],'B','end');f.el('plan-retry').click();await tick();assert.equal(clients,1);assert.equal(f.el('plan-use').disabled,false);f.el('plan-clear').click();assert.equal(f.el('plan-retry').hidden,true);
+});
+
+test('reselecting the same destination retries a failed calculation without changing accepted endpoints',async()=>{
+ let attempts=0;
+ const f=plannerFixture({routingClient:async()=>({version:'test',isAvailable:()=>true,nearest:async point=>({id:point[0]===15.3?1:2,point:[...point],distance:0}),plan:async()=>{if(++attempts===1)throw Error('Tymczasowy błąd');return {distance:22000,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]};}})});
+ await f.add([15.3,50.9],'Karpacz','start');await f.add([15.4,50.9],'Szrenica','end');
+ assert.equal(f.el('plan-use').disabled,true);assert.equal(f.el('plan-retry').hidden,false);
+ await f.add([15.4,50.9],'Szrenica','end');await tick();
+ assert.equal(attempts,2);assert.equal(f.el('plan-use').disabled,false);assert.equal(f.el('plan-use').attributes['aria-busy'],'false');
+ assert.deepEqual(f.stored().points.map(p=>p.name),['Karpacz','Szrenica']);
+});
+test('preview distinguishes point loading from route calculation and enables immediately when the route is ready',async()=>{
+ let releasePlan;
+ const f=plannerFixture({routingClient:async()=>({version:'test',nearest:async point=>({id:point[0]===15.3?1:2,point:[...point],distance:0}),plan:()=>new Promise(resolve=>{releasePlan=resolve;})})});
+ await f.add([15.3,50.9],'Karpacz','start');
+ const addition=f.add([15.4,50.9],'Szrenica','end');
+ assert.equal(f.el('plan-use').dataset.stateLabel,'Dodawanie punktów…');assert.equal(f.el('plan-use').attributes['aria-busy'],'true');
+ await addition;await tick();assert.equal(f.el('plan-use').dataset.stateLabel,'Wyznaczanie trasy…');assert.equal(f.el('plan-use').disabled,true);
+ releasePlan({distance:22000,points:[[15.3,50.9],[15.4,50.9]],legs:[{fromIndex:0,toIndex:1}]});await tick();
+ assert.equal(f.el('plan-use').disabled,false);assert.equal(f.el('plan-use').dataset.stateLabel,'Zobacz trasę w 3D');assert.equal(f.el('plan-use').attributes['aria-busy'],'false');
 });

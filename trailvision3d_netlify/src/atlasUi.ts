@@ -86,7 +86,13 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  new MutationObserver(updateFit).observe(el('plan-point-count'),{childList:true});
  function layers(open:boolean){if(open)chooseRegion(false);layerPanel.hidden=!open;el('map-layers').setAttribute('aria-expanded',String(open));}
  el('map-region').onclick=()=>{options.region();if(matchMedia('(max-width:700px)').matches)sheet(false);};
- el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus();};el('map-fit').onclick=()=>mode==='plan'?options.fit():options.overview();
+ function revealCameraView(){
+  if(!matchMedia('(max-width:700px)').matches)return;
+  sheet(false);el('panel-toggle').focus({preventScroll:true});
+ }
+ // Existing camera handlers run first; only then hide the mobile controls.
+ for(const id of ['drone','hiker','overview','freecam','follow'])el(id).addEventListener('click',revealCameraView);
+ el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus();};el('map-fit').onclick=()=>{if(mode==='plan')options.fit();else options.overview();revealCameraView();};
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!layerPanel.hidden){layers(false);el('map-layers').focus();}});
  document.addEventListener('atlas:reveal-plan',()=>{setMode('plan');sheet(true);});
  document.addEventListener('atlas:picking',event=>{document.body.dataset.picking=String((event as CustomEvent).detail);if((event as CustomEvent).detail&&matchMedia('(max-width:700px)').matches)sheet(false);});

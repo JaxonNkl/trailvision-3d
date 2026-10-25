@@ -171,3 +171,7 @@
 .map-tool.map-help{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:max-content;min-height:42px;padding:10px 14px;border:1px solid #ffffff24;border-radius:10px;background:#1a2225eb;box-shadow:0 5px 18px #0003;backdrop-filter:blur(12px);font:inherit;font-size:11px;font-weight:550;text-decoration:none;white-space:nowrap;color:var(--text)}
 .map-tool.map-help:visited{color:var(--text)}
 @media(max-width:700px){.map-tool span:not(.help-mark){display:none}.map-tool.map-help{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:10px}}
+
+/* Explain why preview is unavailable beside its action, even on short screens. */
+.plan-summary[data-ready=false] #plan-status{display:block;margin-bottom:10px;font-size:12px;line-height:1.5}
+#plan-use[aria-busy=true]{opacity:.72;cursor:progress}
