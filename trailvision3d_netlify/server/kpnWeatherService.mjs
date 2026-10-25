@@ -14,12 +14,14 @@ export async function kpnWeatherResponse(request,{fetcher=fetch,cache,now=Date.n
  async function read(){
   try{const found=await cache?.match(key);if(found){const data=await found.json(),age=now-Date.parse(data.checkedAt);if(age>=0&&age<(data.state==='available'?300000:60000))return data;}}catch{}
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
-  let result;
+  let result,stage='fetch',upstreamStatus=null;
   try{
-   const response=await fetcher(KPN_WEATHER_URL,{signal:controller.signal,headers:{Accept:'text/html','User-Agent':'TRAILVISION (https://trailvision.pl/; trailvision3d@gmail.com)'}});
-   if(!response.ok||!response.headers.get('Content-Type')?.includes('text/html'))throw Error('KPN unavailable');
-   result={state:'available',source:'Karkonoski Park Narodowy',url:KPN_WEATHER_URL,checkedAt:new Date(now).toISOString(),notices:parseKpnWeather(await boundedText(response))};
-  }catch{result={state:'unavailable',source:'Karkonoski Park Narodowy',url:KPN_WEATHER_URL,checkedAt:new Date(now).toISOString(),notices:[]};}
+   const response=await fetcher(KPN_WEATHER_URL,{signal:controller.signal,headers:{Accept:'text/html','Accept-Language':'pl-PL,pl;q=0.9','User-Agent':'TRAILVISION (https://trailvision.pl/; trailvision3d@gmail.com)'}});
+   upstreamStatus=response.status;stage='http';if(!response.ok)throw Error('KPN unavailable');
+   stage='type';if(!response.headers.get('Content-Type')?.includes('text/html'))throw Error('KPN response type');
+   stage='body';const html=await boundedText(response);stage='parse';
+   result={state:'available',source:'Karkonoski Park Narodowy',url:KPN_WEATHER_URL,checkedAt:new Date(now).toISOString(),notices:parseKpnWeather(html)};
+  }catch{result={state:'unavailable',source:'Karkonoski Park Narodowy',url:KPN_WEATHER_URL,checkedAt:new Date(now).toISOString(),notices:[],failure:{stage,status:upstreamStatus}};}
   finally{clearTimeout(timeout);}
   try{await cache?.put(key,new Response(JSON.stringify(result),{headers:{'Cache-Control':'public,max-age='+(result.state==='available'?300:60)}}));}catch{}
   return result;
