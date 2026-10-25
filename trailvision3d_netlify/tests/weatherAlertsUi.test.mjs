@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import ts from 'typescript';
-import {imgwWarningsView,imgwWarningsEnabled} from '../src/imgwWarnings.mjs';import {createTranslator} from '../src/i18n/core.mjs';
+import {imgwWarningsView,imgwCoverage} from '../src/imgwWarnings.mjs';import {createTranslator} from '../src/i18n/core.mjs';
 const messages=JSON.parse(readFileSync(new URL('../src/i18n/messages.json',import.meta.url),'utf8'));
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 function fixture(kind='imgw',region='karkonosze-izery',mountain='karkonosze',duration=30000){
- let now=Date.parse('2026-10-25T10:00:00Z'),language='pl',calls=0,next,doc;const timers=new Map(),intervals=[],events=new Map();let timerId=0;
+ let now=Date.parse('2026-10-25T10:00:00Z'),language='pl',calls=0,next,doc;const timers=new Map(),intervals=[],events=new Map(),urls=[];let timerId=0;
  class Element{
   constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.attributes={};this.hidden=false;this.open=false;this.listeners=new Map();this.text='';}
   set innerHTML(value){throw Error('Untrusted content must never use innerHTML');}
@@ -16,18 +16,18 @@ function fixture(kind='imgw',region='karkonosze-izery',mountain='karkonosze',dur
  }
  const panel=new Element('details'),summary=new Element('summary'),content=new Element(),refresh=new Element('button');panel.querySelector=selector=>selector==='summary'?summary:selector==='.weather-content'?content:selector==='[data-weather-refresh]'?refresh:null;
  doc={hidden:false,createElement:tag=>new Element(tag),addEventListener:(key,fn)=>events.set(key,fn)};
- const body=()=>({state:'available',county:'0206',checkedAt:new Date(now).toISOString(),warnings:[{id:'test',title:'Silny wiatr',level:2,from:new Date(now-10000).toISOString(),to:new Date(now+duration).toISOString(),published:new Date(now-20000).toISOString(),text:'Treść testowa (PL).',comment:''}]});
- const context=vm.createContext({document:doc,imgwWarningsEnabled,imgwWarningsView:value=>imgwWarningsView(value,now),t:value=>createTranslator(messages,language).text(value),currentLocale:()=>language==='de'?'de-DE':language==='en'?'en-GB':'pl-PL',Date:class extends Date{static now(){return now;}},Intl,AbortController,setTimeout:(fn,ms)=>{timers.set(++timerId,{fn,ms});return timerId;},clearTimeout:id=>timers.delete(id),setInterval:fn=>{intervals.push(fn);},fetch:async()=>{calls++;if(next instanceof Error)throw next;return new Response(JSON.stringify(next??body()));}});
+ const body=()=>({state:'available',version:2,coverageId:mountain,regionId:region,counties:imgwCoverage(region,mountain)?.counties,checkedAt:new Date(now).toISOString(),warnings:[{counties:[imgwCoverage(region,mountain)?.counties[0]],id:'test',title:'Silny wiatr',level:2,from:new Date(now-10000).toISOString(),to:new Date(now+duration).toISOString(),published:new Date(now-20000).toISOString(),text:'Treść testowa (PL).',comment:''}]});
+ const context=vm.createContext({document:doc,imgwCoverage,IMGW_COUNTIES:{'0206':'karkonoski','0207':'kamiennogórski','0210':'lubański','0212':'lwówecki','1217':'tatrzański','1801':'bieszczadzki','1817':'sanocki','1821':'leski'},encodeURIComponent,imgwWarningsView:(value,unused,area)=>imgwWarningsView(value,now,area),t:value=>createTranslator(messages,language).text(value),currentLocale:()=>language==='de'?'de-DE':language==='en'?'en-GB':'pl-PL',Date:class extends Date{static now(){return now;}},Intl,AbortController,setTimeout:(fn,ms)=>{timers.set(++timerId,{fn,ms});return timerId;},clearTimeout:id=>timers.delete(id),setInterval:fn=>{intervals.push(fn);},fetch:async url=>{urls.push(url);calls++;if(next instanceof Error)throw next;return new Response(JSON.stringify(next??body()));}});
  const name='installImgwWarnings',file='imgwWarningsUi.ts';
  const source=readFileSync(new URL('../src/'+file,import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace('export function '+name,'function '+name);
  vm.runInContext(ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);context.panel=panel;context.region=region;context.mountain=mountain;vm.runInContext(`${name}(panel,region,mountain)`,context);
- return {panel,summary,content,refresh,doc,timers,calls:()=>calls,advance:ms=>now+=ms,respond:value=>next=value,language:value=>{language=value;events.get('trailvision:language')();},event:key=>events.get(key)?.(),interval:()=>intervals.forEach(fn=>fn()),text:()=>content.textContent,badge:()=>summary.children[0]};
+ return {panel,summary,content,refresh,doc,timers,urls,calls:()=>calls,advance:ms=>now+=ms,respond:value=>next=value,language:value=>{language=value;events.get('trailvision:language')();},event:key=>events.get(key)?.(),interval:()=>intervals.forEach(fn=>fn()),text:()=>content.textContent,badge:()=>summary.children[0]};
 }
-test('IMGW warnings are not installed or fetched for Izery, Tatry, Bieszczady or Switzerland',async()=>{
- for(const kind of ['imgw'])for(const [region,mountain] of [['karkonosze-izery','izery'],['tatry','tatry'],['bieszczady','bieszczady'],['swiss-alps','swiss-alps']]){const f=fixture(kind,region,mountain);await tick();assert.equal(f.calls(),0);assert.equal(f.summary.children.length,0);assert.equal(f.content.children.length,0);}
+test('unsupported region/mountain combinations and Switzerland do not fetch Polish warnings',async()=>{
+ for(const kind of ['imgw'])for(const [region,mountain] of [['invalid','izery'],['tatry','izery'],['swiss-alps','swiss-alps']]){const f=fixture(kind,region,mountain);await tick();assert.equal(f.calls(),0);assert.equal(f.summary.children.length,0);assert.equal(f.content.children.length,0);}
 });
 test('IMGW shows an official level and validity period with separate original Polish text',async()=>{
- const f=fixture('imgw');await tick();assert.equal(f.badge().textContent,'! IMGW');assert.equal(f.badge().dataset.level,'2');assert.match(f.text(),/Stopień 2 z 3/);assert.match(f.text(),/Treść testowa \(PL\)/);assert.match(f.text(),/Powiat karkonoski/);
+ const f=fixture('imgw');await tick();assert.equal(f.badge().textContent,'! IMGW');assert.equal(f.badge().dataset.level,'2');assert.match(f.text(),/Stopień 2 z 3/);assert.match(f.text(),/Treść testowa \(PL\)/);assert.match(f.text(),/karkonoski/);
  f.language('de');assert.match(f.text(),/Stufe 2 von 3/);assert.match(f.text(),/Treść testowa \(PL\)/);
 });
 test('IMGW badge expires at its deadline without waiting for the five-minute refresh',async()=>{
@@ -53,7 +53,7 @@ test('IMGW retains verified positive alerts after transient failure, but never b
  f.advance(60001);f.interval();await tick();assert.equal(f.badge().textContent,'? IMGW');assert.doesNotMatch(f.text(),/Brak obowiązujących/);
 });
 test('failed refresh of a previously empty IMGW feed cannot display all-clear',async()=>{
- const f=fixture('imgw');await tick();f.respond({state:'available',county:'0206',checkedAt:'2026-10-25T10:05:01Z',warnings:[]});f.advance(301000);f.interval();await tick();assert.equal(f.badge().hidden,true);
+ const f=fixture('imgw');await tick();f.respond({state:'available',version:2,coverageId:'karkonosze',regionId:'karkonosze-izery',counties:['0206','0207'],checkedAt:'2026-10-25T10:05:01Z',warnings:[]});f.advance(301000);f.interval();await tick();assert.equal(f.badge().hidden,true);
  f.respond(new Error('offline'));f.advance(301000);f.interval();await tick();assert.equal(f.badge().textContent,'? IMGW');assert.doesNotMatch(f.text(),/Brak obowiązujących/);
 });
 test('hiding the page cancels IMGW boundary work until it becomes visible',async()=>{
@@ -70,4 +70,15 @@ test('weather panel installs IMGW only, with no park weather request or badge',(
  const panel=readFileSync(new URL('../src/weatherPanel.ts',import.meta.url),'utf8');
  assert.match(panel,/installImgwWarnings\(panel/);assert.doesNotMatch(panel,/installKpnWeather|kpn-weather|komunikat KPN|ACTIVE_REGION.links/);
  const ui=readFileSync(new URL('../src/imgwWarningsUi.ts',import.meta.url),'utf8');assert.doesNotMatch(ui,/kpnWeather|data-kpn/);
+});
+
+test('all Polish mountain panels use scoped URLs and translated coverage labels',async()=>{
+ for(const [region,mountain,county] of [['karkonosze-izery','karkonosze','kamiennogórski'],['karkonosze-izery','izery','lubański'],['tatry','tatry','tatrzański'],['bieszczady','bieszczady','sanocki']]){
+  const f=fixture('imgw',region,mountain);await tick();assert.equal(f.calls(),1);assert.equal(f.urls[0],'/api/weather-warnings?region='+region+'&pasmo='+mountain);assert.equal(f.badge().textContent,'! IMGW');assert.ok(f.text().includes(county));
+  f.language('en');assert.match(f.text(),/Counties:/);assert.match(f.text(),/Area:/);f.language('de');assert.match(f.text(),/Landkreise:/);assert.match(f.text(),/Gebiet:/);
+ }
+});
+test('wrong-region response is unavailable even if its warning dates are current',async()=>{
+ const f=fixture('imgw','tatry','tatry',900000);await tick();f.respond({state:'available',version:2,coverageId:'izery',regionId:'karkonosze-izery',counties:['0206','0210','0212'],checkedAt:'2026-10-25T10:05:01Z',warnings:[]});f.advance(301000);f.interval();await tick();assert.equal(f.badge().textContent,'! IMGW');
+ f.advance(60001);f.interval();await tick();assert.equal(f.badge().textContent,'? IMGW');assert.doesNotMatch(f.text(),/Brak obowiązujących/);
 });

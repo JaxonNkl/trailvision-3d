@@ -5182,5 +5182,17 @@
   "Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.": [
     "KPN layer. Other land managers, the entire Izera Mountains and local Czech notices are outside its scope.",
     "KPN-Ebene. Andere Gebietsverwalter, das gesamte Isergebirge und lokale tschechische Meldungen sind nicht vollständig erfasst."
+  ],
+  "Powiaty: {{0}} (Polska). Godziny w czasie polskim.": [
+    "Counties: {{0}} (Poland). Times are in Polish local time.",
+    "Landkreise: {{0}} (Polen). Uhrzeiten in polnischer Ortszeit."
+  ],
+  "Brak obowiązujących i zapowiedzianych ostrzeżeń IMGW dla wymienionych powiatów.": [
+    "No current or upcoming IMGW warnings for the listed counties.",
+    "Keine aktuellen oder angekündigten IMGW-Warnungen für die aufgeführten Landkreise."
+  ],
+  "Obszar: {{0}}": [
+    "Area: {{0}}",
+    "Gebiet: {{0}}"
   ]
 }
