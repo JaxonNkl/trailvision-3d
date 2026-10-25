@@ -12,6 +12,7 @@ import { WALKING_PACES, walkingEstimate, missingHeightNote } from './walkingTime
 import { normaliseSchedule } from './savedRoutes.mjs';
 import { tripTiming, arrivalLabel } from './tripTiming.mjs';
 import { createPointQueue } from "./pointQueue.mjs";
+import { wirePlaceSelection } from "./placeSelection.mjs";
 import { installRouteProfile } from "./routeProfileUi";
 import { analyseRoute, elevationIndices, applyElevations, formatDuration } from "./routeProfile.mjs";
 import { withTimeout } from "./terrainLoading.mjs";
@@ -593,7 +594,17 @@ export function createPlanner(options: Options) {
       results.replaceChildren();const query=input.value.trim();const matches=query.length>=2?options.search(query):[];
       results.hidden=query.length<2;input.setAttribute('aria-expanded',String(!results.hidden));
       if(query.length>=2&&!matches.length){const message=document.createElement('p');message.textContent=options.searchReady?.()===false?'Lista miejsc jeszcze się wczytuje. Wyniki pojawią się tutaj automatycznie.':'Brak wyniku. Spróbuj innej nazwy lub wskaż miejsce na mapie.';results.append(message);}
-      matches.forEach((place,index)=>{const item=document.createElement('button');item.type='button';item.setAttribute('role','option');item.textContent=place.name;if(place.detail){const detail=document.createElement('small');detail.textContent=place.detail;item.append(detail);}item.onclick=async()=>{results.hidden=true;input.setAttribute('aria-expanded','false');input.blur();const accepted=await add(place.point,place.name,role);if(accepted&&role==='via'){input.value='';el('plan-via-field').hidden=true;}};results.append(item);});
+      matches.forEach((place,index)=>{const item=document.createElement('button');item.type='button';item.setAttribute('role','option');item.textContent=place.name;if(place.detail){const detail=document.createElement('small');detail.textContent=place.detail;item.append(detail);}wirePlaceSelection(item,async()=>{
+        input.value=place.name;
+        results.hidden=true;input.setAttribute('aria-expanded','false');
+        // iOS only opens the next keyboard inside the original user gesture.
+        // Do this before awaiting graph loading or snapping.
+        const endInput=el('plan-end-input') as HTMLInputElement;
+        const next=role==='start'&&!endInput.value.trim()?endInput:undefined;
+        if(next)next.focus({preventScroll:true});else input.blur();
+        const accepted=await add(place.point,place.name,role);
+        if(accepted&&role==='via'){input.value='';el('plan-via-field').hidden=true;}
+      });results.append(item);});
     });
     input.addEventListener('keydown',event=>{if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');}if(event.key==='Enter'&&!results.hidden){event.preventDefault();results.querySelector('button')?.click();}if(event.key==='ArrowDown'){event.preventDefault();(results.querySelector('button') as HTMLButtonElement)?.focus();}});
     results.addEventListener('keydown',event=>{const buttons=[...results.querySelectorAll('button')];const index=buttons.indexOf(document.activeElement as HTMLButtonElement);if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();buttons[(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}if(event.key==='Escape'){results.hidden=true;input.setAttribute('aria-expanded','false');input.focus();}});
