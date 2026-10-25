@@ -114,7 +114,7 @@ export function createPlanner(options: Options) {
   const pointQueue=createPointQueue((count:number)=>{
     updateSwissQuick();
     el('plan-pending').hidden=!count;
-    (el('plan-use') as HTMLButtonElement).disabled=!result||Boolean(count);
+    refreshPreviewAction();
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
     renderTiming();options.changed?.();
@@ -127,6 +127,7 @@ export function createPlanner(options: Options) {
   let savedRoutesUi:ReturnType<typeof installSavedRoutes>|undefined;
 
   let calculationFailed=false;
+  let calculating=false;
   let result: any;
   let profileAnalysis:any;
   let profileUi:ReturnType<typeof installRouteProfile>|undefined;
@@ -153,9 +154,16 @@ export function createPlanner(options: Options) {
     el('trip-note').textContent=timing?`Marsz: ok. ${formatDuration(timing.walking)}${timing.breaks!==null?` · przerwy: ${formatDuration(timing.breaks)}`:''}. ${timing.elevated?'Czas przybliżony; nie uwzględnia warunków na szlaku.':missingHeightNote(timing)}`:'';
     el('plan-time').textContent=timing?`Marsz: ok. ${formatDuration(timing.walking)} · bez przerw${timing.elevated?'':' · '+missingHeightNote(timing)}`:'';
     if(!result)presentedTrip=undefined;
-    if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
+    if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;if(!matchMedia('(max-width:700px)').matches)el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
     el('trip-validation').textContent=!timing?'':!timing.validBreaks?'Podaj pełną liczbę minut przerw od 0 do 1440.':!timing.validDeparture?'Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.':'';
+  }
+  function refreshPreviewAction(){
+    const button=el('plan-use') as HTMLButtonElement,pending=Boolean(pointQueue.pending);
+    button.disabled=!result||pending;
+    button.setAttribute('aria-busy',String(pending||calculating));
+    const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
+    if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
   }
   function status(text: string) {
     el("plan-status").textContent = text;
@@ -376,7 +384,7 @@ export function createPlanner(options: Options) {
     (el("plan-loop") as HTMLButtonElement).disabled =
       points.length < 2 || !destinationSet;
     (el("plan-clear") as HTMLButtonElement).disabled = !points.length&&!pendingEnd&&!pointQueue.pending;
-    (el("plan-use") as HTMLButtonElement).disabled = !result||Boolean(pointQueue.pending);
+    refreshPreviewAction();
     (el("plan-export") as HTMLButtonElement).disabled = !result||Boolean(pointQueue.pending);
     el("plan-distance").textContent = result
       ? `${(result.distance / 1000).toFixed(2)} km`
@@ -392,7 +400,7 @@ export function createPlanner(options: Options) {
   function updateProfile(){const stats=profileAnalysis?{...profileAnalysis,legs:profileAnalysis.legs.map((leg:any)=>({...leg,minutes:walkingEstimate(leg,currentSchedule().pace)?.minutes}))}:undefined;profileUi?.update(result,stats,points.map(p=>p.name));}
   async function calculate() {
     const current = ++revision;
-    calculationFailed=false;
+    calculationFailed=false;calculating=points.length>=2&&destinationSet;
     ++elevationGeneration;elevationPending=false;clearProfileMarker();
     result = undefined;profileAnalysis=undefined;
     render();
@@ -417,7 +425,7 @@ export function createPlanner(options: Options) {
       restrictionUi?.setDogData(dogData);
       const planned = await network.plan(points.map((p) => p.id),access?{data:access.avoid?accessData:undefined,day:access.day,dogData}:undefined);
       if(current!==revision)return;
-      result=planned;profileAnalysis=analyseRoute(result,{smooth:Boolean(result.elevationSource)});
+      calculating=false;result=planned;profileAnalysis=analyseRoute(result,{smooth:Boolean(result.elevationSource)});
       if(result.hasElevation){result.up=profileAnalysis.up;result.down=profileAnalysis.down;}
       render();
       if(fitAfterRevision===current){fitAfterRevision=undefined;fit();}
@@ -427,7 +435,7 @@ export function createPlanner(options: Options) {
       else status('Plan gotowy. Bez terenu 3D wysokości i przewyższenia są niedostępne.');
     } catch (error) {
       if (current === revision) {
-        result = undefined;profileAnalysis=undefined;calculationFailed=true;
+        result = undefined;profileAnalysis=undefined;calculationFailed=true;calculating=false;
         render();
         status(error instanceof Error ? error.message : String(error));
       }
@@ -472,7 +480,11 @@ export function createPlanner(options: Options) {
           const snapped=await network.nearest(point);if(!valid())return false;
           const p={...snapped,name:name.slice(0,100)};
           const updated=role==='edit'?replaceWaypoint({points,destinationSet,pendingEnd},target,p):insertWaypoint({points,destinationSet,pendingEnd},p,role);
-          if(!commitPlan(updated,!show||enabled.checked,true)){closeEditor();syncFields();status('To miejsce jest już wybrane.');}
+          if(!commitPlan(updated,!show||enabled.checked,true)){
+            closeEditor();syncFields();
+            if(calculationFailed&&points.length>=2&&destinationSet)void calculate();
+            else status('To miejsce jest już wybrane.');
+          }
           return true;
         }catch(error){if(valid())status(error instanceof Error?error.message:String(error));return false;}
       },{replace:role==='start'||role==='end'||role==='edit',current});
