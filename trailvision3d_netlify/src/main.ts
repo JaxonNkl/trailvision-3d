@@ -2114,7 +2114,7 @@ function frame(now: number) {
   if(!playing&&activeRoute&&cameraViewBlend){focusOnWalker(dt);viewer?.scene.requestRender();}
   if((playing||cameraViewBlend)&&activeRoute)playbackFrame=requestAnimationFrame(frame);
 }
-window.addEventListener("resize", ()=>{playbackViewportCache=undefined;profile();if(viewer)refreshPlaces();});
+window.addEventListener("resize", ()=>{playbackViewportCache=undefined;profile();if(viewer){refreshPlaces();if(activeRoute&&!freeCamera){if(mode==="overview")showOverview(0);else focusOnWalker();viewer.scene.requestRender();}}});
 profile();
 updateRemaining();
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {

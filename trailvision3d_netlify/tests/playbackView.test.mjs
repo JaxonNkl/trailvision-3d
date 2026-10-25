@@ -45,3 +45,26 @@ test('route contrast uses one outlined ground primitive and retains slope colour
  slope=true;vm.runInContext('drawRoute()',context);assert.equal(added.length,2);
  const slopeMaterial=added[1].polyline.material.getValue(Cesium.JulianDate.now());assert.ok(slopeMaterial.color.red>.9);
 });
+
+test('production tracking applies cached screen framing after looking at the walker',()=>{
+ const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+ const fn=source.slice(source.indexOf('function framePlaybackPoint('),source.indexOf('function focusOnWalker('));
+ const moves=[],frame=playbackViewport({width:390,height:844,mobile:true,toolsBottom:160});
+ const context=vm.createContext({Cesium,cameraPlaneOffset,playbackScreen:()=>frame,viewer:{camera:{frustum:{fovy:Math.PI/3},moveRight:v=>moves.push(['right',v]),moveUp:v=>moves.push(['up',v])}}});
+ vm.runInContext(ts.transpileModule(fn+'framePlaybackPoint(430);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+ const expected=cameraPlaneOffset(frame,430,Math.PI/3);
+ assert.deepEqual(moves,[['right',expected.right],['up',expected.up]]);
+});
+test('production overview flies once to a padded sphere and retains route geometry',()=>{
+ const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+ const fn=source.slice(source.indexOf('function showOverview('),source.indexOf('function selectOverviewCamera('));
+ const flights=[],points=[[15,50,100],[15.1,50.1,1000]],frame=playbackViewport({width:1280,height:800,panelRight:412,toolsBottom:148});
+ const original=Cesium.BoundingSphere.fromPoints(points.map(p=>Cesium.Cartesian3.fromDegrees(...p)));
+ const context=vm.createContext({Cesium,playbackScreen:()=>frame,cameraPlaneOffset,clearCameraSmoothing(){},activeRoute:'plan',pts:points,terrainReady:true,routeElevationAvailable:true,viewer:{camera:{frustum:{fovy:Math.PI/3},lookAtTransform(){},flyToBoundingSphere:(sphere,options)=>flights.push({sphere,options})}}});
+ vm.runInContext(ts.transpileModule(fn+'showOverview(1.1);',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+ assert.equal(flights.length,1);assert.equal(flights[0].options.duration,1.1);
+ assert.equal(flights[0].sphere.radius,original.radius);
+ assert.ok(Math.abs(flights[0].options.offset.range-original.radius*2.8*frame.fit)<1e-6);
+ assert.ok(Cesium.Cartesian3.distance(flights[0].sphere.center,original.center)>100);
+ assert.deepEqual(points,[[15,50,100],[15.1,50.1,1000]]);
+});
