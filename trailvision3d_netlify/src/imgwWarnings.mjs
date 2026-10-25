@@ -3,7 +3,7 @@ export const IMGW_WARNING_COUNTY='0206'; // Powiat karkonoski: Dz.U. 2020 poz. 2
 const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 export function warningTime(value){
  if(typeof value!=='string')return null;
- if(/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)){const time=Date.parse(value);return Number.isFinite(time)?new Date(time).toISOString():null;}
+ if(/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)){const time=Date.parse(value),day=Date.parse(value.slice(0,10)+'T12:00:00Z');return Number.isFinite(time)&&Number.isFinite(day)&&new Date(day).toISOString().slice(0,10)===value.slice(0,10)?new Date(time).toISOString():null;}
  const m=value.match(/^(20\d\d)-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)$/);if(!m)return null;
  const local=Date.UTC(...[Number(m[1]),Number(m[2])-1,...m.slice(3).map(Number)]),matches=[];
  for(const offset of [1,2]){

@@ -8,7 +8,7 @@ test('warning timestamps use Polish winter/summer time and reject invalid or amb
  assert.equal(warningTime('2026-10-25 08:00:00'),'2026-10-25T07:00:00.000Z');
  assert.equal(warningTime('2026-07-01 10:00:00'),'2026-07-01T08:00:00.000Z');
  assert.equal(warningTime('2026-12-01 10:00:00'),'2026-12-01T09:00:00.000Z');
- for(const value of ['2026-10-25 02:30:00','2026-03-29 02:30:00','2026-02-30 10:00:00','2026-10-25 25:00:00','bad'])assert.equal(warningTime(value),null);
+ for(const value of ['2026-10-25 02:30:00','2026-03-29 02:30:00','2026-02-30 10:00:00','2026-02-30T10:00:00Z','2026-10-25 25:00:00','bad'])assert.equal(warningTime(value),null);
  assert.equal(warningTime('2026-10-25T08:00:00+01:00'),'2026-10-25T07:00:00.000Z');
 });
 test('normalisation selects the verified Karkonosze county and retains official degree/text',()=>{
@@ -30,13 +30,14 @@ test('newest current update replaces the same hazard, but future update does not
  const future={...update,obowiazuje_od:'2026-10-25 15:00:00'};
  const before=imgwWarningsView(payload(normaliseImgwWarnings([old,future])),now);assert.equal(before.state,'active');assert.equal(before.warnings.length,2);
 });
-test('service caches successful empty responses, shares fetches and uses only the official endpoint',async()=>{
+test('service caches successful responses and uses only the official endpoint',async()=>{
  let calls=0;const entries=new Map(),cache={async match(key){return entries.get(key.url)?.clone();},async put(key,value){entries.set(key.url,value.clone());}};
  const fetcher=async url=>{calls++;assert.equal(url,IMGW_WARNINGS_URL);return new Response(JSON.stringify([row]));};
  const request=new Request('https://imgw-test.invalid/api/weather-warnings');
  const first=await imgwWarningsResponse(request,{fetcher,cache,now});assert.equal(first.status,200);const firstData=await first.json();assert.equal(imgwWarningsView(firstData,now).state,'active');
  const cached=await imgwWarningsResponse(request,{fetcher,cache,now:now+60000});assert.equal((await cached.json()).checkedAt,firstData.checkedAt);assert.equal(calls,1);
  const denied=await imgwWarningsResponse(new Request(request,{method:'POST'}),{fetcher,cache,now});assert.equal(denied.status,405);assert.equal(calls,1);
+ const empty=await imgwWarningsResponse(new Request('https://empty-warnings.invalid/api/weather-warnings'),{fetcher:async()=>new Response('[]'),now});assert.equal(imgwWarningsView(await empty.json(),now).state,'none');
 });
 test('failed or malformed upstream is unavailable rather than an empty no-warning result',async()=>{
  for(const [index,fetcher] of [async()=>{throw Error('offline');},async()=>new Response('{}'),async()=>new Response(JSON.stringify([{...row,obowiazuje_od:'bad'}]))].entries()){

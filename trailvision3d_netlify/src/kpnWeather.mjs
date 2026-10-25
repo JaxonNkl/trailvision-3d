@@ -10,10 +10,10 @@ function text(html){
  }).replace(/\s+/g,' ').trim();
 }
 const months=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
-// Only an explicit one-day statement can expire automatically. Never guess the
+// Only an explicit "only on this day" statement can expire automatically. Never guess the
 // date of "today", a Sunday or an open-ended warning from its fetch timestamp.
 function explicitDay(title){
- const match=title.match(/\bw dniu\s+(\d{1,2})\s+(\p{L}+)\s+(20\d{2})\b/iu);if(!match)return null;
+ const match=title.match(/\b(?:tylko|wyłącznie)\s+w dniu\s+(\d{1,2})\s+(\p{L}+)\s+(20\d{2})\b/iu);if(!match)return null;
  const month=months.indexOf(match[2].toLowerCase())+1;if(!month)return null;
  const day=`${match[3]}-${String(month).padStart(2,'0')}-${match[1].padStart(2,'0')}`;
  return new Date(day+'T12:00:00Z').toISOString().slice(0,10)===day?day:null;

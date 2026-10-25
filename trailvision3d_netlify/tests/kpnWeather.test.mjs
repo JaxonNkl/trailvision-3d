@@ -27,13 +27,15 @@ test('text extraction decodes entities, removes executable markup and deduplicat
  assert.deepEqual(parseKpnWeather(html),[{title:'Silny wiatr & śnieg',day:null},{title:'Mgła — uwaga',day:null}]);
 });
 test('explicit expired one-day notices cannot light the badge, including Polish local day at DST change',()=>{
- const notices=parseKpnWeather(section(['W dniu 24 października 2026 r. silny wiatr','W dniu 25 października 2026 r. oblodzenie','Śnieg — data ważności niepodana']));
+ const notices=parseKpnWeather(section(['Tylko w dniu 24 października 2026 r. silny wiatr','Tylko w dniu 25 października 2026 r. oblodzenie','Śnieg — data ważności niepodana']));
  const view=kpnWeatherView({...data,notices},now);assert.equal(view.notices.length,2);assert.equal(view.expired,1);assert.equal(view.state,'notice');
  const old=kpnWeatherView({...data,notices:notices.slice(0,1)},now);assert.equal(old.state,'not-listed');
  const midnight=Date.parse('2026-10-25T23:30:00Z');assert.equal(kpnWeatherView({...data,checkedAt:new Date(midnight).toISOString(),notices:[notices[1]]},midnight).state,'not-listed');
 });
 test('unknown validity stays unknown; missing, stale, future or malformed payload is unavailable',()=>{
  assert.equal(kpnWeatherView(data,now).notices[0].day,null);
+ assert.equal(parseKpnWeather(section(['W dniu 24 października 2026 wydano ostrzeżenie przed wiatrem do odwołania']))[0].day,null);
+ assert.deepEqual(parseKpnWeather(section(['Brak ostrzeżeń pogodowych'])),[]);
  for(const value of [undefined,{...data,state:'unavailable'},{...data,checkedAt:new Date(now-7*60000).toISOString()},{...data,checkedAt:new Date(now+120000).toISOString()},{...data,notices:[null]},{...data,notices:[{title:'wiatr'}]}])assert.equal(kpnWeatherView(value,now).state,'unavailable');
 });
 test('service caches a verified page for five minutes without relabelling its check time',async()=>{
