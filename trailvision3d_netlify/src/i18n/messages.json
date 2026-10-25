@@ -1220,8 +1220,8 @@
     "Neuer Ort für den Tourpunkt"
   ],
   "OSM: {{0}}. Nie pobrano: {{1}}. Kliknij „Ponów”.": [
-    "OSM: {{0}}. Not downloaded: {{1}}. Press Retry.",
-    "OSM: {{0}}. Nicht geladen: {{1}}. Drücke Erneut versuchen."
+    "OSM: {{0}}. Could not load: {{1}}. Select Retry.",
+    "OSM: {{0}}. Nicht geladen: {{1}}. Wähle „Erneut versuchen“ aus."
   ],
   "Obejrzyj profil i przybliżony czas w planerze, dolicz przerwy i własne dojście do startu. Sprawdź prognozę, godzinę zachodu oraz komunikaty właściwych zarządców. Dane mapowe i dopasowanie komunikatów nie potwierdzają dostępności każdego odcinka.": [
     "Check the profile and estimated time in the planner, then add breaks and your own walk to the start. Check forecasts, sunset and official notices. Map data and matched notices do not confirm access to every section.",
@@ -5071,14 +5071,6 @@
     "OSM: loading — {{0}}…",
     "OSM: {{0}} wird geladen…"
   ],
-  "Lokalny OSM: {{0}} punktów widokowych. Szlaki i nawierzchnie wczytywane niezależnie.": [
-    "Local OSM: {{0}} viewpoints. Trails and surfaces load independently.",
-    "Lokales OSM: {{0}} Aussichtspunkte. Wege und Oberflächen werden unabhängig geladen."
-  ],
-  "OSM: {{0}}. Nie pobrano: {{1}}. Kliknij „Ponów”.": [
-    "OSM: {{0}}. Could not load: {{1}}. Select Retry.",
-    "OSM: {{0}}. Nicht geladen: {{1}}. Wähle „Erneut versuchen“ aus."
-  ],
   "Polana i schronisko": [
     "Mountain meadow and hut",
     "Hochwiese und Berghütte"
@@ -5111,6 +5103,116 @@
     "Open the map ↗",
     "Karte öffnen ↗"
   ],
-  "Wyznaczanie trasy…": ["Calculating route…", "Route wird berechnet…"],
-  "Dodawanie punktów…": ["Adding waypoints…", "Wegpunkte werden hinzugefügt…"]
+  "Wyznaczanie trasy…": [
+    "Calculating route…",
+    "Route wird berechnet…"
+  ],
+  "Dodawanie punktów…": [
+    "Adding waypoints…",
+    "Wegpunkte werden hinzugefügt…"
+  ],
+  "Komunikaty pogodowe KPN": [
+    "KPN weather notices",
+    "Wetterhinweise des KPN"
+  ],
+  "KPN opublikował komunikat pogodowy": [
+    "KPN has published a weather notice",
+    "Der KPN hat einen Wetterhinweis veröffentlicht"
+  ],
+  "Status komunikatów KPN niedostępny": [
+    "KPN notice status unavailable",
+    "Status der KPN-Hinweise nicht verfügbar"
+  ],
+  "Brak wyróżnionego komunikatu pogodowego KPN": [
+    "No highlighted KPN weather notice",
+    "Kein hervorgehobener Wetterhinweis des KPN"
+  ],
+  "Sprawdzamy komunikat KPN…": [
+    "Checking the KPN notice…",
+    "KPN-Hinweis wird geprüft…"
+  ],
+  "Sprawdzono stronę KPN: {{0}}": [
+    "KPN page checked: {{0}}",
+    "KPN-Seite geprüft: {{0}}"
+  ],
+  "Tekst oryginalny (PL). Termin ważności niepotwierdzony — sprawdź pełny komunikat przed wyjściem.": [
+    "Original text (PL). Validity unconfirmed — read the full notice before setting off.",
+    "Originaltext (PL). Gültigkeitsdauer unbestätigt — lies vor dem Aufbruch den vollständigen Hinweis."
+  ],
+  "Komunikat dotyczy terenu KPN. Brak wyróżnionego ostrzeżenia nie oznacza bezpiecznych warunków.": [
+    "The notice covers KPN territory. No highlighted warning does not mean conditions are safe.",
+    "Der Hinweis betrifft das Gebiet des KPN. Kein hervorgehobener Warnhinweis bedeutet nicht, dass die Bedingungen sicher sind."
+  ],
+  "Nie udało się potwierdzić komunikatów KPN. Sprawdź stronę parku.": [
+    "KPN notices could not be verified. Check the park website.",
+    "KPN-Hinweise konnten nicht bestätigt werden. Prüfe die Website des Parks."
+  ],
+  "Otwórz oficjalny komunikat KPN ↗": [
+    "Open the official KPN notice ↗",
+    "Offiziellen KPN-Hinweis öffnen ↗"
+  ],
+  "Oficjalne ostrzeżenia IMGW": [
+    "Official IMGW warnings",
+    "Offizielle IMGW-Warnungen"
+  ],
+  "IMGW: oficjalne ostrzeżenia pogodowe": [
+    "IMGW: official weather warnings",
+    "IMGW: offizielle Wetterwarnungen"
+  ],
+  "Status ostrzeżeń IMGW niedostępny": [
+    "IMGW warning status unavailable",
+    "Status der IMGW-Warnungen nicht verfügbar"
+  ],
+  "Powiat karkonoski (PL). Godziny w czasie polskim.": [
+    "Karkonosze district (PL). Times in Polish local time.",
+    "Landkreis Karkonosze (PL). Uhrzeiten in polnischer Ortszeit."
+  ],
+  "Obowiązujące ostrzeżenia IMGW": [
+    "Active IMGW warnings",
+    "Aktuelle IMGW-Warnungen"
+  ],
+  "Zapowiedziane ostrzeżenia IMGW": [
+    "Upcoming IMGW warnings",
+    "Bevorstehende IMGW-Warnungen"
+  ],
+  "Brak obowiązujących i zapowiedzianych ostrzeżeń IMGW dla tego powiatu.": [
+    "No active or upcoming IMGW warnings for this district.",
+    "Keine aktuellen oder bevorstehenden IMGW-Warnungen für diesen Landkreis."
+  ],
+  "Sprawdzamy ostrzeżenia IMGW…": [
+    "Checking IMGW warnings…",
+    "IMGW-Warnungen werden geprüft…"
+  ],
+  "Stopień {{0}} z 3": [
+    "Level {{0}} of 3",
+    "Stufe {{0}} von 3"
+  ],
+  "Od {{0}} do {{1}}": [
+    "From {{0}} to {{1}}",
+    "Von {{0}} bis {{1}}"
+  ],
+  "Treść ostrzeżenia (PL)": [
+    "Warning text (PL)",
+    "Warntext (PL)"
+  ],
+  "Sprawdzono IMGW: {{0}}": [
+    "IMGW checked: {{0}}",
+    "IMGW geprüft: {{0}}"
+  ],
+  "Sprawdź ostrzeżenia na stronie IMGW ↗": [
+    "Check warnings on the IMGW website ↗",
+    "Warnungen auf der IMGW-Website prüfen ↗"
+  ],
+  "Zapowiedziane": [
+    "Upcoming",
+    "Bevorstehend"
+  ],
+  "Obowiązuje": [
+    "Active",
+    "Gültig"
+  ],
+  "Nie udało się odświeżyć. Pokazujemy ostatnio potwierdzone ostrzeżenia do czasu utraty ich aktualności.": [
+    "Refresh failed. Previously verified warnings are shown only while they remain current.",
+    "Aktualisierung fehlgeschlagen. Zuletzt bestätigte Warnungen werden nur angezeigt, solange sie noch aktuell sind."
+  ]
 }

@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/weather","/api/trail-status","/api/trail-restrictions","/api/visits"],"exclude":[]}
+{"version":1,"include":["/api/weather","/api/trail-status","/api/trail-restrictions","/api/visits","/api/kpn-weather","/api/weather-warnings"],"exclude":[]}
