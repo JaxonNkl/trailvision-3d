@@ -184,3 +184,9 @@
 
 .weather-alert-badge[data-level="1"]{color:#ffe38a;border-color:#d9b64e99;background:#66501e55}.weather-alert-badge[data-level="2"]{color:#ffd0a6;border-color:#ee8e4499;background:#85471e55}.weather-alert-badge[data-level="3"]{color:#ffbabc;border-color:#e9636b99;background:#8b273455}
 .weather-warning-card li+li{margin-top:14px}.weather-warning-card li details{margin:5px 0 12px}.weather-warning-card li details>summary{cursor:pointer;min-height:36px;display:list-item;list-style-position:inside;font-size:11px;color:var(--accent)}.weather-warning-card li details p{white-space:pre-line}
+
+/* Browser text stays sharp independently of the WebGL canvas resolution. */
+.map-label-overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;contain:layout style paint}
+.map-label-text{position:absolute;min-height:0;min-width:0;margin:0;letter-spacing:normal;gap:0;transition:none;cursor:pointer;text-align:center;display:block;width:max-content;max-width:min(360px,calc(100% - 16px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 6px;border:1px solid #ffffff20;border-radius:4px;background:#152024e6;color:#f7f6f0;line-height:1.25!important;text-shadow:none;box-shadow:0 1px 3px #0003;transform:translate(-50%,-50%);pointer-events:auto}
+.map-label-text[data-anchor=bottom]{transform:translate(-50%,-100%)}
+.map-label-text:hover:not(:disabled){background:#1d3035f2;border-color:#91e0ca88}.map-label-text:active:not(:disabled){transform:translate(-50%,-50%)}.map-label-text[data-anchor=bottom]:active:not(:disabled){transform:translate(-50%,-100%)}

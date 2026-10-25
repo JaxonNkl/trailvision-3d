@@ -1,3 +1,4 @@
+import {installCrispMapLabels} from './crispMapLabels';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRate,playbackTimeLabel} from './playbackTiming.mjs';
@@ -527,7 +528,11 @@ type PoiDisplay = { place: Poi; entity: Cesium.Entity; model?: Cesium.Entity };
 const poiEntities: PoiDisplay[] = [];
 const osmPoiEntities: Cesium.Entity[] = [];
 const measureMapLabel=createLabelMeasure(document.createElement("canvas").getContext("2d"));
-const poiLabels=createDeferredLabels({setVisible:(label:Cesium.LabelGraphics,visible:boolean)=>setGraphicVisibility(label,visible)});
+let crispLabels:ReturnType<typeof installCrispMapLabels>|undefined;
+const poiLabels=createDeferredLabels({present:(entity:Cesium.Entity,options:Cesium.LabelGraphics|Cesium.LabelGraphics.ConstructorOptions,visible:boolean)=>{
+ if(entity.label)setGraphicVisibility(entity.label,false);
+ crispLabels?.set(entity,options,visible);
+},setVisible:(label:Cesium.LabelGraphics,visible:boolean)=>setGraphicVisibility(label,visible)});
 function addCatalogEntity(options:Cesium.Entity.ConstructorOptions){
   const {label,...graphics}=options;
   const entity=viewer.entities.add(graphics);
@@ -678,7 +683,7 @@ function addOrientationTowns(){
   for(const town of orientationTowns(orientationPlaces)){
     orientationIds.add(town.id);
     const entity=viewer.entities.add({name:town.name,position:Cesium.Cartesian3.fromDegrees(town.lon,town.lat),show:false,label:{
-      text:town.name,font:town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT,fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
+      show:false,text:town.name,font:town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT,fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
       style:Cesium.LabelStyle.FILL,
       showBackground:true,backgroundColor:Cesium.Color.fromBytes(20,28,32,205),backgroundPadding:new Cesium.Cartesian2(5,3),
       heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Number.POSITIVE_INFINITY,
@@ -701,7 +706,7 @@ function refreshOrientationTowns(){
     close:viewer.camera.positionCartographic.height<22000,
     excludeLeft:!mobile&&!panel.classList.contains("collapsed")?Math.max(0,rect.right):0,
     excludeBottom:mobile?Math.max(0,window.innerHeight-rect.top):0,excludeTop:mobile?125:100}):[]);
-  for(const town of orientationEntities)town.entity.show=selected.has(town.id);
+  for(const town of orientationEntities){town.entity.show=selected.has(town.id);crispLabels?.set(town.entity,town.entity.label!,town.entity.show);}
 }
 function showOpeningView(){
   if(!viewer)return;
@@ -1812,6 +1817,12 @@ async function start() {
       selectionIndicator: false,
       baseLayer: false,
     });
+    crispLabels=installCrispMapLabels(viewer,(entity,event)=>{
+      const rect=viewer.canvas.getBoundingClientRect();
+      if(event.detail!==0&&planner.handleClick(new Cesium.Cartesian2(event.clientX-rect.left,event.clientY-rect.top)))return;
+      const found=objectInfo.get(entity);if(found)openObject(found);
+    });
+    window.addEventListener("pagehide",event=>{if(!event.persisted)crispLabels?.dispose();},{once:true});
     const imageryStatus=document.createElement("p");imageryStatus.id="imagery-status";imageryStatus.className="poi-note";imageryStatus.setAttribute("role","status");document.querySelector(".layer-controls")!.append(imageryStatus);
     osmLayer=new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"}));
     viewer.imageryLayers.add(osmLayer);osmLayer.show=(el("layer") as HTMLSelectElement).value==="map";
