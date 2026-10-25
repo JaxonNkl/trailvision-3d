@@ -5,7 +5,7 @@ import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRat
 
 import type { createTrailRenderer } from "./trailRenderer";
 import type { createSurfaceRenderer } from "./surfaceRenderer";
-import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID} from "./activeRegion.mjs";
+import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID,regionUrl} from "./activeRegion.mjs";
 import {t} from './i18n/runtime.mjs';
 import {weatherPlacesIfAvailable} from './weatherData.mjs';
 import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
@@ -2195,8 +2195,32 @@ function setGraphicVisibility(graphic:Cesium.LabelGraphics|Cesium.PointGraphics,
  if(graphic.show instanceof Cesium.ConstantProperty)graphic.show.setValue(visible);
  else graphic.show=new Cesium.ConstantProperty(visible);
 }
+let activeExpedition:{dispose:()=>void}|undefined;
+let expeditionRequest=0;
+async function openSavedExpedition(record:any){
+ if(record.kind!=='gpx'&&(record.regionId??DEFAULT_REGION_ID)!==ACTIVE_REGION.id){
+  location.assign(regionUrl(record.regionId??DEFAULT_REGION_ID)+'&expedition='+encodeURIComponent(record.id));return false;
+ }
+ const ticket=++expeditionRequest;
+ if(activeExpedition){activeExpedition.dispose();activeExpedition=undefined;}
+ const route=record.kind==='gpx'?{points:record.track.points,hasElevation:record.track.hasElevation}:await planner.previewTrip(record.points,record.routingOptions?.swissCategory);
+ const [{installExpedition},{expeditionMap}]=await Promise.all([import('./expeditionUi'),import('./expeditionMap')]);
+ if(ticket!==expeditionRequest)return false;
+ if(!viewer)throw Error('Mapa nie jest jeszcze gotowa.');
+ const previousMode=workspaceMode as "plan"|"discover"|"playback";playing=false;planner.stopPicking();atlasUi.setMode('discover');
+ const map=expeditionMap(viewer,route.points);
+ document.body.dataset.expedition='true';
+ try{
+ const ui=installExpedition({route,name:record.name,pace:record.schedule?.pace||'normal',waypoints:record.kind==='gpx'?undefined:record.points,position:map.position,fit:map.fit,locate:map.locate,close:()=>{
+  activeExpedition?.dispose();activeExpedition=undefined;atlasUi.setMode(previousMode);
+ }});
+ activeExpedition={dispose(){ui.dispose();map.dispose();delete document.body.dataset.expedition;}};
+ map.fit();return true;
+ }catch(error){map.dispose();delete document.body.dataset.expedition;atlasUi.setMode(previousMode);throw error;}
+}
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
+  expedition:openSavedExpedition,
   openGpx:(record:any)=>{
     const points=record.track.points.map((p:number[])=>[...p]) as Pt[];
     ++importRevision;
@@ -2277,7 +2301,8 @@ performancePlaceholder.addEventListener('toggle',async()=>{
  catch{performanceLoading=false;performancePlaceholder.querySelector('p')!.textContent='Nie udało się wczytać narzędzia. Zamknij i rozwiń tę sekcję ponownie.';}
 });
 void start().then(async()=>{
- const params=new URLSearchParams(location.search),saved=params.get('saved');
+ const params=new URLSearchParams(location.search),saved=params.get('saved'),expedition=params.get('expedition');
+ if(expedition){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-expedition-id]')].find(button=>button.dataset.expeditionId===expedition);button?.click();return;}
  if(saved){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-saved-id]')].find(button=>button.dataset.savedId===saved);button?.click();return;}
  const id=params.get('trasa');if(!id||!viewer)return;
  const initialPoints=JSON.stringify(planner.snapshot().points);

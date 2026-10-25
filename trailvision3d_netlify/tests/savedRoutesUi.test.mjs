@@ -109,3 +109,11 @@ test('saved GPX opens as a track, keeps the map plan and cannot overwrite its ge
  f.events.get('atlas:library-changed')();const row=f.el('[data-list]').children[0];assert.match(row.children[1].textContent,/Ślad GPX/);assert.doesNotMatch(row.children[1].textContent,/wyjście/);
  await row.children[2].children[0].click();assert.equal(f.el('[data-update]').disabled,true);assert.match(f.el('[data-status]').textContent,/oryginalny ślad GPX/);
 });
+
+test('saved route expedition is opt-in, duplicate taps are blocked and the saved record is unchanged',async()=>{
+ let finish,calls=0,record;const f=await fixture({expedition:item=>{calls++;record=item;return new Promise(resolve=>finish=resolve);}});await f.save('Wyprawa testowa');const before=JSON.stringify(f.ui.records());
+ const begin=f.row().children[2].children[0];assert.equal(begin.textContent,'Rozpocznij wyprawę');const opening=begin.click();begin.click();assert.equal(calls,1);assert.equal(record.name,'Wyprawa testowa');finish(true);await opening;assert.equal(JSON.stringify(f.ui.records()),before);assert.match(f.ui.el('[data-status]').textContent,/Wyprawa gotowa/);
+});
+test('failed expedition preparation shows the error and leaves library actions usable',async()=>{
+ const f=await fixture({expedition:async()=>{throw Error('GPS test failure');}});await f.save();await f.row().children[2].children[0].click();assert.match(f.ui.el('[data-status]').textContent,/GPS test failure/);assert.equal(f.row().children[2].children[0].disabled,false);
+});

@@ -1765,7 +1765,7 @@
   ],
   "Postęp trasy": [
     "Route progress",
-    "Tourfortschritt"
+    "Routenfortschritt"
   ],
   "Powrót do startu": [
     "Return to start",
@@ -5194,5 +5194,141 @@
   "Obszar: {{0}}": [
     "Area: {{0}}",
     "Gebiet: {{0}}"
+  ],
+  "Moja wyprawa": [
+    "My hike",
+    "Meine Wanderung"
+  ],
+  "Rozpocznij wyprawę": [
+    "Start hike",
+    "Wanderung starten"
+  ],
+  "Przygotowywanie wyprawy…": [
+    "Preparing your hike…",
+    "Wanderung wird vorbereitet…"
+  ],
+  "Wyprawa gotowa. Włącz GPS, aby rozpocząć.": [
+    "Your hike is ready. Enable GPS to begin.",
+    "Deine Wanderung ist bereit. Aktiviere GPS zum Starten."
+  ],
+  "Trasa gotowa. Włącz GPS, gdy chcesz wyruszyć.": [
+    "Route ready. Enable GPS when you are ready to set off.",
+    "Route bereit. Aktiviere GPS, wenn du losgehen möchtest."
+  ],
+  "Czekamy na aktualną pozycję GPS…": [
+    "Waiting for a current GPS position…",
+    "Aktuelle GPS-Position wird gesucht…"
+  ],
+  "Jesteś przy zaplanowanej trasie.": [
+    "You are near the planned route.",
+    "Du befindest dich nahe der geplanten Route."
+  ],
+  "Słaba dokładność GPS. Postęp i zejście z trasy nie są potwierdzone.": [
+    "GPS accuracy is poor. Progress and deviation from the route are unconfirmed.",
+    "GPS ist ungenau. Fortschritt und Abweichung von der Route sind unbestätigt."
+  ],
+  "Pozycja GPS jest nieaktualna. Czekamy na nowy odczyt.": [
+    "GPS position is outdated. Waiting for a new reading.",
+    "Die GPS-Position ist veraltet. Neue Position wird gesucht."
+  ],
+  "Nie udało się potwierdzić pozycji GPS.": [
+    "Unable to confirm GPS position.",
+    "GPS-Position konnte nicht bestätigt werden."
+  ],
+  "Niepewne dopasowanie pozycji do trasy.": [
+    "Position on the route is uncertain.",
+    "Zuordnung der Position zur Route ist unsicher."
+  ],
+  "GPS wstrzymany.": [
+    "GPS paused.",
+    "GPS pausiert."
+  ],
+  "GPS wstrzymany po ukryciu aplikacji. Wznów, gdy wrócisz.": [
+    "GPS paused because the app was hidden. Resume when you return.",
+    "GPS wurde beim Ausblenden der App pausiert. Setze es nach deiner Rückkehr fort."
+  ],
+  "Brak zgody na lokalizację. Włącz ją w ustawieniach przeglądarki i spróbuj ponownie.": [
+    "Location permission denied. Enable it in browser settings and try again.",
+    "Standortzugriff verweigert. Erlaube ihn in den Browsereinstellungen und versuche es erneut."
+  ],
+  "Pozycja GPS niedostępna. Spróbuj ponownie.": [
+    "GPS position unavailable. Try again.",
+    "GPS-Position nicht verfügbar. Versuche es erneut."
+  ],
+  "Nie udało się uzyskać pozycji GPS na czas. Spróbuj ponownie.": [
+    "GPS position timed out. Try again.",
+    "Zeitüberschreitung bei der GPS-Ortung. Versuche es erneut."
+  ],
+  "Ta przeglądarka nie udostępnia lokalizacji.": [
+    "This browser does not provide location access.",
+    "Dieser Browser stellt keinen Standortzugriff bereit."
+  ],
+  "Jesteś przy końcu zaplanowanej trasy.": [
+    "You are near the end of the planned route.",
+    "Du befindest dich nahe dem Ende der geplanten Route."
+  ],
+  "Jesteś poza korytarzem trasy. Sprawdź mapę i swoją pozycję.": [
+    "You are outside the route corridor. Check the map and your position.",
+    "Du befindest dich außerhalb des Routenkorridors. Prüfe Karte und Position."
+  ],
+  "Sprawdzamy dopasowanie pozycji do trasy…": [
+    "Checking your position against the route…",
+    "Position wird mit der Route abgeglichen…"
+  ],
+  "Dokładność GPS: ±{{0}} m": [
+    "GPS accuracy: ±{{0}} m",
+    "GPS-Genauigkeit: ±{{0}} m"
+  ],
+  "Pozostały dystans": [
+    "Distance remaining",
+    "Reststrecke"
+  ],
+  "Pozostały marsz": [
+    "Walking time left",
+    "Verbleibende Gehzeit"
+  ],
+  "Następny przystanek": [
+    "Next stop",
+    "Nächster Halt"
+  ],
+  "Cel trasy": [
+    "Route destination",
+    "Routenziel"
+  ],
+  "GPS działa przy otwartej aplikacji. Pozycja pozostaje na urządzeniu. Czas marszu jest szacunkiem bez przyszłych przerw.": [
+    "GPS works while the app is open. Your position stays on your device. Walking time is an estimate excluding future breaks.",
+    "GPS funktioniert bei geöffneter App. Die Position bleibt auf deinem Gerät. Die Gehzeit ist eine Schätzung ohne zukünftige Pausen."
+  ],
+  "Postęp zatrzymany do potwierdzenia powrotu na trasę.": [
+    "Progress is paused until your return to the route is confirmed.",
+    "Fortschritt pausiert, bis deine Rückkehr zur Route bestätigt ist."
+  ],
+  "Włącz GPS": [
+    "Enable GPS",
+    "GPS aktivieren"
+  ],
+  "Wstrzymaj GPS": [
+    "Pause GPS",
+    "GPS pausieren"
+  ],
+  "Wznów GPS": [
+    "Resume GPS",
+    "GPS fortsetzen"
+  ],
+  "Moja pozycja": [
+    "My position",
+    "Meine Position"
+  ],
+  "Zakończ wyprawę": [
+    "End hike",
+    "Wanderung beenden"
+  ],
+  "Nieprawidłowa geometria wyprawy.": [
+    "Invalid hike geometry.",
+    "Ungültige Routengeometrie."
+  ],
+  "Trasa wyprawy jest zbyt krótka.": [
+    "The hike route is too short.",
+    "Die Wanderroute ist zu kurz."
   ]
 }

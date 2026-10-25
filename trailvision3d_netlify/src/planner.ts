@@ -28,6 +28,7 @@ import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
+  expedition?:(record:any)=>Promise<boolean>;
   openGpx?:(record:any)=>void;
   searchReady?:()=>boolean;
   changed?:()=>void;
@@ -631,6 +632,7 @@ export function createPlanner(options: Options) {
   const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
+    expedition:options.expedition,
     draft:savedDraft,
     open:async(record:any)=>{
       if(record.kind==='gpx'){if(!options.openGpx)throw Error('Podgląd GPX jest niedostępny.');options.openGpx(record);return true;}
