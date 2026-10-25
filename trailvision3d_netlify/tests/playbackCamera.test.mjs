@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 import {advanceCameraHeading,cameraLookAhead,cameraGroundHeight} from '../src/cameraMotion.mjs';
+import {createCameraViewBlend,stepCameraViewBlend} from '../src/cameraControls.mjs';
 import {Cartesian3,Cartographic,Math as CesiumMath,HeadingPitchRange} from 'cesium';
 const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 const focus=source.slice(source.indexOf('function focusOnWalker('),source.indexOf('\nfunction update() {'));
@@ -11,8 +12,8 @@ function fixture({length=120000,rate=16,fps=60,smooth=10,terrain=true,elevated=t
  let terrainHeight=ground;const calls=[];
  const sample=f=>[15+f*.8,50.7+Math.sin(f*24)*.02,1200,40];
  const viewer={scene:{globe:{getHeight:()=>terrainHeight}},camera:{lookAt(target,offset){calls.push({target:Cartesian3.clone(target),heading:offset.heading,pitch:offset.pitch,range:offset.range});}}};
- const context=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:ellipsoidal,viewer,advanceCameraHeading,cameraLookAhead,cameraGroundHeight,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
- vm.runInContext(`let playing=true,playbackSpeed=${rate},BASE_DURATION_SECONDS=300;let activeRoute='gpx',mode='drone',freeCamera=false,fraction=.1,total=${length},terrainReady=${terrain},routeElevationAvailable=${elevated},cinematic=true,smoothness=${smooth};let cameraHeadingVelocity=0;let cameraTarget,cameraHeading,cameraPitch,cameraRange,cameraGround;`+ts.transpileModule(focus,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+ const context=vm.createContext({isSwiss:false,routeHeightsEllipsoidal:ellipsoidal,viewer,createCameraViewBlend,stepCameraViewBlend,advanceCameraHeading,cameraLookAhead,cameraGroundHeight,Cesium:{Cartesian3,Cartographic,Math:CesiumMath,HeadingPitchRange},sample,rad:Math.PI/180});
+ vm.runInContext(`let playing=true,playbackSpeed=${rate},BASE_DURATION_SECONDS=300;let activeRoute='gpx',mode='drone',freeCamera=false,fraction=.1,total=${length},terrainReady=${terrain},routeElevationAvailable=${elevated},cinematic=true,smoothness=${smooth};let cameraHeadingVelocity=0,cameraViewBlend,cameraTargetHeight=35;let cameraTarget,cameraHeading,cameraPitch,cameraRange,cameraGround;`+ts.transpileModule(focus,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {calls,sample,run:code=>vm.runInContext(code,context),height:value=>{terrainHeight=value;},step(){vm.runInContext(`fraction=Math.min(1,fraction+${rate/300/fps});focusOnWalker(${1/fps});`,context);return sample(vm.runInContext('fraction',context));}};
 }
 test('camera target follows the current route point at every speed, smoothness and frame rate',()=>{
@@ -55,4 +56,10 @@ test('direct mode bypasses smoothing while hiker terrain clearance remains immed
 test('drone terrain-LOD corrections are smoothed vertically without introducing horizontal lag',()=>{
  const f=fixture();f.step();f.height(1120);const p=f.step(),target=Cartographic.fromCartesian(f.calls.at(-1).target);
  assert.ok(target.height>1135&&target.height<1137);assert.ok(Math.abs(target.longitude*180/Math.PI-p[0])<1e-9);assert.ok(Math.abs(target.latitude*180/Math.PI-p[1])<1e-9);
+});
+
+test('switching camera view keeps the current route anchor and settles to the new offset',()=>{
+ const f=fixture();f.step();f.run("cameraViewBlend=createCameraViewBlend(cameraPitch,cameraRange,cameraTargetHeight);mode='hiker'");
+ f.step();assert.ok(f.calls.at(-1).range<430&&f.calls.at(-1).range>400);
+ for(let i=0;i<40;i++)f.step();assert.equal(f.calls.at(-1).range,32);assert.equal(f.run('cameraViewBlend'),undefined);
 });

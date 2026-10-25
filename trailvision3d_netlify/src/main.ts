@@ -36,6 +36,7 @@ import { searchPlaces, describePlace } from "./placeSearch.mjs";
 import {createPlaybackProfile} from "./playbackProfile.mjs";
 import {APP_VERSION} from "./appVersion.mjs";
 import {advanceCameraHeading,cameraLookAhead,cameraGroundHeight} from './cameraMotion.mjs';
+import {tuneCameraControls,createCameraViewBlend,stepCameraViewBlend} from './cameraControls.mjs';
 
 type Pt = [number, number, number, number?];
 let pts: Pt[] = ACTIVE_REGION.id===DEFAULT_REGION_ID ? route as Pt[] : [];
@@ -163,7 +164,10 @@ let cameraTarget: Cesium.Cartesian3 | undefined,
   cameraRange: number | undefined,
   cameraGround: number | undefined;
 let cameraHeadingVelocity=0;
+let cameraViewBlend:ReturnType<typeof createCameraViewBlend>|undefined;
+let cameraTargetHeight=35;
 function clearCameraSmoothing() {
+  cameraViewBlend=undefined;
   cameraTarget = undefined;
   cameraHeading = undefined;
   cameraPitch = undefined;
@@ -172,6 +176,7 @@ function clearCameraSmoothing() {
   cameraHeadingVelocity=0;
 }
 function releaseCamera() {
+  viewer.camera.cancelFlight();
   freeCamera = true;
   clearCameraSmoothing();
   viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
@@ -253,13 +258,16 @@ function focusOnWalker(dt = 1 / 60) {
   const ground=cinematic&&mode==="drone"&&cameraGround!==undefined&&!waitingForTerrain
     ? cameraGroundHeight(cameraGround,rawGround,dt) : rawGround;
   cameraGround = ground;
-  const desiredTarget = Cesium.Cartesian3.fromDegrees(
-    p[0],
-    p[1],
-    ground + (mode === "hiker" ? 2.3 : 35),
-  );
   const desiredPitch = Cesium.Math.toRadians(waitingForTerrain ? -45 : mode === "hiker" ? -8 : -32);
   const desiredRange = waitingForTerrain ? 8000 : mode === "hiker" ? 32 : 430;
+  let targetHeight=mode === "hiker" ? 2.3 : 35;
+  let viewBlend:ReturnType<typeof stepCameraViewBlend>|undefined;
+  if(cameraViewBlend&&!waitingForTerrain){
+    viewBlend=stepCameraViewBlend(cameraViewBlend,dt,desiredPitch,desiredRange,targetHeight);
+    targetHeight=viewBlend.height;if(viewBlend.done)cameraViewBlend=undefined;
+  }else if(waitingForTerrain)cameraViewBlend=undefined;
+  cameraTargetHeight=targetHeight;
+  const desiredTarget = Cesium.Cartesian3.fromDegrees(p[0],p[1],ground+targetHeight);
   // Regulacja 1..10: wyższa wartość oznacza spokojniejsze przejścia.
   // Filtr zależy od dt, więc działa podobnie na ekranach 30/60/120 Hz.
   const response = cinematic ? 3.5 - (smoothness - 1) * 0.32 : 100;
@@ -284,8 +292,8 @@ function focusOnWalker(dt = 1 / 60) {
       const heading=advanceCameraHeading(cameraHeading,cameraHeadingVelocity,desiredHeading,dt,smoothness);
       cameraHeading=heading.angle;cameraHeadingVelocity=heading.velocity;
     }else{cameraHeading=desiredHeading;cameraHeadingVelocity=0;}
-    cameraPitch += (desiredPitch - cameraPitch) * alpha;
-    cameraRange += (desiredRange - cameraRange) * alpha;
+    cameraPitch = viewBlend?viewBlend.pitch:cameraPitch+(desiredPitch-cameraPitch)*alpha;
+    cameraRange = viewBlend?viewBlend.range:cameraRange+(desiredRange-cameraRange)*alpha;
   }
   viewer.camera.lookAt(
     cameraTarget,
@@ -1806,6 +1814,10 @@ async function start() {
     ctrl.enableZoom = true;
     ctrl.enableLook = true;
     ctrl.enableInputs = true;
+    const cameraMobile=matchMedia('(max-width:700px)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
+    const tuneControls=()=>tuneCameraControls(ctrl,{mobile:cameraMobile.matches,reducedMotion:cameraReduced.matches});
+    tuneControls();cameraMobile.addEventListener('change',tuneControls);cameraReduced.addEventListener('change',tuneControls);
+    window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});
     // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
     const canvas = viewer.scene.canvas;
     canvas.addEventListener(
@@ -2030,19 +2042,23 @@ for (const m of ["drone", "hiker", "overview"] as const) {
       return;
     }
     viewer.camera.cancelFlight();
+    if(mode===m&&!freeCamera){refreshCameraButtons();return;}
+    const blend=cinematic&&!freeCamera&&mode!=="overview"&&cameraPitch!==undefined&&cameraRange!==undefined
+      &&!matchMedia('(prefers-reduced-motion:reduce)').matches
+      ? createCameraViewBlend(cameraPitch,cameraRange,cameraTargetHeight) : undefined;
     mode = m;
     for (const n of ["drone", "hiker", "overview"])
       el(n).classList.toggle("active", n === m);
     freeCamera = false;
-    clearCameraSmoothing();
+    if(blend)cameraViewBlend=blend;else clearCameraSmoothing();
     refreshCameraButtons();
-    update();
+    update();schedulePlayback();
   };
 }
 let lastUi = 0;
 let playbackFrame:number|undefined;
 function schedulePlayback(){
-  if(!playing||playbackFrame!==undefined)return;
+  if((!playing&&!cameraViewBlend)||playbackFrame!==undefined)return;
   last=performance.now();playbackFrame=requestAnimationFrame(frame);
 }
 function frame(now: number) {
@@ -2069,7 +2085,8 @@ function frame(now: number) {
     if (!freeCamera && mode !== "overview") focusOnWalker(dt);
     viewer?.scene.requestRender();
   }
-  if(playing&&activeRoute)playbackFrame=requestAnimationFrame(frame);
+  if(!playing&&activeRoute&&cameraViewBlend){focusOnWalker(dt);viewer?.scene.requestRender();}
+  if((playing||cameraViewBlend)&&activeRoute)playbackFrame=requestAnimationFrame(frame);
 }
 window.addEventListener("resize", ()=>{profile();if(viewer)refreshPlaces();});
 profile();

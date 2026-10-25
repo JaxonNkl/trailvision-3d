@@ -26,7 +26,7 @@ function loop(){
  const queue=new Map();let next=0,draws=0;
  const context=vm.createContext({performance:{now:()=>100},requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},viewer:{scene:{requestRender(){draws++;}}},Cesium:{},sample:()=>[15,50,100],setEntityPosition(){},focusOnWalker(){},update(){},el:()=>({textContent:''})});
  const code=source.slice(source.indexOf('let lastUi = 0;'),source.indexOf('window.addEventListener("resize", ()=>{profile();'));
- vm.runInContext('let last=0,playing=false,activeRoute="gpx",fraction=0,playbackSpeed=1,BASE_DURATION_SECONDS=1800,walker=undefined,freeCamera=true,mode="overview";'+ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
+ vm.runInContext('let cameraViewBlend;let last=0,playing=false,activeRoute="gpx",fraction=0,playbackSpeed=1,BASE_DURATION_SECONDS=1800,walker=undefined,freeCamera=true,mode="overview";'+ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {queue,run:code=>vm.runInContext(code,context),step:now=>{const [id,fn]=queue.entries().next().value;queue.delete(id);fn(now);},draws:()=>draws};
 }
 test('paused playback has no animation loop, resume schedules one loop, pause stops it',()=>{
@@ -45,4 +45,9 @@ test('main map requests rendering on demand and preparing a batch keeps its read
  assert.doesNotMatch(source,/\nrequestAnimationFrame\(frame\);/);
  const renderer=readFileSync(new URL('../src/trailRenderer.ts',import.meta.url),'utf8');
  assert.match(renderer,/if\(primitive.ready\).*else scene.requestRender\(\)/);
+});
+
+test('a paused view change renders only until its transition completes without moving route progress',()=>{
+ const f=loop();f.run("playing=false;fraction=.3;freeCamera=false;mode='drone';cameraViewBlend={};focusOnWalker=()=>{cameraViewBlend=undefined;};schedulePlayback()");
+ assert.equal(f.queue.size,1);f.step(116);assert.equal(f.run('fraction'),.3);assert.equal(f.queue.size,0);assert.equal(f.draws(),1);
 });
