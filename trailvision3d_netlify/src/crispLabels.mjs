@@ -6,7 +6,7 @@ export function createCrispLabels({root,project,onSelect,createElement=tag=>docu
  function set(entity,options,visible){
   let row=rows.get(entity);
   if(!visible){if(row){row.node.remove();rows.delete(entity);}return;}
-  if(!row){const node=createElement(onSelect?'button':'span');if(onSelect){node.type='button';node.addEventListener('click',event=>onSelect(entity,event));}node.className='map-label-text';node.hidden=true;root.append(node);row={node,options};rows.set(entity,row);}else row.options=options;
+  if(!row){const node=createElement(onSelect?'button':'span');if(onSelect){node.type='button';node.addEventListener('click',event=>onSelect(entity,event));}node.className='map-label-text';node.setAttribute('translate','no');node.hidden=true;root.append(node);row={node,options};rows.set(entity,row);}else row.options=options;
  }
  function update(){
   for(const [entity,row] of rows){

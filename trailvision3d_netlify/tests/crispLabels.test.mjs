@@ -11,7 +11,7 @@ class Element{
 function fixture(){const root=new Element();let point={text:'Śnieżka <test>',font:'600 15px system-ui',x:123.4,y:234.6,bottom:true};const layer=createCrispLabels({root,project:()=>point,createElement:()=>new Element()});return {root,layer,position:value=>point=value};}
 test('HTML names retain Unicode and render as plain browser text at snapped coordinates',()=>{
  const f=fixture(),entity={};f.layer.set(entity,{},true);f.layer.update();const node=f.root.children[0];
- assert.equal(node.textContent,'Śnieżka <test>');assert.equal(node.style.left,'123px');assert.equal(node.style.top,'235px');assert.equal(node.dataset.anchor,'bottom');assert.equal(node.hidden,false);
+ assert.equal(node.textContent,'Śnieżka <test>');assert.equal(node.translate,'no');assert.equal(node.style.left,'123px');assert.equal(node.style.top,'235px');assert.equal(node.dataset.anchor,'bottom');assert.equal(node.hidden,false);
  f.position({text:'Jelenia Góra',font:'600 14px system-ui',x:200,y:300,bottom:false});f.layer.update();assert.equal(f.root.children[0],node);assert.equal(node.textContent,'Jelenia Góra');assert.equal(node.dataset.anchor,'center');
 });
 test('only selected labels allocate nodes and OFF/disposal release every node',()=>{
