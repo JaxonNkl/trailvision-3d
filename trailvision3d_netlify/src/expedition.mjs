@@ -41,6 +41,7 @@ export function createExpeditionProgress(track){
   if(now-timestamp>GPS_MAX_AGE){offCount=arrivalCount=onCount=0;return {quality:'stale',progress,off};}
   if(accepted&&timestamp<=accepted.timestamp)return {quality:'duplicate',progress,off};
   if(c.accuracy>GPS_MAX_ACCURACY){offCount=arrivalCount=onCount=0;return {quality:'poor',accuracy:c.accuracy,progress,off};}
+  if(accepted&&timestamp-accepted.timestamp>GPS_MAX_AGE)offCount=arrivalCount=onCount=0;
   const point=[c.longitude,c.latitude],elapsed=accepted?(timestamp-accepted.timestamp)/1000:0;
   const candidate=nearestExpeditionPoint(track,point,progress?{along:progress.along,window:Math.max(100,elapsed*3+c.accuracy*2),accuracy:c.accuracy}:undefined);
   const outside=candidate.distance-c.accuracy>35,inside=candidate.distance<=Math.max(20,c.accuracy);

@@ -53,3 +53,8 @@ test('watchdog clears current-position state when GPS stops reporting',()=>{
 test('unavailable geolocation produces an explicit unsupported state without throwing',()=>{
  const s=createExpeditionSession({track:prepareExpedition(route),geo:undefined});s.start();assert.equal(s.snapshot().phase,'unsupported');s.stop();
 });
+
+test('a long signal gap resets partial deviation evidence before confirming any new alert',()=>{
+ const p=createExpeditionProgress(prepareExpedition(route));p.update(fix(15.002,50.002,5,now),now);p.update(fix(15.002,50.002,5,now+5000),now+5000);
+ const after=p.update(fix(15.002,50.002,5,now+60000),now+60000);assert.equal(after.off,false);assert.equal(after.offPending,true);
+});

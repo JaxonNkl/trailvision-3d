@@ -198,3 +198,5 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .expedition-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.expedition-metrics span{display:block;font-size:10px;color:var(--muted)}.expedition-metrics strong{display:block;font-size:16px;line-height:1.4;margin-top:6px;font-variant-numeric:tabular-nums}.expedition-note{font-size:11px!important}.expedition-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.expedition-actions button{min-height:46px;font-size:12px}.expedition-actions button:first-child{grid-column:1/-1}
 @media(max-width:700px){.expedition-card{left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));width:auto;max-height:48dvh;padding:16px}.expedition-metrics{margin:12px 0}.expedition-card>p{margin:9px 0}}
 @media(max-height:500px) and (min-width:701px){.expedition-card{right:12px;bottom:20px;max-height:calc(100dvh - 115px);width:330px;padding:14px}}
+
+@media(max-width:700px){body[data-expedition=true] .atlas-header{height:64px;grid-template-rows:1fr;padding-top:8px;padding-bottom:8px}}

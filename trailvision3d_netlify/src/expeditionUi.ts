@@ -29,10 +29,12 @@ export function installExpedition(options:{route:any;name:string;pace?:string;wa
   start.textContent=t(running?'Wstrzymaj GPS':state.phase==='ready'?'Włącz GPS':'Wznów GPS');start.disabled=state.phase==='unsupported';
   locate.textContent=t('Moja pozycja');locate.disabled=!good;fit.textContent=t('Cała trasa');stop.textContent=t('Zakończ wyprawę');
  }
- function dispose(){if(disposed)return;disposed=true;session.stop();clearInterval(timer);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('trailvision:language',render);window.removeEventListener('pagehide',dispose);options.position(null);card.remove();}
+ function dispose(){if(disposed)return;disposed=true;session.stop();clearInterval(timer);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('trailvision:language',render);window.removeEventListener('pagehide',pagehide);options.position(null);card.remove();}
  session=createExpeditionSession({track,geo:options.geo??navigator.geolocation,changed:(next:any)=>{state=next;options.position(next.fix?.quality==='good'?next.fix.point:null,next.fix?.accuracy);if(!disposed)render();}});
  start.onclick=()=>{if(['waiting','tracking','poor','stale','invalid','uncertain','arrived'].includes(state.phase))session.pause();else if(!document.hidden)session.start();};locate.onclick=options.locate;fit.onclick=options.fit;stop.onclick=()=>{dispose();options.close();};
- function visibility(){if(document.hidden)session.pause('hidden');}
- document.addEventListener('visibilitychange',visibility);document.addEventListener('trailvision:language',render);window.addEventListener('pagehide',dispose);const timer=setInterval(()=>session.poll(),5000);
+ function isRunning(){return ['waiting','tracking','poor','stale','invalid','uncertain','arrived'].includes(state.phase);}
+ function visibility(){if(document.hidden&&isRunning())session.pause('hidden');}
+ function pagehide(event:PageTransitionEvent){if(event.persisted){if(isRunning())session.pause('hidden');}else dispose();}
+ document.addEventListener('visibilitychange',visibility);document.addEventListener('trailvision:language',render);window.addEventListener('pagehide',pagehide);const timer=setInterval(()=>session.poll(),5000);
  render();card.focus({preventScroll:true});return {dispose};
 }
