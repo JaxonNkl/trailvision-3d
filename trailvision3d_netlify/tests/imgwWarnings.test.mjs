@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {warningTime,normaliseImgwWarnings,imgwWarningsView,IMGW_WARNINGS_URL} from '../src/imgwWarnings.mjs';
+import {warningTime,normaliseImgwWarnings,imgwWarningsView,IMGW_WARNINGS_URL,imgwCoverage,IMGW_COUNTIES} from '../src/imgwWarnings.mjs';
 import {imgwWarningsResponse} from '../server/imgwWarningsService.mjs';
 const now=Date.parse('2026-10-25T10:00:00Z');
 const row={id:'synthetic-warning',nazwa_zdarzenia:'Silny wiatr',stopien:'2',teryt:['0206'],obowiazuje_od:'2026-10-25 08:00:00',obowiazuje_do:'2026-10-25 18:00:00',opublikowano:'2026-10-25 07:00:00',tresc:'Syntetyczny przykład testowy — silne porywy wiatru.',komentarz:'Brak.'};
@@ -50,4 +50,39 @@ test('warning response reader rejects oversized declared and streamed bodies',as
  await assert.rejects(()=>boundedText(new Response('short',{headers:{'Content-Length':'100'}}),10),/too large/);
  await assert.rejects(()=>boundedText(new Response('12345678901'),10),/too large/);
  assert.equal(await boundedText(new Response('żółć'),10),'żółć');
+});
+
+test('prepared Polish mountain selections have explicit county coverage; unsupported and foreign regions do not',()=>{
+ assert.deepEqual(imgwCoverage('karkonosze-izery','izery').counties,['0206','0210','0212']);
+ assert.deepEqual(imgwCoverage('karkonosze-izery','karkonosze').counties,['0206','0207']);
+ assert.deepEqual(imgwCoverage('tatry','tatry').counties,['1217']);
+ assert.deepEqual(imgwCoverage('bieszczady','bieszczady').counties,['1801','1817','1821']);
+ for(const [region,mountain] of [['swiss-alps','swiss-alps'],['tatry','izery'],['unknown','karkonosze']])assert.equal(imgwCoverage(region,mountain),undefined);
+ for(const area of [imgwCoverage('tatry','tatry'),imgwCoverage('bieszczady','bieszczady')])for(const code of area.counties)assert.ok(IMGW_COUNTIES[code]);
+});
+test('each regional API response contains only its own counties and cannot be read as another region',async()=>{
+ const rows=[row,...['0210','0212','1217','1801','1817','1821'].map(code=>({...row,id:code,teryt:[code]}))];
+ for(const [region,mountain] of [['karkonosze-izery','karkonosze'],['karkonosze-izery','izery'],['tatry','tatry'],['bieszczady','bieszczady']]){
+  const area=imgwCoverage(region,mountain),response=await imgwWarningsResponse(new Request('https://scope-'+mountain+'.invalid/api/weather-warnings?region='+region+'&pasmo='+mountain),{fetcher:async()=>new Response(JSON.stringify(rows)),now}),data=await response.json();
+  assert.equal(data.version,2);assert.deepEqual(data.counties,area.counties);assert.ok(data.warnings.every(item=>item.counties.every(code=>area.counties.includes(code))));assert.equal(imgwWarningsView(data,now,area).state,'active');
+  const other=imgwCoverage(region==='tatry'?'bieszczady':'tatry',region==='tatry'?'bieszczady':'tatry');assert.equal(imgwWarningsView(data,now,other).state,'unavailable');
+ }
+});
+test('newer warnings in one county cannot erase an older warning in another county',()=>{
+ const area=imgwCoverage('karkonosze-izery','izery');
+ const warnings=normaliseImgwWarnings([{...row,id:'older',teryt:['0206','0210'],opublikowano:'2026-10-24 08:00:00'},{...row,id:'new',teryt:['0210'],stopien:'3'}],area.counties);
+ const view=imgwWarningsView({state:'available',version:2,coverageId:area.id,regionId:area.region,counties:area.counties,checkedAt:new Date(now).toISOString(),warnings},now,area);
+ assert.deepEqual(view.warnings.find(item=>item.id==='older').counties,['0206']);assert.deepEqual(view.warnings.find(item=>item.id==='new').counties,['0210']);
+});
+test('regions share one upstream cache snapshot without sharing filtered warning results',async()=>{
+ let calls=0;const values=new Map(),cache={async match(key){return values.get(key.url)?.clone();},async put(key,value){values.set(key.url,value.clone());}};
+ const fetcher=async()=>{calls++;return new Response(JSON.stringify([row,{...row,id:'tatry',teryt:['1217']}]))};
+ const request=(region,mountain)=>new Request('https://shared-regional.invalid/api/weather-warnings?region='+region+'&pasmo='+mountain);
+ const k=await imgwWarningsResponse(request('karkonosze-izery','karkonosze'),{fetcher,cache,now}),t=await imgwWarningsResponse(request('tatry','tatry'),{fetcher,cache,now:now+60000});
+ assert.equal(calls,1);assert.equal((await k.json()).warnings[0].id,row.id);assert.equal((await t.json()).warnings[0].id,'tatry');
+});
+test('unsupported or ambiguous API coverage is rejected without contacting IMGW',async()=>{
+ for(const query of ['region=swiss-alps&pasmo=swiss-alps','region=tatry&pasmo=izery','region=tatry','pasmo=tatry','region=tatry&region=bieszczady&pasmo=tatry']){
+  const response=await imgwWarningsResponse(new Request('https://bad-coverage.invalid/api/weather-warnings?'+query),{fetcher:()=>{throw Error('Must not fetch');},now});assert.equal(response.status,400);
+ }
 });
