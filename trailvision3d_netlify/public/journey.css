@@ -1,7 +1,7 @@
 /* Photographic descent. The static page is complete before any motion is enabled. */
 .scenic-journey,.scenic-catalog{--muted:#c2cec7;--line:#e8f1e22e}
 .scenic-journey .mountain-shade,.scenic-catalog .mountain-shade{background:linear-gradient(90deg,#081713d9 0%,#091a1680 48%,#091a1624 100%),linear-gradient(0deg,#0a1817f0,transparent 55%,#0b1a1633)}
-.journey-atmosphere{position:absolute;inset:-20%;background:radial-gradient(ellipse at 85% 8%,#e6f4d224,transparent 45%),linear-gradient(0deg,#102c254d,transparent 50%);transform:translate3d(0,calc(var(--journey-progress,0)*6%),0);pointer-events:none}
+.journey-atmosphere{position:absolute;inset:-20%;background:radial-gradient(ellipse at 85% 8%,#e6f4d224,transparent 45%),linear-gradient(0deg,#102c254d,transparent 50%);transform:translate3d(calc(var(--journey-progress,0)*3%),calc(var(--journey-progress,0)*10%),0);pointer-events:none}
 .scenic-journey .site-header,.scenic-catalog .site-header{position:sticky;top:12px;z-index:20;min-height:78px;margin-top:12px;padding:12px 22px;border:1px solid #d7ece02e;border-radius:16px;background:#11221df7;box-shadow:0 8px 35px #06110e1a}
 .scenic-journey .hero{position:relative;min-height:max(680px,calc(100svh - 102px));grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding-bottom:104px;overflow:visible}
 .scenic-journey .hero-copy{padding:60px 0 40px}

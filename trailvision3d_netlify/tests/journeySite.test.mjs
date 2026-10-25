@@ -44,10 +44,10 @@ test('home navigation targets real inline sections while full route and guide pa
  }
 });
 
-function motionFixture(withNavigation=false){
+function motionFixture(withNavigation=false,{mobile=false,reduce=false}={}){
  const listeners=new Map(),frames=new Map(),classes=new Set();let next=0,disconnected=false;
- const reduced={matches:false,listeners:[],addEventListener(_,fn){this.listeners.push(fn);}};
- const small={matches:false,addEventListener(){}};
+ const reduced={matches:reduce,listeners:[],addEventListener(_,fn){this.listeners.push(fn);}};
+ const small={matches:mobile,addEventListener(){}};
  const photo={style:{}},properties=new Map(),scene={style:{setProperty:(key,value)=>properties.set(key,value)}};
  const sections=['pasma','trasy','poradnik'].map((id,index)=>({id,getBoundingClientRect:()=>({top:800+index*1000-context.scrollY,bottom:1800+index*1000-context.scrollY})}));
  const links=sections.map(section=>({hash:'#'+section.id,attributes:new Map(),setAttribute(key,value){this.attributes.set(key,value);},removeAttribute(key){this.attributes.delete(key);}}));
@@ -60,7 +60,7 @@ function motionFixture(withNavigation=false){
 test('descent coalesces scroll events, clamps progress and has no animation loop at rest',()=>{
  const f=motionFixture();assert.equal(f.frames.size,1);f.flush();assert.equal(f.frames.size,0);
  f.context.scrollY=1200;for(let i=0;i<20;i++)f.listeners.get('scroll')();assert.equal(f.frames.size,1);
- f.flush();assert.equal(f.properties.get('--journey-progress'),'0.5000');assert.equal(f.frames.size,0);
+ f.flush();assert.ok(Number(f.properties.get('--journey-progress'))>.38);assert.equal(f.frames.size,0);
  f.context.scrollY=50000;f.listeners.get('scroll')();f.flush();assert.equal(f.properties.get('--journey-progress'),'1.0000');
  f.listeners.get('scroll')();f.listeners.get('pagehide')();assert.equal(f.frames.size,0);
 });
@@ -88,4 +88,38 @@ test('guide precedes the planner promotion and all five compact summaries are lo
   assert.equal((html.match(/class="region-description-short"/g)||[]).length,5);
   if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
  }
+});
+
+test('photographic descent continues through the full page rather than stopping after three screens',()=>{
+ const f=motionFixture(true);f.flush();let previous=0,transform='';
+ for(const y of [400,800,1800,2400,2800,4000,6000,9200]){
+  f.context.scrollY=y;f.listeners.get('scroll')();f.flush();
+  const progress=Number(f.properties.get('--journey-progress'));
+  assert.ok(progress>previous,'Scene should keep descending at '+y);
+  assert.notEqual(f.photo.style.transform,transform);
+  previous=progress;transform=f.photo.style.transform;
+ }
+ assert.equal(previous,1);assert.equal(f.frames.size,0);
+});
+test('photo progression is reversible and stays bounded during overscroll and restored scroll',()=>{
+ for(const mobile of [false,true]){
+  const f=motionFixture(true,{mobile});f.flush();
+  f.context.scrollY=1800;f.listeners.get('scroll')();f.flush();const middle=f.photo.style.transform;
+  f.context.scrollY=9200;f.listeners.get('scroll')();f.flush();const end=f.photo.style.transform;
+  assert.match(end,new RegExp('scale\\('+(mobile?'1.3800':'1.6200')+'\\)'));
+  f.context.scrollY=30000;f.listeners.get('scroll')();f.flush();assert.equal(f.photo.style.transform,end);
+  f.context.scrollY=1800;f.listeners.get('pageshow')();f.flush();assert.equal(f.photo.style.transform,middle);
+  f.context.scrollY=-100;f.listeners.get('scroll')();f.flush();assert.equal(f.properties.get('--journey-progress'),'0.0000');
+ }
+});
+test('hidden pages stop scheduling and restored visibility remeasures the descent',()=>{
+ const f=motionFixture();f.flush();f.document.hidden=true;
+ f.listeners.get('visibilitychange')();f.listeners.get('scroll')();assert.equal(f.frames.size,0);
+ f.context.scrollY=8000;f.document.hidden=false;f.listeners.get('visibilitychange')();f.flush();
+ assert.ok(Number(f.properties.get('--journey-progress'))>.9);assert.equal(f.frames.size,0);
+});
+test('reduced motion enabled before startup keeps photography static without hidden entrances',()=>{
+ const f=motionFixture(true,{reduce:true});f.flush();
+ assert.equal(f.photo.style.transform,'none');assert.ok(!f.classes.has('motion-ready'));
+ f.context.scrollY=4000;f.listeners.get('scroll')();f.flush();assert.equal(f.photo.style.transform,'none');
 });
