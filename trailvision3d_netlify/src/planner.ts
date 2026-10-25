@@ -667,6 +667,14 @@ export function createPlanner(options: Options) {
     const dogData=access?.dog?await loadDogAccess(ACTIVE_REGION.id):undefined;
     return network.plan(snapped.map(p=>p.id),access?{data:access.avoid?accessData:undefined,day:access.day,dogData}:undefined);
   }
+  async function prepareExpeditionTrip(waypoints:{point:number[];name:string}[],swissCategory?:string){
+    const beforeRevision=revision,beforeCategory=category.value,beforeStatus=el('plan-status').textContent,beforeFeedback=el('plan-feedback').textContent;
+    try{return await previewTrip(waypoints,swissCategory);}
+    finally{if(revision===beforeRevision){
+      category.value=beforeCategory;if(isSwiss){graph?.setCategory?.(beforeCategory);updateSwissLabels();}
+      el('plan-status').textContent=beforeStatus;el('plan-feedback').textContent=beforeFeedback;
+    }}
+  }
   async function openTrip(waypoints:{point:number[];name:string}[],schedule:any){
     if(pointQueue.pending)return false;
     if(isSwiss&&['hiking','mountain'].includes(schedule?.swissCategory)){category.value=schedule.swissCategory;graph?.setCategory?.(schedule.swissCategory);updateSwissLabels();}
@@ -678,7 +686,7 @@ export function createPlanner(options: Options) {
     fitAfterRevision=revision;return true;
   }
   return {
-    previewTrip,openTrip,savedDraft,
+    previewTrip,prepareExpeditionTrip,openTrip,savedDraft,
     snapshot:()=>({route:result,points:points.map(p=>({point:p.point,name:p.name})),schedule:currentSchedule(),pending:Boolean(pointQueue.pending)}),
     add,
     fit,

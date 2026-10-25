@@ -117,3 +117,9 @@ test('saved route expedition is opt-in, duplicate taps are blocked and the saved
 test('failed expedition preparation shows the error and leaves library actions usable',async()=>{
  const f=await fixture({expedition:async()=>{throw Error('GPS test failure');}});await f.save();await f.row().children[2].children[0].click();assert.match(f.ui.el('[data-status]').textContent,/GPS test failure/);assert.equal(f.row().children[2].children[0].disabled,false);
 });
+
+test('preparing a saved hike with an empty planner leaves its draft and status unchanged',async()=>{
+ const f=plannerFixture(),beforeStatus=f.el('plan-status').textContent,beforeFeedback=f.el('plan-feedback').textContent;
+ const route=await f.run('planner.prepareExpeditionTrip([{point:[15.3,50.9],name:"Start"},{point:[15.4,50.8],name:"End"}])');
+ assert.equal(route.points.length,2);assert.equal(f.el('plan-status').textContent,beforeStatus);assert.equal(f.el('plan-feedback').textContent,beforeFeedback);assert.equal(f.el('plan-use').disabled,true);assert.equal(f.stored(),null);
+});

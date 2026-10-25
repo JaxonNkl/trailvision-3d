@@ -2203,7 +2203,7 @@ async function openSavedExpedition(record:any){
  }
  const ticket=++expeditionRequest;
  if(activeExpedition){activeExpedition.dispose();activeExpedition=undefined;}
- const route=record.kind==='gpx'?{points:record.track.points,hasElevation:record.track.hasElevation}:await planner.previewTrip(record.points,record.routingOptions?.swissCategory);
+ const route=record.kind==='gpx'?{points:record.track.points,hasElevation:record.track.hasElevation}:await planner.prepareExpeditionTrip(record.points,record.routingOptions?.swissCategory);
  const [{installExpedition},{expeditionMap}]=await Promise.all([import('./expeditionUi'),import('./expeditionMap')]);
  if(ticket!==expeditionRequest)return false;
  if(!viewer)throw Error('Mapa nie jest jeszcze gotowa.');
