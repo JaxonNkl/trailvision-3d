@@ -1,10 +1,9 @@
-import {imgwWarningsView} from './imgwWarnings.mjs';
-import {kpnWeatherEnabled} from './kpnWeather.mjs';
+import {imgwWarningsView,imgwWarningsEnabled} from './imgwWarnings.mjs';
 import {t,currentLocale} from './i18n/runtime.mjs';
 export function installImgwWarnings(panel:HTMLElement,region:string,mountain:string){
- if(!kpnWeatherEnabled(region,mountain))return;
+ if(!imgwWarningsEnabled(region,mountain))return;
  const badge=document.createElement('span');badge.className='weather-alert-badge';badge.setAttribute('data-imgw-badge','');badge.hidden=true;panel.querySelector('summary')!.append(badge);
- const box=document.createElement('section');box.className='weather-park-notice';
+ const box=document.createElement('section');box.className='weather-warning-card';
  const heading=document.createElement('strong'),coverage=document.createElement('p'),status=document.createElement('p'),list=document.createElement('ul'),time=document.createElement('small'),source=document.createElement('a');
  status.setAttribute('role','status');source.href='https://meteo.imgw.pl/';source.target='_blank';source.rel='noopener noreferrer';box.append(heading,coverage,status,list,time,source);panel.querySelector('.weather-content')!.prepend(box);
  let value:any,lastAttempt=0,busy=false,attempted=false,refreshFailed=false,boundary:ReturnType<typeof setTimeout>|undefined;

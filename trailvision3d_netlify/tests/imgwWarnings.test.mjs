@@ -44,3 +44,10 @@ test('failed or malformed upstream is unavailable rather than an empty no-warnin
   const response=await imgwWarningsResponse(new Request('https://broken'+index+'.invalid/api/weather-warnings'),{fetcher,now});assert.equal(response.status,503);assert.equal((await response.json()).state,'unavailable');
  }
 });
+
+test('warning response reader rejects oversized declared and streamed bodies',async()=>{
+ const {boundedText}=await import('../server/boundedText.mjs');
+ await assert.rejects(()=>boundedText(new Response('short',{headers:{'Content-Length':'100'}}),10),/too large/);
+ await assert.rejects(()=>boundedText(new Response('12345678901'),10),/too large/);
+ assert.equal(await boundedText(new Response('żółć'),10),'żółć');
+});
