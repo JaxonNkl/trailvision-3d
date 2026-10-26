@@ -2268,7 +2268,7 @@ const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestric
 const weatherPlaceholder=document.createElement('div');weatherPlaceholder.id='weather-placeholder';weatherPlaceholder.className='weather-panel';
 const weatherCount=weatherPlacesIfAvailable(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID).length;
 weatherPlaceholder.innerHTML='<div class="weather-placeholder-summary"><span>'+t('Pogoda w górach')+'<small>'+t('{{0}} miejsc · pomiary i prognozy').replace('{{0}}',String(weatherCount))+'</small></span></div>';
-if(!isSwiss)document.querySelector('.planner-options')!.append(weatherPlaceholder);
+if(!isSwiss)document.querySelector('.planner-weather')!.append(weatherPlaceholder);
 if(ACTIVE_REGION.id!==DEFAULT_REGION_ID){shortcut.hidden=true;el('route-name').textContent='Wybierz trasę';el('route-kind').textContent='BRAK AKTYWNEJ TRASY';el('route-summary').textContent='Wczytaj GPX lub odtwórz własny plan z mapy.';}
 
 let tripAssistant:ReturnType<typeof import('./tripAssistant')['installTripAssistant']>|undefined;

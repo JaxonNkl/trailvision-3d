@@ -11,7 +11,10 @@ the existing handle can still minimize the card to reveal the map.
 
 Route details contain the profile, trip timing, save and GPX export. Route options
 contain pace/departure/breaks, existing access/dog settings, map-picking options,
-regional notices and weather. Saved routes and trip suggestions follow the
+regional notices. Weather has a persistent compact strip above the planner,
+including the minimized mobile card and its existing IMGW alert badge. Opening
+weather on mobile temporarily uses the card for its scrollable details; closing
+it restores the same planner view. Saved routes and trip suggestions follow the
 editor. Saving reveals the existing library/name form rather than duplicating it.
 
 PL/EN/DE share the same structure. No sharing backend or QR code is added in

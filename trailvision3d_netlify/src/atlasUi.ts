@@ -26,7 +26,8 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
 
  const sheetToggle=document.createElement('button');sheetToggle.id='sheet-toggle';sheetToggle.setAttribute('aria-label','Zwiń lub rozwiń dolną kartę');sheetToggle.setAttribute('aria-expanded','true');sheetToggle.innerHTML='<span class="sheet-handle"></span>';
  const peek=document.createElement('div');peek.className='sheet-peek-content';peek.innerHTML='<div><span class="eyebrow">TWÓJ PLAN</span><strong id="sheet-peek-title">Zaplanuj trasę</strong></div><button id="sheet-expand" class="icon-button" aria-label="Rozwiń planowanie">'+icon('up')+'</button>';
- panel.prepend(sheetToggle,peek);
+ const weatherSlot=document.createElement('div');weatherSlot.className='planner-weather';
+ panel.prepend(sheetToggle,weatherSlot,peek);
  const playPane=document.createElement('section');playPane.className='workspace-pane playback-pane';playPane.setAttribute('aria-label','Odtwarzanie trasy');
  const planPane=document.createElement('section');planPane.className='workspace-pane plan-pane';planPane.setAttribute('aria-label','Planowanie trasy');
  const discoverPane=document.createElement('section');discoverPane.className='workspace-pane discover-pane';discoverPane.setAttribute('aria-label','Odkrywanie miejsc');
@@ -59,7 +60,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const showLegend=()=>{(legend as HTMLElement).hidden=!trails.checked;};trails.addEventListener('change',showLegend);showLegend();
  const summary=layerSection.querySelector('summary')!;layerSection.replaceChildren(summary,basic,advanced);
  const health=el('terrain-health');health.classList.add('map-health');document.querySelector('#app')!.append(health);
- const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek);
+ const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek&&node!==weatherSlot);
  const playbackHeading=document.createElement('div');playbackHeading.className='view-heading';playbackHeading.innerHTML='<span class="eyebrow">ZOBACZ TRASĘ Z INNEJ STRONY</span><h1>Podgląd trasy w 3D</h1>';
  playPane.append(playbackHeading,...remaining);panel.append(planPane,discoverPane,playPane);
  const mapTools=document.createElement('div');mapTools.className='map-tools';const helpLanguage=getMapHelpLanguage();mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę">${icon('fit')}<span>Cała trasa</span></button><button id="map-region" class="map-tool" aria-label="Pokaż region ${activeMountainName()}">${icon('compass')}<span>Panorama</span></button><button id="map-region-change" class="map-tool" aria-label="Wybierz pasmo górskie" aria-expanded="false" aria-controls="region-picker">${icon('mountain')}<span>Pasmo</span></button><a id="map-help" class="map-tool map-help" href="/poradnik/mapy/" aria-label="${mapHelpLabels[helpLanguage].aria}"><span class="help-mark" aria-hidden="true">?</span><span>${mapHelpLabels[helpLanguage].label}</span></a>`;document.querySelector('#app')!.append(mapTools);

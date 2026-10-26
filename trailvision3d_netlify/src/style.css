@@ -203,6 +203,18 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 
 /* Progressive planner: edit points, inspect a compact result, then open details. */
 .planner-sheet-heading,.planner-sheet-nav{display:none}
+.planner-weather{flex:none;min-height:0}
+.planner-weather:empty{display:none}
+.planner-weather .weather-panel{margin:8px 14px;border-radius:12px;background:#91e0ca06}
+.planner-weather .weather-panel>summary{padding:10px 12px;min-height:52px;font-size:12px}
+.planner-weather .weather-content{max-height:35dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media(max-width:700px){
+ .planner-weather .weather-panel{margin:0 14px 8px}
+ .panel.sheet-peek:has(.planner-weather:not(:empty)){height:190px}
+ body .panel:has(.planner-weather .weather-panel[open]){height:auto;max-height:calc(100dvh - 180px)}
+ .panel:has(.planner-weather .weather-panel[open]) .workspace-pane,.panel:has(.planner-weather .weather-panel[open]) .sheet-peek-content{display:none!important}
+ .planner-weather .weather-content{max-height:calc(100dvh - 290px)}
+}
 .planner-shell[data-route-ready=false] .planner-detail-actions{display:none}
 .planner-options{border:1px solid var(--line-strong);border-radius:14px;margin:14px 0;padding:0 14px}
 .planner-options>summary{cursor:pointer;padding:14px 0;font-size:13px;font-weight:600}
