@@ -5330,5 +5330,26 @@
   "Trasa wyprawy jest zbyt krótka.": [
     "The hike route is too short.",
     "Die Wanderroute ist zu kurz."
-  ]
-}
+  ],
+  "Punkty trasy": [
+    "Route stops",
+    "Routenpunkte"
+  ],
+  "Opcje trasy": [
+    "Route options",
+    "Routenoptionen"
+  ],
+  "Widok planu": [
+    "Plan view",
+    "Planansicht"
+  ],
+  "Edytuj trasę": [
+    "Edit route",
+    "Route bearbeiten"
+  ],
+  "Podsumowanie": [
+    "Summary",
+    "Übersicht"
+  ],
+  "Szczegóły trasy": [
+    "

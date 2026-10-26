@@ -117,7 +117,7 @@ export function createPlanner(options: Options) {
   const pointQueue=createPointQueue((count:number)=>{
     updateSwissQuick();
     el('plan-pending').hidden=!count;
-    refreshPreviewAction();
+    refreshPreviewAction();publishPlanState();
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
     renderTiming();options.changed?.();
@@ -168,6 +168,7 @@ export function createPlanner(options: Options) {
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
   }
+  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,revision}}));}
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
@@ -398,7 +399,7 @@ export function createPlanner(options: Options) {
       result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
     renderTiming();restrictionUi?.update();
-    draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();
+    draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();publishPlanState();
   }
   function updateProfile(){const stats=profileAnalysis?{...profileAnalysis,legs:profileAnalysis.legs.map((leg:any)=>({...leg,minutes:walkingEstimate(leg,currentSchedule().pace)?.minutes}))}:undefined;profileUi?.update(result,stats,points.map(p=>p.name));}
   async function calculate() {
@@ -475,7 +476,7 @@ export function createPlanner(options: Options) {
     if(!options.viewer()){status('Poczekaj na uruchomienie mapy.');return false;}
     ++operation;
     if(role==='start'||role==='end')pendingLabels.set(role,{id,name});
-    if(show)reveal();syncFields();
+    if(show){document.dispatchEvent(new Event('atlas:plan-edit'));reveal();}syncFields();
     try{
       return await pointQueue.run(role,async(valid:()=>boolean)=>{
         try{
@@ -699,3 +700,4 @@ export function createPlanner(options: Options) {
     handleClick:mapSelection.handle,
   };
 }
+

@@ -200,3 +200,44 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 @media(max-height:500px) and (min-width:701px){.expedition-card{right:12px;bottom:20px;max-height:calc(100dvh - 115px);width:330px;padding:14px}}
 
 @media(max-width:700px){body[data-expedition=true] .atlas-header{height:64px;grid-template-rows:1fr;padding-top:8px;padding-bottom:8px}}
+
+/* Progressive planner: edit points, inspect a compact result, then open details. */
+.planner-sheet-heading,.planner-sheet-nav{display:none}
+.planner-shell[data-route-ready=false] .planner-detail-actions{display:none}
+.planner-options{border:1px solid var(--line-strong);border-radius:14px;margin:14px 0;padding:0 14px}
+.planner-options>summary{cursor:pointer;padding:14px 0;font-size:13px;font-weight:600}
+.planner-options>.trip-settings{margin:0 0 12px}.planner-options>.planner-more{margin-bottom:14px}
+.planner-options .weather-panel{margin:12px 0}.planner-options .region-conditions{margin:12px 0}
+.planner-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.planner-extras .trip-assistant-entry{margin:10px 0}.planner-extras .saved-routes{margin-top:12px}
+@media(max-width:700px){
+ .planner-shell[data-route-ready=false] .planner-sheet-nav{display:none}
+ body[data-mode=plan] .sheet-peek-content strong{font-size:15px;line-height:1.4;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .planner-sheet-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px 14px 12px;flex:none}
+ .planner-sheet-nav button{min-width:0;min-height:44px;font-size:11px;line-height:1.3;padding:8px 5px;overflow-wrap:anywhere;background:transparent}
+ .planner-sheet-nav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#91e0ca0c}
+ .planner-sheet-heading{display:block;flex:none;padding:6px 18px 8px;font-size:14px;line-height:1.4}
+ .planner-sheet-heading strong{display:block;overflow-wrap:anywhere}
+ .planner-shell[data-plan-view=edit] .planner-sheet-heading{display:none}
+ .planner-shell[data-plan-view=edit] .planner-route-details{display:none}
+ .planner-shell[data-plan-view=details] .planner-editor,.planner-shell[data-plan-view=details] .plan-intro{display:none}
+ .planner-shell[data-plan-view=summary] .planner-scroll{display:none}
+ body[data-mode=plan] .panel.plan-sheet-summary:not(.sheet-peek):not(.collapsed){height:auto;max-height:calc(100dvh - 178px)}
+ body[data-mode=plan] .panel.plan-sheet-summary .plan-pane{flex:none}
+ .panel.plan-sheet-summary .planner-shell,.panel.plan-sheet-summary .planner-body{flex:0 1 auto}
+ .planner-shell[data-plan-view=summary] .plan-summary{border-top:0;padding-top:0}
+ .planner-shell[data-plan-view=summary] .plan-summary-top,.planner-shell[data-plan-view=summary] .route-disclaimer{display:none}
+ .planner-shell[data-plan-view=summary] .plan-stats{margin-top:0}
+ .planner-shell[data-plan-view=edit] .plan-summary .plan-stats,.planner-shell[data-plan-view=edit] #plan-time,.planner-shell[data-plan-view=edit] .plan-summary-top,.planner-shell[data-plan-view=edit] .route-disclaimer{display:none}
+ .planner-shell .plan-primary-actions{grid-template-columns:1fr}
+ .planner-shell .planner-scroll .view-heading{padding:4px 0 12px}
+ .planner-shell .planner-scroll .view-heading h1{font-size:25px}
+ .planner-shell .plan-intro{font-size:12px;margin-bottom:12px}
+ .planner-shell .route-field{min-height:68px}.planner-shell .route-field input,.planner-shell .via-input-row input{font-size:16px}
+ .planner-shell .planner-empty{display:none}
+ .planner-shell[data-plan-view=details] .view-heading{display:none}
+ .planner-shell .planner-options .poi-toggle{min-height:44px}
+ .planner-shell .planner-options .trip-settings{border-top:0;padding-top:0}
+ .planner-shell .planner-options .region-conditions{border:0;padding:0}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.panel{transition:none!important}}
