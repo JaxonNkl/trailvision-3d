@@ -18,10 +18,13 @@ that predated the compact planner.
 - The PL/EN/DE guide now covers editing, summary, details, weather, saving, GPX,
   route options and opt-in foreground GPS. Its lightweight SVGs are explicitly
   labelled interface diagrams, not screenshots or live weather readings.
-- The map loads the site's existing transition stylesheet in its document head,
-  before bootstrap. Previously only the outgoing public page opted in; Chromium
-  reported an aborted transition when the map had opt-in disabled. Native
-  unsupported-browser navigation and the existing reduced-motion rule remain.
+- An outgoing pageswap guard deliberately skips document transitions when
+  entering /mapa/. Static article-to-article navigation retains the existing
+  animation; map entry uses normal navigation. Merely adding the shared
+  transition stylesheet to the map did not eliminate the error on Cloudflare
+  and is not part of the final change. The guard consumes the expected ready
+  rejection caused by its own skip and does not catch application errors.
+  Unsupported browsers and reduced-motion preferences keep normal navigation.
 
 Transition reference:
 https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
