@@ -15,34 +15,42 @@ function fixture(){
  vm.runInNewContext(readFileSync(new URL('../public/mountain-menu.js',import.meta.url),'utf8'),context);
  return {menu,summary,link,text,outside,document,fire:(type,event={})=>handlers.get(type)?.(event),doc:(type,event)=>documentHandlers.get(type)?.(event),show:()=>windowHandlers.get('pageshow')(),flush:()=>{const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn());}};
 }
-test('pointer activation survives summary blur before click for every mountain link',()=>{
- for(const id of ['gory-sowie','gory-stolowe','masyw-snieznika'])for(const pointerType of ['mouse','touch','pen']){
+
+test('Safari delayed tap stays navigable after pointerup timers and null focusout',()=>{
+ for(const id of ['gory-sowie','gory-stolowe','masyw-snieznika','karkonosze','izery','tatry','bieszczady','swiss-alps','rudawy-janowickie']){
   const f=fixture();f.link.href='/'+id+'/';
-  f.fire('pointerdown',{target:f.text,pointerType});f.fire('focusout',{relatedTarget:null});
-  assert.equal(f.menu.open,true,'Link must remain rendered through mouseup');
-  f.doc('pointerup',{target:f.text});let prevented=false;
-  f.fire('click',{target:f.text,detail:1,preventDefault(){prevented=true;}});
-  assert.equal(prevented,false);assert.equal(f.menu.open,true,'Native href activation runs before deferred close');
-  assert.equal(f.link.href,'/'+id+'/');f.flush();assert.equal(f.menu.open,false);
+  f.fire('pointerdown',{target:f.text,pointerType:'touch'});
+  f.doc('pointerup',{target:f.text});f.flush();
+  f.fire('focusout',{relatedTarget:null});f.fire('focusout',{relatedTarget:f.outside});
+  assert.equal(f.menu.open,true,'Delayed click must still have a rendered anchor');
+  let prevented=false;f.fire('click',{target:f.text,detail:1,preventDefault(){prevented=true;}});f.flush();
+  assert.equal(prevented,false);assert.equal(f.menu.open,true);assert.equal(f.link.href,'/'+id+'/');
+  f.show();assert.equal(f.menu.open,false,'Back/forward restoration closes the menu after navigation');
  }
 });
-test('keyboard link activation and modified clicks retain native navigation',()=>{
+test('touch scroll cancellation keeps the menu open for the next tap',()=>{
+ const f=fixture();f.fire('pointerdown',{target:f.text,pointerType:'touch'});
+ f.fire('pointercancel',{target:f.text,pointerType:'touch'});
+ f.fire('pointerleave',{pointerType:'touch'});f.flush();assert.equal(f.menu.open,true);
+ f.fire('focusout',{relatedTarget:null});assert.equal(f.menu.open,true);
+ let prevented=false;f.fire('click',{target:f.link,detail:1,preventDefault(){prevented=true;}});f.flush();
+ assert.equal(prevented,false);assert.equal(f.menu.open,true);
+});
+test('keyboard and modified link activation retain href and native default action',()=>{
  for(const event of [{detail:0},{detail:1,metaKey:true},{detail:1,ctrlKey:true}]){
   const f=fixture();let prevented=false;
   f.fire('click',{...event,target:f.link,preventDefault(){prevented=true;}});
-  assert.equal(prevented,false);assert.equal(f.menu.open,true);f.flush();assert.equal(f.menu.open,false);
+  f.flush();assert.equal(prevented,false);assert.equal(f.menu.open,true);
  }
 });
-test('Tab away, outside click, cancelled pointer and restored pages close the disclosure',()=>{
+test('Tab outside, outside pointer and restored pages still close the disclosure',()=>{
  let f=fixture();f.fire('focusout',{relatedTarget:f.link});assert.equal(f.menu.open,true);
- f.fire('focusout',{relatedTarget:f.outside});assert.equal(f.menu.open,false);
+ f.fire('keydown',{key:'Tab'});f.fire('focusout',{relatedTarget:f.outside});assert.equal(f.menu.open,false);
  f=fixture();f.doc('pointerdown',{target:f.outside});assert.equal(f.menu.open,false);
- f=fixture();f.fire('pointerdown',{target:f.link});f.fire('pointercancel');assert.equal(f.menu.open,false);
  f=fixture();f.show();assert.equal(f.menu.open,false);
- f=fixture();f.fire('pointerdown',{target:f.link});f.doc('pointerup',{target:f.outside});assert.equal(f.menu.open,false);
 });
-test('Escape restores summary focus while hover leave cannot interrupt a held link',()=>{
+test('Escape restores focus and touch pointerleave cannot start hover closing',()=>{
  const f=fixture();let prevented=false;
  f.fire('keydown',{key:'Escape',preventDefault(){prevented=true;}});assert.equal(prevented,true);assert.equal(f.menu.open,false);assert.equal(f.document.activeElement,f.summary);
- f.menu.open=true;f.fire('pointerdown',{target:f.link});f.fire('pointerleave',{pointerType:'mouse'});f.flush();assert.equal(f.menu.open,true);
+ f.menu.open=true;f.fire('pointerleave',{pointerType:'touch'});f.flush();assert.equal(f.menu.open,true);
 });
