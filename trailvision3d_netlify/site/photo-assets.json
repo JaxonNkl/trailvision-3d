@@ -129,5 +129,61 @@
       "width": 5184,
       "height": 1728
     }
+  },
+  "gory-stolowe": {
+    "sourceSha256": "cbc3360061c073953768ae06a9f1ab8db36fd0290b699f3d0fade0f03c454c67",
+    "originalSize": [
+      6772,
+      3809
+    ],
+    "landscapeSize": [
+      6772,
+      3809
+    ],
+    "files": {
+      "gory-stolowe-landscape-1920.webp": {
+        "bytes": 478470,
+        "sha256": "4edaaba65ba46740fd82df2cf3bf86fcc4f0fe19af08a7f5ae5a4b4b97507af2"
+      },
+      "gory-stolowe-landscape-3840.webp": {
+        "bytes": 1634624,
+        "sha256": "2a838ee5698fafb8318c477b8345d0c474d5e456fdf3e4ba22c8e24a715acd6e"
+      },
+      "gory-stolowe-portrait-960.webp": {
+        "bytes": 301676,
+        "sha256": "ff30525fb5809ea3cb8eaf2be52704d160315366047631db82d4f3e902a65376"
+      }
+    }
+  },
+  "masyw-snieznika": {
+    "sourceSha256": "c46c494961ab7ff0f57b5510f951f1aa4872521daf9103e91d1db9bb5f27f633",
+    "originalSize": [
+      12268,
+      2187
+    ],
+    "landscapeSize": [
+      5184,
+      2187
+    ],
+    "files": {
+      "masyw-snieznika-landscape-1920.webp": {
+        "bytes": 136000,
+        "sha256": "47c5af63d214f36fc6697d317f03077d3446713d7148de4ecd49e28ed73c1b22"
+      },
+      "masyw-snieznika-landscape-3840.webp": {
+        "bytes": 562576,
+        "sha256": "46c27adfca49fe2a4162df4dc6e04df45346196e7a12f90faadaba118d29db76"
+      },
+      "masyw-snieznika-portrait-960.webp": {
+        "bytes": 136414,
+        "sha256": "02562d050531c93f8939704a639c93fbd2cfef931c5246214ccbeb0c102fe931"
+      }
+    },
+    "crop": {
+      "left": 3542,
+      "top": 0,
+      "width": 5184,
+      "height": 2187
+    }
   }
 }

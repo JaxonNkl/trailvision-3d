@@ -26,3 +26,10 @@ Fallaner, „Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg”, 22.05.2016.
 Źródło: https://commons.wikimedia.org/wiki/File:Przelecz_Jugowska_view_2016_P01_Wielka_Sowa.jpg
 Licencja CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Autor, źródło i licencja pozostają przy zdjęciu, wersje po zmianach na tej samej licencji.
+
+## Góry Stołowe i Masyw Śnieżnika — 26.10.2026
+
+- Góry Stołowe: Arkadiusz Martyniak, [Szczeliniec Panorama na Karłów.jpg](https://commons.wikimedia.org/wiki/File:Szczeliniec_Panorama_na_Kar%C5%82%C3%B3w.jpg), CC BY 3.0. Kompresja WebP i kadr pionowy; źródło 6772×3809.
+- Masyw Śnieżnika: Jacek Halicki, [2016 Panorama ze Śnieżnika.jpg](https://commons.wikimedia.org/wiki/File:2016_Panorama_ze_%C5%9Anie%C5%BCnika.jpg), CC BY-SA 4.0. Centralny kadr 5184×2187 ze źródła 12268×2187, kompresja WebP i kadr pionowy. Wersje zmienione na CC BY-SA 4.0.
+
+Rozmiary i SHA-256 źródeł oraz wszystkich sześciu plików zapisano w `site/photo-assets.json`. Źródła i licencje pozostają dostępne w podpisach zdjęć.

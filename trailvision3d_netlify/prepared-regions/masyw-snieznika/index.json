@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "masyw-snieznika",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 34,
+  "bytes": 5503000,
+  "hash": "e3f1e5e8a6bb8e5fc26b884e61331d8651b981f214fbbc0ebcb5f14eed39b36c",
+  "expandedBytes": 20558008
+}

@@ -2,6 +2,8 @@
 // https://www.gov.pl/attachment/cbf2fec2-9697-4c15-89ea-77b9cdbd081e
 export const IMGW_COUNTIES=Object.freeze({'0202':'dzierżoniowski','0208':'kłodzki','0219':'świdnicki','0221':'wałbrzyski','0224':'ząbkowicki','0206':'karkonoski','0207':'kamiennogórski','0210':'lubański','0212':'lwówecki','1217':'tatrzański','1801':'bieszczadzki','1817':'sanocki','1821':'leski'});
 const areas=[
+ {id:'gory-stolowe',region:'gory-stolowe',mountain:'gory-stolowe',counties:['0208']},
+ {id:'masyw-snieznika',region:'masyw-snieznika',mountain:'masyw-snieznika',counties:['0208']},
  {id:'gory-sowie',region:'gory-sowie',mountain:'gory-sowie',counties:['0202','0208','0219','0221','0224']},
  {id:'rudawy-janowickie',region:'rudawy-janowickie',mountain:'rudawy-janowickie',counties:['0206','0207']},
  {id:'karkonosze',region:'karkonosze-izery',mountain:'karkonosze',counties:['0206','0207']},

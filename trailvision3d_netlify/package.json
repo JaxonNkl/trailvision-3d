@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "npm run prepare:data && node --test tests/*.test.mjs",
     "typecheck": "npm run prepare:data && tsc --noEmit",
-    "check": "npm test && npm run build && node tools/check_built_worker.mjs && node tools/check_built_worker.mjs --region=rudawy-janowickie && node tools/check_built_worker.mjs --region=gory-sowie && node tools/check_built_worker.mjs --region=tatry && node tools/check_built_worker.mjs --region=bieszczady && node tools/check_built_worker.mjs --region=swiss-alps && node tools/check_weather_function.mjs",
+    "check": "npm test && npm run build && node tools/check_built_worker.mjs && node tools/check_built_worker.mjs --region=rudawy-janowickie && node tools/check_built_worker.mjs --region=gory-sowie && node tools/check_built_worker.mjs --region=gory-stolowe && node tools/check_built_worker.mjs --region=masyw-snieznika && node tools/check_built_worker.mjs --region=tatry && node tools/check_built_worker.mjs --region=bieszczady && node tools/check_built_worker.mjs --region=swiss-alps && node tools/check_weather_function.mjs",
     "prepare:data": "node tools/build_routing_binary.mjs && node tools/build_surface_display.mjs && node tools/unpack_graph_elevations.mjs && node tools/unpack_regional_sources.mjs && node tools/activate_prepared_regions.mjs && node tools/build_dog_access.mjs"
   },
   "dependencies": {

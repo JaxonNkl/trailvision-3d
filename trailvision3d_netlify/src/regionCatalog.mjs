@@ -9,6 +9,8 @@ export const REGIONS=Object.freeze([Object.freeze({
  // Preserve the existing verified cache on upgrades.
  routingCache:'trailvision-routing-cache',elevationCache:'trailvision-elevation-cache',
 }),...[
+ {id:'gory-stolowe',name:'Góry Stołowe',bbox:[16.1,50.35,16.55,50.65],routingVersion:'gory-stolowe-osm-2026-10-18-v1',countries:'PL · CZ',opening:{longitude:16.341,latitude:50.4848,height:919,heading:325,pitch:-28,range:14000},links:[{name:'Komunikat PNGS',url:'https://pngs.gov.pl/komunikat-turystyczny'},{name:'Zasady wejścia z psem — PNGS',url:'https://pngs.gov.pl/pies-w-parku'}]},
+ {id:'masyw-snieznika',name:'Masyw Śnieżnika',bbox:[16.65,50.1,17.03,50.36],routingVersion:'masyw-snieznika-osm-2026-10-18-v1',countries:'PL · CZ',opening:{longitude:16.848,latitude:50.207,height:1425,heading:325,pitch:-27,range:16000}},
  {id:'gory-sowie',name:'Góry Sowie',bbox:[16.3,50.53,16.72,50.8],routingVersion:'gory-sowie-osm-2026-10-18-v1',countries:'PL',opening:{longitude:16.48555,latitude:50.68027,height:1015,heading:320,pitch:-27,range:16000}},
  {id:'rudawy-janowickie',name:'Rudawy Janowickie',bbox:[15.78,50.74,16.05,50.94],routingVersion:'rudawy-janowickie-osm-2026-10-18-v1',countries:'PL',opening:{longitude:15.8905,latitude:50.844,height:800,heading:320,pitch:-28,range:16000}},
  {id:'swiss-alps',name:'Alpy Szwajcarskie',bbox:[7.45,46.35,8.45,46.82],routingVersion:'bernese-oberland-swisstlm3d-2026-07-28-v1',countries:'CH · Berneński Oberland',opening:{longitude:7.95,latitude:46.585,height:2400,heading:155,pitch:-30,range:52000}},

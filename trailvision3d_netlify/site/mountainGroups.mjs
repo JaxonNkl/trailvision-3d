@@ -1,6 +1,6 @@
 // Public navigation lists only regions with prepared, deployed map data.
 export const MOUNTAIN_GROUPS=Object.freeze([
- {id:'sudety',name:'Sudety',mountains:['karkonosze','izery','rudawy-janowickie','gory-sowie']},
+ {id:'sudety',name:'Sudety',mountains:['karkonosze','izery','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika']},
  {id:'karpaty',name:'Karpaty',mountains:['tatry','bieszczady']},
  {id:'alpy',name:'Alpy',mountains:['swiss-alps']},
 ]);

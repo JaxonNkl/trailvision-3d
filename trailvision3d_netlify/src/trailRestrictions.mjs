@@ -1,5 +1,7 @@
 import {matchingClosures,normaliseClosures,KPN_LAYER,KPN_STATUS_URL} from './trailStatus.mjs';
 export const RESTRICTION_SOURCES={
+ 'gory-stolowe':{name:'PNGS',url:'https://pngs.gov.pl/komunikat-turystyczny',coverage:'Brak automatycznej warstwy zamknięć dla Gór Stołowych. Sprawdź komunikat PNGS oraz zasady wejścia z psem; ostrzeżenia IMGW obejmują tylko polski powiat kłodzki.'},
+ 'masyw-snieznika':{name:'OpenStreetMap',url:'https://www.openstreetmap.org/copyright',coverage:'Brak automatycznej warstwy zamknięć dla Masywu Śnieżnika. Dostępność szlaków pozostaje niepotwierdzona; ostrzeżenia IMGW obejmują tylko polski powiat kłodzki.'},
  'gory-sowie':{name:'OpenStreetMap',url:'https://www.openstreetmap.org/copyright',coverage:'Brak automatycznej warstwy zamknięć dla Gór Sowich. Dostępność szlaków pozostaje niepotwierdzona.'},
  'rudawy-janowickie':{name:'OpenStreetMap',url:'https://www.openstreetmap.org/copyright',coverage:'Brak automatycznej warstwy zamknięć dla Rudaw. Dostępność szlaków pozostaje niepotwierdzona.'},
  'karkonosze-izery':{name:'Karkonoski Park Narodowy',url:KPN_STATUS_URL,layer:KPN_LAYER,coverage:'Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.'},

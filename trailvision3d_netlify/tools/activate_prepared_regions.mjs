@@ -5,7 +5,7 @@ import {getRegion} from '../src/regionCatalog.mjs';
 import {validateRoutingManifest} from '../src/routingManifest.mjs';
 import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
-for(const id of ['rudawy-janowickie','gory-sowie']){
+for(const id of ['rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika']){
 const region=getRegion(id);
 const {index,files}=readCandidate(fileURLToPath(new URL('prepared-regions/'+id+'/',root)));
 if(index.regionId!==region.id)throw Error('Wrong candidate region');

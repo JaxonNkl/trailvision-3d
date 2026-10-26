@@ -66,7 +66,7 @@ export const JOURNEY_MESSAGES={
 };
 
 export function homeJourney({regions,trips,cards,regionMap,photoCredit}){
- const summaries={'gory-sowie':'Wielka Sowa, Kalenica i Przełęcz Jugowska.','rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Jungfrau, Kandersteg, Adelboden i Meiringen.'};
+ const summaries={'gory-stolowe':'Szczeliniec Wielki, Karłów i Pasterka.','masyw-snieznika':'Śnieżnik, Czarna Góra i Międzygórze.','gory-sowie':'Wielka Sowa, Kalenica i Przełęcz Jugowska.','rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Jungfrau, Kandersteg, Adelboden i Meiringen.'};
  const featured=[trips[1],trips.find(t=>t.id==='tatry-morskie-oko'),trips.find(t=>t.id==='bieszczady-tarnica')];
  const ordered=[...featured,...trips.filter(t=>!featured.includes(t))];
  return `<section class="hero journey-hero" aria-labelledby="journey-title">

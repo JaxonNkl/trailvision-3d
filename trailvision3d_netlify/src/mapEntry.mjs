@@ -1,11 +1,13 @@
 import {REGIONS,DEFAULT_REGION_ID} from './regionCatalog.mjs';
 
-// Four visitor-facing ranges; Karkonosze and Izery share one connected graph.
+// Visitor-facing ranges; Karkonosze and Izery share one connected graph.
 export const MOUNTAIN_CHOICES=Object.freeze([
  {id:'karkonosze',regionId:DEFAULT_REGION_ID,name:'Karkonosze',detail:'Śnieżka · Szrenica · Karpacz'},
  {id:'izery',regionId:DEFAULT_REGION_ID,name:'Góry Izerskie',detail:'Stóg Izerski · Hala Izerska · Świeradów-Zdrój'},
  {id:'rudawy-janowickie',regionId:'rudawy-janowickie',name:'Rudawy Janowickie',detail:'Skalnik · Sokolik · Janowice Wielkie'},
  {id:'gory-sowie',regionId:'gory-sowie',name:'Góry Sowie',detail:'Wielka Sowa · Kalenica · Przełęcz Jugowska'},
+ {id:'gory-stolowe',regionId:'gory-stolowe',name:'Góry Stołowe',detail:'Szczeliniec Wielki · Karłów · Pasterka'},
+ {id:'masyw-snieznika',regionId:'masyw-snieznika',name:'Masyw Śnieżnika',detail:'Śnieżnik · Czarna Góra · Międzygórze'},
  {id:'tatry',regionId:'tatry',name:'Tatry',detail:'Dolina Kościeliska · Morskie Oko · Kasprowy Wierch'},
  {id:'swiss-alps',regionId:'swiss-alps',name:'Alpy Szwajcarskie',detail:'Berneński Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen'},
  {id:'bieszczady',regionId:'bieszczady',name:'Bieszczady',detail:'Tarnica · połoniny · Bukowe Berdo'},

@@ -3,6 +3,8 @@ const loaders:Record<string,()=>Promise<any>>={
  'swiss-alps':()=>import('./datasets/assetsSwiss'),
  'rudawy-janowickie':()=>import('./datasets/assetsRudawy'),
  'gory-sowie':()=>import('./datasets/assetsSowie'),
+ 'gory-stolowe':()=>import('./datasets/assetsStolowe'),
+ 'masyw-snieznika':()=>import('./datasets/assetsSnieznik'),
  'tatry':()=>import('./datasets/assetsTatry'),
  'bieszczady':()=>import('./datasets/assetsBieszczady'),
 };

@@ -25,7 +25,7 @@ test('group headings and all destination links follow each public page language'
  }
 });
 
-test('next Sudetes datasets stay in preparation until elevation and runtime checks exist',()=>{
+test('prepared Sudetes sources retain audits and are activated only through explicit registry entries',()=>{
  const read=name=>JSON.parse(readFileSync(new URL('../tools/regions/'+name,import.meta.url)));
  for(const id of ['rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika']){
   const config=read(id+'.json'),source=read(id+'-sources-2026-10-26.json'),audit=read(id+'-audit-2026-10-26.json');
@@ -40,6 +40,6 @@ test('next Sudetes datasets stay in preparation until elevation and runtime chec
   assert.ok(audit.routes.length>=3&&audit.routes.every(route=>route.connected&&route.withinCurrent12000PointLimit));
   assert.ok(Object.values(audit.samples).every(point=>point.snapMetres<250));
   assert.equal(new Set(source.sources.map(s=>s.osmTimestamp)).size,1);
-  assert.equal(MOUNTAIN_CHOICES.some(choice=>choice.id===id),['rudawy-janowickie','gory-sowie'].includes(id));
+  assert.equal(MOUNTAIN_CHOICES.some(choice=>choice.id===id),['rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika'].includes(id));
  }
 });

@@ -29,7 +29,7 @@ Nie potwierdza zalecanego przebiegu wycieczki, warunków terenowych ani zamknię
 
 Menu „Góry” grupuje **obecnie dostępne** pasma w Sudety, Karpaty i Alpy,
 z nazwami PL/EN/DE i przewijaniem panelu na niskich ekranach.
-Rudawy Janowickie i Góry Sowie są podłączone do planera, katalogu tras i menu. Góry Stołowe i Masyw Śnieżnika zachowują status `preparation-only`.
+Rudawy Janowickie, Góry Sowie, Góry Stołowe i Masyw Śnieżnika są podłączone do planera, katalogu tras i menu. Źródłowe configi staging zachowują status `preparation-only`; aktywacja jest osobną, jawną rejestracją zweryfikowanych paczek.
 
 ## Odtworzenie przygotowania
 
@@ -115,4 +115,21 @@ Prognozy MET Norway dla Sokolca, Wielkiej Sowy i Kalenicy mają własne współr
 
 Brak automatycznej warstwy zamknięć tego pasma jest jawnie opisany. Nie ma planowania między osobnymi grafami Sudetów. Źródło zdjęcia: Fallaner, widok z Przełęczy Jugowskiej, CC BY-SA 4.0; atrybucja na stronie i w ZDJECIA-PASM.md.
 
-Podczas budowania `tools/activate_prepared_regions.mjs` weryfikuje i rozpakowuje oba jawnie zarejestrowane pakiety. Nie skanuje katalogu kandydujących regionów i nie aktywuje automatycznie pozostałych danych.
+Podczas budowania `tools/activate_prepared_regions.mjs` weryfikuje i rozpakowuje cztery jawnie zarejestrowane pakiety. Nie skanuje katalogu kandydujących regionów i nie aktywuje automatycznie pozostałych danych.
+
+## Aktywacja Gór Stołowych i Masywu Śnieżnika — 26.10.2026
+
+Oba pasma są jawnie zarejestrowane w planerze, Workerze, katalogu tras, pogodzie i stronach PL/EN/DE. To osobne grafy: nie wyznaczamy tras między oddzielnymi regionami Sudetów.
+
+| Region | Węzły | Skierowane połączenia | Wysokości | Propozycje publiczne |
+|---|---:|---:|---:|---:|
+| Góry Stołowe | 225252 | 466892 | 225252, bez braków | 3 |
+| Masyw Śnieżnika | 124968 | 255442 | 124968, bez braków | 3 |
+
+OSM: migawka 18.10.2026, ODbL; polityka piesza v2. Grafy zachowują każdy węzeł i skierowany odcinek źródłowego eksportu. Copernicus GLO-30 DSM + EGM2008 z pełnym NOTICE w pakiecie; N50E016 dla Stołowych, N50E016/E017 dla Śnieżnika. To model powierzchni o siatce około 30 m, a nie pomiar terenowy szlaku. Raporty wysokości w `tools/regions/*-elevations-2026-10-26.json`.
+
+Pogoda: lokalne punkty MET Norway z oznaczeniem prognozy, bez podszywania się pod pomiary IMGW. Ostrzeżenia IMGW dotyczą powiatu kłodzkiego 0208 po polskiej stronie, nie całego pogranicza PL/CZ. Zamknięcia obu regionów pozostają niepotwierdzone — brak automatycznej integracji.
+
+Zweryfikowane źródła PNGS: https://pngs.gov.pl/komunikat-turystyczny oraz https://pngs.gov.pl/pies-w-parku . Komunikat wymaga sprawdzenia biletów i limitów; psy nie są wpuszczane na trasy skalnych labiryntów Szczelińca i Błędnych Skał. Katalog nie gwarantuje przejścia całego labiryntu. Nie wnioskujemy o dozwolonym wejściu z psem z braku tagu OSM.
+
+Przed scaleniem wymagane pełne `npm run check`, testy widoków oraz podgląd Cloudflare; nie jest to audyt terenowy ani test fizycznego telefonu.
