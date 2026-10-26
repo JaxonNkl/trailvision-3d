@@ -2317,4 +2317,5 @@ void start().then(async()=>{
 
 // Invalidate only when layout changes; tracking frames reuse the cached rectangle.
 const playbackPanel=document.querySelector('.panel');
-if(playbackPanel)new MutationObserver(()=>{playbackViewportCache=undefined;}).observe(playbackPanel,{attributes:true,attributeFilte
+if(playbackPanel)new MutationObserver(()=>{playbackViewportCache=undefined;}).observe(playbackPanel,{attributes:true,attributeFilter:['class']});
+

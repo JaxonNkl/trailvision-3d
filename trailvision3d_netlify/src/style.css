@@ -211,6 +211,7 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .planner-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
 .planner-extras .trip-assistant-entry{margin:10px 0}.planner-extras .saved-routes{margin-top:12px}
 @media(max-width:700px){
+ body #panel-toggle{top:176px;max-width:190px}
  .planner-shell[data-route-ready=false] .planner-sheet-nav{display:none}
  body[data-mode=plan] .sheet-peek-content strong{font-size:15px;line-height:1.4;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .planner-sheet-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px 14px 12px;flex:none}
