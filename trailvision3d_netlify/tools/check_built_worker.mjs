@@ -10,6 +10,7 @@ const corrupt=process.argv.includes('--tamper');
 const regionId=process.argv.find(arg=>arg.startsWith('--region='))?.slice(9)||'karkonosze-izery';
 const cases={
  'karkonosze-izery':{a:[15.3332153,50.9093388],b:[15.3038222,50.8910033],min:3000,max:5000},
+ 'rudawy-janowickie':{a:[15.9208773,50.87828],b:[15.9000581,50.8084793],min:9000,max:10500},
  tatry:{a:[19.9805,49.2695],b:[20.0066,49.2433],min:4000,max:5500},
  bieszczady:{a:[22.6808,49.0658],b:[22.7265,49.0744],min:4000,max:5500},
  'swiss-alps':{a:[7.6756,46.495],b:[7.5628,46.4935],min:10000,max:35000,swiss:true},

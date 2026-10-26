@@ -2,6 +2,7 @@
 // https://www.gov.pl/attachment/cbf2fec2-9697-4c15-89ea-77b9cdbd081e
 export const IMGW_COUNTIES=Object.freeze({'0206':'karkonoski','0207':'kamiennogórski','0210':'lubański','0212':'lwówecki','1217':'tatrzański','1801':'bieszczadzki','1817':'sanocki','1821':'leski'});
 const areas=[
+ {id:'rudawy-janowickie',region:'rudawy-janowickie',mountain:'rudawy-janowickie',counties:['0206','0207']},
  {id:'karkonosze',region:'karkonosze-izery',mountain:'karkonosze',counties:['0206','0207']},
  {id:'izery',region:'karkonosze-izery',mountain:'izery',counties:['0206','0210','0212']},
  {id:'tatry',region:'tatry',mountain:'tatry',counties:['1217']},

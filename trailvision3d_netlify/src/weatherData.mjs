@@ -8,6 +8,11 @@ export const WEATHER_PLACES=[
 ];
 export const REGIONAL_WEATHER={
  'karkonosze-izery':WEATHER_PLACES,
+ 'rudawy-janowickie':[
+  {id:'janowice',name:'Janowice Wielkie',station:null,lat:50.87828,lon:15.9208773,altitude:400},
+  {id:'skalnik',name:'Skalnik',station:null,lat:50.8084793,lon:15.9000581,altitude:945},
+  {id:'sokolik',name:'Sokolik',station:null,lat:50.8697854,lon:15.8698772,altitude:642},
+ ],
  tatry:[
   {id:'zakopane',name:'Zakopane',station:'349190625',lat:49.2969,lon:19.9505,altitude:840},
   {id:'kasprowy',name:'Kasprowy Wierch',station:'349190650',lat:49.2318,lon:19.9816,altitude:1987},

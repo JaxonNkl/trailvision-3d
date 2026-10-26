@@ -67,7 +67,17 @@ entries.push(
  'Cel znajduje się na grzbiecie, dlatego powrót jest częścią pełnego dystansu. W planerze możesz przedłużyć trasę, ale wtedy sprawdź nowe podejścia, godzinę zakończenia i zapas światła.',
  'Muczne jest miejscem startowym. Dojazd, parking i dojście od noclegu pozostają poza tym wariantem. Sprawdź komunikaty BdPN oraz właściwych zarządców dojść.']
 );
-const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS,...getTripCatalog('tatry').local,...getTripCatalog('bieszczady').local];
+entries.push(
+ ['rudawy-skalnik','skalnik-z-janowic-wielkich','rudawy-janowickie','Skalnik z Janowic Wielkich — trasa piesza',
+ 'Podejście z Janowic Wielkich na Skalnik i powrót do startu.',
+ 'Cały wariant obejmuje powrót. Sprawdź profil i dolicz przerwy w planerze.',
+ 'Dojście z noclegu i transport zaplanuj osobno. Dostępność szlaków nie jest potwierdzona automatycznie.'],
+ ['rudawy-sokolik','sokolik-krzyzna-gora-z-janowic','rudawy-janowickie','Sokolik i Krzyżna Góra — z Janowic Wielkich',
+ 'Dwa skaliste szczyty w jednym wyjściu z Janowic Wielkich.',
+ 'Wariant obejmuje oba szczyty i powrót do startu. Obejrzyj podejścia w 3D.',
+ 'Na punktach widokowych występują schody i skały. Dostosuj plan do warunków.']
+);
+const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS,...getTripCatalog('rudawy-janowickie').local,...getTripCatalog('tatry').local,...getTripCatalog('bieszczady').local];
 export const PUBLIC_TRIPS=entries.map(([id,slug,region,title,intro,planning,logistics])=>({...trips.find(t=>t.id===id),id,slug,region,title,intro,planning,logistics}));
 export const REGIONS=[{mapRegion:'karkonosze-izery',locative:'Karkonoszach',id:'karkonosze',name:'Karkonosze',lead:'Z Karpacza i Szklarskiej Poręby do schronisk, wodospadów i na grzbiet. Wybierz konkretną propozycję, sprawdź jej przebieg i dopasuj punkty w planerze.',body:'Karkonoskie propozycje różnią się punktem startowym i zakresem wyjścia. Trasa do Samotni nie jest tym samym planem co pętla na Śnieżkę, a wyjście pod Kamieńczyk nie obejmuje automatycznie wejścia na Szrenicę. Na każdej stronie podajemy start, zakończenie i punkty wariantu, żeby łatwiej było je porównać. Sprawdź też dojście z miejsca noclegu — nie każde wyjście zaczyna się w centrum miasta.'},{mapRegion:'karkonosze-izery',locative:'Górach Izerskich',id:'izery',name:'Góry Izerskie',lead:'Świeradów-Zdrój, Stóg Izerski, Smrek i przejście w stronę Szrenicy. Poznaj propozycje z powrotem do startu oraz dłuższy wariant A → B.',body:'W Izerach możesz wybrać wyjście na jeden szczyt, połączyć Stóg Izerski ze Smrekiem lub zaplanować przejście do Karkonoszy. Wariant pieszy na Stóg nie zakłada korzystania z gondoli. Przy trasie A → B sprawdź szczególnie dokładnie dojście do startu, zejście z mety i transport powrotny. Komunikaty jednego zarządcy nie potwierdzają dostępności całego regionu ani czeskiej części trasy.'}];
 
@@ -77,3 +87,5 @@ REGIONS.push(
 );
 
 REGIONS.push({id:'swiss-alps',mapRegion:'swiss-alps',name:'Alpy Szwajcarskie',locative:'Alpach Szwajcarskich',lead:'Berneński Oberland: zaplanuj przejście po szlakach Jungfrau, Kanderstegu, Adelboden i Meiringen, zobacz teren 3D i zapisz własną trasę.',body:'Routing obejmuje Berneński Oberland: doliny Grindelwaldu i Lauterbrunnen oraz okolice Kanderstegu, Adelboden i Meiringen. To regionalny etap rozszerzenia, nie cała Szwajcaria. Dostępność szlaków, ograniczenia, trudność SAC i zasady psów pozostają niepotwierdzone.'});
+
+REGIONS.push({id:'rudawy-janowickie',mapRegion:'rudawy-janowickie',name:'Rudawy Janowickie',locative:'Rudawach Janowickich',lead:'Skalnik, Sokolik i Krzyżna Góra. Zaplanuj wyjście z Janowic Wielkich i obejrzyj je w 3D.',body:'Wybierz gotową propozycję lub własny start i cel. Sprawdź cały dystans, podejścia i czas z przerwami. Mapa obejmuje Rudawy i ich najbliższe otoczenie; nie łączy tras z sąsiednim regionem Karkonoszy.'});

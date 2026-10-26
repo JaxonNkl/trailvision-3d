@@ -5442,5 +5442,113 @@
   "Dystans · czas · podejścia": [
     "Distance · time · ascent",
     "Strecke · Zeit · Aufstieg"
+  ],
+  "Rudawy Janowickie": [
+    "Rudawy Janowickie",
+    "Landeshuter Kamm"
+  ],
+  "RUDAWY JANOWICKIE": [
+    "RUDAWY JANOWICKIE",
+    "LANDESHUTER KAMM"
+  ],
+  "Rudawach Janowickich": [
+    "the Rudawy Janowickie",
+    "dem Landeshuter Kamm"
+  ],
+  "Skalnik · Sokolik · Janowice Wielkie": [
+    "Skalnik · Sokolik · Janowice Wielkie",
+    "Skalnik · Sokolik · Janowice Wielkie"
+  ],
+  "Skalnik, Sokolik i Krzyżna Góra.": [
+    "Skalnik, Sokolik and Krzyżna Góra.",
+    "Skalnik, Sokolik und Krzyżna Góra."
+  ],
+  "Szczyt Rudaw Janowickich": [
+    "Summit of the Rudawy Janowickie",
+    "Gipfel im Landeshuter Kamm"
+  ],
+  "Skały i punkt widokowy": [
+    "Rocks and viewpoint",
+    "Felsen und Aussichtspunkt"
+  ],
+  "Punkt startowy w Rudawach": [
+    "Starting point in the Rudawy Janowickie",
+    "Ausgangspunkt im Landeshuter Kamm"
+  ],
+  "Skalnik z Janowic Wielkich": [
+    "Skalnik from Janowice Wielkie",
+    "Skalnik ab Janowice Wielkie"
+  ],
+  "Podejście na Skalnik i powrót do Janowic Wielkich.": [
+    "Ascent of Skalnik and return to Janowice Wielkie.",
+    "Aufstieg zum Skalnik und zurück nach Janowice Wielkie."
+  ],
+  "Sokolik i Krzyżna Góra": [
+    "Sokolik and Krzyżna Góra",
+    "Sokolik und Krzyżna Góra"
+  ],
+  "Dwa skaliste szczyty z powrotem do Janowic Wielkich.": [
+    "Two rocky summits, returning to Janowice Wielkie.",
+    "Zwei felsige Gipfel mit Rückkehr nach Janowice Wielkie."
+  ],
+  "Skalnik z Janowic Wielkich — trasa piesza": [
+    "Skalnik from Janowice Wielkie — walking route",
+    "Skalnik ab Janowice Wielkie — Wanderung"
+  ],
+  "Podejście z Janowic Wielkich na Skalnik i powrót do startu.": [
+    "Walk from Janowice Wielkie to Skalnik and back to the start.",
+    "Wanderung von Janowice Wielkie zum Skalnik und zurück zum Start."
+  ],
+  "Cały wariant obejmuje powrót. Sprawdź profil i dolicz przerwy w planerze.": [
+    "The full route includes the return. Check the elevation profile and add breaks in the planner.",
+    "Die gesamte Tour umfasst den Rückweg. Prüfe das Höhenprofil und ergänze Pausen im Planer."
+  ],
+  "Dojście z noclegu i transport zaplanuj osobno. Dostępność szlaków nie jest potwierdzona automatycznie.": [
+    "Plan transport and the walk from your accommodation separately. Trail availability is not confirmed automatically.",
+    "Plane Anreise und den Weg von deiner Unterkunft separat. Die Zugänglichkeit der Wege wird nicht automatisch bestätigt."
+  ],
+  "Sokolik i Krzyżna Góra — z Janowic Wielkich": [
+    "Sokolik and Krzyżna Góra — from Janowice Wielkie",
+    "Sokolik und Krzyżna Góra — ab Janowice Wielkie"
+  ],
+  "Dwa skaliste szczyty w jednym wyjściu z Janowic Wielkich.": [
+    "Two rocky summits on one walk from Janowice Wielkie.",
+    "Zwei felsige Gipfel auf einer Tour ab Janowice Wielkie."
+  ],
+  "Wariant obejmuje oba szczyty i powrót do startu. Obejrzyj podejścia w 3D.": [
+    "The route includes both summits and the return to the start. Preview the ascents in 3D.",
+    "Die Tour umfasst beide Gipfel und den Rückweg zum Start. Sieh dir die Anstiege in 3D an."
+  ],
+  "Na punktach widokowych występują schody i skały. Dostosuj plan do warunków.": [
+    "The viewpoints have stairs and rocky sections. Adapt your plan to conditions.",
+    "An den Aussichtspunkten gibt es Treppen und Felsen. Passe deine Planung an die Bedingungen an."
+  ],
+  "Skalnik, Sokolik i Krzyżna Góra. Zaplanuj wyjście z Janowic Wielkich i obejrzyj je w 3D.": [
+    "Skalnik, Sokolik and Krzyżna Góra. Plan a walk from Janowice Wielkie and preview it in 3D.",
+    "Skalnik, Sokolik und Krzyżna Góra. Plane eine Wanderung ab Janowice Wielkie und sieh sie dir in 3D an."
+  ],
+  "Wybierz gotową propozycję lub własny start i cel. Sprawdź cały dystans, podejścia i czas z przerwami. Mapa obejmuje Rudawy i ich najbliższe otoczenie; nie łączy tras z sąsiednim regionem Karkonoszy.": [
+    "Choose a route idea or your own start and destination. Check the full distance, ascent and time including breaks. The map covers the Rudawy Janowickie and nearby surroundings; routes do not connect across to the separate Karkonosze region.",
+    "Wähle eine Touridee oder einen eigenen Start und ein Ziel. Prüfe Gesamtstrecke, Aufstieg und Dauer einschließlich Pausen. Die Karte umfasst den Landeshuter Kamm und seine Umgebung; Routen werden nicht mit der separaten Region Riesengebirge verbunden."
+  ],
+  "Widok z Sokolika · Rudawy Janowickie": [
+    "View from Sokolik · Rudawy Janowickie",
+    "Blick vom Sokolik · Landeshuter Kamm"
+  ],
+  "Porównaj propozycje wycieczek w pięciu pasmach. Tatry, Bieszczady, Karkonosze, Izery i Rudawy Janowickie: dystans, punkty i planer 3D.": [
+    "Compare walks in five mountain ranges: Tatras, Bieszczady, Karkonosze, Izery and Rudawy Janowickie. Distances, waypoints and a 3D planner.",
+    "Vergleiche Wanderungen in fünf Gebirgen: Tatra, Bieszczady, Riesengebirge, Isergebirge und Landeshuter Kamm. Strecken, Wegpunkte und 3D-Planer."
+  ],
+  "{{0}} propozycji w Karkonoszach, Izerach, Rudawach Janowickich, Tatrach i Bieszczadach. Poznaj punkty oraz logistykę, a potem dopasuj plan do siebie.": [
+    "{{0}} route ideas in Karkonosze, Izery, Rudawy Janowickie, the Tatras and Bieszczady. Explore the waypoints and logistics, then adapt your plan.",
+    "{{0}} Tourideen im Riesengebirge, Isergebirge, Landeshuter Kamm, in der Tatra und den Bieszczady. Prüfe Wegpunkte und Anreise und passe deine Planung an."
+  ],
+  "Brak automatycznej warstwy zamknięć dla Rudaw. Dostępność szlaków pozostaje niepotwierdzona.": [
+    "No automatic closure layer for the Rudawy Janowickie. Trail availability remains unconfirmed.",
+    "Keine automatische Sperrungsebene für den Landeshuter Kamm. Die Zugänglichkeit der Wege bleibt unbestätigt."
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 26 października 2026. Dystans obliczony z lokalnych danych OSM ({{0}}), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 26 October 2626. Distance calculated from local OSM data ({{0}}), without a field audit. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 26. Oktober 2026. Entfernung aus lokalen OSM-Daten berechnet ({{0}}), ohne Vor-Ort-Prüfung. Prüfe aktuellen Verlauf und Bedingungen vor dem Aufbruch."
   ]
 }

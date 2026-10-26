@@ -23,8 +23,8 @@ test('home and route catalogue keep complete, localized, directly linked content
    assert.doesNotMatch(html,/<canvas|cesiumStatic|src\/bootstrap|assets\/main-|journey-trace/);
   }
   const home=pages.get(prefix+'/');
-  for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
-  assert.equal((home.match(/loading="lazy"/g)||[]).length,5);
+  for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps','rudawy-janowickie'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
+  assert.equal((home.match(/loading="lazy"/g)||[]).length,6);
   if(language!=='pl')for(const source of Object.keys(JOURNEY_MESSAGES)){
    if(pages.get('/').includes('>'+source+'<'))assert.ok(!home.includes('>'+source+'<'),'Untranslated '+language+': '+source);
   }
@@ -81,11 +81,11 @@ test('section navigation follows scrolling in both directions, including reduced
  f.reduced.matches=true;f.context.scrollY=1700;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),['#trasy']);
  f.context.scrollY=5000;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[]);assert.equal(f.frames.size,0);
 });
-test('guide precedes the planner promotion and all five compact summaries are localized',()=>{
+test('guide precedes the planner promotion and all six compact summaries are localized',()=>{
  const pages=sitePages();
  for(const prefix of ['', '/en', '/de']){
   const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="mapa"'));
-  assert.equal((html.match(/class="region-description-short"/g)||[]).length,5);
+  assert.equal((html.match(/class="region-description-short"/g)||[]).length,6);
   if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
  }
 });

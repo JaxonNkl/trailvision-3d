@@ -73,5 +73,30 @@
         "sha256": "cb14c1e269787a130cfb7aaef2e402c79684da9bf6dbb8b9c6db0430d4b54dac"
       }
     }
+  },
+  "rudawy-janowickie": {
+    "sourceSha256": "ddc08e6ecae99013ee35c36f0f315d62f0d453095c2c1e97859f5df9fd163d8a",
+    "originalSize": [
+      3456,
+      2304
+    ],
+    "landscapeSize": [
+      3456,
+      2304
+    ],
+    "files": {
+      "rudawy-janowickie-landscape-3840.webp": {
+        "bytes": 784060,
+        "sha256": "ec936799a4dd95779158682f2deca9e9805c1a2ec38cb04617cb2b4f4fee9e25"
+      },
+      "rudawy-janowickie-portrait-960.webp": {
+        "bytes": 217978,
+        "sha256": "72da10a460bed56343f48e9a7b667b988e2f99dd871f9591c176ca5e5af06f02"
+      },
+      "rudawy-janowickie-landscape-1920.webp": {
+        "bytes": 335506,
+        "sha256": "394e673e96a8a3688cf15f0f35b79a1efad7ef32446504b322c252dd198bc434"
+      }
+    }
   }
 }

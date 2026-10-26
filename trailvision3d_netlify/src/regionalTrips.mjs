@@ -1,5 +1,6 @@
 // Anchors verified against bundled OSM catalogues and offline connectivity audits.
 export const REGIONAL_CATALOG={
+ "rudawy-janowickie":{"bases": [{"id": "janowice", "name": "Janowice Wielkie"}], "local": [{"id": "rudawy-skalnik", "base": "janowice", "title": "Skalnik z Janowic Wielkich", "description": "Podejście na Skalnik i powrót do Janowic Wielkich.", "highlights": 2, "points": [{"name": "Janowice Wielkie", "point": [15.9208773, 50.87828]}, {"name": "Skalnik", "point": [15.9000581, 50.8084793]}, {"name": "Janowice Wielkie", "point": [15.9208773, 50.87828]}]}, {"id": "rudawy-sokolik", "base": "janowice", "title": "Sokolik i Krzyżna Góra", "description": "Dwa skaliste szczyty z powrotem do Janowic Wielkich.", "highlights": 2, "points": [{"name": "Janowice Wielkie", "point": [15.9208773, 50.87828]}, {"name": "Sokolik", "point": [15.8698772, 50.8697854]}, {"name": "Krzyżna Góra", "point": [15.8682806, 50.8641536]}, {"name": "Janowice Wielkie", "point": [15.9208773, 50.87828]}]}], "regional": []},
  "swiss-alps": {
   "bases": [
    {"id":"grindelwald","name":"Grindelwald"},

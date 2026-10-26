@@ -12,3 +12,10 @@ Własne lokalne warianty WebP, pobierany tylko jeden wariant na odwiedzaną stro
 Atrybucja, link do źródła, licencji i pobrania zmienionego zdjęcia są widoczne w stopce każdej strony. Fotografie nie przedstawiają aktualnych warunków. Licencje fotografii nie zmieniają licencji kodu aplikacji.
 
 `site/photography.mjs` zawiera przypisanie pasm do zdjęć. `site/photo-assets.json` zapisuje sumy SHA-256 źródeł i gotowych plików. Regeneracja: `python tools/build_region_photos.py /katalog/oryginalow` z Pillow; nie jest częścią budowania aplikacji ani nie wymaga dostępu do Wikimedia podczas wdrożenia.
+
+## Rudawy Janowickie
+
+Pudelek, „Rudawy Janowickie, widok z Sokolika 01.jpg”, 29.07.2017.
+Źródło: https://commons.wikimedia.org/wiki/File:Rudawy_Janowickie,_widok_z_Sokolika_01.jpg
+Licencja: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Oznaczenie autora, źródła i licencji zachowano przy zdjęciu.

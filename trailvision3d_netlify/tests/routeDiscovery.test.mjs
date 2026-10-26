@@ -7,7 +7,7 @@ import {PUBLIC_TRIPS} from '../site/catalog.mjs';
 
 function fixture(isMobile=true){
  const cards=PUBLIC_TRIPS.map(trip=>({dataset:{routeRegion:trip.region},hidden:false}));
- const buttons=['all','karkonosze','izery','tatry','bieszczady','swiss-alps'].map(region=>({dataset:{region},attributes:{},setAttribute(key,value){this.attributes[key]=value;},closest(){return this;}}));
+ const buttons=['all','karkonosze','izery','tatry','bieszczady','rudawy-janowickie','swiss-alps'].map(region=>({dataset:{region},attributes:{},setAttribute(key,value){this.attributes[key]=value;},closest(){return this;}}));
  const filters={hidden:true,querySelectorAll:()=>buttons,contains:button=>buttons.includes(button),addEventListener(_,fn){this.click=fn;}};
  const shown={},total={},count={hidden:true,querySelector:s=>s==='[data-shown]'?shown:total};
  const moreLabel={},lessLabel={},more={scrollIntoView(options){this.scroll=options;},hidden:true,attributes:{},setAttribute(key,value){this.attributes[key]=value;},querySelector:s=>s==='[data-more-label]'?moreLabel:lessLabel,addEventListener(_,fn){this.click=fn;}};
@@ -19,13 +19,13 @@ function fixture(isMobile=true){
 }
 
 test('discovery starts with three mobile ideas, expands and collapses without duplicating cards',()=>{
- const f=fixture();assert.equal(f.visible().length,3);assert.equal(f.shown.textContent,'3');assert.equal(f.total.textContent,'16');assert.equal(f.filters.hidden,false);
- f.more.click();assert.equal(f.visible().length,16);assert.equal(f.more.attributes['aria-expanded'],'true');assert.equal(f.lessLabel.hidden,false);
+ const f=fixture();assert.equal(f.visible().length,3);assert.equal(f.shown.textContent,'3');assert.equal(f.total.textContent,String(PUBLIC_TRIPS.length));assert.equal(f.filters.hidden,false);
+ f.more.click();assert.equal(f.visible().length,PUBLIC_TRIPS.length);assert.equal(f.more.attributes['aria-expanded'],'true');assert.equal(f.lessLabel.hidden,false);
  f.more.click();assert.equal(f.visible().length,3);assert.equal(f.more.attributes['aria-expanded'],'false');assert.equal(f.moreLabel.hidden,false);assert.equal(f.more.scroll.block,'center');
 });
 test('each range shows only its own ideas, resets expansion and exposes exactly one selected filter',()=>{
  const f=fixture();f.more.click();
- for(const region of ['karkonosze','izery','tatry','bieszczady']){
+ for(const region of ['karkonosze','izery','tatry','bieszczady','rudawy-janowickie']){
   f.choose(region);const expected=PUBLIC_TRIPS.filter(t=>t.region===region);
   assert.equal(f.total.textContent,String(expected.length));assert.equal(f.visible().length,Math.min(3,expected.length));
   assert.ok(f.visible().every(card=>card.dataset.routeRegion===region));assert.equal(f.empty.hidden,true);
@@ -37,7 +37,7 @@ test('each range shows only its own ideas, resets expansion and exposes exactly 
 test('desktop limit is six and resizing respects an explicitly expanded list',()=>{
  const f=fixture(false);assert.equal(f.visible().length,6);
  f.mobile.matches=true;f.mobile.change();assert.equal(f.visible().length,3);
- f.more.click();f.mobile.matches=false;f.mobile.change();assert.equal(f.visible().length,16);
+ f.more.click();f.mobile.matches=false;f.mobile.change();assert.equal(f.visible().length,PUBLIC_TRIPS.length);
  f.choose('tatry');assert.equal(f.visible().length,3);assert.equal(f.more.hidden,true);
 });
 test('all route links and localized controls exist before JavaScript, with honest missing metrics',()=>{

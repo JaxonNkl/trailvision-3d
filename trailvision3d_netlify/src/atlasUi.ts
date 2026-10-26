@@ -39,6 +39,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
   izery:[['Stóg Izerski','Szczyt Gór Izerskich'],['Hala Izerska','Polana i schronisko'],['Smrek','Szczyt na granicy polsko-czeskiej']],
   'swiss-alps':[['Grindelwald','Dolina Grindelwaldu'],['Lauterbrunnen','Dolina Lauterbrunnen'],['Kandersteg','Kandersteg'],['Adelboden','Adelboden'],['Meiringen','Meiringen'],['Kleine Scheidegg','Przełęcz między dolinami']],
+  'rudawy-janowickie':[['Skalnik','Szczyt Rudaw Janowickich'],['Sokolik','Skały i punkt widokowy'],['Janowice Wielkie','Punkt startowy w Rudawach']],
   tatry:[['Kasprowy Wierch','Na głównej grani Tatr'],['Morskie Oko','Jezioro w Dolinie Rybiego Potoku'],['Murowaniec','Schronisko na Hali Gąsienicowej']],
   bieszczady:[['Tarnica','Najwyższy szczyt polskich Bieszczadów'],['Chatka Puchatka','Schron na Połoninie Wetlińskiej'],['Wielka Rawka','Panorama połonin']],
  };
