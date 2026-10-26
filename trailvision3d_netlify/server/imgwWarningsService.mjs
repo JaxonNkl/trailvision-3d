@@ -8,7 +8,7 @@ export async function imgwWarningsResponse(request,{fetcher=fetch,cache,now=Date
  if(!legacy&&(!coverage||params.getAll('region').length!==1||params.getAll('pasmo').length!==1))return new Response('Unsupported warning coverage',{status:400,headers:{'Cache-Control':'no-store'}});
  const counties=coverage?.counties||[IMGW_WARNING_COUNTY];
  // One upstream snapshot per origin/cache location serves all prepared regions.
- const key=new Request(new URL('/__imgw-warnings/v2/all',request.url));
+ const key=new Request(new URL('/__imgw-warnings/v2/all/'+IMGW_ALL_COUNTIES.join('-'),request.url));
  async function read(){
   try{const hit=await cache?.match(key);if(hit){const body=await hit.json(),age=now-Date.parse(body.checkedAt);if(age>=0&&age<(body.state==='available'?300000:60000))return body;}}catch{}
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);

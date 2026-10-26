@@ -1,0 +1,39 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "gory-stolowe",
+  "sourceManifestHash": "d2fb9113e16eab87dffb3865840b5f140c6092c040fa7fa2a39dc6e97af6d2b7",
+  "nodeIdsHash": "d58e9dd824787327254a061efd82708fd18ae50e201de645f87a9805b26afa76",
+  "nodeCount": 225252,
+  "bytes": 901008,
+  "hash": "8e8fc1419d1a35559ba4a8570cb49319f033b284c89248d63cbcfee061a85503",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E016_00_DEM/Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "sha256": "a90676c99827f367a2a5789cee7cc416a506678346569360cdf5b108f44103d0",
+      "bytes": 29424787
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "file": "geoid.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 225252,
+    "missing": 0,
+    "heightRange": [
+      281.09423870818205,
+      1086.7216189775354
+    ],
+    "geoidRange": [
+      42.82491710312527,
+      43.57908010757801
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

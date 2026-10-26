@@ -8,6 +8,26 @@ export const WEATHER_PLACES=[
 ];
 export const REGIONAL_WEATHER={
  'karkonosze-izery':WEATHER_PLACES,
+ 'rudawy-janowickie':[
+  {id:'janowice',name:'Janowice Wielkie',station:null,lat:50.87828,lon:15.9208773,altitude:400},
+  {id:'skalnik',name:'Skalnik',station:null,lat:50.8084793,lon:15.9000581,altitude:945},
+  {id:'sokolik',name:'Sokolik',station:null,lat:50.8697854,lon:15.8698772,altitude:642},
+ ],
+ 'gory-stolowe':[
+  {id:'karlow',name:'Karłów',station:null,lat:50.4755803,lon:16.3388069,altitude:750},
+  {id:'szczeliniec',name:'Szczeliniec Wielki',station:null,lat:50.4848143,lon:16.3410065,altitude:919},
+  {id:'pasterka',name:'Pasterka',station:null,lat:50.494834,lon:16.3254863,altitude:700},
+ ],
+ 'masyw-snieznika':[
+  {id:'miedzygorze',name:'Międzygórze',station:null,lat:50.2279399,lon:16.7668681,altitude:580},
+  {id:'snieznik',name:'Śnieżnik',station:null,lat:50.207,lon:16.848,altitude:1425},
+  {id:'czarna-gora',name:'Czarna Góra',station:null,lat:50.2518594,lon:16.8049354,altitude:1205},
+ ],
+ 'gory-sowie':[
+  {id:'sowie-sokolec',name:'Sokolec',station:null,lat:50.6543708,lon:16.4731325,altitude:623},
+  {id:'wielka-sowa',name:'Wielka Sowa',station:null,lat:50.6802778,lon:16.4855556,altitude:1015},
+  {id:'kalenica',name:'Kalenica',station:null,lat:50.6427778,lon:16.5463889,altitude:964},
+ ],
  tatry:[
   {id:'zakopane',name:'Zakopane',station:'349190625',lat:49.2969,lon:19.9505,altitude:840},
   {id:'kasprowy',name:'Kasprowy Wierch',station:'349190650',lat:49.2318,lon:19.9816,altitude:1987},

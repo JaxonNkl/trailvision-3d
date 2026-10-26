@@ -1,0 +1,89 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "masyw-snieznika",
+  "bbox": [
+    16.65,
+    50.1,
+    17.03,
+    50.36
+  ],
+  "preparedAt": "2026-10-26T17:01:43.650769+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "dolnoslaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+      "sha256": "6b0d167ca1cd97ffd15e9d90390fd30cb293f8da46fc575b237b449e67ee2d69",
+      "bytes": 181604145,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "pardubicky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/pardubicky-latest.osm.pbf",
+      "sha256": "e7dd78a598ec6e84e5dab88682abbc2a72ccead0ce0688748945f691abf1f2a5",
+      "bytes": 55202656,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "olomoucky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/olomoucky-latest.osm.pbf",
+      "sha256": "3f3c78c266013df904e60c4d9ad5d54d6d36598bc977a21e0825454514ca2b14",
+      "bytes": 58027412,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 578,
+    "missingEndpointSegments": 4168,
+    "restrictedNodeSegments": 25,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 227,
+    "nodes": 143664,
+    "ways": 11347,
+    "relations": 1560,
+    "edges": 255442,
+    "way_colours": 3406
+  },
+  "runtimeReady": false,
+  "pedestrianPolicyVersion": 2,
+  "auditSamples": {
+    "Międzygórze": [
+      16.7668681,
+      50.2279399
+    ],
+    "Śnieżnik": [
+      16.848,
+      50.207
+    ],
+    "Czarna Góra": [
+      16.8049354,
+      50.2518594
+    ],
+    "Przełęcz Puchaczówka": [
+      16.8079219,
+      50.2634436
+    ]
+  },
+  "auditPairs": [
+    [
+      "Międzygórze",
+      "Śnieżnik"
+    ],
+    [
+      "Przełęcz Puchaczówka",
+      "Czarna Góra"
+    ],
+    [
+      "Czarna Góra",
+      "Śnieżnik"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}

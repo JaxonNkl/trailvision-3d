@@ -1,0 +1,124 @@
+{
+  "regionId": "gory-sowie",
+  "routableNodes": 222657,
+  "directedEdges": 463970,
+  "weakComponents": 410,
+  "largestComponentNodes": 217487,
+  "estimatedRuntimeArrayBytes": 12692668,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 1781256,
+    "offsetsEncoded": 445314,
+    "targets": 1855880,
+    "component": 890628,
+    "derivedLengths": 3711760
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 0,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          16.3,
+          50.53,
+          16.72,
+          50.8
+        ],
+        "ownedNodes": 222657,
+        "boundaryTargetNodes": 0,
+        "directedEdges": 463970,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1781256,
+          "offsetsEncoded": 445314,
+          "targets": 1855880,
+          "component": 890628,
+          "derivedLengths": 3711760
+        },
+        "originalOsmIdBytes": 1781256,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Sokolec": {
+      "index": 81010,
+      "osmNodeId": 3383867369,
+      "point": [
+        16.4728364,
+        50.6544275
+      ],
+      "snapMetres": 21.81,
+      "mainComponent": true
+    },
+    "Wielka Sowa": {
+      "index": 8137,
+      "osmNodeId": 890485301,
+      "point": [
+        16.4856893,
+        50.6802199
+      ],
+      "snapMetres": 11.41,
+      "mainComponent": true
+    },
+    "Przełęcz Jugowska": {
+      "index": 94288,
+      "osmNodeId": 3601220871,
+      "point": [
+        16.5268027,
+        50.6560523
+      ],
+      "snapMetres": 4.37,
+      "mainComponent": true
+    },
+    "Kalenica": {
+      "index": 11566,
+      "osmNodeId": 1403870677,
+      "point": [
+        16.5463958,
+        50.6427899
+      ],
+      "snapMetres": 1.43,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Sokolec",
+      "end": "Wielka Sowa",
+      "connected": true,
+      "auditSeconds": 0.132,
+      "distanceMetres": 3401.4,
+      "originalPoints": 167,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Przełęcz Jugowska",
+      "end": "Wielka Sowa",
+      "connected": true,
+      "auditSeconds": 0.082,
+      "distanceMetres": 4457.1,
+      "originalPoints": 153,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Przełęcz Jugowska",
+      "end": "Kalenica",
+      "connected": true,
+      "auditSeconds": 0.04,
+      "distanceMetres": 2338.2,
+      "originalPoints": 116,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.84,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

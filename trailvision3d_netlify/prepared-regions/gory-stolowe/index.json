@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "gory-stolowe",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 41,
+  "bytes": 10705950,
+  "hash": "03c3defe2fa7d84492630e44e50240d1d9d9de434ae29fe12aae7cf3ba1278b4",
+  "expandedBytes": 41869165
+}

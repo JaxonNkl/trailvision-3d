@@ -1,0 +1,47 @@
+{
+  "id": "rudawy-janowickie",
+  "name": "Rudawy Janowickie",
+  "bbox": [
+    15.78,
+    50.74,
+    16.05,
+    50.94
+  ],
+  "status": "preparation-only",
+  "routingVersion": "rudawy-janowickie-osm-2026-10-18-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Janowice Wielkie": [
+      15.9208773,
+      50.87828
+    ],
+    "Skalnik": [
+      15.9000581,
+      50.8084793
+    ],
+    "Sokolik": [
+      15.8698772,
+      50.8697854
+    ],
+    "Krzyżna Góra": [
+      15.8682806,
+      50.8641536
+    ]
+  },
+  "auditPairs": [
+    [
+      "Janowice Wielkie",
+      "Skalnik"
+    ],
+    [
+      "Janowice Wielkie",
+      "Sokolik"
+    ],
+    [
+      "Sokolik",
+      "Krzyżna Góra"
+    ]
+  ]
+}

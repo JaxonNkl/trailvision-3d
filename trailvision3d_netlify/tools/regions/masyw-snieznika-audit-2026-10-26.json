@@ -1,0 +1,124 @@
+{
+  "regionId": "masyw-snieznika",
+  "routableNodes": 124968,
+  "directedEdges": 255442,
+  "weakComponents": 372,
+  "largestComponentNodes": 116312,
+  "estimatedRuntimeArrayBytes": 7064284,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 999744,
+    "offsetsEncoded": 249936,
+    "targets": 1021768,
+    "component": 499872,
+    "derivedLengths": 2043536
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 0,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          16.65,
+          50.1,
+          17.03,
+          50.36
+        ],
+        "ownedNodes": 124968,
+        "boundaryTargetNodes": 0,
+        "directedEdges": 255442,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 999744,
+          "offsetsEncoded": 249936,
+          "targets": 1021768,
+          "component": 499872,
+          "derivedLengths": 2043536
+        },
+        "originalOsmIdBytes": 999744,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Międzygórze": {
+      "index": 71230,
+      "osmNodeId": 6689688910,
+      "point": [
+        16.7668225,
+        50.2278723
+      ],
+      "snapMetres": 8.19,
+      "mainComponent": true
+    },
+    "Śnieżnik": {
+      "index": 22386,
+      "osmNodeId": 2058663921,
+      "point": [
+        16.8478504,
+        50.2068927
+      ],
+      "snapMetres": 15.99,
+      "mainComponent": true
+    },
+    "Czarna Góra": {
+      "index": 8658,
+      "osmNodeId": 492090821,
+      "point": [
+        16.8050039,
+        50.2518065
+      ],
+      "snapMetres": 7.64,
+      "mainComponent": true
+    },
+    "Przełęcz Puchaczówka": {
+      "index": 71799,
+      "osmNodeId": 6795809543,
+      "point": [
+        16.8078892,
+        50.2634075
+      ],
+      "snapMetres": 4.64,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Międzygórze",
+      "end": "Śnieżnik",
+      "connected": true,
+      "auditSeconds": 0.015,
+      "distanceMetres": 7441.9,
+      "originalPoints": 377,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Przełęcz Puchaczówka",
+      "end": "Czarna Góra",
+      "connected": true,
+      "auditSeconds": 0.015,
+      "distanceMetres": 1451.6,
+      "originalPoints": 94,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Czarna Góra",
+      "end": "Śnieżnik",
+      "connected": true,
+      "auditSeconds": 0.015,
+      "distanceMetres": 7676.9,
+      "originalPoints": 293,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.37,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

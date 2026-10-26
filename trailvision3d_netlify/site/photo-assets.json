@@ -73,5 +73,117 @@
         "sha256": "cb14c1e269787a130cfb7aaef2e402c79684da9bf6dbb8b9c6db0430d4b54dac"
       }
     }
+  },
+  "rudawy-janowickie": {
+    "sourceSha256": "ddc08e6ecae99013ee35c36f0f315d62f0d453095c2c1e97859f5df9fd163d8a",
+    "originalSize": [
+      3456,
+      2304
+    ],
+    "landscapeSize": [
+      3456,
+      2304
+    ],
+    "files": {
+      "rudawy-janowickie-landscape-3840.webp": {
+        "bytes": 784060,
+        "sha256": "ec936799a4dd95779158682f2deca9e9805c1a2ec38cb04617cb2b4f4fee9e25"
+      },
+      "rudawy-janowickie-portrait-960.webp": {
+        "bytes": 217978,
+        "sha256": "72da10a460bed56343f48e9a7b667b988e2f99dd871f9591c176ca5e5af06f02"
+      },
+      "rudawy-janowickie-landscape-1920.webp": {
+        "bytes": 335506,
+        "sha256": "394e673e96a8a3688cf15f0f35b79a1efad7ef32446504b322c252dd198bc434"
+      }
+    }
+  },
+  "gory-sowie": {
+    "sourceSha256": "636d3505d16144f7df2d3ce6c1b68d837d8fc619b3682b77d8abc450dac7923b",
+    "originalSize": [
+      5184,
+      3456
+    ],
+    "landscapeSize": [
+      5184,
+      1728
+    ],
+    "files": {
+      "gory-sowie-landscape-1920.webp": {
+        "bytes": 320042,
+        "sha256": "97e8ae7eea1478024f91c50bda8f575e9e97cef1136fe03fda7f432fde87331f"
+      },
+      "gory-sowie-landscape-3840.webp": {
+        "bytes": 978098,
+        "sha256": "62cb5528b8ebdb1df362eeb5f807774e23866d2146f47fd668ebf0b316bb02ee"
+      },
+      "gory-sowie-portrait-960.webp": {
+        "bytes": 248772,
+        "sha256": "ee0f1a7bed4c8c394c5581468f2cd0c3d2cb47aec74b6b7cde3e506903fd4445"
+      }
+    },
+    "crop": {
+      "left": 0,
+      "top": 1728,
+      "width": 5184,
+      "height": 1728
+    }
+  },
+  "gory-stolowe": {
+    "sourceSha256": "cbc3360061c073953768ae06a9f1ab8db36fd0290b699f3d0fade0f03c454c67",
+    "originalSize": [
+      6772,
+      3809
+    ],
+    "landscapeSize": [
+      6772,
+      3809
+    ],
+    "files": {
+      "gory-stolowe-landscape-1920.webp": {
+        "bytes": 478470,
+        "sha256": "4edaaba65ba46740fd82df2cf3bf86fcc4f0fe19af08a7f5ae5a4b4b97507af2"
+      },
+      "gory-stolowe-landscape-3840.webp": {
+        "bytes": 1634624,
+        "sha256": "2a838ee5698fafb8318c477b8345d0c474d5e456fdf3e4ba22c8e24a715acd6e"
+      },
+      "gory-stolowe-portrait-960.webp": {
+        "bytes": 301676,
+        "sha256": "ff30525fb5809ea3cb8eaf2be52704d160315366047631db82d4f3e902a65376"
+      }
+    }
+  },
+  "masyw-snieznika": {
+    "sourceSha256": "c46c494961ab7ff0f57b5510f951f1aa4872521daf9103e91d1db9bb5f27f633",
+    "originalSize": [
+      12268,
+      2187
+    ],
+    "landscapeSize": [
+      5184,
+      2187
+    ],
+    "files": {
+      "masyw-snieznika-landscape-1920.webp": {
+        "bytes": 136000,
+        "sha256": "47c5af63d214f36fc6697d317f03077d3446713d7148de4ecd49e28ed73c1b22"
+      },
+      "masyw-snieznika-landscape-3840.webp": {
+        "bytes": 562576,
+        "sha256": "46c27adfca49fe2a4162df4dc6e04df45346196e7a12f90faadaba118d29db76"
+      },
+      "masyw-snieznika-portrait-960.webp": {
+        "bytes": 136414,
+        "sha256": "02562d050531c93f8939704a639c93fbd2cfef931c5246214ccbeb0c102fe931"
+      }
+    },
+    "crop": {
+      "left": 3542,
+      "top": 0,
+      "width": 5184,
+      "height": 2187
+    }
   }
 }

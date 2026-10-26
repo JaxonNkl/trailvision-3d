@@ -1,0 +1,45 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "rudawy-janowickie",
+  "sourceManifestHash": "9e77fc0639f4cf52bc70fcaa1cc72b887f00ff4c22532f7cb6f7a7b7ee0adba4",
+  "nodeIdsHash": "c3e05d049b1d3dd244e2c72de21632bebbe34613b618ce65c79e1bc9e85da8b2",
+  "nodeCount": 97258,
+  "bytes": 389032,
+  "hash": "15b0057a2fbf8e5bf9b8a2d8de6d392498cabdb5a44ede1ec41647cda6033d65",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E015_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E015_00_DEM/Copernicus_DSM_COG_10_N50_00_E015_00_DEM.tif",
+      "sha256": "4d66fd83db00566a1da0198819dd72691339633a6901f88f501e5161933f4335",
+      "bytes": 29417629
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E016_00_DEM/Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "sha256": "a90676c99827f367a2a5789cee7cc416a506678346569360cdf5b108f44103d0",
+      "bytes": 29424787
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "file": "geoid.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 97258,
+    "missing": 0,
+    "heightRange": [
+      336.4113577383556,
+      1283.6491297718069
+    ],
+    "geoidRange": [
+      42.367800067621594,
+      43.479701931270014
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

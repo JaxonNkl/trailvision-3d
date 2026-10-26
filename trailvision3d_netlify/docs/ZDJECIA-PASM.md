@@ -12,3 +12,24 @@ Własne lokalne warianty WebP, pobierany tylko jeden wariant na odwiedzaną stro
 Atrybucja, link do źródła, licencji i pobrania zmienionego zdjęcia są widoczne w stopce każdej strony. Fotografie nie przedstawiają aktualnych warunków. Licencje fotografii nie zmieniają licencji kodu aplikacji.
 
 `site/photography.mjs` zawiera przypisanie pasm do zdjęć. `site/photo-assets.json` zapisuje sumy SHA-256 źródeł i gotowych plików. Regeneracja: `python tools/build_region_photos.py /katalog/oryginalow` z Pillow; nie jest częścią budowania aplikacji ani nie wymaga dostępu do Wikimedia podczas wdrożenia.
+
+## Rudawy Janowickie
+
+Pudelek, „Rudawy Janowickie, widok z Sokolika 01.jpg”, 29.07.2017.
+Źródło: https://commons.wikimedia.org/wiki/File:Rudawy_Janowickie,_widok_z_Sokolika_01.jpg
+Licencja: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Oznaczenie autora, źródła i licencji zachowano przy zdjęciu.
+
+## Góry Sowie
+
+Fallaner, „Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg”, 22.05.2016.
+Źródło: https://commons.wikimedia.org/wiki/File:Przelecz_Jugowska_view_2016_P01_Wielka_Sowa.jpg
+Licencja CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Autor, źródło i licencja pozostają przy zdjęciu, wersje po zmianach na tej samej licencji.
+
+## Góry Stołowe i Masyw Śnieżnika — 26.10.2026
+
+- Góry Stołowe: Arkadiusz Martyniak, [Szczeliniec Panorama na Karłów.jpg](https://commons.wikimedia.org/wiki/File:Szczeliniec_Panorama_na_Kar%C5%82%C3%B3w.jpg), CC BY 3.0. Kompresja WebP i kadr pionowy; źródło 6772×3809.
+- Masyw Śnieżnika: Jacek Halicki, [2016 Panorama ze Śnieżnika.jpg](https://commons.wikimedia.org/wiki/File:2016_Panorama_ze_%C5%9Anie%C5%BCnika.jpg), CC BY-SA 4.0. Centralny kadr 5184×2187 ze źródła 12268×2187, kompresja WebP i kadr pionowy. Wersje zmienione na CC BY-SA 4.0.
+
+Rozmiary i SHA-256 źródeł oraz wszystkich sześciu plików zapisano w `site/photo-assets.json`. Źródła i licencje pozostają dostępne w podpisach zdjęć.

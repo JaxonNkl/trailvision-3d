@@ -10,6 +10,10 @@ const corrupt=process.argv.includes('--tamper');
 const regionId=process.argv.find(arg=>arg.startsWith('--region='))?.slice(9)||'karkonosze-izery';
 const cases={
  'karkonosze-izery':{a:[15.3332153,50.9093388],b:[15.3038222,50.8910033],min:3000,max:5000},
+ 'rudawy-janowickie':{a:[15.9208773,50.87828],b:[15.9000581,50.8084793],min:9000,max:10500},
+ 'gory-stolowe':{a:[16.3388069,50.4755803],b:[16.3410065,50.4848143],min:1000,max:2500},
+ 'masyw-snieznika':{a:[16.7668681,50.2279399],b:[16.848,50.207],min:6500,max:8500},
+ 'gory-sowie':{a:[16.4731325,50.6543708],b:[16.4855556,50.6802778],min:3000,max:4000},
  tatry:{a:[19.9805,49.2695],b:[20.0066,49.2433],min:4000,max:5500},
  bieszczady:{a:[22.6808,49.0658],b:[22.7265,49.0744],min:4000,max:5500},
  'swiss-alps':{a:[7.6756,46.495],b:[7.5628,46.4935],min:10000,max:35000,swiss:true},

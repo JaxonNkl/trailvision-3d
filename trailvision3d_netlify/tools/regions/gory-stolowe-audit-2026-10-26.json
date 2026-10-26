@@ -1,0 +1,114 @@
+{
+  "regionId": "gory-stolowe",
+  "routableNodes": 225252,
+  "directedEdges": 466892,
+  "weakComponents": 504,
+  "largestComponentNodes": 218156,
+  "estimatedRuntimeArrayBytes": 12810772,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 1802016,
+    "offsetsEncoded": 450504,
+    "targets": 1867568,
+    "component": 901008,
+    "derivedLengths": 3735136
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 0,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          16.1,
+          50.35,
+          16.55,
+          50.65
+        ],
+        "ownedNodes": 225252,
+        "boundaryTargetNodes": 0,
+        "directedEdges": 466892,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1802016,
+          "offsetsEncoded": 450504,
+          "targets": 1867568,
+          "component": 901008,
+          "derivedLengths": 3735136
+        },
+        "originalOsmIdBytes": 1802016,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Karłów": {
+      "index": 32375,
+      "osmNodeId": 346150531,
+      "point": [
+        16.3387044,
+        50.4756914
+      ],
+      "snapMetres": 14.33,
+      "mainComponent": true
+    },
+    "Szczeliniec Wielki": {
+      "index": 137064,
+      "osmNodeId": 4371766285,
+      "point": [
+        16.34102,
+        50.484835
+      ],
+      "snapMetres": 2.49,
+      "mainComponent": true
+    },
+    "Pasterka": {
+      "index": 44159,
+      "osmNodeId": 1280858199,
+      "point": [
+        16.3252696,
+        50.4948469
+      ],
+      "snapMetres": 15.4,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Karłów",
+      "end": "Szczeliniec Wielki",
+      "connected": true,
+      "auditSeconds": 0.036,
+      "distanceMetres": 1505.1,
+      "originalPoints": 135,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Pasterka",
+      "end": "Szczeliniec Wielki",
+      "connected": true,
+      "auditSeconds": 0.032,
+      "distanceMetres": 2254.0,
+      "originalPoints": 189,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Karłów",
+      "end": "Pasterka",
+      "connected": true,
+      "auditSeconds": 0.03,
+      "distanceMetres": 2736.3,
+      "originalPoints": 187,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.61,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

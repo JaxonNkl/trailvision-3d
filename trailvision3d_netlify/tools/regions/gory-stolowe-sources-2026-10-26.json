@@ -1,0 +1,78 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "gory-stolowe",
+  "bbox": [
+    16.1,
+    50.35,
+    16.55,
+    50.65
+  ],
+  "preparedAt": "2026-10-26T17:01:04.405644+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "dolnoslaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+      "sha256": "6b0d167ca1cd97ffd15e9d90390fd30cb293f8da46fc575b237b449e67ee2d69",
+      "bytes": 181604145,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    },
+    {
+      "file": "kralovehradecky-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic/kralovehradecky-latest.osm.pbf",
+      "sha256": "108e68ea09f954b5842f6505b8a26f701847a8e95bfde512caed70c39e8ae354",
+      "bytes": 60099589,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 1687,
+    "missingEndpointSegments": 4375,
+    "restrictedNodeSegments": 91,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 213,
+    "nodes": 247835,
+    "ways": 28769,
+    "relations": 1307,
+    "edges": 466892,
+    "way_colours": 8646
+  },
+  "runtimeReady": false,
+  "pedestrianPolicyVersion": 2,
+  "auditSamples": {
+    "Karłów": [
+      16.3388069,
+      50.4755803
+    ],
+    "Szczeliniec Wielki": [
+      16.3410065,
+      50.4848143
+    ],
+    "Pasterka": [
+      16.3254863,
+      50.494834
+    ]
+  },
+  "auditPairs": [
+    [
+      "Karłów",
+      "Szczeliniec Wielki"
+    ],
+    [
+      "Pasterka",
+      "Szczeliniec Wielki"
+    ],
+    [
+      "Karłów",
+      "Pasterka"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}

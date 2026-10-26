@@ -1,0 +1,45 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "masyw-snieznika",
+  "sourceManifestHash": "2fd6f9289cfb3e4cbe860745ae8d6fcb01f47ffd4544bf08ab2caf4410406b87",
+  "nodeIdsHash": "a32de3e1973dde08c1999e90f8118445fe2e560e42a993b6e4bd80aede70a6fa",
+  "nodeCount": 124968,
+  "bytes": 499872,
+  "hash": "b11e4fa7f0ada5c7fd4c350b0b479d25fdbc6e8754ffe6b7348fca03dc20cbd5",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E016_00_DEM/Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "sha256": "a90676c99827f367a2a5789cee7cc416a506678346569360cdf5b108f44103d0",
+      "bytes": 29424787
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "file": "geoid.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E017_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E017_00_DEM/Copernicus_DSM_COG_10_N50_00_E017_00_DEM.tif",
+      "sha256": "582595f5b17450b2b57aeb0e2ab3cea8725e9e748b90a8899f44239559a61dc8",
+      "bytes": 29088710
+    }
+  ],
+  "coverage": {
+    "valid": 124968,
+    "missing": 0,
+    "heightRange": [
+      321.56119884362926,
+      1422.9477874959578
+    ],
+    "geoidRange": [
+      42.74649957401358,
+      43.96884237326834
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

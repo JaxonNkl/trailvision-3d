@@ -1,0 +1,124 @@
+{
+  "regionId": "rudawy-janowickie",
+  "routableNodes": 97258,
+  "directedEdges": 201638,
+  "weakComponents": 287,
+  "largestComponentNodes": 93757,
+  "estimatedRuntimeArrayBytes": 5531916,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 778064,
+    "offsetsEncoded": 194516,
+    "targets": 806552,
+    "component": 389032,
+    "derivedLengths": 1613104
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 0,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          15.78,
+          50.74,
+          16.05,
+          50.94
+        ],
+        "ownedNodes": 97258,
+        "boundaryTargetNodes": 0,
+        "directedEdges": 201638,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 778064,
+          "offsetsEncoded": 194516,
+          "targets": 806552,
+          "component": 389032,
+          "derivedLengths": 1613104
+        },
+        "originalOsmIdBytes": 778064,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Janowice Wielkie": {
+      "index": 24674,
+      "osmNodeId": 2952311992,
+      "point": [
+        15.9212587,
+        50.8781771
+      ],
+      "snapMetres": 29.1,
+      "mainComponent": true
+    },
+    "Skalnik": {
+      "index": 4305,
+      "osmNodeId": 1219704819,
+      "point": [
+        15.9000581,
+        50.8084793
+      ],
+      "snapMetres": 0.0,
+      "mainComponent": true
+    },
+    "Sokolik": {
+      "index": 42008,
+      "osmNodeId": 4702323535,
+      "point": [
+        15.8699136,
+        50.8697843
+      ],
+      "snapMetres": 2.56,
+      "mainComponent": true
+    },
+    "Krzyżna Góra": {
+      "index": 9038,
+      "osmNodeId": 1721613523,
+      "point": [
+        15.8682979,
+        50.8641536
+      ],
+      "snapMetres": 1.21,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Janowice Wielkie",
+      "end": "Skalnik",
+      "connected": true,
+      "auditSeconds": 0.013,
+      "distanceMetres": 9565.8,
+      "originalPoints": 350,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Janowice Wielkie",
+      "end": "Sokolik",
+      "connected": true,
+      "auditSeconds": 0.011,
+      "distanceMetres": 5322.5,
+      "originalPoints": 225,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Sokolik",
+      "end": "Krzyżna Góra",
+      "connected": true,
+      "auditSeconds": 0.013,
+      "distanceMetres": 1106.0,
+      "originalPoints": 79,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.27,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

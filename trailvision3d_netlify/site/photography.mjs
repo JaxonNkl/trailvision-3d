@@ -1,5 +1,9 @@
 // Optimized derivatives retain each photograph's original licence.
 export const REGION_PHOTOS={
+ 'gory-stolowe':{author:'Arkadiusz Martyniak',file:'Szczeliniec Panorama na Karłów.jpg',location:'Widok ze Szczelińca na Karłów · Góry Stołowe',width:6772,height:3809,license:'3.0',licenseType:'by'},
+ 'masyw-snieznika':{author:'Jacek Halicki',file:'2016 Panorama ze Śnieżnika.jpg',location:'Panorama ze Śnieżnika · Masyw Śnieżnika',width:5184,height:2187,license:'4.0'},
+ 'gory-sowie':{author:'Fallaner',file:'Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg',location:'Widok z Przełęczy Jugowskiej · Góry Sowie',width:5184,height:1728,license:'4.0'},
+ 'rudawy-janowickie':{author:'Pudelek',file:'Rudawy Janowickie, widok z Sokolika 01.jpg',location:'Widok z Sokolika · Rudawy Janowickie',width:3456,height:2304,license:'3.0',licenseType:'by'},
  'swiss-alps':{author:'Oleg.o.lyamin',file:'Lauterbrunnen valley from Wengen.jpg',location:'Dolina Lauterbrunnen z Wengen · Alpy Szwajcarskie',width:4272,height:2403,license:'4.0'},
  izery:{author:'Mars 2002',file:'Jizerka-Panorama-2008.jpg',location:'Jizerka · Góry Izerskie',width:4524,height:1954},
  tatry:{author:'Michal Klajban',file:'Vysoké Tatry, výhled z vrcholu Rysy, září 2011 (30).JPG',location:'Widok z Rysów · Tatry',width:4000,height:3000},
@@ -13,5 +17,5 @@ export function photoScene(id){
 export function photoCredit(id){
  const photo=REGION_PHOTOS[id];
  if(!photo)return '';
- return `<p class="photo-credit">Zdjęcie tła: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file.replaceAll(' ','_'))}" target="_blank" rel="noopener noreferrer">${photo.author} / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/${photo.license||'3.0'}/" target="_blank" rel="noopener noreferrer">CC BY-SA ${photo.license||'3.0'}</a> · kompresja i kadrowanie; wersje po zmianach na tej samej licencji. <a href="/images/${id}-landscape-3840.webp">Pobierz zdjęcie</a></p>`;
+ return `<p class="photo-credit">Zdjęcie tła: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file.replaceAll(' ','_'))}" target="_blank" rel="noopener noreferrer">${photo.author} / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/${photo.licenseType||'by-sa'}/${photo.license||'3.0'}/" target="_blank" rel="noopener noreferrer">CC ${photo.licenseType==='by'?'BY':'BY-SA'} ${photo.license||'3.0'}</a> · kompresja i kadrowanie; wersje po zmianach na tej samej licencji. <a href="/images/${id}-landscape-3840.webp">Pobierz zdjęcie</a></p>`;
 }

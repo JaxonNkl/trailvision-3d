@@ -37,7 +37,7 @@ export function installWeatherPanel(){
    if(place.updatedAt){const model=document.createElement('small');model.textContent='Aktualizacja modelu: '+formatTime(place.updatedAt);card.append(model);}
    grid.append(card);
   }
-  const peakId=ACTIVE_REGION.id==='tatry'?'kasprowy':ACTIVE_REGION.id==='bieszczady'?'tarnica':ACTIVE_MOUNTAIN_ID==='izery'?'stog':'sniezka';
+  const peakId=ACTIVE_REGION.id==='gory-stolowe'?'szczeliniec':ACTIVE_REGION.id==='masyw-snieznika'?'snieznik':ACTIVE_REGION.id==='gory-sowie'?'wielka-sowa':ACTIVE_REGION.id==='rudawy-janowickie'?'skalnik':ACTIVE_REGION.id==='tatry'?'kasprowy':ACTIVE_REGION.id==='bieszczady'?'tarnica':ACTIVE_MOUNTAIN_ID==='izery'?'stog':'sniezka';
   const peak=places.find(place=>place.id===peakId),count=String(WEATHER_PLACES.length);
   preview.textContent=peak?.temperature?peak.name+' '+peak.temperature.value.toLocaleString(currentLocale(),{maximumFractionDigits:1})+'°C · '+formatTime(peak.temperature.time)+' · '+t('{{0}} miejsc').replace('{{0}}',count):t('{{0}} miejsc · rozwiń, aby sprawdzić dane').replace('{{0}}',count);
  }
