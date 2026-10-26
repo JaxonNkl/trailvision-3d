@@ -29,6 +29,8 @@ test('localization safely escapes combined catalogue descriptions instead of int
  const html=localizedPage('<html lang="pl"><head></head><body><p>Pogoda w górach &lt;script&gt;test&lt;/script&gt;</p></body></html>','/trasy/test/','en');
  assert.ok(html.includes('Mountain weather &lt;script&gt;test&lt;/script&gt;'));
  assert.ok(!html.includes('<script>test</script>'));
+ const direct=localizedPage('<html lang="pl"><head></head><body><p>Góry Izerskie</p></body></html>','/izery/','en');
+ assert.ok(direct.includes('<p>Izery</p>'),'an exact dictionary result is not translated a second time');
 });
 test('a return route keeps its intermediate destination in both trip details and compact name',async()=>{
  const f=plannerFixture();await f.add([20.1,49.25],'Palenica Białczańska','start');await f.add([20.07,49.2],'Morskie Oko','via');await f.add([20.1,49.25],'Palenica Białczańska','end');

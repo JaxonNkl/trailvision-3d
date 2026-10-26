@@ -12,7 +12,7 @@ export function localizedPage(html,path,language='pl'){
  const expression=new RegExp('(?<![\\p{L}])(?:'+keys.map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
  // A template can translate its surrounding sentence while leaving an authored
  // catalogue description in a slot. Finish those known phrases too, once only.
- const text=value=>{if(language==='pl')return value;const translated=translator.text(decode(value));return quote(translated.replace(expression,key=>messages[key][index]));};
+ const text=value=>{if(language==='pl')return value;const source=decode(value),translated=translator.text(source);return quote(Object.hasOwn(messages,source.trim())?translated:translated.replace(expression,key=>messages[key][index]));};
  const href=value=>{
   if(value.startsWith('#'))return value;
   const url=new URL(decode(value),ORIGIN);
