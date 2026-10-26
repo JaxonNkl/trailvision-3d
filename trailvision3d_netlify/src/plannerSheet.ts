@@ -37,12 +37,13 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   const peek=document.getElementById('sheet-peek-title');
   if(peek&&document.body.dataset.mode==='plan')peek.textContent=ready?(name.textContent||t('Podsumowanie')):t('Zaplanuj trasę');
   if(focus){
+   if(pendingRevision!==undefined&&ready){revision=pendingRevision;pendingRevision=undefined;}
    if(current==='edit'){const library=extras.querySelector<HTMLDetailsElement>('.saved-routes');if(library)library.open=false;options.open=false;}
    show(true);scroll.scrollTop=0;
   }
   document.dispatchEvent(new Event('atlas:plan-layout'));
  }
- function editing(){return editor.contains(document.activeElement);}
+ function editing(){return editor.contains(document.activeElement)||options.contains(document.activeElement)||extras.contains(document.activeElement);}
  function settle(){
   if(pendingRevision===undefined||!ready||editing()||document.body.dataset.mode!=='plan')return;
   revision=pendingRevision;pendingRevision=undefined;view('summary');show(true);
@@ -55,10 +56,10 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   buttons.details.disabled=!ready;
   buttons.summary.hidden=!ready;
   if(ready&&state.revision!==revision){pendingRevision=state.revision;settle();}
-  if(!ready&&current==='summary')view('edit');
+  if(!ready&&current!=='edit')view('edit');
  }
  document.addEventListener('atlas:plan-state',update);
- editor.addEventListener('focusout',()=>queueMicrotask(settle));
+ shell.addEventListener('focusout',()=>queueMicrotask(settle));
  extras.addEventListener('toggle',event=>{
   const target=event.target as HTMLDetailsElement;
   if(target.matches('.saved-routes')&&target.open&&mobile.matches){if(ready)view('details');show(true);}

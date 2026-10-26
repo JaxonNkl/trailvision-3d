@@ -37,8 +37,14 @@ test('a ready route opens summary once per calculation; elevation updates do not
 });
 test('route completion never hides a focused editor; blur reveals result when ready',async()=>{
  const f=fixture();f.doc.activeElement=f.get('.route-fields');f.state(true,1);assert.equal(f.view(),'edit');
- f.doc.activeElement=null;const editor=f.get('.route-fields').parentElement;editor.listeners.focusout();await Promise.resolve();assert.equal(f.view(),'summary');
+ f.doc.activeElement=null;f.shell.listeners.focusout();await Promise.resolve();assert.equal(f.view(),'summary');
  f.event('atlas:plan-edit');assert.equal(f.view(),'edit');
+});
+test('focused options and saved names are not hidden by recalculation; failure leaves editing reachable',async()=>{
+ const f=fixture();f.state(true,1);f.button('details').onclick();
+ f.doc.activeElement=f.get('.trip-settings');f.state(false,2);assert.equal(f.view(),'edit');f.state(true,2);assert.equal(f.view(),'edit');
+ f.button('details').onclick();assert.equal(f.view(),'details');f.doc.activeElement=null;f.shell.listeners.focusout();await Promise.resolve();assert.equal(f.view(),'details');
+ f.state(false,3);assert.equal(f.view(),'edit');
 });
 test('route calculation during 3D playback cannot reopen planner; return restores summary',()=>{
  const f=fixture();f.doc.body.dataset.mode='playback';f.state(true,1);assert.equal(f.shown.length,0);f.doc.body.dataset.mode='plan';f.event('atlas:plan-mode');assert.equal(f.view(),'summary');
