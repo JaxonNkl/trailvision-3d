@@ -10,8 +10,11 @@ export function localizedPage(html,path,language='pl'){
  const index=language==='de'?1:0,translator=createTranslator(messages,language,{translateSlots:true});
  const keys=Object.keys(messages).filter(key=>!key.includes('{{')).sort((a,b)=>b.length-a.length);
  const expression=new RegExp('(?<![\\p{L}])(?:'+keys.map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
- const text=value=>{if(language==='pl')return value;const source=decode(value),translated=translator.text(source);return quote(translated===source?source.replace(expression,key=>messages[key][index]):translated);};
+ // A template can translate its surrounding sentence while leaving an authored
+ // catalogue description in a slot. Finish those known phrases too, once only.
+ const text=value=>{if(language==='pl')return value;const translated=translator.text(decode(value));return quote(translated.replace(expression,key=>messages[key][index]));};
  const href=value=>{
+  if(value.startsWith('#'))return value;
   const url=new URL(decode(value),ORIGIN);
   if(url.origin!==ORIGIN)return value;
   if(url.pathname==='/mapa/'){if(language!=='pl')url.searchParams.set('lang',language);return quote(url.pathname+url.search+url.hash);}
