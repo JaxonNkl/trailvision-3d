@@ -1,13 +1,13 @@
-// Native disclosure plus gentle pointer timing; no framework dependencies.
+// Native links and disclosure on touch screens; hover is an enhancement only.
 (() => {
  const menus=[...document.querySelectorAll('.mountain-menu')];
  const closers=[];
  for(const menu of menus){
   const summary=menu.querySelector('summary');
-  let openedByHover=false,keyboard=false,pointerLink=false,timer;
+  let openedByHover=false,keyboard=false,timer;
   const cancel=()=>clearTimeout(timer);
   const close=(restoreFocus=false)=>{
-   cancel();menu.open=false;openedByHover=false;pointerLink=false;
+   cancel();menu.open=false;openedByHover=false;
    if(restoreFocus)summary.focus();
   };
   closers.push(close);
@@ -19,41 +19,35 @@
    }
   });
   menu.addEventListener('pointerleave',event=>{
-   if(event.pointerType!=='mouse'||pointerLink)return;
+   if(event.pointerType!=='mouse')return;
    cancel();timer=setTimeout(()=>{
     if(!keyboard)close(menu.contains(document.activeElement));
    },200);
   });
+  menu.addEventListener('pointerdown',()=>{keyboard=false;cancel();});
   menu.addEventListener('focusin',cancel);
   menu.addEventListener('focusout',event=>{
-   // A pointer can blur the summary before mouseup/click (notably WebKit).
-   // Keep the anchor rendered until its native activation has completed.
-   if(!pointerLink&&!menu.contains(event.relatedTarget))close();
+   // Safari may blur a summary to null between touchend and its delayed click.
+   // Only a known keyboard destination outside the menu closes it here.
+   if(keyboard&&event.relatedTarget&&!menu.contains(event.relatedTarget))close();
   });
   menu.addEventListener('keydown',event=>{
    keyboard=true;cancel();
    if(event.key==='Escape'&&menu.open){event.preventDefault();close(true);}
   });
-  menu.addEventListener('pointerdown',event=>{
-   pointerLink=!!event.target.closest('a');cancel();
-  });
-  menu.addEventListener('pointercancel',()=>close());
   menu.addEventListener('click',event=>{
    if(event.detail>0)keyboard=false;
    if(summary.contains(event.target)&&event.detail>0&&menu.open&&openedByHover){event.preventDefault();openedByHover=false;}
-   if(event.target.closest('a')){
-    // Closing a disclosure synchronously can hide the activation target.
-    // Let the browser follow the original href, including modified clicks.
-    cancel();timer=setTimeout(()=>close(),0);
-   }
+   // Never hide a link during activation. Safari can dispatch its synthetic
+   // click after pointerup timers. Native href handles navigation and new tabs.
   });
-  document.addEventListener('pointerup',event=>{
-   if(pointerLink&&!menu.contains(event.target))close();
-   else if(pointerLink)setTimeout(()=>{pointerLink=false;},0);
-  });
+  // No pointercancel handler: native touch scrolling cancels the pointer and
+  // must leave the list open so another item can be selected afterwards.
   document.addEventListener('pointerdown',event=>{
    if(!menu.contains(event.target))close();
   });
  }
- window.addEventListener('pageshow',()=>{for(const close of closers)close();});
+ const closeAll=()=>{for(const close of closers)close();};
+ window.addEventListener('pageshow',closeAll);
+ window.addEventListener('hashchange',closeAll);
 })();
