@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "rudawy-janowickie",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 33,
+  "bytes": 4309773,
+  "hash": "020ff817f4dbbc0f4e7a00cf0df4972a4d98c969a178622a59c90c99e23007dc",
+  "expandedBytes": 16033715
+}

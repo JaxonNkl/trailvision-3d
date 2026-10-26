@@ -54,17 +54,57 @@ Do repozytorium trafiają configi, manifesty źródeł i wyniki audytu.
 Dane sieci: © OpenStreetMap contributors, ODbL-1.0; adres licencji znajduje się
 w każdym manifeście. Nie dodano nowych zdjęć ani innych podkładów mapowych.
 
-## Następny etap — Rudawy jako pierwszy kompletny region
+## Rudawy — gotowy kandydat danych
 
-1. Przygotować wysokości powiązane z identyfikatorami węzłów i zweryfikować
-   pokrycie oraz źródła. Brakujących wysokości nie zastępować zerem.
-2. Wyeksportować paczkę runtime, binarny graf, katalog POI i warstwy LOD;
-   sprawdzić manifesty, sumy kontrolne i limity hostingu.
-3. Podłączyć katalog regionów, wyszukiwanie, kamerę, zapis/odczyt tras,
-   pogodę i właściwy zakres ostrzeżeń. Nie przenosić pogody Karkonoszy.
-4. Przygotować stronę PL/EN/DE, zdjęcie z udokumentowaną licencją i propozycje
+`prepared-regions/rudawy-janowickie/` zawiera 33 zasoby w sprawdzanej paczce
+4 309 773 B. Paczka obejmuje dokładny graf (97 258 węzłów / 201 638 skierowanych
+krawędzi), wysokości, katalogi miejsc oraz trzy poziomy szczegółowości szlaków
+i nawierzchni. Nie jest dołączana do ładowania aplikacji ani do `public/`.
+
+Wysokości przygotowano z Copernicus GLO-30 Public (DSM), kafle N50 E015 i E016,
+ze sprawdzeniem sum źródeł oraz poprawką geoidy EGM2008. Pokrycie: 97 258/97 258
+węzłów, bez uzupełniania braków zerem. To model powierzchni, nie dokładny pomiar
+wysokości ścieżki. Raport źródeł i pokrycia: plik
+`tools/regions/rudawy-janowickie-elevations-2026-10-26.json`.
+Wymagane oznaczenia źródeł znajdują się też w `NOTICE.txt` wewnątrz paczki.
+Nie zmieniono dostawcy wyświetlanego terenu Cesium.
+
+Test ładuje binarny graf i wysokości kodem aplikacji, porównuje **każdy** węzeł
+oraz skierowaną krawędź z eksportem źródłowym i przelicza trzy audytowane trasy.
+Weryfikuje również sumy warstw LOD, budżet 12 000 punktów przeglądowych,
+odrzucenie uszkodzonej paczki i ochronę `public/` przed zapisem stagingowym.
+To lokalny test silnika w Node, nie test Workera ani renderowania nowego regionu
+w przeglądarce.
+
+Dalsze odtworzenie po imporcie PBF i audycie:
+
+```sh
+python tools/prepare_region_elevations.py /path/to/STAGING --dem-cache /path/to/DEM
+python tools/export_region_runtime.py /path/to/STAGING \
+  --config tools/regions/rudawy-janowickie.json \
+  --inputs /path/to/INPUTS --output /path/to/NEW-RUNTIME
+node tools/build_routing_binary.mjs --staging /path/to/NEW-RUNTIME --config tools/regions/rudawy-janowickie.json
+node tools/build_trail_display.mjs --staging /path/to/NEW-RUNTIME --config tools/regions/rudawy-janowickie.json
+node tools/build_surface_display.mjs --staging /path/to/NEW-RUNTIME --config tools/regions/rudawy-janowickie.json
+```
+
+Do katalogu NEW-RUNTIME należy dodać `NOTICE.txt` z oznaczeniami użytych źródeł,
+a następnie spakować go do **nowego** katalogu kandydata:
+
+```sh
+node tools/region_candidate.mjs /path/to/NEW-RUNTIME /path/to/NEW-CANDIDATE tools/regions/rudawy-janowickie.json
+node --test tests/regionCandidate.test.mjs
+```
+
+## Pozostało przed udostępnieniem Rudaw
+
+1. Podłączyć paczkę do procesu przygotowania runtime, loadera Workera i katalogu
+   regionów. Zachować izolację danych i zapisów między regionami.
+2. Zintegrować wyszukiwanie, kamerę, zapis/odczyt tras, pogodę i właściwy zakres
+   ostrzeżeń. Nie przenosić pogody Karkonoszy.
+3. Przygotować stronę PL/EN/DE, zdjęcie z udokumentowaną licencją i propozycje
    wycieczek obliczone na nowym grafie.
-5. Sprawdzić rzeczywisty Worker oraz planowanie, GPX i 3D w podglądzie,
+4. Sprawdzić rzeczywisty Worker oraz planowanie, GPX i 3D w podglądzie,
    na komputerze i w mobilnych rozmiarach. Dopiero wtedy udostępnić region.
 
 Nie wdrożono nowych regionów na produkcję. Pilot HD i pełny offline nie są
