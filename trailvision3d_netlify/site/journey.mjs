@@ -1,5 +1,7 @@
 // Public-site copy stays out of the map's JavaScript bundle.
 export const JOURNEY_MESSAGES={
+ 'Góry':['Mountains','Berge'],
+ 'Wszystkie góry':['All mountains','Alle Berge'],
  'Pasma':['Mountains','Gebirge'],
  'Wszystkie pasma':['All mountains','Alle Gebirge'],
  'Filtruj propozycje według pasma':['Filter route ideas by mountain range','Tourideen nach Gebirge filtern'],
