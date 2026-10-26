@@ -28,6 +28,7 @@ import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
+  expedition?:(record:any)=>Promise<boolean>;
   openGpx?:(record:any)=>void;
   searchReady?:()=>boolean;
   changed?:()=>void;
@@ -116,7 +117,7 @@ export function createPlanner(options: Options) {
   const pointQueue=createPointQueue((count:number)=>{
     updateSwissQuick();
     el('plan-pending').hidden=!count;
-    refreshPreviewAction();
+    refreshPreviewAction();publishPlanState();
     (el('plan-export') as HTMLButtonElement).disabled=!result||Boolean(count);
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(count);
     renderTiming();options.changed?.();
@@ -167,6 +168,7 @@ export function createPlanner(options: Options) {
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
   }
+  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,revision}}));}
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
@@ -397,7 +399,7 @@ export function createPlanner(options: Options) {
       result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
     renderTiming();restrictionUi?.update();
-    draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();
+    draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();publishPlanState();
   }
   function updateProfile(){const stats=profileAnalysis?{...profileAnalysis,legs:profileAnalysis.legs.map((leg:any)=>({...leg,minutes:walkingEstimate(leg,currentSchedule().pace)?.minutes}))}:undefined;profileUi?.update(result,stats,points.map(p=>p.name));}
   async function calculate() {
@@ -474,7 +476,7 @@ export function createPlanner(options: Options) {
     if(!options.viewer()){status('Poczekaj na uruchomienie mapy.');return false;}
     ++operation;
     if(role==='start'||role==='end')pendingLabels.set(role,{id,name});
-    if(show)reveal();syncFields();
+    if(show){document.dispatchEvent(new Event('atlas:plan-edit'));reveal();}syncFields();
     try{
       return await pointQueue.run(role,async(valid:()=>boolean)=>{
         try{
@@ -631,6 +633,7 @@ export function createPlanner(options: Options) {
   const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
+    expedition:options.expedition,
     draft:savedDraft,
     open:async(record:any)=>{
       if(record.kind==='gpx'){if(!options.openGpx)throw Error('Podgląd GPX jest niedostępny.');options.openGpx(record);return true;}
@@ -665,6 +668,14 @@ export function createPlanner(options: Options) {
     const dogData=access?.dog?await loadDogAccess(ACTIVE_REGION.id):undefined;
     return network.plan(snapped.map(p=>p.id),access?{data:access.avoid?accessData:undefined,day:access.day,dogData}:undefined);
   }
+  async function prepareExpeditionTrip(waypoints:{point:number[];name:string}[],swissCategory?:string){
+    const beforeRevision=revision,beforeCategory=category.value,beforeStatus=el('plan-status').textContent,beforeFeedback=el('plan-feedback').textContent;
+    try{return await previewTrip(waypoints,swissCategory);}
+    finally{if(revision===beforeRevision){
+      category.value=beforeCategory;if(isSwiss){graph?.setCategory?.(beforeCategory);updateSwissLabels();}
+      el('plan-status').textContent=beforeStatus;el('plan-feedback').textContent=beforeFeedback;
+    }}
+  }
   async function openTrip(waypoints:{point:number[];name:string}[],schedule:any){
     if(pointQueue.pending)return false;
     if(isSwiss&&['hiking','mountain'].includes(schedule?.swissCategory)){category.value=schedule.swissCategory;graph?.setCategory?.(schedule.swissCategory);updateSwissLabels();}
@@ -676,7 +687,7 @@ export function createPlanner(options: Options) {
     fitAfterRevision=revision;return true;
   }
   return {
-    previewTrip,openTrip,savedDraft,
+    previewTrip,prepareExpeditionTrip,openTrip,savedDraft,
     snapshot:()=>({route:result,points:points.map(p=>({point:p.point,name:p.name})),schedule:currentSchedule(),pending:Boolean(pointQueue.pending)}),
     add,
     fit,
@@ -689,3 +700,4 @@ export function createPlanner(options: Options) {
     handleClick:mapSelection.handle,
   };
 }
+

@@ -1,3 +1,4 @@
+import {installPlannerSheet} from './plannerSheet';
 import {languageControl,currentLanguage,t} from './i18n/runtime.mjs';
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID,activeMountainName} from './activeRegion.mjs';
 import {MOUNTAIN_CHOICES,mountainUrl} from './mapEntry.mjs';
@@ -25,7 +26,8 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
 
  const sheetToggle=document.createElement('button');sheetToggle.id='sheet-toggle';sheetToggle.setAttribute('aria-label','Zwiń lub rozwiń dolną kartę');sheetToggle.setAttribute('aria-expanded','true');sheetToggle.innerHTML='<span class="sheet-handle"></span>';
  const peek=document.createElement('div');peek.className='sheet-peek-content';peek.innerHTML='<div><span class="eyebrow">TWÓJ PLAN</span><strong id="sheet-peek-title">Zaplanuj trasę</strong></div><button id="sheet-expand" class="icon-button" aria-label="Rozwiń planowanie">'+icon('up')+'</button>';
- panel.prepend(sheetToggle,peek);
+ const weatherSlot=document.createElement('div');weatherSlot.className='planner-weather';
+ panel.prepend(sheetToggle,weatherSlot,peek);
  const playPane=document.createElement('section');playPane.className='workspace-pane playback-pane';playPane.setAttribute('aria-label','Odtwarzanie trasy');
  const planPane=document.createElement('section');planPane.className='workspace-pane plan-pane';planPane.setAttribute('aria-label','Planowanie trasy');
  const discoverPane=document.createElement('section');discoverPane.className='workspace-pane discover-pane';discoverPane.setAttribute('aria-label','Odkrywanie miejsc');
@@ -58,7 +60,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const showLegend=()=>{(legend as HTMLElement).hidden=!trails.checked;};trails.addEventListener('change',showLegend);showLegend();
  const summary=layerSection.querySelector('summary')!;layerSection.replaceChildren(summary,basic,advanced);
  const health=el('terrain-health');health.classList.add('map-health');document.querySelector('#app')!.append(health);
- const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek);
+ const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek&&node!==weatherSlot);
  const playbackHeading=document.createElement('div');playbackHeading.className='view-heading';playbackHeading.innerHTML='<span class="eyebrow">ZOBACZ TRASĘ Z INNEJ STRONY</span><h1>Podgląd trasy w 3D</h1>';
  playPane.append(playbackHeading,...remaining);panel.append(planPane,discoverPane,playPane);
  const mapTools=document.createElement('div');mapTools.className='map-tools';const helpLanguage=getMapHelpLanguage();mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę">${icon('fit')}<span>Cała trasa</span></button><button id="map-region" class="map-tool" aria-label="Pokaż region ${activeMountainName()}">${icon('compass')}<span>Panorama</span></button><button id="map-region-change" class="map-tool" aria-label="Wybierz pasmo górskie" aria-expanded="false" aria-controls="region-picker">${icon('mountain')}<span>Pasmo</span></button><a id="map-help" class="map-tool map-help" href="/poradnik/mapy/" aria-label="${mapHelpLabels[helpLanguage].aria}"><span class="help-mark" aria-hidden="true">?</span><span>${mapHelpLabels[helpLanguage].label}</span></a>`;document.querySelector('#app')!.append(mapTools);
@@ -71,13 +73,14 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  el('map-region-change').onclick=()=>chooseRegion(regionPicker.hidden);
  el('region-close').onclick=()=>{chooseRegion(false);el('map-region-change').focus();};
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!regionPicker.hidden){chooseRegion(false);el('map-region-change').focus();}});
+ const plannerSheet=installPlannerSheet(panel,sheet);
  if(ACTIVE_REGION.links){
   const notice=document.createElement('details');notice.className='region-conditions';
   notice.innerHTML=`<summary>Przed wyjściem · komunikaty parków</summary><p>Plan nie potwierdza otwarcia szlaków. Odcinki z warunkowymi ograniczeniami w OSM są pomijane. Sprawdź sezonowe zamknięcia i zasady poruszania się po zmroku.</p>${ACTIVE_REGION.links.map(link=>`<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.name} ↗</a>`).join(' ')}`;
-  planner.querySelector('.view-heading')?.after(notice);
+  plannerSheet.options.append(notice);
  }
  const modes:Record<Mode,HTMLElement>={plan:planPane,discover:discoverPane,playback:playPane};let mode:Mode='plan';
- function setMode(next:Mode){mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=matchMedia('(max-width:700px)').matches?'Zobacz mapę':'Ukryj panel';el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj '+activeMountainName():'Podgląd trasy w 3D';if(shouldPeekPlaybackPanel(next,matchMedia('(max-width:700px)').matches))sheet(false);updateFit();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ function setMode(next:Mode){mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=matchMedia('(max-width:700px)').matches?'Zobacz mapę':'Ukryj panel';el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj '+activeMountainName():'Podgląd trasy w 3D';document.dispatchEvent(new Event('atlas:plan-mode'));if(shouldPeekPlaybackPanel(next,matchMedia('(max-width:700px)').matches))sheet(false);updateFit();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.onclick=()=>{if(button.dataset.mode==='playback'&&options.beforePlayback())return;setMode(button.dataset.mode as Mode);});
  function sheet(open:boolean){panel.classList.remove('collapsed');panel.classList.toggle('sheet-peek',!open);sheetToggle.setAttribute('aria-expanded',String(open));el('panel-toggle').setAttribute('aria-expanded',String(open));el('panel-toggle').textContent=open?'Zobacz mapę':'Pokaż plan';setTimeout(()=>window.dispatchEvent(new Event('resize')),250);}
  sheetToggle.onclick=()=>sheet(panel.classList.contains('sheet-peek'));el('sheet-expand').onclick=()=>sheet(true);
@@ -114,3 +117,4 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  if(mq.matches){panel.style.transition='none';sheet(false);panel.getBoundingClientRect();panel.style.transition='';}
  return {setMode};
 }
+
