@@ -29,3 +29,11 @@
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media(max-width:360px){.site-header>.brand{font-size:12px;letter-spacing:1.5px;gap:7px}.site-header>.brand svg{width:24px;height:24px}.site-header>.brand small{font-size:5px;letter-spacing:1px}.site-header>nav:first-of-type{gap:3px 7px}.site-header>nav:first-of-type>a:not(.button){font-size:10px}.site-header>nav:first-of-type .button{font-size:10px;padding-inline:9px;gap:5px}}
+
+/* Keep language selection beside the brand on desktop. */
+@media(min-width:781px){
+ .site-header{grid-template-columns:auto auto minmax(0,1fr)}
+ .site-header>.brand{grid-column:1;grid-row:1}
+ .site-header>.language-nav{grid-column:2;grid-row:1;justify-self:start}
+ .site-header>nav:first-of-type{grid-column:3;grid-row:1}
+}
