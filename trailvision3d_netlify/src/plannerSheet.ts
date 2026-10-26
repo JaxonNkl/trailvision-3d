@@ -35,7 +35,10 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   for(const [key,button] of Object.entries(buttons)){button.setAttribute('aria-pressed',String(key===current));button.hidden=key==='summary'&&!ready;}
   buttons.details.disabled=!ready;
   const peek=document.getElementById('sheet-peek-title');
-  if(peek&&document.body.dataset.mode==='plan')peek.textContent=ready?(name.textContent||t('Podsumowanie')):t('Zaplanuj trasę');
+  if(peek){
+   if(ready&&document.body.dataset.mode==='plan')peek.setAttribute('translate','no');else peek.removeAttribute('translate');
+   if(document.body.dataset.mode==='plan')peek.textContent=ready?(name.textContent||t('Podsumowanie')):t('Zaplanuj trasę');
+  }
   if(focus){
    if(pendingRevision!==undefined&&ready){revision=pendingRevision;pendingRevision=undefined;}
    if(current==='edit'){const library=extras.querySelector<HTMLDetailsElement>('.saved-routes');if(library)library.open=false;options.open=false;}
@@ -52,7 +55,8 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   const state=(event as CustomEvent).detail;if(!state)return;
   ready=state.ready;
   shell.dataset.routeReady=String(ready);
-  name.textContent=find('#trip-endpoints').textContent;
+  name.textContent=state.summary??find('#trip-endpoints').textContent;
+  name.title=find('#trip-endpoints').textContent||'';
   buttons.details.disabled=!ready;
   buttons.summary.hidden=!ready;
   if(ready&&state.revision!==revision){pendingRevision=state.revision;settle();}

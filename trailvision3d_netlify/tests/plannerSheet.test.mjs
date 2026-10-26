@@ -13,6 +13,7 @@ function fixture(){
   get nextElementSibling(){const siblings=this.parentElement?.children||[];return siblings[siblings.indexOf(this)+1]||null;}
   querySelector(selector){return nodes.get(selector);}
   setAttribute(key,value){this.attrs[key]=value;}
+  removeAttribute(key){delete this.attrs[key];}
   addEventListener(key,fn){this.listeners[key]=fn;}
   contains(target){return target===this||this.children.some(c=>c.contains(target));}
   matches(selector){return nodes.get(selector)===this;}

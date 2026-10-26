@@ -5354,5 +5354,93 @@
   "Szczegóły trasy": [
     "Route details",
     "Routendetails"
+  ],
+  "pilot Szwajcarii:": [
+    "Swiss pilot:",
+    "Schweizer Pilot:"
+  ],
+  "Prosta instrukcja planowania, podsumowania, pogody, zapisu i wyprawy GPS w TRAILVISION. Schematy interfejsu po polsku, angielsku i niemiecku.": [
+    "A simple guide to planning, route summaries, weather, saving and GPS hikes in TRAILVISION. Interface diagrams in Polish, English and German.",
+    "Einfache Anleitung zu Planung, Übersicht, Wetter, Speichern und GPS-Wanderungen in TRAILVISION. Oberflächenschemata auf Polnisch, Englisch und Deutsch."
+  ],
+  "1. Wybierz pasmo, start i cel": [
+    "1. Choose a mountain range, start and destination",
+    "1. Wähle Gebirge, Start und Ziel"
+  ],
+  "Otwórz mapę i wybierz pasmo. W „Zaplanuj” wpisz start i wybierz miejsce z listy. Następnie wpisz cel i wybierz wynik. Trasę wyznaczymy automatycznie. Przystanki dodasz przyciskiem „Dodaj przystanek”.": [
+    "Open the map and choose a mountain range. In Plan, enter your start and choose a place from the list. Then enter your destination and choose a result. The route is calculated automatically. Use Add stop to add waypoints.",
+    "Öffne die Karte und wähle ein Gebirge. Gib unter Planen deinen Start ein und wähle einen Ort aus der Liste. Gib danach das Ziel ein und wähle einen Treffer. Die Route wird automatisch berechnet. Mit Zwischenziel hinzufügen ergänzt du weitere Punkte."
+  ],
+  "2. Sprawdź podsumowanie": [
+    "2. Check the summary",
+    "2. Prüfe die Übersicht"
+  ],
+  "Na telefonie gotowa trasa otwiera krótkie „Podsumowanie”: dystans, podejścia i szacowany czas marszu. „Edytuj trasę” pozwala zmienić punkty i ich kolejność. „Szczegóły trasy” pokazują profil, etapy oraz zapis i GPX.": [
+    "On a phone, a completed route opens a short Summary with distance, ascent and estimated walking time. Edit route lets you change points and their order. Route details contains the profile, stages, saving and GPX export.",
+    "Auf dem Telefon öffnet eine berechnete Route eine kurze Übersicht mit Strecke, Aufstieg und geschätzter Gehzeit. Unter Route bearbeiten änderst du Punkte und ihre Reihenfolge. Die Routendetails enthalten Profil, Etappen, Speichern und GPX-Export."
+  ],
+  "3. Sprawdź pogodę i ustaw tempo": [
+    "3. Check the weather and set your pace",
+    "3. Prüfe das Wetter und wähle dein Tempo"
+  ],
+  "Pasek „Pogoda w górach” jest nad kartą, także gdy ją zwiniesz. Dotknij go, aby sprawdzić miejsca, źródła i godziny danych oraz status ostrzeżeń IMGW tam, gdzie są obsługiwane. Pogoda nie jest dostępna dla każdego regionu. Zamknij szczegóły pogody, aby wrócić do planu.": [
+    "The Mountain weather strip is above the card, even when it is minimized. Tap it to check locations, sources, observation times and IMGW warning status where supported. Weather is not available for every region. Close the weather details to return to your plan.",
+    "Der Streifen Bergwetter steht über der Karte, auch wenn du sie einklappst. Tippe darauf, um Orte, Quellen, Datenzeiten und gegebenenfalls den Status der IMGW-Warnungen zu prüfen. Wetterdaten sind nicht für jede Region verfügbar. Schließe die Wetterdetails, um zum Plan zurückzukehren."
+  ],
+  "W „Opcjach trasy” ustaw tempo, godzinę wyjścia i przerwy. Znajdziesz tam również dostępne ustawienia ograniczeń i wędrówki z psem. Brak potwierdzonych danych nie oznacza, że szlak jest otwarty.": [
+    "In Route options, set your pace, departure time and breaks. Available restriction and dog-walking settings are also there. Missing confirmed data does not mean a trail is open.",
+    "Lege unter Routenoptionen Tempo, Startzeit und Pausen fest. Dort findest du auch die verfügbaren Einstellungen zu Einschränkungen und Wanderungen mit Hund. Fehlende bestätigte Daten bedeuten nicht, dass ein Weg offen ist."
+  ],
+  "4. Obejrzyj trasę w 3D": [
+    "4. Preview the route in 3D",
+    "4. Sieh die Route in 3D an"
+  ],
+  "Wybierz „Zobacz trasę w 3D”. Na telefonie panel zwinie się, aby odsłonić mapę. „Odtwórz” uruchamia podgląd, a „Cała trasa” pokazuje pełny przebieg. Możesz wybrać kamerę Dron, Turysta lub Wolna kamera. Prędkość podglądu nie zmienia czasu marszu.": [
+    "Choose View route in 3D. On a phone, the panel minimizes to reveal the map. Play starts the preview and Entire route shows the full track. Choose Drone, Hiker or Free camera. Preview speed does not change the walking time.",
+    "Wähle Route in 3D ansehen. Auf dem Telefon klappt das Panel ein und gibt die Karte frei. Abspielen startet die Vorschau, Gesamte Tour zeigt den vollständigen Verlauf. Wähle Drohne, Wanderer oder Freie Kamera. Die Vorschaugeschwindigkeit verändert die Gehzeit nicht."
+  ],
+  "5. Zapisz plan lub wgraj GPX": [
+    "5. Save a plan or import GPX",
+    "5. Speichere den Plan oder lade GPX"
+  ],
+  "W planerze otwórz „Szczegóły trasy” i wybierz „Zapisz trasę”. Wpisz nazwę w „Moich trasach” i zapisz. Przycisk GPX pobiera ślad. Własny GPX wgrasz w „Podglądzie 3D” i zapiszesz przyciskiem „Zapisz w Moich trasach”. Zapisy są lokalne i nie synchronizują się automatycznie.": [
+    "In the planner, open Route details and choose Save route. Enter a name in My routes and save it. The GPX button downloads the track. Import your own GPX in 3D preview and use Save to My routes to keep it. Saves are local and do not synchronize automatically.",
+    "Öffne im Planer die Routendetails und wähle Tour speichern. Gib unter Meine Touren einen Namen ein und speichere. Die GPX-Schaltfläche lädt den Track herunter. Eigene GPX-Dateien importierst du in der 3D-Vorschau und speicherst sie mit In Meine Touren speichern. Die Daten bleiben lokal und werden nicht automatisch synchronisiert."
+  ],
+  "6. Rozpocznij własną wyprawę": [
+    "6. Start your hike",
+    "6. Starte deine Wanderung"
+  ],
+  "W „Moich trasach” wybierz „Rozpocznij wyprawę”, a potem świadomie włącz GPS i zezwól na lokalizację. Zobaczysz szacowany postęp i pozostały dystans. Tryb działa przy otwartej aplikacji; ukrycie aplikacji wstrzymuje śledzenie i wymaga wznowienia. To funkcja beta, bez pełnego trybu offline ani działania GPS w tle.": [
+    "In My routes, choose Start hike, then explicitly enable GPS and allow location access. You will see estimated progress and remaining distance. This mode works while the app is visible; hiding it pauses tracking and requires you to resume. This is a beta feature, without full offline maps or background GPS tracking.",
+    "Wähle unter Meine Touren Wanderung starten. Aktiviere GPS bewusst und erlaube den Standortzugriff. Du siehst den geschätzten Fortschritt und die verbleibende Strecke. Der Modus funktioniert bei sichtbarer App. Wird sie ausgeblendet, pausiert die Ortung und muss fortgesetzt werden. Es ist eine Beta-Funktion ohne vollständige Offline-Karten oder GPS-Ortung im Hintergrund."
+  ],
+  "Otwórz „Warstwy”, aby zmienić podkład i potrzebne oznaczenia. Włączaj tylko to, czego potrzebujesz; wiele warstw naraz może spowolnić mapę.": [
+    "Open Layers to change the basemap and visible markers. Enable only what you need; many layers at once can slow the map down.",
+    "Öffne Ebenen, um Grundkarte und Markierungen zu ändern. Aktiviere nur, was du brauchst; viele Ebenen gleichzeitig können die Karte verlangsamen."
+  ],
+  "Schemat interfejsu: start, cel i opcje trasy": [
+    "Interface diagram: start, destination and route options",
+    "Oberflächenschema: Start, Ziel und Routenoptionen"
+  ],
+  "Schemat interfejsu: pogoda, podsumowanie i szczegóły": [
+    "Interface diagram: weather, summary and details",
+    "Oberflächenschema: Wetter, Übersicht und Details"
+  ],
+  "Schemat interfejsu. Wpisz start i cel. Przystanki zmienisz w edycji, a tempo i przerwy w „Opcjach trasy”.": [
+    "Interface diagram. Enter a start and destination. Edit waypoints in the editor, and pace and breaks in Route options.",
+    "Oberflächenschema. Gib Start und Ziel ein. Ändere Zwischenpunkte in der Bearbeitung sowie Tempo und Pausen unter Routenoptionen."
+  ],
+  "Schemat interfejsu. Pogoda jest widoczna nad kartą. „Szczegóły trasy” prowadzą do zapisu, GPX i profilu.": [
+    "Interface diagram. Weather is visible above the card. Route details leads to saving, GPX and the profile.",
+    "Oberflächenschema. Das Wetter steht über der Karte. Die Routendetails führen zu Speichern, GPX und Profil."
+  ],
+  "Start → Przystanek → Cel": [
+    "Start → Stop → Destination",
+    "Start → Zwischenziel → Ziel"
+  ],
+  "Dystans · czas · podejścia": [
+    "Distance · time · ascent",
+    "Strecke · Zeit · Aufstieg"
   ]
 }

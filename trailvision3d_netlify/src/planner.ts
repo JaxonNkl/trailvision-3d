@@ -1,3 +1,4 @@
+import {routeWaypointSummary} from './routeSummary.mjs';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT} from './mapPresentation.mjs';
 import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from './swissUx.mjs';
 import {PLACES} from '../pilot-szwajcaria/route-copy.mjs';
@@ -151,7 +152,7 @@ export function createPlanner(options: Options) {
     const timing=tripTiming(result,(el('trip-departure') as HTMLInputElement).value,(el('trip-breaks') as HTMLInputElement).value,currentSchedule().pace);
     if(timing?.validDeparture&&timing?.validBreaks)lastValidSchedule=currentSchedule();
     el('plan-trip').hidden=!result||Boolean(pointQueue.pending);
-    el('trip-endpoints').textContent=result?`${points[0]?.name||'Start'} → ${points.at(-1)?.name||'Cel'}`:'';
+    el('trip-endpoints').textContent=result?routeWaypointSummary(points):'';
     el('trip-duration').textContent=timing&&timing.total!==null?formatDuration(timing.total):'—';
     el('trip-arrival').textContent=arrivalLabel(timing);
     el('trip-note').textContent=timing?`Marsz: ok. ${formatDuration(timing.walking)}${timing.breaks!==null?` · przerwy: ${formatDuration(timing.breaks)}`:''}. ${timing.elevated?'Czas przybliżony; nie uwzględnia warunków na szlaku.':missingHeightNote(timing)}`:'';
@@ -168,7 +169,7 @@ export function createPlanner(options: Options) {
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
   }
-  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,revision}}));}
+  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,revision,summary:routeWaypointSummary(points,true)}}));}
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
