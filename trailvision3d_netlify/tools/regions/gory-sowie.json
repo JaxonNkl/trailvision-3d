@@ -1,0 +1,47 @@
+{
+  "id": "gory-sowie",
+  "name": "Góry Sowie",
+  "bbox": [
+    16.3,
+    50.53,
+    16.72,
+    50.8
+  ],
+  "status": "preparation-only",
+  "routingVersion": "gory-sowie-osm-2026-10-18-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Sokolec": [
+      16.4731325,
+      50.6543708
+    ],
+    "Wielka Sowa": [
+      16.4855556,
+      50.6802778
+    ],
+    "Przełęcz Jugowska": [
+      16.5268512,
+      50.6560768
+    ],
+    "Kalenica": [
+      16.5463889,
+      50.6427778
+    ]
+  },
+  "auditPairs": [
+    [
+      "Sokolec",
+      "Wielka Sowa"
+    ],
+    [
+      "Przełęcz Jugowska",
+      "Wielka Sowa"
+    ],
+    [
+      "Przełęcz Jugowska",
+      "Kalenica"
+    ]
+  ]
+}

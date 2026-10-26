@@ -1,0 +1,44 @@
+{
+  "id": "gory-stolowe",
+  "name": "Góry Stołowe",
+  "bbox": [
+    16.1,
+    50.35,
+    16.55,
+    50.65
+  ],
+  "status": "preparation-only",
+  "routingVersion": "gory-stolowe-osm-2026-10-18-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/kralovehradecky-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Karłów": [
+      16.3388069,
+      50.4755803
+    ],
+    "Szczeliniec Wielki": [
+      16.3410065,
+      50.4848143
+    ],
+    "Pasterka": [
+      16.3254863,
+      50.494834
+    ]
+  },
+  "auditPairs": [
+    [
+      "Karłów",
+      "Szczeliniec Wielki"
+    ],
+    [
+      "Pasterka",
+      "Szczeliniec Wielki"
+    ],
+    [
+      "Karłów",
+      "Pasterka"
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "masyw-snieznika",
+  "name": "Masyw Śnieżnika",
+  "bbox": [
+    16.65,
+    50.1,
+    17.03,
+    50.36
+  ],
+  "status": "preparation-only",
+  "routingVersion": "masyw-snieznika-osm-2026-10-18-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/pardubicky-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/olomoucky-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Międzygórze": [
+      16.7668681,
+      50.2279399
+    ],
+    "Śnieżnik": [
+      16.848,
+      50.207
+    ],
+    "Czarna Góra": [
+      16.8049354,
+      50.2518594
+    ],
+    "Przełęcz Puchaczówka": [
+      16.8079219,
+      50.2634436
+    ]
+  },
+  "auditPairs": [
+    [
+      "Międzygórze",
+      "Śnieżnik"
+    ],
+    [
+      "Przełęcz Puchaczówka",
+      "Czarna Góra"
+    ],
+    [
+      "Czarna Góra",
+      "Śnieżnik"
+    ]
+  ]
+}

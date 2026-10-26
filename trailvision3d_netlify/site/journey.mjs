@@ -1,6 +1,9 @@
 // Public-site copy stays out of the map's JavaScript bundle.
 export const JOURNEY_MESSAGES={
  'Góry':['Mountains','Berge'],
+ 'Sudety':['Sudetes','Sudeten'],
+ 'Karpaty':['Carpathians','Karpaten'],
+ 'Alpy':['Alps','Alpen'],
  'Wszystkie góry':['All mountains','Alle Berge'],
  'Pasma':['Mountains','Gebirge'],
  'Wszystkie pasma':['All mountains','Alle Gebirge'],

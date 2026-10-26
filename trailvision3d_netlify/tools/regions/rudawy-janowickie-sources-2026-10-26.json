@@ -1,0 +1,75 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "rudawy-janowickie",
+  "bbox": [
+    15.78,
+    50.74,
+    16.05,
+    50.94
+  ],
+  "preparedAt": "2026-10-26T16:59:52.761414+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "dolnoslaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie-latest.osm.pbf",
+      "sha256": "6b0d167ca1cd97ffd15e9d90390fd30cb293f8da46fc575b237b449e67ee2d69",
+      "bytes": 181604145,
+      "osmTimestamp": "2026-10-18T20:25:06Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 968,
+    "missingEndpointSegments": 3716,
+    "restrictedNodeSegments": 99,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 223,
+    "nodes": 110244,
+    "ways": 11796,
+    "relations": 892,
+    "edges": 201638,
+    "way_colours": 1915
+  },
+  "runtimeReady": false,
+  "pedestrianPolicyVersion": 2,
+  "auditSamples": {
+    "Janowice Wielkie": [
+      15.9208773,
+      50.87828
+    ],
+    "Skalnik": [
+      15.9000581,
+      50.8084793
+    ],
+    "Sokolik": [
+      15.8698772,
+      50.8697854
+    ],
+    "Krzyżna Góra": [
+      15.8682806,
+      50.8641536
+    ]
+  },
+  "auditPairs": [
+    [
+      "Janowice Wielkie",
+      "Skalnik"
+    ],
+    [
+      "Janowice Wielkie",
+      "Sokolik"
+    ],
+    [
+      "Sokolik",
+      "Krzyżna Góra"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}
