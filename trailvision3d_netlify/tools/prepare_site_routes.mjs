@@ -4,7 +4,7 @@ import {loadBinaryRouting} from '../src/binaryRouting.mjs';
 import {getRegion} from '../src/regionCatalog.mjs';
 import {PUBLIC_TRIPS,REGIONS} from '../site/catalog.mjs';
 const routes={},networkVersions={};
-for(const id of ['karkonosze-izery','rudawy-janowickie','tatry','bieszczady']){
+for(const id of ['karkonosze-izery','gory-sowie','rudawy-janowickie','tatry','bieszczady']){
  const region=getRegion(id),root=new URL('../public'+region.dataPath,import.meta.url);
  const json=name=>JSON.parse(readFileSync(new URL(name,root))),index=json('routing.json'),binary=json('routing-binary.json');
  const data=await loadBinaryRouting(async name=>{const b=readFileSync(new URL(name,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);},binary,index),graph=new WalkingGraph(data);

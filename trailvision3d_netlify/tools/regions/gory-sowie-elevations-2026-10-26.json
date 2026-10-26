@@ -1,0 +1,39 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "gory-sowie",
+  "sourceManifestHash": "ce91a6f3ac475d768df445d734430d680a3e445360cb9702fabec33d582c9907",
+  "nodeIdsHash": "74cdbba3ade8b4a79583f8f5458049509c555156717adca45670d5d83ae2936a",
+  "nodeCount": 222657,
+  "bytes": 890628,
+  "hash": "ec11f3430e58991064cf5836da305b954d412831b21021d1d60eec67e01941a1",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E016_00_DEM/Copernicus_DSM_COG_10_N50_00_E016_00_DEM.tif",
+      "sha256": "a90676c99827f367a2a5789cee7cc416a506678346569360cdf5b108f44103d0",
+      "bytes": 29424787
+    },
+    {
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "file": "geoid.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 222657,
+    "missing": 0,
+    "heightRange": [
+      226.279304058672,
+      1016.8882009186784
+    ],
+    "geoidRange": [
+      42.020910342221384,
+      43.38975217501775
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

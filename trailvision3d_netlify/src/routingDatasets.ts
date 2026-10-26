@@ -3,6 +3,7 @@
 export const routingDatasets:Record<string,()=>Promise<any>>={
  'karkonosze-izery':()=>import('./datasets/karkonoszeIzery'),
  'rudawy-janowickie':()=>import('./datasets/rudawy'),
+ 'gory-sowie':()=>import('./datasets/sowie'),
  'tatry':()=>import('./datasets/tatry'),
  'bieszczady':()=>import('./datasets/bieszczady'),
 };

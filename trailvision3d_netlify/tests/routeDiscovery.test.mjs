@@ -7,7 +7,7 @@ import {PUBLIC_TRIPS} from '../site/catalog.mjs';
 
 function fixture(isMobile=true){
  const cards=PUBLIC_TRIPS.map(trip=>({dataset:{routeRegion:trip.region},hidden:false}));
- const buttons=['all','karkonosze','izery','tatry','bieszczady','rudawy-janowickie','swiss-alps'].map(region=>({dataset:{region},attributes:{},setAttribute(key,value){this.attributes[key]=value;},closest(){return this;}}));
+ const buttons=['all','karkonosze','izery','tatry','bieszczady','rudawy-janowickie','gory-sowie','swiss-alps'].map(region=>({dataset:{region},attributes:{},setAttribute(key,value){this.attributes[key]=value;},closest(){return this;}}));
  const filters={hidden:true,querySelectorAll:()=>buttons,contains:button=>buttons.includes(button),addEventListener(_,fn){this.click=fn;}};
  const shown={},total={},count={hidden:true,querySelector:s=>s==='[data-shown]'?shown:total};
  const moreLabel={},lessLabel={},more={scrollIntoView(options){this.scroll=options;},hidden:true,attributes:{},setAttribute(key,value){this.attributes[key]=value;},querySelector:s=>s==='[data-more-label]'?moreLabel:lessLabel,addEventListener(_,fn){this.click=fn;}};
@@ -25,7 +25,7 @@ test('discovery starts with three mobile ideas, expands and collapses without du
 });
 test('each range shows only its own ideas, resets expansion and exposes exactly one selected filter',()=>{
  const f=fixture();f.more.click();
- for(const region of ['karkonosze','izery','tatry','bieszczady','rudawy-janowickie']){
+ for(const region of ['karkonosze','izery','tatry','bieszczady','rudawy-janowickie','gory-sowie']){
   f.choose(region);const expected=PUBLIC_TRIPS.filter(t=>t.region===region);
   assert.equal(f.total.textContent,String(expected.length));assert.equal(f.visible().length,Math.min(3,expected.length));
   assert.ok(f.visible().every(card=>card.dataset.routeRegion===region));assert.equal(f.empty.hidden,true);

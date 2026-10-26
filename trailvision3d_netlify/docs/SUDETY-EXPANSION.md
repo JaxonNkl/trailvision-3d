@@ -29,7 +29,7 @@ Nie potwierdza zalecanego przebiegu wycieczki, warunków terenowych ani zamknię
 
 Menu „Góry” grupuje **obecnie dostępne** pasma w Sudety, Karpaty i Alpy,
 z nazwami PL/EN/DE i przewijaniem panelu na niskich ekranach.
-Rudawy Janowickie są podłączone do planera, katalogu tras i menu. Pozostałe trzy obszary zachowują status `preparation-only`.
+Rudawy Janowickie i Góry Sowie są podłączone do planera, katalogu tras i menu. Góry Stołowe i Masyw Śnieżnika zachowują status `preparation-only`.
 
 ## Odtworzenie przygotowania
 
@@ -104,3 +104,15 @@ Rudawy mają własne prognozy MET Norway dla Janowic, Skalnika i Sokolika, wyra�
 Strona, katalog tras, menu oraz wybór planera obsługują PL/EN/DE. Zdjęcie Pudelek, widok z Sokolika, CC BY 3.0 — szczegóły w ZDJECIA-PASM.md. Graf Rudaw pozostaje oddzielny od Karkonoszy; nie ma planowania między tymi paczkami.
 
 Pilot HD i pełny offline nie są częścią tego etapu.
+
+## Góry Sowie — integracja
+
+Kompletny graf obejmuje 222 657 węzłów i 463 970 skierowanych krawędzi. Wysokości Copernicus GLO-30 DSM z kafla N50 E016 pokrywają wszystkie węzły, bez zastępowania braków zerem. Paczka ma 41 zasobów; sumy źródeł i pokrycie znajdują się w `tools/regions/gory-sowie-elevations-2026-10-26.json`.
+
+Trzy propozycje z powrotem do startu: Wielka Sowa z Sokolca (6,80 km), Wielka Sowa z Przełęczy Jugowskiej (8,91 km), Kalenica z Przełęczy Jugowskiej (4,68 km). Dystanse policzono na grafie, a dostępność wież i usług nie jest potwierdzana.
+
+Prognozy MET Norway dla Sokolca, Wielkiej Sowy i Kalenicy mają własne współrzędne. Ostrzeżenia IMGW obejmują administracyjny obszar powiatów dzierżoniowskiego, kłodzkiego, świdnickiego, wałbrzyskiego i ząbkowickiego — nie granice szlaków. Identyfikatory powiatów: https://dziennikustaw.gov.pl/DU/2025/1451/D2025000145101.pdf oraz https://stat.gov.pl/obszary-tematyczne/ludnosc/prognoza-ludnosci/prognoza-dla-powiatow-i-miast-na-prawie-powiatu-oraz-podregionow-na-lata-2011-2035-opracowana-2011-r-,5,4.html . Klucz cache IMGW zawiera pełny zestaw powiatów, aby starszy snapshot o węższym zakresie nie udawał braku nowych ostrzeżeń.
+
+Brak automatycznej warstwy zamknięć tego pasma jest jawnie opisany. Nie ma planowania między osobnymi grafami Sudetów. Źródło zdjęcia: Fallaner, widok z Przełęczy Jugowskiej, CC BY-SA 4.0; atrybucja na stronie i w ZDJECIA-PASM.md.
+
+Podczas budowania `tools/activate_prepared_regions.mjs` weryfikuje i rozpakowuje oba jawnie zarejestrowane pakiety. Nie skanuje katalogu kandydujących regionów i nie aktywuje automatycznie pozostałych danych.

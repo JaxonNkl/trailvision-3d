@@ -19,3 +19,10 @@ Pudelek, „Rudawy Janowickie, widok z Sokolika 01.jpg”, 29.07.2017.
 Źródło: https://commons.wikimedia.org/wiki/File:Rudawy_Janowickie,_widok_z_Sokolika_01.jpg
 Licencja: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Oznaczenie autora, źródła i licencji zachowano przy zdjęciu.
+
+## Góry Sowie
+
+Fallaner, „Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg”, 22.05.2016.
+Źródło: https://commons.wikimedia.org/wiki/File:Przelecz_Jugowska_view_2016_P01_Wielka_Sowa.jpg
+Licencja CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Autor, źródło i licencja pozostają przy zdjęciu, wersje po zmianach na tej samej licencji.

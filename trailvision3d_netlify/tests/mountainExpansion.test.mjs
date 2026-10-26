@@ -40,6 +40,6 @@ test('next Sudetes datasets stay in preparation until elevation and runtime chec
   assert.ok(audit.routes.length>=3&&audit.routes.every(route=>route.connected&&route.withinCurrent12000PointLimit));
   assert.ok(Object.values(audit.samples).every(point=>point.snapMetres<250));
   assert.equal(new Set(source.sources.map(s=>s.osmTimestamp)).size,1);
-  assert.equal(MOUNTAIN_CHOICES.some(choice=>choice.id===id),id==='rudawy-janowickie');
+  assert.equal(MOUNTAIN_CHOICES.some(choice=>choice.id===id),['rudawy-janowickie','gory-sowie'].includes(id));
  }
 });

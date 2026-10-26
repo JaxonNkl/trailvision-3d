@@ -35,7 +35,7 @@ test('every Swiss route suggestion snaps and follows connected source edges in i
  }
 });
 test('every new itinerary connects on its bundled graph and has real elevation totals',async()=>{
- for(const id of ['tatry','bieszczady','rudawy-janowickie']){const base=new URL('../public/data/'+id+'/',import.meta.url),json=n=>JSON.parse(fs.readFileSync(new URL(n,base))),read=async n=>{const b=fs.readFileSync(new URL(n,base));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);};
+ for(const id of ['tatry','bieszczady','rudawy-janowickie','gory-sowie']){const base=new URL('../public/data/'+id+'/',import.meta.url),json=n=>JSON.parse(fs.readFileSync(new URL(n,base))),read=async n=>{const b=fs.readFileSync(new URL(n,base));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);};
  const index=json('routing.json'),binary=json('routing-binary.json'),data=await loadBinaryRouting(read,binary,index),elevations=await loadGraphElevations(read,json('routing-elevations.json'),index,binary.nodeCount),graph=new WalkingGraph(data),catalog=getTripCatalog(id);
  for(const trip of [...catalog.local,...catalog.regional]){const snaps=trip.points.map(p=>graph.nearest(p.point));assert.ok(snaps.every(p=>p.distance<=250),trip.id);const route=elevatedPlan(graph.plan(snaps.map(p=>p.id)),elevations),stats=analyseRoute(route,{smooth:true});assert.ok(route.hasElevation&&stats.up>0&&stats.down>0,trip.id);assert.ok(route.distance>1000&&route.points.length<=12000,trip.id);}
  }

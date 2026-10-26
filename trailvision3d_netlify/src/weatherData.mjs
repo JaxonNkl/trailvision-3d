@@ -13,6 +13,11 @@ export const REGIONAL_WEATHER={
   {id:'skalnik',name:'Skalnik',station:null,lat:50.8084793,lon:15.9000581,altitude:945},
   {id:'sokolik',name:'Sokolik',station:null,lat:50.8697854,lon:15.8698772,altitude:642},
  ],
+ 'gory-sowie':[
+  {id:'sowie-sokolec',name:'Sokolec',station:null,lat:50.6543708,lon:16.4731325,altitude:623},
+  {id:'wielka-sowa',name:'Wielka Sowa',station:null,lat:50.6802778,lon:16.4855556,altitude:1015},
+  {id:'kalenica',name:'Kalenica',station:null,lat:50.6427778,lon:16.5463889,altitude:964},
+ ],
  tatry:[
   {id:'zakopane',name:'Zakopane',station:'349190625',lat:49.2969,lon:19.9505,altitude:840},
   {id:'kasprowy',name:'Kasprowy Wierch',station:'349190650',lat:49.2318,lon:19.9816,altitude:1987},

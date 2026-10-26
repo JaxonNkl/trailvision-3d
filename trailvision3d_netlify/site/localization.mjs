@@ -18,7 +18,7 @@ export function localizedPage(html,path,language='pl'){
   const url=new URL(decode(value),ORIGIN);
   if(url.origin!==ORIGIN)return value;
   if(url.pathname==='/mapa/'){if(language!=='pl')url.searchParams.set('lang',language);return quote(url.pathname+url.search+url.hash);}
-  if(url.pathname==='/'||/^\/(?:trasy|karkonosze|izery|rudawy-janowickie|tatry|bieszczady|swiss-alps|poradnik|o-projekcie)\//.test(url.pathname))return quote(languagePath(url.pathname,language)+url.search+url.hash);
+  if(url.pathname==='/'||/^\/(?:trasy|karkonosze|izery|rudawy-janowickie|gory-sowie|tatry|bieszczady|swiss-alps|poradnik|o-projekcie)\//.test(url.pathname))return quote(languagePath(url.pathname,language)+url.search+url.hash);
   return value;
  };
  let result=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(_,source)=>{

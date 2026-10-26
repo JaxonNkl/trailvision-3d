@@ -98,5 +98,36 @@
         "sha256": "394e673e96a8a3688cf15f0f35b79a1efad7ef32446504b322c252dd198bc434"
       }
     }
+  },
+  "gory-sowie": {
+    "sourceSha256": "636d3505d16144f7df2d3ce6c1b68d837d8fc619b3682b77d8abc450dac7923b",
+    "originalSize": [
+      5184,
+      3456
+    ],
+    "landscapeSize": [
+      5184,
+      1728
+    ],
+    "files": {
+      "gory-sowie-landscape-1920.webp": {
+        "bytes": 320042,
+        "sha256": "97e8ae7eea1478024f91c50bda8f575e9e97cef1136fe03fda7f432fde87331f"
+      },
+      "gory-sowie-landscape-3840.webp": {
+        "bytes": 978098,
+        "sha256": "62cb5528b8ebdb1df362eeb5f807774e23866d2146f47fd668ebf0b316bb02ee"
+      },
+      "gory-sowie-portrait-960.webp": {
+        "bytes": 248772,
+        "sha256": "ee0f1a7bed4c8c394c5581468f2cd0c3d2cb47aec74b6b7cde3e506903fd4445"
+      }
+    },
+    "crop": {
+      "left": 0,
+      "top": 1728,
+      "width": 5184,
+      "height": 1728
+    }
   }
 }

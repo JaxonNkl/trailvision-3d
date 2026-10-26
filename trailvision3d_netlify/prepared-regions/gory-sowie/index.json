@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "gory-sowie",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 41,
+  "bytes": 9879270,
+  "hash": "44a4f33d4820627322c6dc42b55826ba622c4be330887d4fa83a7e7d4909c720",
+  "expandedBytes": 37746781
+}

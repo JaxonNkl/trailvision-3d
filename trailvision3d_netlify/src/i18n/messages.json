@@ -5550,5 +5550,165 @@
   "Propozycja katalogu TRAILVISION · opracowanie 26 października 2026. Dystans obliczony z lokalnych danych OSM ({{0}}), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
     "TRAILVISION catalogue suggestion · prepared 26 October 2626. Distance calculated from local OSM data ({{0}}), without a field audit. Check the current route and conditions before setting off.",
     "TRAILVISION-Katalogvorschlag · erstellt am 26. Oktober 2026. Entfernung aus lokalen OSM-Daten berechnet ({{0}}), ohne Vor-Ort-Prüfung. Prüfe aktuellen Verlauf und Bedingungen vor dem Aufbruch."
+  ],
+  "Góry Sowie": [
+    "Owl Mountains",
+    "Eulengebirge"
+  ],
+  "GÓRY SOWIE": [
+    "OWL MOUNTAINS",
+    "EULENGEBIRGE"
+  ],
+  "Górach Sowich": [
+    "the Owl Mountains",
+    "dem Eulengebirge"
+  ],
+  "Wielka Sowa · Kalenica · Przełęcz Jugowska": [
+    "Wielka Sowa · Kalenica · Przełęcz Jugowska",
+    "Wielka Sowa · Kalenica · Przełęcz Jugowska"
+  ],
+  "Wielka Sowa, Kalenica i Przełęcz Jugowska.": [
+    "Wielka Sowa, Kalenica and Przełęcz Jugowska.",
+    "Wielka Sowa, Kalenica und Przełęcz Jugowska."
+  ],
+  "Najwyższy szczyt Gór Sowich": [
+    "Highest summit of the Owl Mountains",
+    "Höchster Gipfel des Eulengebirges"
+  ],
+  "Szczyt na grzbiecie Gór Sowich": [
+    "Summit on the Owl Mountains ridge",
+    "Gipfel auf dem Kamm des Eulengebirges"
+  ],
+  "Punkt startowy na przełęczy": [
+    "Starting point at the pass",
+    "Ausgangspunkt am Pass"
+  ],
+  "Wielka Sowa z Sokolca": [
+    "Wielka Sowa from Sokolec",
+    "Wielka Sowa ab Sokolec"
+  ],
+  "Podejście na Wielką Sowę i powrót do Sokolca.": [
+    "Ascent of Wielka Sowa and return to Sokolec.",
+    "Aufstieg zur Wielka Sowa und zurück nach Sokolec."
+  ],
+  "Wielka Sowa z Przełęczy Jugowskiej": [
+    "Wielka Sowa from Przełęcz Jugowska",
+    "Wielka Sowa ab Przełęcz Jugowska"
+  ],
+  "Wyjście grzbietem na Wielką Sowę i powrót na przełęcz.": [
+    "Ridge walk to Wielka Sowa and back to the pass.",
+    "Kammwanderung zur Wielka Sowa und zurück zum Pass."
+  ],
+  "Kalenica z Przełęczy Jugowskiej": [
+    "Kalenica from Przełęcz Jugowska",
+    "Kalenica ab Przełęcz Jugowska"
+  ],
+  "Podejście na Kalenicę i powrót do punktu startu.": [
+    "Walk up to Kalenica and return to the start.",
+    "Aufstieg zur Kalenica und zurück zum Start."
+  ],
+  "Wielka Sowa z Sokolca — trasa piesza": [
+    "Wielka Sowa from Sokolec — walking route",
+    "Wielka Sowa ab Sokolec — Wanderung"
+  ],
+  "Wyjście z Sokolca na Wielką Sowę i powrót do tego samego miejsca.": [
+    "Walk from Sokolec to Wielka Sowa and return to the same place.",
+    "Wanderung von Sokolec zur Wielka Sowa und zurück zum selben Ort."
+  ],
+  "Wariant obejmuje podejście i zejście. Sprawdź profil oraz szacowany czas z przerwami.": [
+    "The route includes ascent and descent. Check the elevation profile and estimated time with breaks.",
+    "Die Tour umfasst Aufstieg und Abstieg. Prüfe Höhenprofil und geschätzte Dauer mit Pausen."
+  ],
+  "Dojazd i dojście do startu zaplanuj oddzielnie. Dostępność wieży nie jest potwierdzana automatycznie.": [
+    "Plan transport and access to the start separately. Tower access is not confirmed automatically.",
+    "Plane Anreise und Zugang zum Start separat. Die Zugänglichkeit des Turms wird nicht automatisch bestätigt."
+  ],
+  "Wielka Sowa z Przełęczy Jugowskiej — pieszo": [
+    "Wielka Sowa from Przełęcz Jugowska — on foot",
+    "Wielka Sowa ab Przełęcz Jugowska — zu Fuß"
+  ],
+  "Przejście z Przełęczy Jugowskiej na Wielką Sowę z powrotem do startu.": [
+    "Walk from Przełęcz Jugowska to Wielka Sowa and return to the start.",
+    "Wanderung von Przełęcz Jugowska zur Wielka Sowa und zurück zum Start."
+  ],
+  "Obejrzyj grzbiet w 3D i porównaj podejścia. Przerwy dolicz do czasu marszu.": [
+    "Preview the ridge in 3D and compare the ascents. Add breaks to walking time.",
+    "Sieh dir den Kamm in 3D an und vergleiche die Anstiege. Ergänze Pausen zur Gehzeit."
+  ],
+  "Parking i warunki na dojściu sprawdź osobno. Plan nie rezerwuje miejsca ani usług.": [
+    "Check parking and approach conditions separately. The plan does not reserve parking or services.",
+    "Prüfe Parkplatz und Zugangsbedingungen separat. Der Plan reserviert weder Parkplätze noch Leistungen."
+  ],
+  "Kalenica z Przełęczy Jugowskiej — trasa piesza": [
+    "Kalenica from Przełęcz Jugowska — walking route",
+    "Kalenica ab Przełęcz Jugowska — Wanderung"
+  ],
+  "Wyjście na Kalenicę i powrót na Przełęcz Jugowską.": [
+    "Walk to Kalenica and return to Przełęcz Jugowska.",
+    "Wanderung zur Kalenica und zurück nach Przełęcz Jugowska."
+  ],
+  "To osobny wariant od wejścia na Wielką Sowę. Cały pokazany dystans obejmuje powrót.": [
+    "This is a separate route from the Wielka Sowa ascent. The full distance shown includes the return.",
+    "Dies ist eine andere Tour als der Aufstieg zur Wielka Sowa. Die gesamte angegebene Strecke umfasst den Rückweg."
+  ],
+  "Nie zakładaj dostępności wieży widokowej. Sprawdź lokalne ograniczenia i warunki przed wyjściem.": [
+    "Do not assume the viewing tower is accessible. Check local restrictions and conditions before setting out.",
+    "Gehe nicht davon aus, dass der Aussichtsturm zugänglich ist. Prüfe örtliche Einschränkungen und Bedingungen vor dem Aufbruch."
+  ],
+  "Wielka Sowa, Kalenica i Przełęcz Jugowska. Wybierz wycieczkę i obejrzyj grzbiet w 3D.": [
+    "Wielka Sowa, Kalenica and Przełęcz Jugowska. Choose a walk and preview the ridge in 3D.",
+    "Wielka Sowa, Kalenica und Przełęcz Jugowska. Wähle eine Wanderung und sieh dir den Kamm in 3D an."
+  ],
+  "Zacznij w Sokolcu lub na Przełęczy Jugowskiej. Porównaj wyjścia na Wielką Sowę i Kalenicę, sprawdź profil, pogodę i czas z przerwami. Graf tego pasma jest oddzielny od pozostałych regionów Sudetów.": [
+    "Start in Sokolec or at Przełęcz Jugowska. Compare walks to Wielka Sowa and Kalenica, check elevation, weather and time including breaks. This range uses a separate graph from other Sudetes regions.",
+    "Starte in Sokolec oder an der Przełęcz Jugowska. Vergleiche Wanderungen zur Wielka Sowa und Kalenica und prüfe Höhenprofil, Wetter und Dauer mit Pausen. Dieses Gebirge nutzt ein separates Wegenetz gegenüber den anderen Sudetenregionen."
+  ],
+  "Widok z Przełęczy Jugowskiej · Góry Sowie": [
+    "View from Przełęcz Jugowska · Owl Mountains",
+    "Blick von der Przełęcz Jugowska · Eulengebirge"
+  ],
+  "Brak automatycznej warstwy zamknięć dla Gór Sowich. Dostępność szlaków pozostaje niepotwierdzona.": [
+    "No automatic closure layer for the Owl Mountains. Trail availability remains unconfirmed.",
+    "Keine automatische Sperrungsebene für das Eulengebirge. Die Zugänglichkeit der Wege bleibt unbestätigt."
+  ],
+  "Porównaj propozycje wycieczek w sześciu pasmach. Tatry, Bieszczady, Karkonosze, Izery, Rudawy Janowickie i Góry Sowie: dystans, punkty i planer 3D.": [
+    "Compare walks in six ranges: Tatras, Bieszczady, Karkonosze, Izery, Rudawy Janowickie and the Owl Mountains. Distances, waypoints and a 3D planner.",
+    "Vergleiche Wanderungen in sechs Gebirgen: Tatra, Bieszczady, Riesengebirge, Isergebirge, Landeshuter Kamm und Eulengebirge. Strecken, Wegpunkte und 3D-Planer."
+  ],
+  "{{0}} propozycji w Karkonoszach, Izerach, Rudawach Janowickich, Górach Sowich, Tatrach i Bieszczadach. Poznaj punkty oraz logistykę, a potem dopasuj plan do siebie.": [
+    "{{0}} route ideas in Karkonosze, Izery, Rudawy Janowickie, the Owl Mountains, Tatras and Bieszczady. Explore the waypoints and logistics, then adapt your plan.",
+    "{{0}} Tourideen im Riesengebirge, Isergebirge, Landeshuter Kamm, Eulengebirge, in der Tatra und den Bieszczady. Prüfe Wegpunkte und Anreise und passe deine Planung an."
+  ],
+  "SUDETY · TATRY · BIESZCZADY · ALPY": [
+    "SUDETES · TATRAS · BIESZCZADY · ALPS",
+    "SUDETEN · TATRA · BIESZCZADY · ALPEN"
+  ],
+  "dzierżoniowski": [
+    "Dzierżoniów County",
+    "Kreis Dzierżoniów"
+  ],
+  "kłodzki": [
+    "Kłodzko County",
+    "Kreis Kłodzko"
+  ],
+  "świdnicki": [
+    "Świdnica County",
+    "Kreis Świdnica"
+  ],
+  "wałbrzyski": [
+    "Wałbrzych County",
+    "Kreis Wałbrzych"
+  ],
+  "ząbkowicki": [
+    "Ząbkowice Śląskie County",
+    "Kreis Ząbkowice Śląskie"
+  ],
+  "TRAILVISION — planer tras górskich i mapa 3D": [
+    "TRAILVISION — mountain route planner and 3D map",
+    "TRAILVISION — Bergtourenplaner und 3D-Karte"
+  ],
+  "Zaplanuj wycieczkę w Sudetach, Tatrach, Bieszczadach i Alpach Szwajcarskich. Porównaj trasy, sprawdź pogodę i obejrzyj swój plan w 3D.": [
+    "Plan a walk in the Sudetes, Tatras, Bieszczady and Swiss Alps. Compare routes, check the weather and preview your plan in 3D.",
+    "Plane eine Wanderung in den Sudeten, der Tatra, den Bieszczady und den Schweizer Alpen. Vergleiche Touren, prüfe das Wetter und sieh deinen Plan in 3D an."
   ]
 }

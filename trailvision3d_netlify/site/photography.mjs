@@ -1,5 +1,6 @@
 // Optimized derivatives retain each photograph's original licence.
 export const REGION_PHOTOS={
+ 'gory-sowie':{author:'Fallaner',file:'Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg',location:'Widok z Przełęczy Jugowskiej · Góry Sowie',width:5184,height:1728,license:'4.0'},
  'rudawy-janowickie':{author:'Pudelek',file:'Rudawy Janowickie, widok z Sokolika 01.jpg',location:'Widok z Sokolika · Rudawy Janowickie',width:3456,height:2304,license:'3.0',licenseType:'by'},
  'swiss-alps':{author:'Oleg.o.lyamin',file:'Lauterbrunnen valley from Wengen.jpg',location:'Dolina Lauterbrunnen z Wengen · Alpy Szwajcarskie',width:4272,height:2403,license:'4.0'},
  izery:{author:'Mars 2002',file:'Jizerka-Panorama-2008.jpg',location:'Jizerka · Góry Izerskie',width:4524,height:1954},

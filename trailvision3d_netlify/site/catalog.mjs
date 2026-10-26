@@ -77,7 +77,21 @@ entries.push(
  'Wariant obejmuje oba szczyty i powrót do startu. Obejrzyj podejścia w 3D.',
  'Na punktach widokowych występują schody i skały. Dostosuj plan do warunków.']
 );
-const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS,...getTripCatalog('rudawy-janowickie').local,...getTripCatalog('tatry').local,...getTripCatalog('bieszczady').local];
+entries.push(
+ ['sowie-sokolec-wielka-sowa','wielka-sowa-z-sokolca','gory-sowie','Wielka Sowa z Sokolca — trasa piesza',
+ 'Wyjście z Sokolca na Wielką Sowę i powrót do tego samego miejsca.',
+ 'Wariant obejmuje podejście i zejście. Sprawdź profil oraz szacowany czas z przerwami.',
+ 'Dojazd i dojście do startu zaplanuj oddzielnie. Dostępność wieży nie jest potwierdzana automatycznie.'],
+ ['sowie-jugowska-wielka-sowa','wielka-sowa-z-przeleczy-jugowskiej','gory-sowie','Wielka Sowa z Przełęczy Jugowskiej — pieszo',
+ 'Przejście z Przełęczy Jugowskiej na Wielką Sowę z powrotem do startu.',
+ 'Obejrzyj grzbiet w 3D i porównaj podejścia. Przerwy dolicz do czasu marszu.',
+ 'Parking i warunki na dojściu sprawdź osobno. Plan nie rezerwuje miejsca ani usług.'],
+ ['sowie-jugowska-kalenica','kalenica-z-przeleczy-jugowskiej','gory-sowie','Kalenica z Przełęczy Jugowskiej — trasa piesza',
+ 'Wyjście na Kalenicę i powrót na Przełęcz Jugowską.',
+ 'To osobny wariant od wejścia na Wielką Sowę. Cały pokazany dystans obejmuje powrót.',
+ 'Nie zakładaj dostępności wieży widokowej. Sprawdź lokalne ograniczenia i warunki przed wyjściem.']
+);
+const trips=[...TRIP_CATALOG,...REGIONAL_TRIPS,...getTripCatalog('gory-sowie').local,...getTripCatalog('rudawy-janowickie').local,...getTripCatalog('tatry').local,...getTripCatalog('bieszczady').local];
 export const PUBLIC_TRIPS=entries.map(([id,slug,region,title,intro,planning,logistics])=>({...trips.find(t=>t.id===id),id,slug,region,title,intro,planning,logistics}));
 export const REGIONS=[{mapRegion:'karkonosze-izery',locative:'Karkonoszach',id:'karkonosze',name:'Karkonosze',lead:'Z Karpacza i Szklarskiej Poręby do schronisk, wodospadów i na grzbiet. Wybierz konkretną propozycję, sprawdź jej przebieg i dopasuj punkty w planerze.',body:'Karkonoskie propozycje różnią się punktem startowym i zakresem wyjścia. Trasa do Samotni nie jest tym samym planem co pętla na Śnieżkę, a wyjście pod Kamieńczyk nie obejmuje automatycznie wejścia na Szrenicę. Na każdej stronie podajemy start, zakończenie i punkty wariantu, żeby łatwiej było je porównać. Sprawdź też dojście z miejsca noclegu — nie każde wyjście zaczyna się w centrum miasta.'},{mapRegion:'karkonosze-izery',locative:'Górach Izerskich',id:'izery',name:'Góry Izerskie',lead:'Świeradów-Zdrój, Stóg Izerski, Smrek i przejście w stronę Szrenicy. Poznaj propozycje z powrotem do startu oraz dłuższy wariant A → B.',body:'W Izerach możesz wybrać wyjście na jeden szczyt, połączyć Stóg Izerski ze Smrekiem lub zaplanować przejście do Karkonoszy. Wariant pieszy na Stóg nie zakłada korzystania z gondoli. Przy trasie A → B sprawdź szczególnie dokładnie dojście do startu, zejście z mety i transport powrotny. Komunikaty jednego zarządcy nie potwierdzają dostępności całego regionu ani czeskiej części trasy.'}];
 
@@ -89,3 +103,5 @@ REGIONS.push(
 REGIONS.push({id:'swiss-alps',mapRegion:'swiss-alps',name:'Alpy Szwajcarskie',locative:'Alpach Szwajcarskich',lead:'Berneński Oberland: zaplanuj przejście po szlakach Jungfrau, Kanderstegu, Adelboden i Meiringen, zobacz teren 3D i zapisz własną trasę.',body:'Routing obejmuje Berneński Oberland: doliny Grindelwaldu i Lauterbrunnen oraz okolice Kanderstegu, Adelboden i Meiringen. To regionalny etap rozszerzenia, nie cała Szwajcaria. Dostępność szlaków, ograniczenia, trudność SAC i zasady psów pozostają niepotwierdzone.'});
 
 REGIONS.push({id:'rudawy-janowickie',mapRegion:'rudawy-janowickie',name:'Rudawy Janowickie',locative:'Rudawach Janowickich',lead:'Skalnik, Sokolik i Krzyżna Góra. Zaplanuj wyjście z Janowic Wielkich i obejrzyj je w 3D.',body:'Wybierz gotową propozycję lub własny start i cel. Sprawdź cały dystans, podejścia i czas z przerwami. Mapa obejmuje Rudawy i ich najbliższe otoczenie; nie łączy tras z sąsiednim regionem Karkonoszy.'});
+
+REGIONS.push({id:'gory-sowie',mapRegion:'gory-sowie',name:'Góry Sowie',locative:'Górach Sowich',lead:'Wielka Sowa, Kalenica i Przełęcz Jugowska. Wybierz wycieczkę i obejrzyj grzbiet w 3D.',body:'Zacznij w Sokolcu lub na Przełęczy Jugowskiej. Porównaj wyjścia na Wielką Sowę i Kalenicę, sprawdź profil, pogodę i czas z przerwami. Graf tego pasma jest oddzielny od pozostałych regionów Sudetów.'});

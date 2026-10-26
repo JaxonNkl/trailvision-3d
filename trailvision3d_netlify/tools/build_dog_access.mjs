@@ -1,7 +1,7 @@
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 // Derive a small, on-demand view of explicit dog tags from existing OSM data.
 // No Overpass calls and no changes to the walking network.
-for(const [id,folder] of [['karkonosze-izery',''],['rudawy-janowickie','rudawy-janowickie/'],['tatry','tatry/'],['bieszczady','bieszczady/']]){
+for(const [id,folder] of [['karkonosze-izery',''],['rudawy-janowickie','rudawy-janowickie/'],['gory-sowie','gory-sowie/'],['tatry','tatry/'],['bieszczady','bieszczady/']]){
  const dir=new URL('../public/data/'+folder,import.meta.url),routing=JSON.parse(readFileSync(new URL('routing.json',dir),'utf8'));
  const records=[];
  for(const file of readdirSync(dir).filter(name=>/^surface-elements-\d+\.json$/.test(name)))for(const way of JSON.parse(readFileSync(new URL(file,dir),'utf8'))){

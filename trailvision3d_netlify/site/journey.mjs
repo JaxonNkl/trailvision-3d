@@ -66,11 +66,11 @@ export const JOURNEY_MESSAGES={
 };
 
 export function homeJourney({regions,trips,cards,regionMap,photoCredit}){
- const summaries={'rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Jungfrau, Kandersteg, Adelboden i Meiringen.'};
+ const summaries={'gory-sowie':'Wielka Sowa, Kalenica i Przełęcz Jugowska.','rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Jungfrau, Kandersteg, Adelboden i Meiringen.'};
  const featured=[trips[1],trips.find(t=>t.id==='tatry-morskie-oko'),trips.find(t=>t.id==='bieszczady-tarnica')];
  const ordered=[...featured,...trips.filter(t=>!featured.includes(t))];
  return `<section class="hero journey-hero" aria-labelledby="journey-title">
- <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> KARKONOSZE · IZERY · RUDAWY · TATRY · BIESZCZADY · ALPY</p>
+ <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> SUDETY · TATRY · BIESZCZADY · ALPY</p>
  <h1>Twoje góry.<br>Twój szlak.<br><em>Twój plan.</em></h1>
  <p class="hero-lead">Odkryj góry. Zaplanuj swój szlak i zobacz go w 3D.</p>
  <div class="hero-actions"><a class="button primary" href="/mapa/">Otwórz planer 3D <span aria-hidden="true">↗</span></a><a class="text-link" href="#pasma">Wybierz góry <span aria-hidden="true">↓</span></a></div>
