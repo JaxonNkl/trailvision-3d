@@ -6,7 +6,7 @@
 
 @media(max-width:700px){.atlas-header{height:112px;grid-template-rows:44px 50px}.mode-nav button{min-height:40px}.map-tools,#panel-toggle,#planning-banner{top:124px}#map-settings{top:172px}}
 .panel-section.planner-shell{border:0}@media(max-width:700px){.panel,#poi-card{bottom:max(28px,env(safe-area-inset-bottom))}.credit{font-size:0;left:auto;right:8px;bottom:4px;max-width:170px;line-height:1.3;white-space:normal;padding:2px 4px;overflow:visible}.credit a{font-size:8px}.cesium-widget-credits{left:10px!important;bottom:2px!important;max-width:190px!important;font-size:7px!important}}
-@media(max-width:700px){.planner-scroll .view-heading .eyebrow,.planner-empty{display:none}.planner-scroll .view-heading{padding-top:8px;padding-bottom:16px}.panel:has(.route-field input:focus,.via-field input:focus,.place-results button:focus){height:calc(100dvh - 145px);max-height:calc(100dvh - 145px)}.panel:has(.route-field input:focus,.via-field input:focus,.place-results button:focus) .plan-summary{display:none}}
+@media(max-width:700px){.planner-scroll .view-heading .eyebrow,.planner-empty{display:none}.planner-scroll .view-heading{padding-top:8px;padding-bottom:16px}.panel:not(.sheet-peek):not(.plan-sheet-summary):has(.route-field input:focus,.via-field input:focus,.place-results button:focus){top:174px;height:auto;max-height:calc(100dvh - 174px - max(18px,env(safe-area-inset-bottom)))}.panel:has(.route-field input:focus,.via-field input:focus,.place-results button:focus) .plan-summary{display:none}}
 
 /* Polish GPX picker: native OS label is deliberately outside the page UI. */
 #gpx-filename{display:block;overflow-wrap:anywhere;color:var(--muted,#a2adae);font-size:12px;margin:8px 0}
@@ -163,7 +163,7 @@
 .swiss-planning-intro{margin:0 0 20px;padding:14px;border:1px solid #83d6bd44;border-radius:14px;background:#83d6bd08}.swiss-coverage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.swiss-coverage-row strong{font-size:12px;line-height:1.5}.swiss-coverage-row button{flex-shrink:0;font-size:11px;padding:8px;min-height:44px}.swiss-category-help,.swiss-access-note{font-size:12px;line-height:1.6;margin:8px 0}.swiss-access-note{color:#e9c47c}.swiss-planning-intro details{font-size:12px;line-height:1.6}.swiss-planning-intro summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer}.swiss-quick-start{margin:0 0 16px}.swiss-quick-start strong{font-size:12px}.swiss-quick-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.swiss-quick-choices button{min-height:44px;font-size:12px;padding:8px 10px;flex:1}.swiss-quick-start[hidden]{display:none}
 
 /* Keep mobile route fields anchored after a suggestion closes the keyboard. */
-@media(max-width:700px){.panel:not(.sheet-peek):has(.route-field input:not(:placeholder-shown),.via-field input:not(:placeholder-shown)){height:calc(100dvh - 145px);max-height:calc(100dvh - 145px)}}
+@media(max-width:700px){.panel:not(.sheet-peek):not(.plan-sheet-summary):has(.route-field input:not(:placeholder-shown),.via-field input:not(:placeholder-shown)){top:174px;height:auto;max-height:calc(100dvh - 174px - max(18px,env(safe-area-inset-bottom)))}}
 
 .map-tool.map-help{text-decoration:none}.map-tool .help-mark{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:13px;font-weight:700;line-height:1}.map-visit-count{font-size:8px;color:#d6dbd3;margin-left:8px;white-space:nowrap}@media(max-width:700px){.map-visit-count{position:fixed;left:10px;bottom:26px;z-index:3;margin:0;padding:3px 6px;border-radius:5px;background:#182221cc;font-size:8px}}
 
@@ -268,3 +268,41 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .mountain-picker-grid{display:block}.mountain-picker-grid .mountain-pick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.mountain-picker-grid .mountain-pick-group>h3{font-size:11px}.mountain-picker-grid .mountain-pick-group+.mountain-pick-group{margin-top:24px}.mountain-picker-grid .mountain-choice strong{font-size:22px}.mountain-picker-grid .mountain-choice small{font-size:12px}
 @media(max-width:700px){#region-picker{top:150px;max-height:calc(100dvh - 174px);overflow:hidden}.mountain-picker-grid .mountain-pick-links{grid-template-columns:1fr}.mountain-picker-grid .mountain-choice strong{font-size:20px}}
 @media(max-height:500px){#region-picker{top:145px;max-height:calc(100dvh - 155px);padding:12px}#region-picker>p{display:none}#region-picker>.popover-heading{padding-bottom:8px}#region-picker .popover-heading h2{font-size:20px}}
+
+.route-share-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#192221;color:#f2efe6;border:1px solid #9ce5ca40;border-radius:20px;padding:24px;box-shadow:0 24px 80px #0008}.route-share-dialog::backdrop{background:#061310b3}.route-share-dialog h2{margin:0 0 16px;font-size:24px}.route-share-dialog p{line-height:1.6;color:#b9c9c5}.route-share-dialog input{width:100%;min-height:44px;margin-bottom:16px}.route-share-qr{width:min(280px,100%);margin:16px auto;background:white}.route-share-qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}.route-share-dialog>.primary-button{margin:0 8px 8px 0}@media(max-height:450px){.route-share-qr{width:170px}.route-share-dialog{padding:16px}}
+
+/* Stable controls and scroll surfaces, with immediate feedback on touch. */
+.planner-scroll,.workspace-pane,.weather-content{overflow-anchor:none;scrollbar-gutter:stable}
+.planner-sheet-nav button:focus-visible,.map-tool:focus-visible,.primary-button:focus-visible,.secondary-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:none){.planner-sheet-nav button:active,.primary-button:active:not(:disabled),.secondary-button:active:not(:disabled){filter:brightness(1.12)}}
+@media(max-width:700px){.planner-detail-actions{gap:8px}.planner-detail-actions button{min-height:46px}.planner-weather .weather-panel>summary{min-height:48px}}
+
+/* Compact actions remain readable without a second mostly empty row. */
+.planner-detail-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planner-detail-actions button{min-width:0;padding:10px 6px;font-size:12px;line-height:1.35;overflow-wrap:normal;min-height:52px}
+@media(max-width:700px){.planner-detail-actions button{min-height:52px}.popover-heading .icon-button{min-width:44px;min-height:44px}}
+
+/* One live message while points are pending, rather than two jumping blocks. */
+.plan-pending:not([hidden])+.plan-feedback{display:none}
+#plan-use{min-height:52px}
+#plan-use[aria-busy=true]::after{content:"";display:inline-block;flex:none;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:route-busy .8s linear infinite}
+@keyframes route-busy{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#plan-use[aria-busy=true]::after{animation:none}}
+
+@media(max-width:700px){
+ #sheet-toggle{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;height:44px;padding:0 14px;flex:none}
+ .sheet-toggle-label{position:absolute;right:14px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.4}
+ .panel.sheet-peek .sheet-toggle-label{display:none}
+ body:has(.panel:not(.sheet-peek):not(.collapsed)) #panel-toggle{display:none}
+}
+
+/* Short landscape screens use one scroll surface instead of clipped fixed rows. */
+@media(max-width:700px) and (max-height:500px){
+ .panel:not(.sheet-peek) .plan-pane{overflow-y:auto;min-height:0}
+ body[data-mode=plan] .panel.plan-sheet-summary .plan-pane{flex:1;min-height:0}
+ .panel:not(.sheet-peek) .planner-shell,.panel:not(.sheet-peek) .planner-body{display:block;flex:none;height:auto;overflow:visible}
+ .panel:not(.sheet-peek) .planner-scroll{overflow:visible;flex:none}
+ .panel:not(.sheet-peek) .plan-summary{flex:none}
+}
+
+@media(min-width:701px){body:has(.panel.collapsed) #panel-toggle{display:flex;position:absolute;left:24px;top:104px;z-index:5;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}}

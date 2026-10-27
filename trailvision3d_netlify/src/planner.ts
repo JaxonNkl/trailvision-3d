@@ -4,7 +4,7 @@ import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from './swissUx.mjs';
 import {PLACES} from '../pilot-szwajcaria/route-copy.mjs';
 import {swissGpx} from '../pilot-szwajcaria/routing.mjs';
 import {ROUTE_COPY} from '../pilot-szwajcaria/route-copy.mjs';
-import {currentLanguage} from './i18n/runtime.mjs';
+import {currentLanguage,t} from './i18n/runtime.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {loadTrailRestrictions,loadDogAccess} from './trailRestrictionsClient';
 import {validDay} from './trailRestrictions.mjs';
@@ -44,7 +44,7 @@ export function createPlanner(options: Options) {
   shell.className = "panel-section planner-shell";
   shell.setAttribute("aria-label","Planowanie trasy");
   shell.innerHTML = `<h2 class="sr-only">Planowanie trasy</h2><div class="planner-body">
- <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p>${activeMountainName()} · ${ACTIVE_REGION.countries||"PL · CZ"}.</p></div>
+ <div class="planner-scroll"><div class="view-heading"><span class="eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</span><h1>Zaplanuj trasę</h1><p id="plan-region-caption" translate="no">${activeMountainName()} · ${t(ACTIVE_REGION.countries||"PL · CZ")}.</p></div>
 <p class="plan-intro">Wpisz start i cel lub wskaż je na mapie.</p>
  <button id="trip-assistant-toggle" class="trip-assistant-entry" type="button" aria-expanded="false">Znajdź wycieczkę dla mnie <span>Czas, kondycja i porównanie wariantów</span></button><section id="trip-assistant-mount" aria-label="Propozycje wycieczek" hidden></section><div id="my-routes-mount"></div>
  <div class="route-fields"><div class="route-field"><span class="field-dot start-dot"></span><div><label for="plan-start-input">START</label><input id="plan-start-input" type="search" placeholder="Skąd wyruszasz?" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="plan-start-results" aria-expanded="false"></div><button id="pick-start" class="icon-button" aria-label="Wybierz start na mapie" title="Wybierz na mapie">${icon('pin')}</button><div id="plan-start-results" class="place-results" role="listbox" aria-label="Wyniki wyszukiwania startu" hidden></div></div>
@@ -63,7 +63,7 @@ export function createPlanner(options: Options) {
  <section id="plan-restrictions-mount" aria-label="Ograniczenia na trasie"></section>
  <div id="plan-profile-mount"></div><section id="trip-brief-mount" aria-label="Odprawa przed wyjściem" hidden></section>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
- <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
+ <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-share" class="secondary-button" disabled>Udostępnij trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
   const banner = document.createElement("div");
   banner.id = "planning-banner";
@@ -160,11 +160,13 @@ export function createPlanner(options: Options) {
     if(!result)presentedTrip=undefined;
     if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;if(!matchMedia('(max-width:700px)').matches)el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
+    (el('plan-share') as HTMLButtonElement).disabled=!result||calculating||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
     el('trip-validation').textContent=!timing?'':!timing.validBreaks?'Podaj pełną liczbę minut przerw od 0 do 1440.':!timing.validDeparture?'Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.':'';
   }
   function refreshPreviewAction(){
     const button=el('plan-use') as HTMLButtonElement,pending=Boolean(pointQueue.pending);
     button.disabled=!result||pending;
+    (el('plan-share') as HTMLButtonElement).disabled=!result||pending||calculating;
     button.setAttribute('aria-busy',String(pending||calculating));
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
@@ -173,6 +175,7 @@ export function createPlanner(options: Options) {
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
+    if(pointQueue.pending)el('plan-pending').textContent=text;
     if(enabled.checked)banner.querySelector("span")!.textContent=text;
   }
   function setPicking(on: boolean) {
@@ -539,6 +542,7 @@ export function createPlanner(options: Options) {
   el('trip-pace').addEventListener('change',timingChanged);
   el('trip-departure').addEventListener('input',timingChanged);
   el('trip-breaks').addEventListener('input',timingChanged);
+  el('plan-share').onclick=()=>{const draft=savedDraft();if(!draft.ready)return;void import('./routeShareUi').then(({showRouteShare})=>showRouteShare(draft,new URLSearchParams(location.search).get('pasmo')||ACTIVE_REGION.id.replace('karkonosze-izery','karkonosze'))).catch(error=>status(error instanceof Error?error.message:String(error)));};
   el('plan-save').onclick=()=>{if(result&&!pointQueue.pending)savedRoutesUi?.beginSave();};
 
   el("plan-export").onclick = () => {
