@@ -6158,5 +6158,45 @@
   "Otwórz planer 3D ↗": [
     "Open the 3D planner ↗",
     "3D-Planer öffnen ↗"
+  ],
+  "Oberland Berneński": [
+    "Bernese Oberland",
+    "Berner Oberland"
+  ],
+  "Wybierz obszar": [
+    "Choose an area",
+    "Gebiet wählen"
+  ],
+  "Wszystkie obszary ↗": [
+    "All areas ↗",
+    "Alle Gebiete ↗"
+  ],
+  "Oberland Berneński i Engadyna. Wybierz obszar Alp Szwajcarskich i zaplanuj trasę w 3D.": [
+    "Bernese Oberland and Engadin. Choose an area of the Swiss Alps and plan a route in 3D.",
+    "Berner Oberland und Engadin. Wähle ein Gebiet der Schweizer Alpen und plane eine Route in 3D."
+  ],
+  "Oberland Berneński i Engadyna · St. Moritz.": [
+    "Bernese Oberland and Engadin · St. Moritz.",
+    "Berner Oberland und Engadin · St. Moritz."
+  ],
+  "Alpy Szwajcarskie — Oberland Berneński i Engadyna 3D | TRAILVISION": [
+    "Swiss Alps — Bernese Oberland and Engadin 3D | TRAILVISION",
+    "Schweizer Alpen — Berner Oberland und Engadin 3D | TRAILVISION"
+  ],
+  "SZWAJCARIA / ALPY": [
+    "SWITZERLAND / ALPS",
+    "SCHWEIZ / ALPEN"
+  ],
+  "Wybierz swój obszar.": [
+    "Choose your area.",
+    "Wähle dein Gebiet."
+  ],
+  "Wybierz Oberland Berneński lub Engadynę. Planowanie działa wewnątrz granic wybranego obszaru, bez łączenia tras między nimi.": [
+    "Choose the Bernese Oberland or Engadin. Routing works within the selected area; routes do not connect the two areas.",
+    "Wähle das Berner Oberland oder das Engadin. Die Planung bleibt innerhalb des gewählten Gebiets; Routen verbinden die beiden Gebiete nicht."
+  ],
+  "Zapisane trasy znajdziesz w „Moich trasach”.": [
+    "Find saved routes in “My routes”.",
+    "Gespeicherte Touren findest du unter „Meine Touren“."
   ]
 }

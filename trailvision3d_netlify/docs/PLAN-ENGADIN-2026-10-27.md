@@ -1,6 +1,6 @@
 # Engadyna — zakres testowego wydania, 27.10.2026
 
-Oddzielny region `swiss-engadin`: St. Moritz, Pontresina, Samedan, Silvaplana i Sils. Granice 9.62–10.08 E / 46.32–46.65 N obejmują Górną Engadynę i otoczenie tych miejscowości; nie całą Gryzonię. Oberland Berneński zachowuje własny graf, wersję i zapisy. Produkcja nie jest objęta tym PR.
+Oddzielny region `swiss-engadin`: St. Moritz, Pontresina, Samedan, Silvaplana i Sils. Granice 9.62–10.08 E / 46.32–46.65 N obejmują Górną Engadynę i otoczenie tych miejscowości; nie całą Gryzonię. Oberland Berneński zachowuje własny graf, wersję i zapisy. W interfejsie oba obszary należą do jednych Alp Szwajcarskich: wspólna karta strony głównej i filtr tras oraz rozwijany wybór obszaru w planerze. Identyfikatory grafów nie są osobnymi pasmami. Produkcja nie jest objęta tym PR.
 
 ## Kolejność
 

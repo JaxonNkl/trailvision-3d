@@ -9,8 +9,8 @@ export const MOUNTAIN_CHOICES=Object.freeze([
  {id:'gory-stolowe',regionId:'gory-stolowe',name:'Góry Stołowe',detail:'Szczeliniec Wielki · Karłów · Pasterka'},
  {id:'masyw-snieznika',regionId:'masyw-snieznika',name:'Masyw Śnieżnika',detail:'Śnieżnik · Czarna Góra · Międzygórze'},
  {id:'tatry',regionId:'tatry',name:'Tatry',detail:'Dolina Kościeliska · Morskie Oko · Kasprowy Wierch'},
- {id:'swiss-engadin',regionId:'swiss-engadin',name:'Engadyna · St. Moritz',detail:'St. Moritz · Pontresina · Samedan · Silvaplana · Sils'},
- {id:'swiss-alps',regionId:'swiss-alps',name:'Alpy Szwajcarskie',detail:'Berneński Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen'},
+ {id:'swiss-engadin',regionId:'swiss-engadin',name:'Engadyna',detail:'St. Moritz · Pontresina · Samedan · Silvaplana · Sils'},
+ {id:'swiss-alps',regionId:'swiss-alps',name:'Oberland Berneński',detail:'Jungfrau · Kandersteg · Adelboden · Meiringen'},
  {id:'bieszczady',regionId:'bieszczady',name:'Bieszczady',detail:'Tarnica · połoniny · Bukowe Berdo'},
 ]);
 

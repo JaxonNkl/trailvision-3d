@@ -6,7 +6,7 @@
  const more=root.querySelector('.route-show-more'),empty=root.querySelector('.route-empty');
  const mobile=matchMedia('(max-width:700px)');let selected='all',expanded=false;
  function render(){
-  const matching=cards.filter(card=>selected==='all'||card.dataset.routeRegion===selected),limit=mobile.matches?3:6;
+  const matching=cards.filter(card=>selected==='all'||(card.dataset.routeRegion===selected||selected==='swiss-alps'&&card.dataset.routeRegion==='swiss-engadin')),limit=mobile.matches?3:6;
   const visible=new Set(expanded?matching:matching.slice(0,limit));
   for(const card of cards)card.hidden=!visible.has(card);
   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.region===selected));

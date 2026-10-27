@@ -24,7 +24,7 @@ test('home and route catalogue keep complete, localized, directly linked content
   }
   const home=pages.get(prefix+'/');
   for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
-  assert.equal((home.match(/loading="lazy"/g)||[]).length,10);
+  assert.equal((home.match(/loading="lazy"/g)||[]).length,9);
   if(language!=='pl')for(const source of Object.keys(JOURNEY_MESSAGES)){
    if(pages.get('/').includes('>'+source+'<'))assert.ok(!home.includes('>'+source+'<'),'Untranslated '+language+': '+source);
   }
@@ -81,11 +81,11 @@ test('section navigation follows scrolling in both directions, including reduced
  f.reduced.matches=true;f.context.scrollY=1700;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),['#trasy']);
  f.context.scrollY=5000;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[]);assert.equal(f.frames.size,0);
 });
-test('guide precedes the planner promotion and all ten compact summaries are localized',()=>{
+test('guide precedes the planner promotion and all nine compact summaries are localized',()=>{
  const pages=sitePages();
  for(const prefix of ['', '/en', '/de']){
   const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="mapa"'));
-  assert.equal((html.match(/class="region-description-short"/g)||[]).length,10);
+  assert.equal((html.match(/class="region-description-short"/g)||[]).length,9);
   if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
  }
 });

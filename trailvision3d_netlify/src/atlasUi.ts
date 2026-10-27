@@ -81,7 +81,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const helpLink=mapTools.querySelector<HTMLAnchorElement>('#map-help')!;helpLink.href=helpLanguage==='pl'?'/poradnik/mapy/':`/${helpLanguage}/poradnik/mapy/`;
  const installButton=document.createElement('button');installButton.type='button';installButton.className='map-tool';installButton.setAttribute('aria-label','Zainstaluj aplikację');installButton.innerHTML=icon('download')+'<span>Zainstaluj</span>';mapTools.append(installButton);initInstallUi(installButton);
  const regionPicker=document.createElement('aside');regionPicker.id='region-picker';regionPicker.hidden=true;regionPicker.setAttribute('aria-label','Wybierz góry');
- regionPicker.innerHTML=`<div class="popover-heading"><h2>Wybierz góry</h2><button id="region-close" class="icon-button" aria-label="Zamknij wybór gór">${icon('close')}</button></div><nav aria-label="Góry" translate="no"></nav><p>Każde pasmo ma osobny plan. Zapisane trasy znajdziesz w „Moich trasach”.</p>`;
+ regionPicker.innerHTML=`<div class="popover-heading"><h2>Wybierz góry</h2><button id="region-close" class="icon-button" aria-label="Zamknij wybór gór">${icon('close')}</button></div><nav aria-label="Góry" translate="no"></nav><p>Zapisane trasy znajdziesz w „Moich trasach”.</p>`;
  const renderMountainChoices=()=>{const nav=regionPicker.querySelector('nav')!;nav.setAttribute('aria-label',t('Góry'));nav.innerHTML=mountainGroupLinks({search:'?lang='+currentLanguage(),activeId:ACTIVE_MOUNTAIN_ID,translate:t});};
  renderMountainChoices();document.addEventListener('trailvision:language',renderMountainChoices);
  document.querySelector('#app')!.append(regionPicker);
