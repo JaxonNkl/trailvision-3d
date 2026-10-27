@@ -1,3 +1,5 @@
+import {gunzipSync} from 'node:zlib';
+import {createSwissGraph,planSwissRoute,validateSwissGraph} from '../pilot-szwajcaria/routing.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {WalkingGraph} from '../src/routing.mjs';
 import {loadBinaryRouting} from '../src/binaryRouting.mjs';
@@ -16,5 +18,13 @@ for(const id of ['karkonosze-izery','gory-sowie','rudawy-janowickie','gory-stolo
   routes[trip.id]={regionId:id,networkVersion:data.version,distance:Math.round(route.distance),outline,maxSnap:Math.round(Math.max(...anchors.map(p=>p.distance)))};
   console.log(trip.id,(route.distance/1000).toFixed(2),'km');
  }
+}
+const swissManifest=JSON.parse(readFileSync(new URL('../pilot-szwajcaria/engadin-manifest.json',import.meta.url)));
+const swissData=validateSwissGraph(JSON.parse(gunzipSync(readFileSync(new URL('../public/data/swiss-pilot/'+swissManifest.file,import.meta.url)))),swissManifest),swissNetwork=createSwissGraph(swissData,'mountain');
+networkVersions['swiss-engadin']=swissData.version;
+for(const trip of PUBLIC_TRIPS.filter(trip=>trip.region==='swiss-engadin')){
+ const route=planSwissRoute(swissNetwork,swissData,trip.points.map(p=>p.point)),step=Math.max(1,Math.ceil(route.points.length/140));
+ routes[trip.id]={regionId:'swiss-engadin',networkVersion:swissData.version,distance:Math.round(route.distance),outline:route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2)),maxSnap:Math.round(Math.max(...route.snapped.map(p=>p.distance)))};
+ console.log(trip.id,(route.distance/1000).toFixed(2),'km');
 }
 writeFileSync(new URL('../site/routes.json',import.meta.url),JSON.stringify({networkVersions,routes},null,2)+'\n');

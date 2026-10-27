@@ -2,7 +2,7 @@
 export const MOUNTAIN_GROUPS=Object.freeze([
  {id:'sudety',name:'Sudety',mountains:['karkonosze','izery','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika']},
  {id:'karpaty',name:'Karpaty',mountains:['tatry','bieszczady']},
- {id:'alpy',name:'Alpy',mountains:['swiss-alps']},
+ {id:'alpy',name:'Alpy',mountains:['swiss-alps','swiss-engadin']},
 ]);
 export function groupMountains(regions){
  const remaining=new Map(regions.map(region=>[region.id,region]));

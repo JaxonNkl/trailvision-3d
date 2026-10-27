@@ -1,3 +1,4 @@
+import {isSwissRegion} from './swissRegions.mjs';
 import {installPopoverDismiss} from './popoverDismiss.mjs';
 import {installPlannerSheet} from './plannerSheet';
 import {languageControl,currentLanguage,t} from './i18n/runtime.mjs';
@@ -21,6 +22,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  languageControl(header.querySelector('.atlas-region')!);
  const refreshRegionCaptions=()=>{
   document.querySelectorAll('[data-region-countries]').forEach(node=>{node.textContent=t(ACTIVE_REGION.countries||'PL · CZ');});
+  document.getElementById('map-region')?.setAttribute('aria-label',t('Pokaż region '+activeMountainName()));
   const caption=document.getElementById('plan-region-caption');if(caption)caption.textContent=activeMountainName()+' · '+t(ACTIVE_REGION.countries||'PL · CZ')+'.';
  };
  refreshRegionCaptions();
@@ -45,6 +47,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const suggestions:Record<string,string[][]>={
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
   izery:[['Stóg Izerski','Szczyt Gór Izerskich'],['Hala Izerska','Polana i schronisko'],['Smrek','Szczyt na granicy polsko-czeskiej']],
+  'swiss-engadin':[['St. Moritz','St. Moritz'],['Pontresina','Pontresina'],['Samedan','Samedan'],['Silvaplana','Silvaplana'],['Sils Maria','Sils Maria']],
   'swiss-alps':[['Grindelwald','Dolina Grindelwaldu'],['Lauterbrunnen','Dolina Lauterbrunnen'],['Kandersteg','Kandersteg'],['Adelboden','Adelboden'],['Meiringen','Meiringen'],['Kleine Scheidegg','Przełęcz między dolinami']],
   'rudawy-janowickie':[['Skalnik','Szczyt Rudaw Janowickich'],['Sokolik','Skały i punkt widokowy'],['Janowice Wielkie','Punkt startowy w Rudawach']],
   'gory-stolowe':[['Szczeliniec Wielki','Najwyższy szczyt Gór Stołowych'],['Karłów','Punkt startowy pod Szczelińcem'],['Pasterka','Miejscowość u stóp Szczelińca']],
@@ -66,7 +69,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  advanced.append(el('terrain-connection-status').parentElement!,layerSection.querySelector('.terrain-controls')!,layerSection.querySelector('.poi-controls')!);
  const legend=layerSection.querySelector('.map-legend')!;basic.append(legend);
  const trails=basic.querySelector<HTMLInputElement>('#osm-trails')!;
- if(ACTIVE_REGION.id!=='swiss-alps')installTrailColorUi(trails);
+ if(!isSwissRegion(ACTIVE_REGION.id))installTrailColorUi(trails);
  else {legend.textContent='Żółty: piesze · czerwony: górskie · niebieski: alpejskie. Kategorie nie są oceną SAC.';for(const id of ['osm-surface','osm-viewpoints']){const control=advanced.querySelector<HTMLInputElement>('#'+id)!;control.disabled=true;control.closest('label')!.hidden=true;} }
  const showLegend=()=>{(legend as HTMLElement).hidden=!trails.checked;};trails.addEventListener('change',showLegend);showLegend();
  const summary=layerSection.querySelector('summary')!;layerSection.replaceChildren(summary,basic,advanced);

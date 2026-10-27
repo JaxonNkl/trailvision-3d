@@ -1,0 +1,136 @@
+{
+  "hiking": {
+    "snaps": [
+      {
+        "name": "St. Moritz",
+        "error": "NO_TRAIL"
+      },
+      {
+        "name": "Pontresina",
+        "distance": 49.47054366108821,
+        "component": 1977
+      },
+      {
+        "name": "Samedan",
+        "distance": 26.34104226932661,
+        "component": 1977
+      },
+      {
+        "name": "Silvaplana",
+        "error": "NO_TRAIL"
+      },
+      {
+        "name": "Sils Maria · Furtschellasbahn",
+        "error": "NO_TRAIL"
+      }
+    ],
+    "routes": [
+      {
+        "a": "St. Moritz",
+        "b": "Pontresina",
+        "error": "NO_TRAIL"
+      },
+      {
+        "a": "Pontresina",
+        "b": "Samedan",
+        "distance": 6182.1659474312755,
+        "up": 11.932071428573408,
+        "down": 97.19857142865067,
+        "categories": [
+          6182.1659474312755,
+          0
+        ],
+        "vertices": 732
+      },
+      {
+        "a": "Samedan",
+        "b": "Silvaplana",
+        "error": "NO_TRAIL"
+      },
+      {
+        "a": "Silvaplana",
+        "b": "Sils Maria · Furtschellasbahn",
+        "error": "NO_TRAIL"
+      }
+    ]
+  },
+  "mountain": {
+    "snaps": [
+      {
+        "name": "St. Moritz",
+        "distance": 148.31010633922162,
+        "component": 11470
+      },
+      {
+        "name": "Pontresina",
+        "distance": 18.45404714204706,
+        "component": 11470
+      },
+      {
+        "name": "Samedan",
+        "distance": 11.058197944642885,
+        "component": 11470
+      },
+      {
+        "name": "Silvaplana",
+        "distance": 20.951057163426487,
+        "component": 11470
+      },
+      {
+        "name": "Sils Maria · Furtschellasbahn",
+        "distance": 50.00694639517075,
+        "component": 11470
+      }
+    ],
+    "routes": [
+      {
+        "a": "St. Moritz",
+        "b": "Pontresina",
+        "distance": 7153.227213332538,
+        "up": 269.6167571428796,
+        "down": 236.57335714285136,
+        "categories": [
+          1099.0572800251864,
+          6054.169933307352
+        ],
+        "vertices": 838
+      },
+      {
+        "a": "Pontresina",
+        "b": "Samedan",
+        "distance": 6187.606017339986,
+        "up": 19.557928571444336,
+        "down": 110.75392857139968,
+        "categories": [
+          4673.109271523705,
+          1514.4967458162762
+        ],
+        "vertices": 594
+      },
+      {
+        "a": "Samedan",
+        "b": "Silvaplana",
+        "distance": 14755.36386722165,
+        "up": 478.0014102560333,
+        "down": 377.6194102562381,
+        "categories": [
+          5362.373750712896,
+          9392.99011650875
+        ],
+        "vertices": 1833
+      },
+      {
+        "a": "Silvaplana",
+        "b": "Sils Maria · Furtschellasbahn",
+        "distance": 5823.123503970402,
+        "up": 147.96836111123412,
+        "down": 154.6194861112101,
+        "categories": [
+          0,
+          5823.123503970402
+        ],
+        "vertices": 747
+      }
+    ]
+  }
+}

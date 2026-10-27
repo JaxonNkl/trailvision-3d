@@ -1,3 +1,4 @@
+import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
 import {installRestrictions} from './restrictionsUi';
@@ -10,7 +11,7 @@ import {t} from './i18n/runtime.mjs';
 import {weatherPlacesIfAvailable} from './weatherData.mjs';
 import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
 import {loadRegionAssets} from "./regionAssets";
-const isSwiss=ACTIVE_REGION.id==='swiss-alps';
+const isSwiss=isSwissRegion(ACTIVE_REGION.id);
 let regionalAssets:any,swissTrailLayer:Cesium.ImageryLayer|undefined;
 let routeHeightsEllipsoidal=true;
 let trailDisplayManifest:any,surfaceDisplayManifest:any;
@@ -1755,8 +1756,8 @@ async function activateTerrain(){
     setTerrainStatus("Wczytywanie rzeźby terenu 3D…");
     const result=await loadTerrain({token,publicService:isSwiss,create:()=>isSwiss?Cesium.CesiumTerrainProvider.fromUrl(regionalAssets.swiss.TERRAIN_URL,{requestVertexNormals:true,credit:"©swisstopo · swissALTI3D / swissALTIRegio"}):Cesium.createWorldTerrainAsync({requestVertexNormals:true}),validate:async(provider:Cesium.TerrainProvider)=>{
       const samples=await Cesium.sampleTerrainMostDetailed(provider,[
-        Cesium.Cartographic.fromDegrees(isSwiss?8.035:15.7397073,isSwiss?46.624:50.7363626),
-        Cesium.Cartographic.fromDegrees(isSwiss?7.947:15.3038222,isSwiss?46.578:50.8910033),
+        Cesium.Cartographic.fromDegrees(ACTIVE_REGION.id==='swiss-engadin'?9.835:isSwiss?8.035:15.7397073,ACTIVE_REGION.id==='swiss-engadin'?46.489:isSwiss?46.624:50.7363626),
+        Cesium.Cartographic.fromDegrees(ACTIVE_REGION.id==='swiss-engadin'?9.795:isSwiss?7.947:15.3038222,ACTIVE_REGION.id==='swiss-engadin'?46.459:isSwiss?46.578:50.8910033),
       ]);
       if(!samples.every(p=>Number.isFinite(p.height)&&p.height>(isSwiss?100:600)&&p.height<(isSwiss?5000:2000)))throw Error("Brak wysokości terenu dla regionu");
     }});
