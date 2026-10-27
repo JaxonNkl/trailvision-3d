@@ -71,10 +71,20 @@ test('native Cesium zoom travels further per small input while retaining proport
   const before={zoomFactor:mobile?2.5:3,maximumMovementRatio:mobile?.06:.075},after={};tuneCameraControls(after,{mobile});
   for(const height of [20,2000,20000])for(const delta of [-8,8]){
    const oldStep=nativeStep(before,height,delta,900),newStep=nativeStep(after,height,delta,900);
-   assert.equal(Math.sign(newStep),Math.sign(delta));assert.ok(Math.abs(newStep)>=Math.abs(oldStep)*1.75);assert.ok(Math.abs(newStep)<=Math.abs(oldStep)*2.1);
+   assert.equal(Math.sign(newStep),Math.sign(delta));assert.ok(Math.abs(newStep)>=Math.abs(oldStep)*(mobile?2.9:1.9));assert.ok(Math.abs(newStep)<=Math.abs(oldStep)*(mobile?3.1:2.1));
   }
-  const fine=nativeStep(after,20,1,900),far=nativeStep(after,2000,1,900);assert.ok(Math.abs(fine)<.15,'One-pixel adjustment near the surface must remain small');assert.ok(far>fine*50);
+  const fine=nativeStep(after,20,1,900),far=nativeStep(after,2000,1,900);assert.ok(Math.abs(fine)<.2,'One-pixel adjustment near the surface must remain small');assert.ok(far>fine*50);
   assert.ok(nativeStep(after,2000,10000,900)<2000*.5,'Large zoom-in impulse stays below half the target distance');
  }
  const desktop={},touch={};tuneCameraControls(desktop);tuneCameraControls(touch,{mobile:true});assert.ok(touch.inertiaZoom<desktop.inertiaZoom);assert.ok(desktop.inertiaZoom<.65);
+});
+
+test('mobile review increases pinch response without changing the accepted desktop behaviour',()=>{
+ const desktop={},touch={};tuneCameraControls(desktop);tuneCameraControls(touch,{mobile:true});
+ const acceptedDesktop={zoomFactor:6,maximumMovementRatio:.075},previousTouch={zoomFactor:4.5,maximumMovementRatio:.06};
+ for(const height of [20,2000,20000])for(const delta of [-8,8]){
+  assert.equal(nativeStep(desktop,height,delta,900),nativeStep(acceptedDesktop,height,delta,900));
+  const ratio=Math.abs(nativeStep(touch,height,delta,844)/nativeStep(previousTouch,height,delta,844));assert.ok(ratio>1.6&&ratio<1.75);
+ }
+ assert.ok(touch.inertiaZoom<.35);assert.equal(desktop.inertiaZoom,.5);
 });
