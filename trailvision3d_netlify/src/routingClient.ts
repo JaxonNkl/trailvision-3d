@@ -3,7 +3,7 @@ import {getRegion,DEFAULT_REGION_ID} from './regionCatalog.mjs';
 // Large graph parsing and route search stay off the map/UI thread.
 export async function createRoutingClient(regionId=DEFAULT_REGION_ID,{signal}:{signal?:AbortSignal}={}){
  const region=getRegion(regionId);
- if(regionId==='swiss-alps')return (await import('./swissRoutingClient')).createSwissRoutingClient({signal});
+ if(['swiss-alps','swiss-engadin'].includes(regionId))return (await import('./swissRoutingClient')).createSwissRoutingClient({signal,regionId});
  if(signal?.aborted)throw Error('Wczytywanie regionu zostało przerwane.');
  const worker=new Worker(new URL('./routingWorker.ts',import.meta.url),{type:'module'});
  const rpc=createWorkerRpc(worker);

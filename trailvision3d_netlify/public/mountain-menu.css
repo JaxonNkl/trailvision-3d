@@ -17,3 +17,7 @@
 
 .mountain-menu-group{margin:0;padding:0}.mountain-menu-group+.mountain-menu-group{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.mountain-menu-group h2{margin:3px 12px;font-size:10px;font-weight:600;line-height:1.6;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.mountain-menu-group>a{transition:none}}
+
+.mountain-menu-planned{padding:10px 12px;color:var(--muted);font-size:12px}.mountain-menu-planned span,.mountain-menu-planned small{display:block}.mountain-menu-planned small{font-size:10px;margin-top:3px}.swiss-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0;max-width:900px}.swiss-area-grid>section{padding:22px;border:1px solid var(--line);border-radius:16px;background:#12231fe8}.swiss-area-grid h2{font-size:23px;margin:0 0 12px}.swiss-area-grid p{font-size:13px;line-height:1.6}.swiss-area-grid .text-link{display:block;margin-top:14px}@media(max-width:700px){.swiss-area-grid{grid-template-columns:1fr}.swiss-area-grid>section{padding:18px}}
+
+.swiss-range-planned{background:#13221b99!important}.swiss-range-planned h2{color:var(--muted)}.swiss-range-status{color:var(--muted);font-size:12px}

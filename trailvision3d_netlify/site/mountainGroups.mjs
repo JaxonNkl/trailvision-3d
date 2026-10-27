@@ -1,1 +1,1 @@
-export {MOUNTAIN_GROUPS,groupMountains} from '../src/mountainGroups.mjs';
+export {MOUNTAIN_GROUPS,groupMountains,groupMountainFamilies,publicMountains} from '../src/mountainGroups.mjs';

@@ -1,7 +1,7 @@
+import {isSwissRegion,swissPlaces,swissQuickIds} from './swissRegions.mjs';
 import {routeWaypointSummary} from './routeSummary.mjs';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT} from './mapPresentation.mjs';
-import {insideSwissPilot,SWISS_BOUNDS,SWISS_UX} from './swissUx.mjs';
-import {PLACES} from '../pilot-szwajcaria/route-copy.mjs';
+import {insideSwissPilot,swissUx} from './swissUx.mjs';
 import {swissGpx} from '../pilot-szwajcaria/routing.mjs';
 import {ROUTE_COPY} from '../pilot-szwajcaria/route-copy.mjs';
 import {currentLanguage,t} from './i18n/runtime.mjs';
@@ -72,15 +72,16 @@ export function createPlanner(options: Options) {
     '<span>Kliknij na mapie, aby dodać punkt trasy.</span><button id="plan-done">Zakończ wybieranie</button>';
   document.querySelector("#app")!.append(banner);
   const el = (id: string) => document.getElementById(id)!;
-  const isSwiss=ACTIVE_REGION.id==='swiss-alps';
+  const PLACES=swissPlaces(ACTIVE_REGION.id);
+  const isSwiss=isSwissRegion(ACTIVE_REGION.id);
   const category=document.createElement('select');category.id='swiss-route-category';
   for(const value of ['mountain','hiking']){const option=document.createElement('option');option.value=value;category.append(option);}
   const swissQuick=document.createElement('section'),quickHeading=document.createElement('strong');
-  const swissCopy=()=>SWISS_UX[currentLanguage() as keyof typeof SWISS_UX]||SWISS_UX.pl;
+  const swissCopy=()=>swissUx(ACTIVE_REGION.id,currentLanguage());
   let coverage:Cesium.Entity|undefined;let updateSwissLabels=()=>{};
   function showCoverage(focus=false){
     const viewer=options.viewer();if(!isSwiss||!viewer)return;
-    const [w,s,e,n]=SWISS_BOUNDS;
+    const [w,s,e,n]=ACTIVE_REGION.bbox;
     if(!coverage)coverage=viewer.entities.add({name:swissCopy().boundary,polyline:{positions:Cesium.Cartesian3.fromDegreesArray([w,s,e,s,e,n,w,n,w,s]),width:2,clampToGround:true,material:Cesium.Color.fromCssColorString('#e9c47c').withAlpha(0.85)}});
     if(focus){options.pause();viewer.camera.flyTo({destination:Cesium.Rectangle.fromDegrees(w,s,e,n),duration:0.7});}
     viewer.scene.requestRender();
@@ -89,13 +90,13 @@ export function createPlanner(options: Options) {
    const mount=el('plan-restrictions-mount'),label=document.createElement('label'),caption=document.createElement('span'),note=document.createElement('p'),link=document.createElement('a'),description=document.createElement('p'),details=document.createElement('details'),summary=document.createElement('summary'),scope=document.createElement('div'),scopeText=document.createElement('strong'),coverageButton=document.createElement('button'),unknown=document.createElement('p');
    mount.className='swiss-planning-intro';mount.setAttribute('translate','no');
    label.className='select-label';label.append(caption,category);description.id='swiss-category-help';description.className='swiss-category-help';category.setAttribute('aria-describedby',description.id);
-   note.className='swiss-routing-note';link.href='https://map.geo.admin.ch/#/map?lang=en&center=2642000,1162000&z=8&topic=ech&layers=ch.swisstopo.swisstlm3d-wanderwege;ch.astra.wanderland-sperrungen_umleitungen';link.target='_blank';link.rel='noopener noreferrer';
+   note.className='swiss-routing-note';link.href='https://map.geo.admin.ch/#/map?lang=en&center=2642000,1162000&z=8&topic=ech&layers=ch.swisstopo.swisstlm3d-wanderwege;ch.astra.wanderland-sperrungen_umleitungen';if(ACTIVE_REGION.id==='swiss-engadin')link.href='https://map.geo.admin.ch/';link.target='_blank';link.rel='noopener noreferrer';
    coverageButton.type='button';coverageButton.id='swiss-coverage';coverageButton.onclick=()=>showCoverage(true);scope.className='swiss-coverage-row';scope.append(scopeText,coverageButton);unknown.className='swiss-access-note';
    details.append(summary,note,link);mount.append(scope,label,description,unknown,details);
    const fields=el('plan-start-input').closest('.route-fields')!;fields.before(mount,swissQuick);swissQuick.className='swiss-quick-start';swissQuick.setAttribute('translate','no');swissQuick.append(quickHeading);
    const choices=document.createElement('div');choices.className='swiss-quick-choices';swissQuick.append(choices);
-   for(const place of PLACES.filter(p=>['grindelwald','lauterbrunnen','wengen','kandersteg','adelboden','meiringen'].includes(p.id))){const button=document.createElement('button');button.type='button';button.dataset.swissPlace=place.id;button.textContent=place.id==='grindelwald'?'Grindelwald':place.name;button.onclick=async()=>{mapSelection.stop();await add(place.point,button.textContent!,points.length?'end':'start');};choices.append(button);}
-   const labels=()=>{const copy=ROUTE_COPY[currentLanguage() as keyof typeof ROUTE_COPY]||ROUTE_COPY.pl,ux=swissCopy();scopeText.textContent=ux.scope;coverageButton.textContent=ux.coverage;caption.textContent=copy.mode;for(const option of category.options)option.textContent=copy[option.value as 'hiking'|'mountain'];description.textContent=ux[category.value as 'hiking'|'mountain'];unknown.textContent=ux.unknown;summary.textContent=ux.details;note.textContent=copy.scope+' '+copy.unknown;link.textContent=currentLanguage()==='de'?'Offizielle Karte':currentLanguage()==='en'?'Official map':'Oficjalna mapa';updateSwissQuick();};
+   for(const place of PLACES.filter(p=>swissQuickIds(ACTIVE_REGION.id).includes(p.id))){const button=document.createElement('button');button.type='button';button.dataset.swissPlace=place.id;button.textContent=place.id==='grindelwald'?'Grindelwald':place.name;button.onclick=async()=>{mapSelection.stop();await add(place.point,button.textContent!,points.length?'end':'start');};choices.append(button);}
+   const labels=()=>{const copy=ROUTE_COPY[currentLanguage() as keyof typeof ROUTE_COPY]||ROUTE_COPY.pl,ux=swissCopy();scopeText.textContent=ux.scope;coverageButton.textContent=ux.coverage;caption.textContent=copy.mode;for(const option of category.options)option.textContent=copy[option.value as 'hiking'|'mountain'];description.textContent=ux[category.value as 'hiking'|'mountain'];unknown.textContent=ux.unknown;summary.textContent=ux.details;note.textContent=(ACTIVE_REGION.id==='swiss-engadin'?ux.scope:copy.scope)+' '+copy.unknown;link.textContent=currentLanguage()==='de'?'Offizielle Karte':currentLanguage()==='en'?'Official map':'Oficjalna mapa';updateSwissQuick();};
    updateSwissLabels=labels;category.addEventListener('change',labels);document.addEventListener('trailvision:language',labels);
    // Run once state has been initialized below; no network request or camera change.
    queueMicrotask(labels);document.addEventListener('atlas:places-ready',()=>showCoverage());
@@ -474,7 +475,7 @@ export function createPlanner(options: Options) {
     show = true,
     current:()=>boolean = ()=>true,
   ) {
-    if(isSwiss&&!insideSwissPilot(point)){status(swissCopy().outside);return false;}
+    if(isSwiss&&!insideSwissPilot(point,ACTIVE_REGION.id)){status(swissCopy().outside);return false;}
     const target=editingIndex,id=++choice;
     if(role==='edit'&&target===undefined){status('Wybierz punkt, który chcesz zmienić.');return false;}
     if(!options.viewer()){status('Poczekaj na uruchomienie mapy.');return false;}

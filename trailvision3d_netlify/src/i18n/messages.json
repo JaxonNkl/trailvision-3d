@@ -1,4 +1,48 @@
 {
+  "ENGADYNA · ST. MORITZ": [
+    "ENGADIN · ST. MORITZ",
+    "ENGADIN · ST. MORITZ"
+  ],
+  "Przebieg wyznaczony z lokalnej sieci swissTLM3D. Schemat nie jest mapą do nawigacji.": [
+    "Route calculated on the local swissTLM3D network. The diagram is not a navigation map.",
+    "Verlauf aus dem lokalen swissTLM3D-Wegnetz berechnet. Die Skizze ist keine Navigationskarte."
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 27 października 2026. Dystans obliczony z lokalnych danych swissTLM3D ({{0}}), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 27 October 2026. Distance calculated on local swissTLM3D data ({{0}}), without field verification. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 27. Oktober 2026. Distanz aus lokalen swissTLM3D-Daten berechnet ({{0}}), ohne Prüfung vor Ort. Aktuellen Verlauf und Verhältnisse vor dem Aufbruch prüfen."
+  ],
+  "Marsz: ok. {{0}} · przerwy: {{1}}. Czas przybliżony; nie uwzględnia warunków na szlaku.": [
+    "Walking: approx. {{0}} · breaks: {{1}}. Estimated time; trail conditions are not included.",
+    "Gehzeit: ca. {{0}} · Pausen: {{1}}. Geschätzte Dauer; Wegverhältnisse sind nicht berücksichtigt."
+  ],
+  "Otwarta: {{0}} Ten plan jest już zapisany. Zmień nazwę, aby zapisać kopię.": [
+    "Open: {{0}} This plan is already saved. Change its name to save a copy.",
+    "Geöffnet: {{0}} Dieser Plan ist bereits gespeichert. Ändere den Namen, um eine Kopie zu speichern."
+  ],
+  "{{0}} etap · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} · zapis {{5}}": [
+    "{{0}} leg · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} · saved {{5}}",
+    "{{0}} Abschnitt · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} · gespeichert {{5}}"
+  ],
+  "{{0}} etap · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} (niepełne wysokości) · zapis {{5}}": [
+    "{{0}} leg · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} (incomplete heights) · saved {{5}}",
+    "{{0}} Abschnitt · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} (unvollständige Höhen) · gespeichert {{5}}"
+  ],
+  "{{0}} etapy · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} · zapis {{5}}": [
+    "{{0}} legs · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} · saved {{5}}",
+    "{{0}} Abschnitte · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} · gespeichert {{5}}"
+  ],
+  "{{0}} etapy · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} (niepełne wysokości) · zapis {{5}}": [
+    "{{0}} legs · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} (incomplete heights) · saved {{5}}",
+    "{{0}} Abschnitte · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} (unvollständige Höhen) · gespeichert {{5}}"
+  ],
+  "{{0}} etapów · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} · zapis {{5}}": [
+    "{{0}} legs · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} · saved {{5}}",
+    "{{0}} Abschnitte · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} · gespeichert {{5}}"
+  ],
+  "{{0}} etapów · {{1}} km · ok. {{2}} z przerwami · wyjście {{3}} · dotarcie ok. {{4}} (niepełne wysokości) · zapis {{5}}": [
+    "{{0}} legs · {{1}} km · approx. {{2}} including breaks · departure {{3}} · arrival approx. {{4}} (incomplete heights) · saved {{5}}",
+    "{{0}} Abschnitte · {{1}} km · ca. {{2}} mit Pausen · Start {{3}} · Ankunft ca. {{4}} (unvollständige Höhen) · gespeichert {{5}}"
+  ],
   "(bez podejść i zejść)": [
     "(excluding ascent and descent)",
     "(ohne Auf- und Abstiege)"
@@ -6054,5 +6098,161 @@
   "Berneński Oberland": [
     "Bernese Oberland",
     "Berner Oberland"
+  ],
+  "Engadyna · St. Moritz": [
+    "Engadin · St. Moritz",
+    "Engadin · St. Moritz"
+  ],
+  "CH · Engadyna": [
+    "CH · Engadin",
+    "CH · Engadin"
+  ],
+  "Engadyna": [
+    "Engadin",
+    "Engadin"
+  ],
+  "Engadynie": [
+    "the Engadin",
+    "Engadin"
+  ],
+  "St. Moritz, Pontresina, Samedan, Silvaplana i Sils.": [
+    "St. Moritz, Pontresina, Samedan, Silvaplana and Sils.",
+    "St. Moritz, Pontresina, Samedan, Silvaplana und Sils."
+  ],
+  "Silvaplana i jezioro Silvaplana · Engadyna": [
+    "Silvaplana and Lake Silvaplana · Engadin",
+    "Silvaplana und Silvaplanersee · Engadin"
+  ],
+  "Engadyna — St. Moritz, Pontresina i jeziora w 3D | TRAILVISION": [
+    "Engadin — St. Moritz, Pontresina and lakes in 3D | TRAILVISION",
+    "Engadin — St. Moritz, Pontresina und Seen in 3D | TRAILVISION"
+  ],
+  "SZWAJCARIA / ENGADYNA": [
+    "SWITZERLAND / ENGADIN",
+    "SCHWEIZ / ENGADIN"
+  ],
+  "Od jezior po górskie szlaki.": [
+    "From lakes to mountain trails.",
+    "Von Seen zu Bergwanderwegen."
+  ],
+  "St. Moritz, Pontresina, Samedan, Silvaplana i Sils. Zaplanuj trasę po lokalnych szlakach, sprawdź profil i zobacz Engadynę w 3D.": [
+    "St. Moritz, Pontresina, Samedan, Silvaplana and Sils. Plan a route on local trails, check the elevation profile and explore the Engadin in 3D.",
+    "St. Moritz, Pontresina, Samedan, Silvaplana und Sils. Plane eine Route auf lokalen Wegen, prüfe das Höhenprofil und entdecke das Engadin in 3D."
+  ],
+  "Planowanie obejmuje Górną Engadynę w granicach pokazanych w planerze. Szlaki alpejskie i odcinki przecinające maskę lodowców są wyłączone. Dostępność, kierunkowe ograniczenia piesze, SAC i zasady psów pozostają niepotwierdzone.": [
+    "Routing covers the Upper Engadin within the boundary shown in the planner. Alpine trails and sections intersecting the glacier mask are excluded. Access, walking direction restrictions, SAC grades and dog access remain unconfirmed.",
+    "Die Planung umfasst das Oberengadin innerhalb der im Planer gezeigten Grenze. Alpinwanderwege und Abschnitte, die die Gletschermaske schneiden, sind ausgeschlossen. Begehbarkeit, Richtungsregeln für Fussgänger, SAC-Grade und Hunderegeln bleiben unbestätigt."
+  ],
+  "Przejście między miejscowościami i pieszy powrót. Sprawdź pełny profil oraz czas z przerwami.": [
+    "Walk between towns and return on foot. Check the full profile and time including breaks.",
+    "Wanderung zwischen Ortschaften mit Rückweg zu Fuss. Prüfe das gesamte Profil und die Dauer mit Pausen."
+  ],
+  "Punkty łączy lokalny graf swissTLM3D. Kategorie piesze i górskie nie są oceną SAC.": [
+    "Points are connected using the local swissTLM3D network. Hiking and mountain categories are not SAC grades.",
+    "Die Punkte werden über das lokale swissTLM3D-Wegnetz verbunden. Wander- und Bergwanderkategorien sind keine SAC-Grade."
+  ],
+  "Dostępność szlaków i zasady psów są niepotwierdzone. Dojazd i przerwy zaplanuj osobno.": [
+    "Trail and dog access are unconfirmed. Plan transport and breaks separately.",
+    "Begehbarkeit und Hunderegeln sind unbestätigt. Anreise und Pausen separat planen."
+  ],
+  "Otwórz planer 3D ↗": [
+    "Open the 3D planner ↗",
+    "3D-Planer öffnen ↗"
+  ],
+  "Oberland Berneński": [
+    "Bernese Oberland",
+    "Berner Oberland"
+  ],
+  "Wybierz obszar": [
+    "Choose an area",
+    "Gebiet wählen"
+  ],
+  "Wszystkie obszary ↗": [
+    "All areas ↗",
+    "Alle Gebiete ↗"
+  ],
+  "Oberland Berneński i Engadyna. Wybierz obszar Alp Szwajcarskich i zaplanuj trasę w 3D.": [
+    "Bernese Oberland and Engadin. Choose an area of the Swiss Alps and plan a route in 3D.",
+    "Berner Oberland und Engadin. Wähle ein Gebiet der Schweizer Alpen und plane eine Route in 3D."
+  ],
+  "Oberland Berneński i Engadyna · St. Moritz.": [
+    "Bernese Oberland and Engadin · St. Moritz.",
+    "Berner Oberland und Engadin · St. Moritz."
+  ],
+  "Alpy Szwajcarskie — Oberland Berneński i Engadyna 3D | TRAILVISION": [
+    "Swiss Alps — Bernese Oberland and Engadin 3D | TRAILVISION",
+    "Schweizer Alpen — Berner Oberland und Engadin 3D | TRAILVISION"
+  ],
+  "SZWAJCARIA / ALPY": [
+    "SWITZERLAND / ALPS",
+    "SCHWEIZ / ALPEN"
+  ],
+  "Wybierz swój obszar.": [
+    "Choose your area.",
+    "Wähle dein Gebiet."
+  ],
+  "Wybierz Oberland Berneński lub Engadynę. Planowanie działa wewnątrz granic wybranego obszaru, bez łączenia tras między nimi.": [
+    "Choose the Bernese Oberland or Engadin. Routing works within the selected area; routes do not connect the two areas.",
+    "Wähle das Berner Oberland oder das Engadin. Die Planung bleibt innerhalb des gewählten Gebiets; Routen verbinden die beiden Gebiete nicht."
+  ],
+  "Zapisane trasy znajdziesz w „Moich trasach”.": [
+    "Find saved routes in “My routes”.",
+    "Gespeicherte Touren findest du unter „Meine Touren“."
+  ],
+  "Alpy Berneńskie": [
+    "Bernese Alps",
+    "Berner Alpen"
+  ],
+  "Alpy Glarneńskie": [
+    "Glarus Alps",
+    "Glarner Alpen"
+  ],
+  "Alpy Lepontyńskie": [
+    "Lepontine Alps",
+    "Lepontinische Alpen"
+  ],
+  "Alpy Livigno": [
+    "Livigno Alps",
+    "Livigno-Alpen"
+  ],
+  "Alpy Retyckie": [
+    "Rhaetian Alps",
+    "Rätische Alpen"
+  ],
+  "Alpy Pennińskie": [
+    "Pennine Alps",
+    "Walliser Alpen"
+  ],
+  "Masyw Mont Blanc": [
+    "Mont Blanc massif",
+    "Mont-Blanc-Massiv"
+  ],
+  "W przygotowaniu": [
+    "In preparation",
+    "In Vorbereitung"
+  ],
+  "Dostępny obszar: Oberland Berneński": [
+    "Available area: Bernese Oberland",
+    "Verfügbares Gebiet: Berner Oberland"
+  ],
+  "Dostępny obszar: Engadyna · St. Moritz": [
+    "Available area: Engadin · St. Moritz",
+    "Verfügbares Gebiet: Engadin · St. Moritz"
+  ],
+  "Odkryj pasma Alp Szwajcarskich. Planowanie jest dostępne w Oberlandzie Berneńskim i Engadynie.": [
+    "Explore the mountain ranges of the Swiss Alps. Routing is available in the Bernese Oberland and Engadin.",
+    "Entdecke die Gebirgsgruppen der Schweizer Alpen. Die Routenplanung ist im Berner Oberland und im Engadin verfügbar."
+  ],
+  "Alpy Szwajcarskie — pasma, trasy i mapa 3D | TRAILVISION": [
+    "Swiss Alps — mountain ranges, routes and 3D map | TRAILVISION",
+    "Schweizer Alpen — Gebirgsgruppen, Routen und 3D-Karte | TRAILVISION"
+  ],
+  "Wybierz swoje pasmo.": [
+    "Choose your mountain range.",
+    "Wähle deine Gebirgsgruppe."
+  ],
+  "Pasma Alp · dostępne mapy Oberlandu i Engadyny.": [
+    "Alpine ranges · maps available for Oberland and Engadin.",
+    "Alpengruppen · Karten für Oberland und Engadin verfügbar."
   ]
 }

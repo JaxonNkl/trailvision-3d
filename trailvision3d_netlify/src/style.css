@@ -306,3 +306,5 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 }
 
 @media(min-width:701px){body:has(.panel.collapsed) #panel-toggle{display:flex;position:absolute;left:24px;top:104px;z-index:5;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}}
+
+.mountain-pick-planned{min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#ffffff03}.mountain-pick-planned strong{display:block;font-size:14px;font-weight:500;color:var(--muted)}.mountain-pick-planned small{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.mountain-picker-grid .mountain-pick-planned{padding:20px}.mountain-picker-grid .mountain-pick-planned strong{font-size:21px}

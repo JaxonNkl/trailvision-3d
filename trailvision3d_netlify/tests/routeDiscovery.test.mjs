@@ -31,7 +31,7 @@ test('each range shows only its own ideas, resets expansion and exposes exactly 
   assert.ok(f.visible().every(card=>card.dataset.routeRegion===region));assert.equal(f.empty.hidden,true);
   assert.deepEqual(f.buttons.filter(b=>b.attributes['aria-pressed']==='true').map(b=>b.dataset.region),[region]);
  }
- f.choose('swiss-alps');assert.equal(f.visible().length,0);assert.equal(f.empty.hidden,false);assert.equal(f.more.hidden,true);assert.equal(f.total.textContent,'0');
+ f.choose('swiss-alps');const swiss=PUBLIC_TRIPS.filter(t=>['swiss-alps','swiss-engadin'].includes(t.region));assert.equal(f.visible().length,Math.min(3,swiss.length));assert.equal(f.empty.hidden,Boolean(swiss.length));assert.equal(f.more.hidden,swiss.length<=3);assert.equal(f.total.textContent,String(swiss.length));assert.ok(f.visible().every(c=>['swiss-alps','swiss-engadin'].includes(c.dataset.routeRegion)));
  f.choose('all');assert.equal(f.visible().length,3);assert.equal(f.empty.hidden,true);
 });
 test('desktop limit is six and resizing respects an explicitly expanded list',()=>{

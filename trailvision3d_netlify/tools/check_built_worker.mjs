@@ -16,6 +16,7 @@ const cases={
  'gory-sowie':{a:[16.4731325,50.6543708],b:[16.4855556,50.6802778],min:3000,max:4000},
  tatry:{a:[19.9805,49.2695],b:[20.0066,49.2433],min:4000,max:5500},
  bieszczady:{a:[22.6808,49.0658],b:[22.7265,49.0744],min:4000,max:5500},
+ 'swiss-engadin':{a:[9.83533859,46.48878479],b:[9.90154743,46.49477768],min:6500,max:8000,swiss:true},
  'swiss-alps':{a:[7.6756,46.495],b:[7.5628,46.4935],min:10000,max:35000,swiss:true},
 };
 const route=cases[regionId];assert.ok(route,'Unsupported test region');
@@ -42,7 +43,7 @@ try{
  if(!route.swiss){const unknown=await receive(10,{id:10,method:'load',args:['not-prepared']});assert.match(unknown.error,/jeszcze dostępny/);assert.equal((await receive(11,{id:11,method:'readCount'})).result,0,'Unknown regions must not download the default graph');}
  const loaded=await receive(1,{id:1,method:'load',args:[regionId]});
  if(corrupt){assert.match(loaded.error,/niekompletne|nieaktualne/);console.log('Built worker: mismatched data hash rejected — OK');}else{assert.equal(loaded.result.regionId,regionId);
- if(route.swiss){const a=await receive(2,{id:2,method:'nearest',args:[route.a,'mountain']}),b=await receive(3,{id:3,method:'nearest',args:[route.b,'mountain']});const plan=await receive(4,{id:4,method:'planIds',args:[[a.result.id,b.result.id],'mountain']});assert.ok(plan.result.distance>route.min&&plan.result.distance<route.max);assert.equal(plan.result.elevationDatum,'LN02');assert.equal(plan.result.hasElevation,true);assert.ok(plan.result.points.every(p=>p.length===3&&Number.isFinite(p[2])));assert.equal((await receive(5,{id:5,method:'nearest',args:[[9,47],'mountain']})).error,'OUTSIDE');assert.equal((await receive(6,{id:6,method:'readCount'})).result,1);console.log('Built Swiss worker: Berner Oberland, source snapping, route '+Math.round(plan.result.distance)+' m, LN02 heights, bounded graph — OK');}
+ if(route.swiss){const a=await receive(2,{id:2,method:'nearest',args:[route.a,'mountain']}),b=await receive(3,{id:3,method:'nearest',args:[route.b,'mountain']});const plan=await receive(4,{id:4,method:'planIds',args:[[a.result.id,b.result.id],'mountain']});assert.ok(plan.result.distance>route.min&&plan.result.distance<route.max);assert.equal(plan.result.elevationDatum,'LN02');assert.equal(plan.result.hasElevation,true);assert.ok(plan.result.points.every(p=>p.length===3&&Number.isFinite(p[2])));assert.equal((await receive(5,{id:5,method:'nearest',args:[[9,47],'mountain']})).error,'OUTSIDE');assert.equal((await receive(6,{id:6,method:'readCount'})).result,1);console.log('Built Swiss worker: '+regionId+', source snapping, route '+Math.round(plan.result.distance)+' m, LN02 heights, bounded graph — OK');}
  else {
  const a=await receive(2,{id:2,method:'nearest',args:[route.a]});
  const b=await receive(3,{id:3,method:'nearest',args:[route.b]});

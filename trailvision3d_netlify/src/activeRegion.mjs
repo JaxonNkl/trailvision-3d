@@ -13,7 +13,8 @@ export function activeMountainId(search=currentSearch()){
 }
 export function activeMountainName(search=currentSearch()){
  const id=activeMountainId(search),choice=MOUNTAIN_CHOICES.find(item=>item.id===id);
- return t(choice?.name||regionFromSearch(search).name);
+ const name=t(choice?.name||regionFromSearch(search).name);
+ return ['swiss-alps','swiss-engadin'].includes(id)?t('Alpy Szwajcarskie')+' · '+name:name;
 }
 export function regionUrl(id){
  getRegion(id);const params=new URLSearchParams({region:id});

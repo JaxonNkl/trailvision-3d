@@ -1,0 +1,42 @@
+[
+  {
+    "id": "st-moritz",
+    "name": "St. Moritz",
+    "point": [
+      9.83533859,
+      46.48878479
+    ]
+  },
+  {
+    "id": "pontresina",
+    "name": "Pontresina",
+    "point": [
+      9.90154743,
+      46.49477768
+    ]
+  },
+  {
+    "id": "samedan",
+    "name": "Samedan",
+    "point": [
+      9.87217712,
+      46.5347023
+    ]
+  },
+  {
+    "id": "silvaplana",
+    "name": "Silvaplana",
+    "point": [
+      9.79501629,
+      46.45911026
+    ]
+  },
+  {
+    "id": "sils",
+    "name": "Sils Maria · Furtschellasbahn",
+    "point": [
+      9.7740078,
+      46.43273544
+    ]
+  }
+]
