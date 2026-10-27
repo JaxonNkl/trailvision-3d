@@ -304,3 +304,5 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
  .panel:not(.sheet-peek) .planner-scroll{overflow:visible;flex:none}
  .panel:not(.sheet-peek) .plan-summary{flex:none}
 }
+
+@media(min-width:701px){body:has(.panel.collapsed) #panel-toggle{display:flex;position:absolute;left:24px;top:104px;z-index:5;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}}
