@@ -38,6 +38,6 @@ test('Karkonosze and Izery stay separate map choices while sharing their verifie
   if(previous)Object.defineProperty(globalThis,'location',previous);else delete globalThis.location;
  }
  const atlas=readFileSync(new URL('../src/atlasUi.ts',import.meta.url),'utf8');
- assert.ok(atlas.includes('MOUNTAIN_CHOICES.map(choice=>'));
- assert.ok(atlas.includes("choice.id===ACTIVE_MOUNTAIN_ID?"));
+ assert.ok(atlas.includes('mountainGroupLinks({')); 
+ assert.ok(atlas.includes("activeId:ACTIVE_MOUNTAIN_ID"));
 });

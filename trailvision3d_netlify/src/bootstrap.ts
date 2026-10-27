@@ -1,15 +1,18 @@
 import './style.css';
 import './install';
-import {MOUNTAIN_CHOICES,needsMountainChoice,mountainUrl} from './mapEntry.mjs';
+import {needsMountainChoice} from './mapEntry.mjs';
+import {mountainGroupLinks} from './mountainPicker.mjs';
 import {activeMountainName} from './activeRegion.mjs';
-import {initializeLanguage,languageControl} from './i18n/runtime.mjs';
+import {initializeLanguage,languageControl,t} from './i18n/runtime.mjs';
 async function boot(){
 await initializeLanguage();
 const root=document.querySelector<HTMLDivElement>('#app')!;
 root.dataset.shellReadyMs=String(Math.round(performance.now()));
 if(needsMountainChoice(location.search)){
- root.innerHTML='<section class="startup mountain-entry"><div class="startup-logo">△ TRAILVISION</div><p>Twój szlak zaczyna się od wyboru.</p><button type="button" id="choose-mountains">Wybierz pasmo</button><a href="/">Wróć do strony głównej</a></section><dialog class="mountain-picker" aria-labelledby="mountain-title" aria-describedby="mountain-description"><a class="mountain-picker-back" href="/" aria-label="Zamknij i wróć do strony głównej">×</a><p class="mountain-picker-eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</p><h1 id="mountain-title">Dokąd ruszamy?</h1><p id="mountain-description">Wybierz pasmo, w którym chcesz zaplanować wycieczkę.</p><nav class="mountain-picker-grid" aria-label="Wybierz pasmo górskie">'+MOUNTAIN_CHOICES.map((choice,index)=>'<a class="mountain-choice mountain-choice-'+choice.id+'" href="'+mountainUrl(choice.id,location.search,location.hash).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"><span class="mountain-choice-number">0'+(index+1)+' / ODKRYWAJ</span><strong>'+choice.name+'</strong><span>'+choice.detail+'</span><b aria-hidden="true">↗</b></a>').join('')+'</nav><p class="mountain-picker-note">Pasmo możesz później zmienić w mapie. Twoje zapisane trasy zostają z Tobą.</p></dialog>';
+ root.innerHTML='<section class="startup mountain-entry"><div class="startup-logo">△ TRAILVISION</div><p>Twój szlak zaczyna się od wyboru.</p><button type="button" id="choose-mountains">Wybierz góry</button><a href="/">Wróć do strony głównej</a></section><dialog class="mountain-picker" aria-labelledby="mountain-title" aria-describedby="mountain-description"><a class="mountain-picker-back" href="/" aria-label="Zamknij i wróć do strony głównej">×</a><p class="mountain-picker-eyebrow">TWÓJ SZLAK. TWOJE TEMPO.</p><h1 id="mountain-title">Dokąd ruszamy?</h1><p id="mountain-description">Wybierz pasmo, w którym chcesz zaplanować wycieczkę.</p><nav class="mountain-picker-grid" aria-label="Wybierz góry" translate="no"></nav><p class="mountain-picker-note">Pasmo możesz później zmienić w mapie. Twoje zapisane trasy zostają z Tobą.</p></dialog>';
  const dialog=root.querySelector<HTMLDialogElement>('dialog')!;
+ const renderChoices=()=>{const nav=dialog.querySelector('nav')!;nav.setAttribute('aria-label',t('Wybierz góry'));nav.innerHTML=mountainGroupLinks({search:location.search,hash:location.hash,translate:t,variant:'cards'});};
+ renderChoices();document.addEventListener('trailvision:language',renderChoices);
  dialog.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
   const links=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button,select'));
