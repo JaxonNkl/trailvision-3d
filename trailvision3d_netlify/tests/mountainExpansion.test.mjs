@@ -17,11 +17,11 @@ test('grouped navigation preserves every available range exactly once and reject
 test('group headings and all destination links follow each public page language',()=>{
  for(const [path,html] of sitePages()){
   const language=path.startsWith('/en/')?'en':path.startsWith('/de/')?'de':'pl';
-  const titles={pl:['Sudety','Karpaty','Alpy'],en:['Sudetes','Carpathians','Alps'],de:['Sudeten','Karpaten','Alpen']}[language];
-  const panel=html.match(/<div class="mountain-menu-panel">([\s\S]*?)<\/div>/)?.[1];
+  const titles={pl:['Sudety','Karpaty','Alpy Szwajcarskie'],en:['Sudetes','Carpathians','Swiss Alps'],de:['Sudeten','Karpaten','Schweizer Alpen']}[language];
+  const panel=html.match(/<div class="mountain-menu-panel">([\s\S]*?)<a class="mountain-menu-all"/)?.[1];
   assert.ok(panel,path);
   for(const title of titles)assert.ok(panel.includes('>'+title+'</h2>'),path+' '+title);
-  for(const region of publicRegions)assert.ok(panel.includes('href="'+(language==='pl'?'':'/'+language)+'/'+region.id+'/"'),path+' '+region.id);
+  const links=[...panel.matchAll(/href="([^"]+)"/g)].map(match=>new URL(match[1],'https://trailvision.pl').pathname);for(const region of publicRegions)assert.ok(links.includes((language==='pl'?'':'/'+language)+'/'+region.id+'/'),path+' '+region.id);
  }
 });
 

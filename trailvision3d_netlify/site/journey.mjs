@@ -68,7 +68,7 @@ export const JOURNEY_MESSAGES={
 
 export function homeJourney({regions,trips,cards,regionMap,photoCredit}){
  regions=publicMountains(regions);
- const summaries={'swiss-engadin':'St. Moritz, Pontresina, Samedan, Silvaplana i Sils.','gory-stolowe':'Szczeliniec Wielki, Karłów i Pasterka.','masyw-snieznika':'Śnieżnik, Czarna Góra i Międzygórze.','gory-sowie':'Wielka Sowa, Kalenica i Przełęcz Jugowska.','rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Oberland Berneński i Engadyna · St. Moritz.'};
+ const summaries={'swiss-engadin':'St. Moritz, Pontresina, Samedan, Silvaplana i Sils.','gory-stolowe':'Szczeliniec Wielki, Karłów i Pasterka.','masyw-snieznika':'Śnieżnik, Czarna Góra i Międzygórze.','gory-sowie':'Wielka Sowa, Kalenica i Przełęcz Jugowska.','rudawy-janowickie':'Skalnik, Sokolik i Krzyżna Góra.','karkonosze':'Schroniska, wodospady i górskie grzbiety.','izery':'Świeradów-Zdrój, Stóg Izerski i Hala Izerska.','tatry':'Doliny, jeziora i wysokogórskie szlaki.','bieszczady':'Połoniny, Tarnica i Bukowe Berdo.','swiss-alps':'Pasma Alp · dostępne mapy Oberlandu i Engadyny.'};
  const featured=[trips[1],trips.find(t=>t.id==='tatry-morskie-oko'),trips.find(t=>t.id==='bieszczady-tarnica')];
  const ordered=[...featured,...trips.filter(t=>!featured.includes(t))];
  return `<section class="hero journey-hero" aria-labelledby="journey-title">

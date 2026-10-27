@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {groupMountains} from '../src/mountainGroups.mjs';
+import {groupMountains,groupMountainFamilies} from '../src/mountainGroups.mjs';
 import {MOUNTAIN_CHOICES} from '../src/mapEntry.mjs';
 import {mountainGroupLinks} from '../src/mountainPicker.mjs';
 import {createTranslator} from '../src/i18n/core.mjs';
@@ -17,7 +17,7 @@ test('map mountain groups preserve every choice exactly once in the same geograp
 test('both map selectors retain language, graph, selected mountain and canonical names',()=>{
  for(const language of ['pl','en','de'])for(const variant of ['list','cards']){
   const tx=createTranslator(messages,language),html=mountainGroupLinks({search:'?lang='+language+'&saved=test-id',hash:'#map',activeId:'gory-stolowe',translate:tx.text,variant});
-  for(const group of groupMountains(MOUNTAIN_CHOICES))assert.ok(html.includes('>'+tx.text(group.name)+'</h3>'));
+  for(const group of groupMountainFamilies(MOUNTAIN_CHOICES))assert.ok(html.includes('>'+tx.text(group.name)+'</h3>'));
   const links=[...html.matchAll(/<a class="[^"]+" href="([^"]+)"([^>]*)>/g)];assert.equal(links.length,10);
   for(const [href,attributes] of links.map(m=>[m[1],m[2]])){
    const url=new URL(href.replaceAll('&amp;','&'),'https://trailvision.pl');const choice=MOUNTAIN_CHOICES.find(c=>c.id===url.searchParams.get('pasmo'));

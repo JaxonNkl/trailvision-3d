@@ -1,3 +1,4 @@
+import {SWISS_RANGES} from './swissRanges.mjs';
 // Shared geographic grouping for public navigation and both map pickers.
 export const MOUNTAIN_GROUPS=Object.freeze([
  {id:'sudety',name:'Sudety',mountains:['karkonosze','izery','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika']},
@@ -15,10 +16,12 @@ export function groupMountains(regions){
 }
 
 // Public hierarchy is independent of routing graphs and saved region IDs.
-export const swissAreaName=id=>id==='swiss-alps'?'Oberland Berneński':'Engadyna';
 export function groupMountainFamilies(regions){
- return groupMountains(regions).map(group=>group.id!=='alpy'?group:{...group,mountains:[{id:'swiss-family',name:'Alpy Szwajcarskie',children:group.mountains.map(area=>({...area,name:swissAreaName(area.id)}))}]});
+ return groupMountains(regions).map(group=>group.id!=='alpy'?group:{...group,name:'Alpy Szwajcarskie',mountains:SWISS_RANGES.map(range=>{
+  const choice=group.mountains.find(item=>item.id===range.mapId);
+  return choice?{...choice,name:range.name,detail:range.detail}:{id:range.id,name:range.name,detail:'W przygotowaniu',planned:true};
+ })});
 }
 export function publicMountains(regions){
- return regions.filter(region=>region.id!=='swiss-engadin').map(region=>region.id!=='swiss-alps'?region:{...region,lead:'Oberland Berneński i Engadyna. Wybierz obszar Alp Szwajcarskich i zaplanuj trasę w 3D.'});
+ return regions.filter(region=>region.id!=='swiss-engadin').map(region=>region.id!=='swiss-alps'?region:{...region,lead:'Odkryj pasma Alp Szwajcarskich. Planowanie jest dostępne w Oberlandzie Berneńskim i Engadynie.'});
 }
