@@ -55,3 +55,9 @@ test('save and library reveal details; failed/cleared plans cannot retain summar
  f.button('summary').onclick();f.get('.saved-routes').open=true;f.extras().listeners.toggle({target:f.get('.saved-routes')});assert.equal(f.view(),'details');
  f.button('summary').onclick();f.state(false,2);assert.equal(f.view(),'edit');assert.equal(f.button('summary').hidden,true);assert.equal(f.shell.dataset.routeReady,'false');
 });
+
+test('switching edit and details restores each scroll position; repeated tab does not jump',()=>{
+ const f=fixture(),scroll=f.get('.planner-scroll');scroll.scrollTop=85;f.state(true,1);f.button('details').onclick();scroll.scrollTop=210;
+ f.button('edit').onclick();assert.equal(scroll.scrollTop,85);scroll.scrollTop=120;f.button('edit').onclick();assert.equal(scroll.scrollTop,120);
+ f.button('details').onclick();assert.equal(scroll.scrollTop,210);
+});

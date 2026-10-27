@@ -270,3 +270,9 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 @media(max-height:500px){#region-picker{top:145px;max-height:calc(100dvh - 155px);padding:12px}#region-picker>p{display:none}#region-picker>.popover-heading{padding-bottom:8px}#region-picker .popover-heading h2{font-size:20px}}
 
 .route-share-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#192221;color:#f2efe6;border:1px solid #9ce5ca40;border-radius:20px;padding:24px;box-shadow:0 24px 80px #0008}.route-share-dialog::backdrop{background:#061310b3}.route-share-dialog h2{margin:0 0 16px;font-size:24px}.route-share-dialog p{line-height:1.6;color:#b9c9c5}.route-share-dialog input{width:100%;min-height:44px;margin-bottom:16px}.route-share-qr{width:min(280px,100%);margin:16px auto;background:white}.route-share-qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}.route-share-dialog>.primary-button{margin:0 8px 8px 0}@media(max-height:450px){.route-share-qr{width:170px}.route-share-dialog{padding:16px}}
+
+/* Stable controls and scroll surfaces, with immediate feedback on touch. */
+.planner-scroll,.workspace-pane,.weather-content{overflow-anchor:none;scrollbar-gutter:stable}
+.planner-sheet-nav button:focus-visible,.map-tool:focus-visible,.primary-button:focus-visible,.secondary-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:none){.planner-sheet-nav button:active,.primary-button:active:not(:disabled),.secondary-button:active:not(:disabled){filter:brightness(1.12)}}
+@media(max-width:700px){.planner-detail-actions{gap:8px}.planner-detail-actions button{min-height:46px}.planner-weather .weather-panel>summary{min-height:48px}}

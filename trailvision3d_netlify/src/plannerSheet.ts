@@ -28,7 +28,10 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
  shell.querySelector('.planner-body')!.prepend(heading,nav);
  const actions=document.createElement('div');actions.className='planner-detail-actions';actions.append(find('#plan-save'),find('#plan-share'),find('#plan-export'));details.prepend(actions);
  let current='edit',ready=false,revision=-1,pendingRevision:number|undefined;
+ const scrollPositions:Record<string,number>={edit:0,summary:0,details:0};
  function view(next:string,focus=false){
+  const previous=current;
+  if(previous!==next)scrollPositions[previous]=scroll.scrollTop||0;
   current=next==='summary'&&!ready?'edit':next;shell.dataset.planView=current;
   shell.dataset.routeReady=String(ready);
   panel.dataset.planSheet=current;panel.classList.toggle('plan-sheet-summary',mobile.matches&&current==='summary'&&document.body.dataset.mode==='plan');
@@ -42,7 +45,8 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   if(focus){
    if(pendingRevision!==undefined&&ready){revision=pendingRevision;pendingRevision=undefined;}
    if(current==='edit'){const library=extras.querySelector<HTMLDetailsElement>('.saved-routes');if(library)library.open=false;options.open=false;}
-   show(true);scroll.scrollTop=0;
+   show(true);
+   if(previous!==current)scroll.scrollTop=scrollPositions[current]||0;
   }
   document.dispatchEvent(new Event('atlas:plan-layout'));
  }

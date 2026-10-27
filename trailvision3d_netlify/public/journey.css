@@ -145,3 +145,19 @@
 .route-empty{padding:32px;border:1px solid var(--line);border-radius:16px;background:#11221ff5}
 .route-empty h3{font-size:26px}.route-empty p{max-width:660px;color:var(--muted)}
 @media(max-width:700px){.route-filters{gap:8px 6px}.route-filters button{padding:11px 14px;font-size:11px}.route-show-more{width:100%;justify-content:center}.route-empty{padding:24px}}
+
+/* Comfortable touch navigation: one main action in the home hero. */
+@media(max-width:780px){
+ .scenic-journey header.site-header,.scenic-catalog header.site-header{padding:10px 12px;gap:4px 8px}
+ header.site-header>.brand{font-size:14px;letter-spacing:1.7px;gap:8px}
+ header.site-header>.brand svg{width:26px;height:26px}
+ header.site-header>.brand small{font-size:6px;letter-spacing:1.5px;margin-top:5px}
+ header.site-header>.language-nav a[data-language]{min-width:40px;min-height:44px;padding:8px 5px}
+ header.site-header>.instagram-link{width:44px;height:44px}
+ header.site-header>nav:first-of-type{gap:8px}
+ header.site-header>nav:first-of-type>a:not(.button),header.site-header .mountain-menu>summary{min-height:44px;font-size:12px;padding-block:10px}
+ .scenic-journey header.site-header>nav:first-of-type>.button{display:none}
+}
+@media(hover:none){.button:hover{transform:none}.button:active{transform:scale(.98)}}
+.button:focus-visible,.instagram-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none}}
