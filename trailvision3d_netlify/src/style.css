@@ -276,3 +276,8 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .planner-sheet-nav button:focus-visible,.map-tool:focus-visible,.primary-button:focus-visible,.secondary-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(hover:none){.planner-sheet-nav button:active,.primary-button:active:not(:disabled),.secondary-button:active:not(:disabled){filter:brightness(1.12)}}
 @media(max-width:700px){.planner-detail-actions{gap:8px}.planner-detail-actions button{min-height:46px}.planner-weather .weather-panel>summary{min-height:48px}}
+
+/* Compact actions remain readable without a second mostly empty row. */
+.planner-detail-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planner-detail-actions button{min-width:0;padding:10px 6px;font-size:12px;line-height:1.35;overflow-wrap:normal;min-height:52px}
+@media(max-width:700px){.planner-detail-actions button{min-height:52px}.popover-heading .icon-button{min-width:44px;min-height:44px}}

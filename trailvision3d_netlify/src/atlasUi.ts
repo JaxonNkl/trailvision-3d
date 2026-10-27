@@ -1,3 +1,4 @@
+import {installPopoverDismiss} from './popoverDismiss.mjs';
 import {installPlannerSheet} from './plannerSheet';
 import {languageControl,currentLanguage,t} from './i18n/runtime.mjs';
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID,activeMountainName} from './activeRegion.mjs';
@@ -15,10 +16,16 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const panel=document.querySelector('.panel') as HTMLElement;
  document.querySelector('.top')?.remove();
  const header=document.createElement('header');header.className='atlas-header';
- header.innerHTML=`<a class="atlas-brand" href="/" aria-label="TRAILVISION — strona główna">${icon('mountain')}<span>TRAILVISION<small>ATLAS GÓRSKI · <span class="beta-label">BETA</span></small></span></a><nav class="mode-nav" aria-label="Tryb aplikacji"><button data-mode="discover">${icon('compass')}<span>Odkrywaj</span></button><button data-mode="plan" aria-pressed="true">${icon('route')}<span>Zaplanuj</span></button><button data-mode="playback">${icon('play')}<span>Podgląd 3D</span></button></nav><div class="atlas-region"><span class="atlas-region-name"><span class="region-dot"></span>${activeMountainName()} <span class="region-divider">/</span><small>${ACTIVE_REGION.countries||"PL · CZ"}</small></span><a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScS2OWz0gu-HgyWxWh4R0GcZ86pt1cVJXwIsrTICrJI3wQ_TQ/viewform" target="_blank" rel="noopener noreferrer">Zgłoś problem<span class="sr-only"> — formularz Google, otwiera się w nowej karcie</span></a></div>`;
+ header.innerHTML=`<a class="atlas-brand" href="/" aria-label="TRAILVISION — strona główna">${icon('mountain')}<span>TRAILVISION<small>ATLAS GÓRSKI · <span class="beta-label">BETA</span></small></span></a><nav class="mode-nav" aria-label="Tryb aplikacji"><button data-mode="discover">${icon('compass')}<span>Odkrywaj</span></button><button data-mode="plan" aria-pressed="true">${icon('route')}<span>Zaplanuj</span></button><button data-mode="playback">${icon('play')}<span>Podgląd 3D</span></button></nav><div class="atlas-region"><span class="atlas-region-name"><span class="region-dot"></span>${activeMountainName()} <span class="region-divider">/</span><small data-region-countries translate="no">${t(ACTIVE_REGION.countries||"PL · CZ")}</small></span><a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScS2OWz0gu-HgyWxWh4R0GcZ86pt1cVJXwIsrTICrJI3wQ_TQ/viewform" target="_blank" rel="noopener noreferrer">Zgłoś problem<span class="sr-only"> — formularz Google, otwiera się w nowej karcie</span></a></div>`;
  document.querySelector('#app')!.append(header);
  languageControl(header.querySelector('.atlas-region')!);
+ const refreshRegionCaptions=()=>{
+  document.querySelectorAll('[data-region-countries]').forEach(node=>{node.textContent=t(ACTIVE_REGION.countries||'PL · CZ');});
+  const caption=document.getElementById('plan-region-caption');if(caption)caption.textContent=activeMountainName()+' · '+t(ACTIVE_REGION.countries||'PL · CZ')+'.';
+ };
+ refreshRegionCaptions();
  document.addEventListener('trailvision:language',()=>{
+  refreshRegionCaptions();
   const labels={discover:'Odkrywaj',plan:'Zaplanuj',playback:'Podgląd 3D'};
   header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>{button.querySelector('span')!.textContent=labels[button.dataset.mode as Mode];});
   const language=getMapHelpLanguage(),help=document.querySelector<HTMLAnchorElement>('#map-help');if(help){help.href=language==='pl'?'/poradnik/mapy/':`/${language}/poradnik/mapy/`;help.setAttribute('aria-label',mapHelpLabels[language].aria);help.querySelectorAll('span')[1].textContent=mapHelpLabels[language].label;}
@@ -33,7 +40,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const discoverPane=document.createElement('section');discoverPane.className='workspace-pane discover-pane';discoverPane.setAttribute('aria-label','Odkrywanie miejsc');
  const planner=document.querySelector('.planner-shell')!;planPane.append(planner);
  const search=document.querySelector('.object-search')!;
- discoverPane.innerHTML=`<div class="view-heading"><span class="eyebrow">${ACTIVE_REGION.countries||"PL · CZ"}</span><h1>${t('Odkrywaj')}<br>${activeMountainName()}</h1><p>${t('Szczyty, schroniska i miejsca po drodze.')}</p></div>`;
+ discoverPane.innerHTML=`<div class="view-heading"><span class="eyebrow" data-region-countries translate="no">${t(ACTIVE_REGION.countries||"PL · CZ")}</span><h1>${t('Odkrywaj')}<br>${activeMountainName()}</h1><p>${t('Szczyty, schroniska i miejsca po drodze.')}</p></div>`;
  discoverPane.append(search);
  const suggestions:Record<string,string[][]>={
   'karkonosze-izery':[['Śnieżka','Szczyt i obserwatorium'],['Samotnia','Schronisko nad Małym Stawem'],['Słonecznik','Formacja skalna na grzbiecie']],
@@ -75,10 +82,10 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const renderMountainChoices=()=>{const nav=regionPicker.querySelector('nav')!;nav.setAttribute('aria-label',t('Góry'));nav.innerHTML=mountainGroupLinks({search:'?lang='+currentLanguage(),activeId:ACTIVE_MOUNTAIN_ID,translate:t});};
  renderMountainChoices();document.addEventListener('trailvision:language',renderMountainChoices);
  document.querySelector('#app')!.append(regionPicker);
- function chooseRegion(open:boolean){regionPicker.hidden=!open;el('map-region-change').setAttribute('aria-expanded',String(open));if(open)layers(false);}
+ function chooseRegion(open:boolean){regionPicker.hidden=!open;el('map-region-change').setAttribute('aria-expanded',String(open));if(open){layers(false);el('region-close').focus({preventScroll:true});}}
  el('map-region-change').onclick=()=>chooseRegion(regionPicker.hidden);
- el('region-close').onclick=()=>{chooseRegion(false);el('map-region-change').focus();};
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!regionPicker.hidden){chooseRegion(false);el('map-region-change').focus();}});
+ el('region-close').onclick=()=>{chooseRegion(false);el('map-region-change').focus({preventScroll:true});};
+ installPopoverDismiss(regionPicker,el('map-region-change'),restore=>{chooseRegion(false);if(restore)el('map-region-change').focus({preventScroll:true});});
  const plannerSheet=installPlannerSheet(panel,sheet);
  if(ACTIVE_REGION.links){
   const notice=document.createElement('details');notice.className='region-conditions';
@@ -86,14 +93,14 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
   plannerSheet.options.append(notice);
  }
  const modes:Record<Mode,HTMLElement>={plan:planPane,discover:discoverPane,playback:playPane};let mode:Mode='plan';
- function setMode(next:Mode){const weather=weatherSlot.querySelector<HTMLDetailsElement>('.weather-panel');if(weather)weather.open=false;mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=matchMedia('(max-width:700px)').matches?'Zobacz mapę':'Ukryj panel';peek.querySelector('.eyebrow')!.textContent=next==='plan'?'TWÓJ PLAN':next==='discover'?'ODKRYWAJ':'PODGLĄD 3D';el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj '+activeMountainName():'Podgląd trasy w 3D';document.dispatchEvent(new Event('atlas:plan-mode'));if(shouldPeekPlaybackPanel(next,matchMedia('(max-width:700px)').matches))sheet(false);updateFit();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ function setMode(next:Mode){layers(false);chooseRegion(false);const weather=weatherSlot.querySelector<HTMLDetailsElement>('.weather-panel');if(weather)weather.open=false;mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=matchMedia('(max-width:700px)').matches?'Zobacz mapę':'Ukryj panel';peek.querySelector('.eyebrow')!.textContent=next==='plan'?'TWÓJ PLAN':next==='discover'?'ODKRYWAJ':'PODGLĄD 3D';el('sheet-expand').setAttribute('aria-label',next==='plan'?'Rozwiń planowanie':next==='playback'?'Pokaż sterowanie':'Pokaż miejsca');el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj '+activeMountainName():'Podgląd trasy w 3D';document.dispatchEvent(new Event('atlas:plan-mode'));if(shouldPeekPlaybackPanel(next,matchMedia('(max-width:700px)').matches))sheet(false);updateFit();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.onclick=()=>{if(button.dataset.mode==='playback'&&options.beforePlayback())return;setMode(button.dataset.mode as Mode);});
  function sheet(open:boolean){panel.classList.remove('collapsed');panel.classList.toggle('sheet-peek',!open);sheetToggle.setAttribute('aria-expanded',String(open));el('panel-toggle').setAttribute('aria-expanded',String(open));el('panel-toggle').textContent=open?'Zobacz mapę':mode==='plan'?'Pokaż plan':mode==='playback'?'Pokaż sterowanie':'Pokaż miejsca';setTimeout(()=>window.dispatchEvent(new Event('resize')),250);}
  sheetToggle.onclick=()=>sheet(panel.classList.contains('sheet-peek'));el('sheet-expand').onclick=()=>sheet(true);
  el('panel-toggle').onclick=()=>{if(matchMedia('(max-width:700px)').matches)sheet(panel.classList.contains('sheet-peek')||panel.classList.contains('collapsed'));else{const hidden=panel.classList.toggle('collapsed');el('panel-toggle').textContent=hidden?'Pokaż panel':'Ukryj panel';el('panel-toggle').setAttribute('aria-expanded',String(!hidden));}};
  function updateFit(){(el('map-fit') as HTMLButtonElement).disabled=mode==='plan'&&el('plan-point-count').textContent?.startsWith('0 ')===true;}
  new MutationObserver(updateFit).observe(el('plan-point-count'),{childList:true});
- function layers(open:boolean){if(open)chooseRegion(false);layerPanel.hidden=!open;el('map-layers').setAttribute('aria-expanded',String(open));}
+ function layers(open:boolean){if(open)chooseRegion(false);layerPanel.hidden=!open;el('map-layers').setAttribute('aria-expanded',String(open));if(open)el('layers-close').focus({preventScroll:true});}
  el('map-region').onclick=()=>{options.region();if(matchMedia('(max-width:700px)').matches)sheet(false);};
  function revealCameraView(){
   if(!matchMedia('(max-width:700px)').matches)return;
@@ -101,8 +108,8 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  }
  // Existing camera handlers run first; only then hide the mobile controls.
  for(const id of ['drone','hiker','overview','freecam','follow'])el(id).addEventListener('click',revealCameraView);
- el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus();};el('map-fit').onclick=()=>{if(mode==='plan')options.fit();else options.overview();revealCameraView();};
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!layerPanel.hidden){layers(false);el('map-layers').focus();}});
+ el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus({preventScroll:true});};el('map-fit').onclick=()=>{if(mode==='plan')options.fit();else options.overview();revealCameraView();};
+ installPopoverDismiss(layerPanel,el('map-layers'),restore=>{layers(false);if(restore)el('map-layers').focus({preventScroll:true});});
  document.addEventListener('atlas:reveal-plan',()=>{setMode('plan');sheet(true);});
  document.addEventListener('atlas:picking',event=>{document.body.dataset.picking=String((event as CustomEvent).detail);if((event as CustomEvent).detail&&matchMedia('(max-width:700px)').matches)sheet(false);});
  el('poi-close').addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)sheet(false);});
