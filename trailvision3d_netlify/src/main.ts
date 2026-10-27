@@ -1857,7 +1857,7 @@ async function start() {
     ctrl.enableZoom = true;
     ctrl.enableLook = true;
     ctrl.enableInputs = true;
-    const cameraMobile=matchMedia('(max-width:700px)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
+    const cameraMobile=matchMedia('(max-width:700px), (pointer:coarse)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
     const tuneControls=()=>tuneCameraControls(ctrl,{mobile:cameraMobile.matches,reducedMotion:cameraReduced.matches});
     tuneControls();cameraMobile.addEventListener('change',tuneControls);cameraReduced.addEventListener('change',tuneControls);
     window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});

@@ -1,10 +1,13 @@
 // Keep Cesium's native mouse/pinch bindings and terrain collision handling.
 export function tuneCameraControls(controller,{mobile=false,reducedMotion=false}={}){
- controller.zoomFactor=mobile?2.5:3;
+ // More distance per wheel/pinch sample; native distance-to-surface scaling
+ // and collision limits still provide fine control close to terrain.
+ controller.zoomFactor=mobile?4.5:6;
  controller.maximumMovementRatio=mobile?.06:.075;
  controller.inertiaSpin=reducedMotion?0:mobile?.72:.82;
  controller.inertiaTranslate=reducedMotion?0:mobile?.72:.82;
- controller.inertiaZoom=reducedMotion?0:.65;
+ // Stop promptly when fingers/wheel stop, especially on touch screens.
+ controller.inertiaZoom=reducedMotion?0:mobile?.35:.5;
 }
 export function createCameraViewBlend(pitch,range,height,duration=.45){
  return {pitch,range,height,elapsed:0,duration};
