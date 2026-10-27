@@ -175,6 +175,7 @@ export function createPlanner(options: Options) {
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
+    if(pointQueue.pending)el('plan-pending').textContent=text;
     if(enabled.checked)banner.querySelector("span")!.textContent=text;
   }
   function setPicking(on: boolean) {

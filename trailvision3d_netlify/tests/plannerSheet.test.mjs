@@ -6,7 +6,7 @@ import ts from 'typescript';
 function fixture(){
  const nodes=new Map(),events=new Map(),shown=[],media={matches:true,addEventListener(){}};
  class Element{
-  constructor(){this.children=[];this.dataset={};this.attrs={};this.listeners={};this.textContent='';this.hidden=false;this.classList={toggle(){}};}
+  constructor(){this.children=[];this.dataset={};this.attrs={};this.listeners={};this.textContent='';this.hidden=false;const classes=new Set();this.classList={contains:name=>classes.has(name),add:name=>classes.add(name),toggle:(name,on)=>{if(on)classes.add(name);else classes.delete(name);}};}
   append(...items){for(const child of items){if(child.parentElement)child.parentElement.children=child.parentElement.children.filter(x=>x!==child);child.parentElement=this;this.children.push(child);}}
   prepend(...items){this.append(...items);this.children=[...items,...this.children.filter(x=>!items.includes(x))];}
   before(...items){this.parentElement?.append(...items);}
@@ -60,4 +60,11 @@ test('switching edit and details restores each scroll position; repeated tab doe
  const f=fixture(),scroll=f.get('.planner-scroll');scroll.scrollTop=85;f.state(true,1);f.button('details').onclick();scroll.scrollTop=210;
  f.button('edit').onclick();assert.equal(scroll.scrollTop,85);scroll.scrollTop=120;f.button('edit').onclick();assert.equal(scroll.scrollTop,120);
  f.button('details').onclick();assert.equal(scroll.scrollTop,210);
+});
+
+test('a result arriving after the visitor minimized the panel cannot reopen it',async()=>{
+ for(const className of ['sheet-peek','collapsed']){
+  const f=fixture();f.get('.panel').classList.add(className);f.doc.activeElement=f.get('.route-fields');f.state(true,1);assert.equal(f.view(),'edit');
+  f.doc.activeElement=null;f.shell.listeners.focusout();await Promise.resolve();assert.equal(f.view(),'summary');assert.equal(f.shown.length,0);assert.equal(f.get('.panel').classList.contains(className),true);
+ }
 });

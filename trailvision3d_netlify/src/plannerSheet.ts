@@ -53,7 +53,8 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
  function editing(){return editor.contains(document.activeElement)||options.contains(document.activeElement)||extras.contains(document.activeElement);}
  function settle(){
   if(pendingRevision===undefined||!ready||editing()||document.body.dataset.mode!=='plan')return;
-  revision=pendingRevision;pendingRevision=undefined;view('summary');show(true);
+  const minimized=panel.classList.contains('sheet-peek')||panel.classList.contains('collapsed');
+  revision=pendingRevision;pendingRevision=undefined;view('summary');if(!minimized)show(true);
  }
  function update(event:Event){
   const state=(event as CustomEvent).detail;if(!state)return;
