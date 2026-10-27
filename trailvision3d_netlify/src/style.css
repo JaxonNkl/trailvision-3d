@@ -295,3 +295,12 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
  .panel.sheet-peek .sheet-toggle-label{display:none}
  body:has(.panel:not(.sheet-peek):not(.collapsed)) #panel-toggle{display:none}
 }
+
+/* Short landscape screens use one scroll surface instead of clipped fixed rows. */
+@media(max-width:700px) and (max-height:500px){
+ .panel:not(.sheet-peek) .plan-pane{overflow-y:auto;min-height:0}
+ body[data-mode=plan] .panel.plan-sheet-summary .plan-pane{flex:1;min-height:0}
+ .panel:not(.sheet-peek) .planner-shell,.panel:not(.sheet-peek) .planner-body{display:block;flex:none;height:auto;overflow:visible}
+ .panel:not(.sheet-peek) .planner-scroll{overflow:visible;flex:none}
+ .panel:not(.sheet-peek) .plan-summary{flex:none}
+}

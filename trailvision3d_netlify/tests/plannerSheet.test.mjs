@@ -19,7 +19,7 @@ function fixture(){
   matches(selector){return nodes.get(selector)===this;}
  }
  const get=key=>{if(!nodes.has(key))nodes.set(key,new Element());return nodes.get(key);};
- const shell=get('.planner-shell'),scroll=get('.planner-scroll');
+ const shell=get('.planner-shell'),scroll=get('.planner-scroll');shell.closest=()=>get('.plan-pane');
  shell.append(get('.planner-body'));get('.planner-body').append(scroll);
  for(const key of ['.route-fields','.route-tools','#plan-trip','#plan-profile-mount','#trip-brief-mount','.trip-settings','#plan-restrictions-mount','.planner-more','#my-routes-mount','#trip-assistant-toggle','#trip-assistant-mount','#plan-save','#plan-share','#plan-export'])scroll.append(get(key));
  get('#my-routes-mount').append(get('.saved-routes'));get('#trip-endpoints');
@@ -67,4 +67,10 @@ test('a result arriving after the visitor minimized the panel cannot reopen it',
   const f=fixture();f.get('.panel').classList.add(className);f.doc.activeElement=f.get('.route-fields');f.state(true,1);assert.equal(f.view(),'edit');
   f.doc.activeElement=null;f.shell.listeners.focusout();await Promise.resolve();assert.equal(f.view(),'summary');assert.equal(f.shown.length,0);assert.equal(f.get('.panel').classList.contains(className),true);
  }
+});
+
+test('scroll memory follows the outer pane when a short screen uses a single surface',()=>{
+ const f=fixture(),scroll=f.get('.planner-scroll'),pane=f.get('.plan-pane');
+ f.shell.closest=()=>pane;scroll.clientHeight=100;scroll.scrollHeight=100;pane.clientHeight=80;pane.scrollHeight=500;
+ pane.scrollTop=65;f.state(true,1);f.button('details').onclick();pane.scrollTop=220;f.button('edit').onclick();assert.equal(pane.scrollTop,65);f.button('details').onclick();assert.equal(pane.scrollTop,220);
 });

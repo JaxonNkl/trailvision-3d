@@ -4,6 +4,8 @@ import {t} from './i18n/runtime.mjs';
 export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void){
  const shell=panel.querySelector<HTMLElement>('.planner-shell')!,scroll=shell.querySelector<HTMLElement>('.planner-scroll')!;
  const find=(selector:string)=>shell.querySelector<HTMLElement>(selector)!;
+ const pane=shell.closest?.<HTMLElement>('.plan-pane');
+ const scrollSurface=()=>scroll.scrollHeight>scroll.clientHeight?scroll:pane&&pane.scrollHeight>pane.clientHeight?pane:scroll;
  const mobile=matchMedia('(max-width:700px)');
  const editor=document.createElement('section');editor.className='planner-editor';editor.setAttribute('aria-label','Punkty trasy');
  const first=find('.route-fields'),last=find('.route-tools');first.before(editor);
@@ -31,7 +33,7 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
  const scrollPositions:Record<string,number>={edit:0,summary:0,details:0};
  function view(next:string,focus=false){
   const previous=current;
-  if(previous!==next)scrollPositions[previous]=scroll.scrollTop||0;
+  if(previous!==next)scrollPositions[previous]=scrollSurface().scrollTop||0;
   current=next==='summary'&&!ready?'edit':next;shell.dataset.planView=current;
   shell.dataset.routeReady=String(ready);
   panel.dataset.planSheet=current;panel.classList.toggle('plan-sheet-summary',mobile.matches&&current==='summary'&&document.body.dataset.mode==='plan');
@@ -46,7 +48,7 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
    if(pendingRevision!==undefined&&ready){revision=pendingRevision;pendingRevision=undefined;}
    if(current==='edit'){const library=extras.querySelector<HTMLDetailsElement>('.saved-routes');if(library)library.open=false;options.open=false;}
    show(true);
-   if(previous!==current)scroll.scrollTop=scrollPositions[current]||0;
+   if(previous!==current)scrollSurface().scrollTop=scrollPositions[current]||0;
   }
   document.dispatchEvent(new Event('atlas:plan-layout'));
  }
