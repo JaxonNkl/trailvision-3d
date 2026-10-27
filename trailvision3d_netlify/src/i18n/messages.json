@@ -223,6 +223,10 @@
     "BdPN permits ordinary pet dogs on designated sections: Przełęcz Wyżniańska–Pod Małą Rawką; Nasiczne or Bereżki–Przysłup Caryński; Tarnawa Niżna–Dźwiniacz Górny. Other park trails prohibit dogs. This is not a ban throughout the Bieszczady Mountains.",
     "BdPN erlaubt normale Haushunde auf ausgewiesenen Abschnitten: Przełęcz Wyżniańska–Pod Małą Rawką; Nasiczne oder Bereżki–Przysłup Caryński; Tarnawa Niżna–Dźwiniacz Górny. Auf anderen Parkwegen sind Hunde verboten. Das ist kein Verbot für die gesamten Bieszczady."
   ],
+  "Berneński Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen": [
+    "Bernese Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen",
+    "Berner Oberland · Jungfrau · Kandersteg · Adelboden · Meiringen"
+  ],
   "Berneński Oberland — Jungfrau, Kandersteg, Adelboden i Meiringen 3D | TRAILVISION": [
     "Bernese Oberland — Jungfrau, Kandersteg, Adelboden and Meiringen 3D | TRAILVISION",
     "Berner Oberland — Jungfrau, Kandersteg, Adelboden und Meiringen 3D | TRAILVISION"
@@ -931,6 +935,10 @@
     "the Table Mountains",
     "Heuscheuergebirge"
   ],
+  "Góry": [
+    "Mountains",
+    "Berge"
+  ],
   "Góry Izerskie": [
     "Izery",
     "Isergebirge"
@@ -1186,6 +1194,10 @@
   "Karpacz → Świeradów przez Izery": [
     "Karpacz → Świeradów via the Jizera Mountains",
     "Karpacz → Świeradów durch das Isergebirge"
+  ],
+  "Karpaty": [
+    "Carpathians",
+    "Karpaten"
   ],
   "Kasprowy Wierch przez Murowaniec": [
     "Kasprowy Wierch via Murowaniec",
@@ -3611,6 +3623,10 @@
     "Stóg Izerski → Szrenica",
     "Stóg Izerski → Szrenica"
   ],
+  "Sudety": [
+    "Sudetes",
+    "Sudeten"
+  ],
   "Szacowany powrót wypada po zachodzie słońca. Skróć trasę lub zmień godzinę wyjścia.": [
     "Your estimated return is after sunset. Shorten the route or change your departure time.",
     "Die geschätzte Rückkehr liegt nach Sonnenuntergang. Verkürze die Tour oder ändere die Startzeit."
@@ -4587,6 +4603,10 @@
     "Choose a route idea or your own start and destination. Check the full distance, ascent and time including breaks. The map covers the Rudawy Janowickie and nearby surroundings; routes do not connect across to the separate Karkonosze region.",
     "Wähle eine Touridee oder einen eigenen Start und ein Ziel. Prüfe Gesamtstrecke, Aufstieg und Dauer einschließlich Pausen. Die Karte umfasst den Landeshuter Kamm und seine Umgebung; Routen werden nicht mit der separaten Region Riesengebirge verbunden."
   ],
+  "Wybierz góry": [
+    "Choose mountains",
+    "Gebirge wählen"
+  ],
   "Wybierz góry. Znajdź swój kierunek.": [
     "Choose your mountains. Find your direction.",
     "Wähle deine Berge. Finde deinen Weg."
@@ -5038,6 +5058,10 @@
   "Zamknij warstwy": [
     "Close layers",
     "Ebenen schließen"
+  ],
+  "Zamknij wybór gór": [
+    "Close mountain selection",
+    "Gebirgsauswahl schließen"
   ],
   "Zamknij wybór pasma": [
     "Close mountain range selection",
@@ -5859,10 +5883,6 @@
     "✨ Smart labels",
     "✨ Intelligente Beschriftungen"
   ],
-  "＋ Dodaj przystanek": [
-    "＋ Add a stop",
-    "＋ Zwischenstopp hinzufügen"
-  ],
   "🌡 Nachylenie zboczy": [
     "🌡 Slope angle",
     "🌡 Hangneigung"
@@ -5918,5 +5938,9 @@
   "🪨 Typ nawierzchni": [
     "🪨 Surface type",
     "🪨 Untergrundtyp"
+  ],
+  "＋ Dodaj przystanek": [
+    "＋ Add a stop",
+    "＋ Zwischenstopp hinzufügen"
   ]
 }

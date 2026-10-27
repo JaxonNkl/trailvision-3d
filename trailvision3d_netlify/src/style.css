@@ -254,3 +254,17 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
  .planner-shell .planner-options .region-conditions{border:0;padding:0}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.panel{transition:none!important}}
+
+/* Grouped native mountain links: one scroll area, reachable on short screens. */
+#region-picker{display:flex;flex-direction:column;max-height:min(720px,calc(100dvh - 156px));padding:16px;width:min(350px,calc(100vw - 24px))}
+#region-picker>.popover-heading{flex:none;padding-bottom:12px}
+#region-picker>nav{display:block;overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 5px 4px 2px}
+.mountain-pick-group{min-width:0;margin:0}.mountain-pick-group+.mountain-pick-group{margin-top:18px}
+.mountain-pick-group>h3{margin:0 0 8px;font-size:10px;line-height:1.6;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:650}
+.mountain-pick-links{display:grid;gap:7px}
+#region-picker nav a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;min-height:60px}
+.mountain-pick-copy{min-width:0;display:block}.mountain-pick-copy strong{display:block;font-size:14px;line-height:1.35;font-weight:550}.mountain-pick-copy small{display:block;font-size:11px;line-height:1.5;margin-top:4px;color:var(--muted)}
+#region-picker nav a b{font-size:15px;color:var(--accent);font-weight:400}#region-picker>p{flex:none;font-size:11px;margin-top:12px}
+.mountain-picker-grid{display:block}.mountain-picker-grid .mountain-pick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.mountain-picker-grid .mountain-pick-group>h3{font-size:11px}.mountain-picker-grid .mountain-pick-group+.mountain-pick-group{margin-top:24px}.mountain-picker-grid .mountain-choice strong{font-size:22px}.mountain-picker-grid .mountain-choice small{font-size:12px}
+@media(max-width:700px){#region-picker{top:150px;max-height:calc(100dvh - 174px);overflow:hidden}.mountain-picker-grid .mountain-pick-links{grid-template-columns:1fr}.mountain-picker-grid .mountain-choice strong{font-size:20px}}
+@media(max-height:500px){#region-picker{top:145px;max-height:calc(100dvh - 155px);padding:12px}#region-picker>p{display:none}#region-picker>.popover-heading{padding-bottom:8px}#region-picker .popover-heading h2{font-size:20px}}
