@@ -16,6 +16,7 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('vite/preload-helper') || id.includes('vite/modulepreload-polyfill')) return 'vite-runtime';
           if (!id.includes('/node_modules/')) return;
+          if (id.includes('/qrcode-generator/')) return 'route-qr';
           if (id.includes('/@cesium/core/')) return 'cesium-core';
           if (id.includes('/@cesium/engine/Source/Shaders/')) return 'cesium-shaders';
           if (id.includes('/@cesium/engine/')) return 'cesium-engine';

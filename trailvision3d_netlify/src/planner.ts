@@ -63,7 +63,7 @@ export function createPlanner(options: Options) {
  <section id="plan-restrictions-mount" aria-label="Ograniczenia na trasie"></section>
  <div id="plan-profile-mount"></div><section id="trip-brief-mount" aria-label="Odprawa przed wyjściem" hidden></section>
  <details class="planner-more"><summary>Więcej opcji ${icon('chevron')}</summary><label class="poi-toggle"><input id="plan-enabled" type="checkbox"> Dodawaj kolejne punkty na mapie</label><button id="plan-restore" class="text-button">${icon('file')} Przywróć ostatni szkic</button><p>Punkty przyciągamy do sieci w promieniu 250 m. Bieżący szkic zapisujemy automatycznie. Nazwane plany znajdziesz w „Moje trasy”.</p></details></div>
- <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
+ <footer id="plan-summary" class="plan-summary"><div class="plan-summary-top"><span class="eyebrow">TWOJA TRASA</span><span id="plan-point-count">0 punktów</span></div><div class="plan-stats"><span>Dystans<strong id="plan-distance">—</strong></span><span>Podejścia<strong id="plan-up">—</strong></span><span>Zejścia<strong id="plan-down">—</strong></span></div><p id="plan-time"></p><p id="plan-status" role="status">Wybierz start i cel, a my połączymy je szlakami.</p><div class="plan-primary-actions"><button id="plan-use" class="primary-button" disabled>${icon('play')} Zobacz trasę w 3D</button><button id="plan-save" class="secondary-button" disabled>Zapisz trasę</button><button id="plan-share" class="secondary-button" disabled>Udostępnij trasę</button><button id="plan-export" class="secondary-button" disabled aria-label="Pobierz trasę jako GPX">${icon('download')} GPX</button></div><small class="route-disclaimer">Dane OSM · sprawdź aktualną dostępność szlaków.</small></footer></div>`;
   document.querySelector(".stats")!.before(shell);
   const banner = document.createElement("div");
   banner.id = "planning-banner";
@@ -160,11 +160,13 @@ export function createPlanner(options: Options) {
     if(!result)presentedTrip=undefined;
     if(result&&!el('plan-trip').hidden&&presentedTrip!==result){presentedTrip=result;if(!matchMedia('(max-width:700px)').matches)el('plan-trip').scrollIntoView({block:'start',behavior:'auto'});}
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
+    (el('plan-share') as HTMLButtonElement).disabled=!result||calculating||Boolean(pointQueue.pending)||!timing?.validDeparture||!timing?.validBreaks;
     el('trip-validation').textContent=!timing?'':!timing.validBreaks?'Podaj pełną liczbę minut przerw od 0 do 1440.':!timing.validDeparture?'Podaj godzinę wyjścia, aby zobaczyć orientacyjną godzinę dotarcia.':'';
   }
   function refreshPreviewAction(){
     const button=el('plan-use') as HTMLButtonElement,pending=Boolean(pointQueue.pending);
     button.disabled=!result||pending;
+    (el('plan-share') as HTMLButtonElement).disabled=!result||pending||calculating;
     button.setAttribute('aria-busy',String(pending||calculating));
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
@@ -539,6 +541,7 @@ export function createPlanner(options: Options) {
   el('trip-pace').addEventListener('change',timingChanged);
   el('trip-departure').addEventListener('input',timingChanged);
   el('trip-breaks').addEventListener('input',timingChanged);
+  el('plan-share').onclick=()=>{const draft=savedDraft();if(!draft.ready)return;void import('./routeShareUi').then(({showRouteShare})=>showRouteShare(draft,new URLSearchParams(location.search).get('pasmo')||ACTIVE_REGION.id.replace('karkonosze-izery','karkonosze'))).catch(error=>status(error instanceof Error?error.message:String(error)));};
   el('plan-save').onclick=()=>{if(result&&!pointQueue.pending)savedRoutesUi?.beginSave();};
 
   el("plan-export").onclick = () => {

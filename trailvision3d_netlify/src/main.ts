@@ -2304,6 +2304,20 @@ void start().then(async()=>{
  const params=new URLSearchParams(location.search),saved=params.get('saved'),expedition=params.get('expedition');
  if(expedition){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-expedition-id]')].find(button=>button.dataset.expeditionId===expedition);button?.click();return;}
  if(saved){const button=[...document.querySelectorAll<HTMLButtonElement>('[data-saved-id]')].find(button=>button.dataset.savedId===saved);button?.click();return;}
+ if(location.hash.startsWith('#plan=')&&viewer){
+  const before=JSON.stringify(planner.snapshot().points);
+  try{
+   const {readRouteShare}=await import('./routeShare.mjs');const shared=readRouteShare(location.hash,location.search);
+   if(!shared)return;
+   const {confirmSharedRoute}=await import('./routeShareUi');
+   confirmSharedRoute(async()=>{
+    if(JSON.stringify(planner.snapshot().points)!==before){el('plan-feedback').textContent='Plan został zmieniony. Otwórz link ponownie.';return;}
+    try{const opened=await planner.openTrip(shared.points,{...shared.schedule,swissCategory:shared.routingOptions?.swissCategory||'mountain'});el('plan-feedback').textContent=opened?'Udostępniona trasa otwarta. Sprawdź przebieg i aktualne warunki.':'Otwarcie przerwano, ponieważ plan został zmieniony.';}
+    catch{el('plan-feedback').textContent='Nie udało się otworzyć udostępnionej trasy. Spróbuj ponownie.';}
+   });
+  }catch{el('plan-feedback').textContent='Link trasy jest nieprawidłowy lub pochodzi z nowszej wersji aplikacji.';}
+  return;
+ }
  const id=params.get('trasa');if(!id||!viewer)return;
  const initialPoints=JSON.stringify(planner.snapshot().points);
  try{

@@ -5942,5 +5942,85 @@
   "＋ Dodaj przystanek": [
     "＋ Add a stop",
     "＋ Zwischenstopp hinzufügen"
+  ],
+  "Udostępnij trasę": [
+    "Share route",
+    "Route teilen"
+  ],
+  "Link zawiera punkty i ustawienia planu. Każdy, kto go otrzyma, może je odczytać. Przebieg przeliczymy według aktualnej sieci.": [
+    "The link contains your waypoints and plan settings. Anyone with the link can read them. The route will be recalculated using the current network.",
+    "Der Link enthält Wegpunkte und Planeinstellungen. Jeder mit dem Link kann sie lesen. Die Route wird anhand des aktuellen Wegenetzes neu berechnet."
+  ],
+  "Link do trasy": [
+    "Route link",
+    "Routenlink"
+  ],
+  "Kopiuj link": [
+    "Copy link",
+    "Link kopieren"
+  ],
+  "Link skopiowany.": [
+    "Link copied.",
+    "Link kopiert."
+  ],
+  "Zaznaczony link możesz skopiować ręcznie.": [
+    "You can copy the selected link manually.",
+    "Du kannst den markierten Link manuell kopieren."
+  ],
+  "Udostępnij": [
+    "Share",
+    "Teilen"
+  ],
+  "Nie udało się udostępnić. Skopiuj link.": [
+    "Sharing failed. Copy the link.",
+    "Teilen fehlgeschlagen. Kopiere den Link."
+  ],
+  "Kod QR do otwarcia trasy": [
+    "QR code to open the route",
+    "QR-Code zum Öffnen der Route"
+  ],
+  "Kod QR jest niedostępny. Skopiuj link.": [
+    "QR code unavailable. Copy the link.",
+    "QR-Code nicht verfügbar. Kopiere den Link."
+  ],
+  "Otworzyć udostępnioną trasę?": [
+    "Open the shared route?",
+    "Geteilte Route öffnen?"
+  ],
+  "To zastąpi bieżący szkic. Zapisane trasy pozostaną bez zmian. Trasę przeliczymy według aktualnej sieci; sprawdź warunki i dostępność szlaków.": [
+    "This replaces the current draft. Saved routes remain unchanged. The route will be recalculated using the current network; check conditions and trail access.",
+    "Der aktuelle Entwurf wird ersetzt. Gespeicherte Touren bleiben erhalten. Die Route wird anhand des aktuellen Wegenetzes neu berechnet; prüfe Bedingungen und Wegzugang."
+  ],
+  "Plan został zmieniony. Otwórz link ponownie.": [
+    "The plan changed. Open the link again.",
+    "Der Plan wurde geändert. Öffne den Link erneut."
+  ],
+  "Udostępniona trasa otwarta. Sprawdź przebieg i aktualne warunki.": [
+    "Shared route opened. Check the route and current conditions.",
+    "Geteilte Route geöffnet. Prüfe Verlauf und aktuelle Bedingungen."
+  ],
+  "Nie udało się otworzyć udostępnionej trasy. Spróbuj ponownie.": [
+    "Could not open the shared route. Try again.",
+    "Die geteilte Route konnte nicht geöffnet werden. Versuche es erneut."
+  ],
+  "Link trasy jest nieprawidłowy lub pochodzi z nowszej wersji aplikacji.": [
+    "The route link is invalid or comes from a newer app version.",
+    "Der Routenlink ist ungültig oder stammt aus einer neueren App-Version."
+  ],
+  "Plan jest zbyt długi do udostępnienia linkiem. Pobierz GPX.": [
+    "The plan is too long to share as a link. Download GPX.",
+    "Der Plan ist zu lang für einen Link. Lade GPX herunter."
+  ],
+  "Najpierw wyznacz trasę w planerze.": [
+    "Plan a route first.",
+    "Plane zuerst eine Route."
+  ],
+  "Zamknij": [
+    "Close",
+    "Schließen"
+  ],
+  "Otwórz trasę": [
+    "Open route",
+    "Route öffnen"
   ]
 }

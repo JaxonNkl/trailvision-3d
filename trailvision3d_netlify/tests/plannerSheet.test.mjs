@@ -21,7 +21,7 @@ function fixture(){
  const get=key=>{if(!nodes.has(key))nodes.set(key,new Element());return nodes.get(key);};
  const shell=get('.planner-shell'),scroll=get('.planner-scroll');
  shell.append(get('.planner-body'));get('.planner-body').append(scroll);
- for(const key of ['.route-fields','.route-tools','#plan-trip','#plan-profile-mount','#trip-brief-mount','.trip-settings','#plan-restrictions-mount','.planner-more','#my-routes-mount','#trip-assistant-toggle','#trip-assistant-mount','#plan-save','#plan-export'])scroll.append(get(key));
+ for(const key of ['.route-fields','.route-tools','#plan-trip','#plan-profile-mount','#trip-brief-mount','.trip-settings','#plan-restrictions-mount','.planner-more','#my-routes-mount','#trip-assistant-toggle','#trip-assistant-mount','#plan-save','#plan-share','#plan-export'])scroll.append(get(key));
  get('#my-routes-mount').append(get('.saved-routes'));get('#trip-endpoints');
  const doc={body:{dataset:{mode:'plan'}},activeElement:null,createElement:()=>new Element(),getElementById:id=>get('#'+id),addEventListener:(key,fn)=>events.set(key,fn),dispatchEvent:event=>events.get(event.type)?.(event)};
  const context=vm.createContext({document:doc,matchMedia:()=>media,Event:class{constructor(type){this.type=type;}},queueMicrotask,t:s=>s,panel:get('.panel'),show:value=>shown.push(value)});

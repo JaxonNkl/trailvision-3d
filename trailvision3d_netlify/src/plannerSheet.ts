@@ -26,7 +26,7 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
   button.onclick=()=>view(id,true);buttons[id]=button;nav.append(button);
  }
  shell.querySelector('.planner-body')!.prepend(heading,nav);
- const actions=document.createElement('div');actions.className='planner-detail-actions';actions.append(find('#plan-save'),find('#plan-export'));details.prepend(actions);
+ const actions=document.createElement('div');actions.className='planner-detail-actions';actions.append(find('#plan-save'),find('#plan-share'),find('#plan-export'));details.prepend(actions);
  let current='edit',ready=false,revision=-1,pendingRevision:number|undefined;
  function view(next:string,focus=false){
   current=next==='summary'&&!ready?'edit':next;shell.dataset.planView=current;
