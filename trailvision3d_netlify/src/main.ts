@@ -1,3 +1,4 @@
+import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
@@ -82,7 +83,7 @@ card.id = "poi-card";
 card.hidden = true;
 card.setAttribute("aria-label", "Szczegóły obiektu");
 card.innerHTML =
-  '<button id="poi-close" aria-label="Zamknij szczegóły obiektu">×</button><span class="eyebrow" id="poi-category"></span><h2 id="poi-name"></h2><p id="poi-elevation"></p><p id="poi-source"></p><button id="poi-focus">Pokaż z bliska</button><div class="plan-object-actions"><button id="poi-plan-start">Ustaw start</button><button id="poi-plan-via">Dodaj punkt pośredni</button><button id="poi-plan-end">Ustaw cel</button></div><div id="model-adjust" hidden><details><summary>Dopasowanie modelu</summary><label for="model-heading">Obrót <output id="heading-value"></output></label><input id="model-heading" type="range" min="-180" max="180" step="1"><label for="model-height">Wysokość nad terenem <output id="height-value"></output></label><input id="model-height" type="range" min="-10" max="15" step="0.1"><label for="model-scale">Skala <output id="scale-value"></output></label><input id="model-scale" type="range" min="0.5" max="1.5" step="0.01"><button id="model-defaults">Przywróć ustawienia</button><small>Ustawienia zapisują się w tej przeglądarce. Wysokość i obrót wymagają wizualnego dopasowania do terenu.</small></details></div>';
+  '<button id="poi-close" aria-label="Zamknij szczegóły obiektu">×</button><span class="eyebrow" id="poi-category"></span><h2 id="poi-name"></h2><p id="poi-elevation"></p><p id="poi-source"></p><p id="poi-hut-status" hidden></p><button id="poi-focus">Pokaż z bliska</button><div class="plan-object-actions"><button id="poi-plan-start">Ustaw start</button><button id="poi-plan-via">Dodaj punkt pośredni</button><button id="poi-plan-end">Ustaw cel</button></div><div id="model-adjust" hidden><details><summary>Dopasowanie modelu</summary><label for="model-heading">Obrót <output id="heading-value"></output></label><input id="model-heading" type="range" min="-180" max="180" step="1"><label for="model-height">Wysokość nad terenem <output id="height-value"></output></label><input id="model-height" type="range" min="-10" max="15" step="0.1"><label for="model-scale">Skala <output id="scale-value"></output></label><input id="model-scale" type="range" min="0.5" max="1.5" step="0.01"><button id="model-defaults">Przywróć ustawienia</button><small>Ustawienia zapisują się w tej przeglądarce. Wysokość i obrót wymagają wizualnego dopasowania do terenu.</small></details></div>';
 app.append(card);
 const search = document.createElement("div");
 search.className = "object-search";
@@ -619,6 +620,7 @@ async function loadOsmPoiLabels() {
       registerObject({
         name,
         category: lift ? "Wyciąg / kolej" : "Nocleg / schronisko",
+        hut: isSwiss && !lift,
         lat,
         lon,
         elevation:
@@ -882,6 +884,7 @@ type ObjectInfo = {
   source: string;
   entity: Cesium.Entity;
   model?: Cesium.Entity;
+  hut?: boolean;
 };
 const objectInfo = new Map<Cesium.Entity, ObjectInfo>();
 let searchCatalogReady=false;
@@ -910,6 +913,15 @@ function registerObject(info: ObjectInfo) {
   if (info.model) objectInfo.set(info.model, info);
   if(!searchRefreshTimer)searchRefreshTimer=setTimeout(()=>{searchRefreshTimer=undefined;document.dispatchEvent(new Event('atlas:places-ready'));},200);
 }
+function renderObjectFacts(info:ObjectInfo){
+  el("poi-name").textContent=info.name;
+  el("poi-category").textContent=t(info.category);
+  el("poi-elevation").textContent=Number.isFinite(info.elevation)?t("{{0}} m n.p.m.").replace("{{0}}",String(info.elevation)):t("Brak wysokości w katalogu");
+  el("poi-source").textContent=t(info.source);
+  el("poi-hut-status").hidden=!info.hut;
+  el("poi-hut-status").textContent=info.hut?t("Otwarcie i noclegi: brak potwierdzonych danych."):"";
+}
+document.addEventListener('trailvision:language',()=>{if(selectedObject&&!el("poi-card").hidden)renderObjectFacts(selectedObject);});
 function openObject(info: ObjectInfo) {
   if (matchMedia("(max-width:700px)").matches) {
     document.querySelector(".panel")!.classList.add("collapsed");
@@ -917,12 +929,7 @@ function openObject(info: ObjectInfo) {
     el("panel-toggle").setAttribute("aria-expanded", "false");
   }
   selectedObject = info;
-  el("poi-name").textContent = info.name;
-  el("poi-category").textContent = info.category;
-  el("poi-elevation").textContent = Number.isFinite(info.elevation)
-    ? `${info.elevation} m n.p.m.`
-    : "Brak wysokości w katalogu";
-  el("poi-source").textContent = info.source;
+  renderObjectFacts(info);
   el("poi-card").hidden = false;
   el("model-adjust").hidden = info.name !== "Obserwatorium na Śnieżce";
   if (info.name === "Obserwatorium na Śnieżce") syncModelControls();
@@ -1857,12 +1864,14 @@ async function start() {
     ctrl.enableZoom = true;
     ctrl.enableLook = true;
     ctrl.enableInputs = true;
-    const cameraMobile=matchMedia('(max-width:700px)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
+    const cameraMobile=matchMedia('(max-width:700px), (pointer:coarse)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
     const tuneControls=()=>tuneCameraControls(ctrl,{mobile:cameraMobile.matches,reducedMotion:cameraReduced.matches});
     tuneControls();cameraMobile.addEventListener('change',tuneControls);cameraReduced.addEventListener('change',tuneControls);
     window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});
     // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
     const canvas = viewer.scene.canvas;
+    const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
+    window.addEventListener('pagehide',unbindMapTouch,{once:true});
     canvas.addEventListener(
       "pointerdown",
       () => {

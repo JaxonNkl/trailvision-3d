@@ -1,0 +1,818 @@
+{
+  "swiss-alps": [
+    {
+      "type": "node",
+      "id": "swissnames3d:{7369D95C-E274-4D3B-B66C-59DFA72FFAE1}",
+      "lat": 46.5555421,
+      "lon": 8.1522269,
+      "tags": {
+        "name": "Aarbiwak SAC",
+        "tourism": "alpine_hut",
+        "ele": "2739"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{8CAED088-2881-4B66-8A8B-84726A0197C2}",
+      "lat": 46.47455316,
+      "lon": 7.59967906,
+      "tags": {
+        "name": "Lohnerhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2169"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{33EDF1B7-3947-4DFA-A0F7-7D5A718B1E3D}",
+      "lat": 46.37740869,
+      "lon": 7.88105791,
+      "tags": {
+        "name": "Stockhornbiwak SAC",
+        "tourism": "alpine_hut",
+        "ele": "2597"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{A9B5F611-BA11-4010-8FA6-492CB508DB9C}",
+      "lat": 46.38299719,
+      "lon": 7.46783714,
+      "tags": {
+        "name": "Wildstrubelhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2789"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{18F421F6-1F4C-486B-AB27-3C2B2C1168B6}",
+      "lat": 46.48690415,
+      "lon": 7.69740538,
+      "tags": {
+        "name": "Doldenhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "1913"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{19C7776D-0E5F-4866-9459-21ECE2D021C2}",
+      "lat": 46.40029094,
+      "lon": 7.57450758,
+      "tags": {
+        "name": "Lämmerenhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2503"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{CEA080EE-FDC7-4411-83CA-86C709BF880E}",
+      "lat": 46.51018103,
+      "lon": 7.77162643,
+      "tags": {
+        "name": "Blüemlisalphütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2833"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{A8172AE3-B0CE-4B05-A0EE-8261B22F99DD}",
+      "lat": 46.56679872,
+      "lon": 8.02053444,
+      "tags": {
+        "name": "Berglihütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "3303"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{A426D7EC-CA6A-41B2-9AFD-98B70D5B076A}",
+      "lat": 46.58187233,
+      "lon": 8.09869029,
+      "tags": {
+        "name": "Schreckhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2529"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{C122D46B-A86F-492F-8FBF-A27AE3BDB11B}",
+      "lat": 46.63126657,
+      "lon": 8.34277801,
+      "tags": {
+        "name": "Gelmerhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2413"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{1F3A40F6-9220-455F-B433-E59020457903}",
+      "lat": 46.42588497,
+      "lon": 7.51467841,
+      "tags": {
+        "name": "Ammertenhütte",
+        "tourism": "alpine_hut",
+        "ele": "1821"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{65DBF19D-5827-477B-9034-FA64D3AA4174}",
+      "lat": 46.46707045,
+      "lon": 8.41006026,
+      "tags": {
+        "name": "Capanna Corno-Gries CAS",
+        "tourism": "alpine_hut",
+        "ele": "2336"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{2447406B-6706-4F3A-80A3-802410141567}",
+      "lat": 46.67402132,
+      "lon": 8.37117496,
+      "tags": {
+        "name": "Trifthütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2416"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{16B3BBC6-19FD-4116-BB56-CF2ADA6F850E}",
+      "lat": 46.69498927,
+      "lon": 8.34802883,
+      "tags": {
+        "name": "Windegghütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "1881"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{C1EB73B9-EEDB-4CA8-94E9-97A37653F3D6}",
+      "lat": 46.65513433,
+      "lon": 8.16953277,
+      "tags": {
+        "name": "Dossenhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2664"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{4E1B6D9D-6CD7-4861-BFA0-CAFEA891D79B}",
+      "lat": 46.52196597,
+      "lon": 8.11445973,
+      "tags": {
+        "name": "Finsteraarhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "3051"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{40ED8115-CE09-4F6B-A075-B4F70B6CAE9F}",
+      "lat": 46.60589072,
+      "lon": 8.25932373,
+      "tags": {
+        "name": "Gruebenhütte AACBs",
+        "tourism": "alpine_hut",
+        "ele": "2512"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{C8B9B98F-795A-4C84-B3A9-5E2A16A80162}",
+      "lat": 46.45120877,
+      "lon": 7.68963477,
+      "tags": {
+        "name": "Balmhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "1957"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{1B9AEA7F-7EAF-49B1-9CED-EA40B0FF21B6}",
+      "lat": 46.6237774,
+      "lon": 8.21665003,
+      "tags": {
+        "name": "Gaulihütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2203"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{41269E4C-31D8-476A-9B47-C620F2146109}",
+      "lat": 46.51270626,
+      "lon": 7.81024941,
+      "tags": {
+        "name": "Gspaltenhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2454"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{DDE57ECF-C101-43FE-9AB3-FC7FDB2C6BA7}",
+      "lat": 46.57006932,
+      "lon": 8.2221785,
+      "tags": {
+        "name": "Lauteraarhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2392"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{E69A99AF-6FBC-4F03-B7B1-8D4629B30C48}",
+      "lat": 46.62511009,
+      "lon": 8.09651504,
+      "tags": {
+        "name": "Glecksteinhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2317"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{45601B18-932A-4BB1-8FFB-DAC3F480015E}",
+      "lat": 46.65913255,
+      "lon": 8.16749634,
+      "tags": {
+        "name": "Rosenlauibiwak SAC",
+        "tourism": "alpine_hut",
+        "ele": "2329"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "k_W"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{848CB40E-9113-45FB-90B5-394E3FB75C39}",
+      "lat": 46.48365497,
+      "lon": 7.74186285,
+      "tags": {
+        "name": "Fründenhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2559"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{048FC91A-6C1F-468D-9209-06DE09B011B4}",
+      "lat": 46.58699065,
+      "lon": 8.28261551,
+      "tags": {
+        "name": "Bächlitalhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2329"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{CC71BD30-B15A-4050-97FB-2FD2887B04B8}",
+      "lat": 46.47529824,
+      "lon": 7.96013794,
+      "tags": {
+        "name": "Hollandiahütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "3234"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{52820A86-C09A-471B-B7CB-BE44BF0239DC}",
+      "lat": 46.41126715,
+      "lon": 7.4994549,
+      "tags": {
+        "name": "Fluhseehütte",
+        "tourism": "alpine_hut",
+        "ele": "2050"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{CBE55C05-0DB3-4E08-90CC-809806ABC9B2}",
+      "lat": 46.37470323,
+      "lon": 8.29179487,
+      "tags": {
+        "name": "Binntalhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2267"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{D758D865-6F7E-4719-B6CC-37F99173AA68}",
+      "lat": 46.77017822,
+      "lon": 8.44664321,
+      "tags": {
+        "name": "Grassenbiwak SAC",
+        "tourism": "alpine_hut",
+        "ele": "2648"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{68492259-6DBC-48D2-85C7-D456EDE8280C}",
+      "lat": 46.52612216,
+      "lon": 7.9447263,
+      "tags": {
+        "name": "Rottalhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2756"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{C51B0794-6A98-4CD7-973E-91C5CCBCBFEC}",
+      "lat": 46.49914904,
+      "lon": 7.89230264,
+      "tags": {
+        "name": "Schmadrihütte AACB",
+        "tourism": "alpine_hut",
+        "ele": "2261"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{C5D94C19-0D36-4A9B-834D-7D615D9BB149}",
+      "lat": 46.42493891,
+      "lon": 7.97383412,
+      "tags": {
+        "name": "Oberaletschhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2640"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{5795B034-05D4-4CED-B773-33E58DF29168}",
+      "lat": 46.39498797,
+      "lon": 7.88980809,
+      "tags": {
+        "name": "Baltschiederklause SAC",
+        "tourism": "alpine_hut",
+        "ele": "2783"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{86B4BFE7-A0CB-40E1-8892-892666D41A1F}",
+      "lat": 46.54903841,
+      "lon": 7.93358356,
+      "tags": {
+        "name": "Silberhornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2661"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{ED967E15-899C-4AAA-8B5C-8539464E60DF}",
+      "lat": 46.48702008,
+      "lon": 7.81675474,
+      "tags": {
+        "name": "Mutthornhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2786"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "k_W"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{D74A61F9-5D5B-4636-8B4B-C54BA0D3A29B}",
+      "lat": 46.56277912,
+      "lon": 7.97440038,
+      "tags": {
+        "name": "Guggihütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2797"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{EA7A9211-8C49-47BF-8990-6249CA2D51CC}",
+      "lat": 46.70206206,
+      "lon": 8.41422311,
+      "tags": {
+        "name": "Tierberglihütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2795"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{7D3C5FD7-4A6F-4DAF-BAF5-6CE83041F1AD}",
+      "lat": 46.67170215,
+      "lon": 8.43990462,
+      "tags": {
+        "name": "Chelenalphütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2351"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{7E766357-93FB-449F-A836-B4668CB923BF}",
+      "lat": 46.50047147,
+      "lon": 8.05319829,
+      "tags": {
+        "name": "Konkordiahütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2848"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{E8716228-4302-4EA0-9A22-BA85CE6299DF}",
+      "lat": 46.52604651,
+      "lon": 8.17308306,
+      "tags": {
+        "name": "Oberaarjochhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "3258"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    }
+  ],
+  "swiss-engadin": [
+    {
+      "type": "node",
+      "id": "swissnames3d:{1398B208-D9D0-49D4-8784-0C38803794A5}",
+      "lat": 46.71013537,
+      "lon": 9.96058479,
+      "tags": {
+        "name": "Chamanna da Grialetsch CAS",
+        "tourism": "alpine_hut",
+        "ele": "2542"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{870F9397-4C32-4EDB-94F3-0F116DB53D92}",
+      "lat": 46.77940266,
+      "lon": 10.08297155,
+      "tags": {
+        "name": "Chamonna dal Linard CAS",
+        "tourism": "alpine_hut",
+        "ele": "2327"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{CCA230CF-3CB4-49C8-AA22-1E4E12234C47}",
+      "lat": 46.86897473,
+      "lon": 9.96477882,
+      "tags": {
+        "name": "Fergenhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2145"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{76B0CC96-0783-4C99-8662-3DC3C54E17CB}",
+      "lat": 46.6187595,
+      "lon": 9.69189186,
+      "tags": {
+        "name": "Chamona d'Ela CAS",
+        "tourism": "alpine_hut",
+        "ele": "2252"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{DBC9374D-D1DA-422E-9CC9-E1FA7BD88C76}",
+      "lat": 46.39705312,
+      "lon": 10.11861021,
+      "tags": {
+        "name": "Rifugio Saoseo CAS",
+        "tourism": "alpine_hut",
+        "ele": "1987"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{D7C866F6-AFDC-49A8-869C-4A4953C2D84F}",
+      "lat": 46.87390382,
+      "lon": 10.0093308,
+      "tags": {
+        "name": "Seetalhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2063"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{A8CA7C4E-6CA3-4A6C-919C-F6007DD7780F}",
+      "lat": 46.35873572,
+      "lon": 9.83127257,
+      "tags": {
+        "name": "Bivacco Colombo CAI",
+        "tourism": "alpine_hut",
+        "ele": "3184"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{829BAFFB-A8D7-4F51-8092-9C7A5D734EAF}",
+      "lat": 46.64515939,
+      "lon": 9.87519439,
+      "tags": {
+        "name": "Kesch-Hütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2623"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{9FD92B4A-89BE-4177-832F-29C16779DAF6}",
+      "lat": 46.85451991,
+      "lon": 10.04143984,
+      "tags": {
+        "name": "Silvrettahütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2340"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{F2C7D364-D905-4403-AC86-F4AC3FE724B5}",
+      "lat": 46.33187089,
+      "lon": 9.70937922,
+      "tags": {
+        "name": "Capanna del Forno CAS",
+        "tourism": "alpine_hut",
+        "ele": "2575"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{04A370F7-1052-44BB-BC7C-96ED0680B6A5}",
+      "lat": 46.32998329,
+      "lon": 9.65523067,
+      "tags": {
+        "name": "Capanna da l'Albigna CAS",
+        "tourism": "alpine_hut",
+        "ele": "2333"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{FC6F7101-F53F-415A-8C4A-A9E42FA474B0}",
+      "lat": 46.4151895,
+      "lon": 9.92507288,
+      "tags": {
+        "name": "Chamanna da Boval CAS",
+        "tourism": "alpine_hut",
+        "ele": "2496"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{3180F78B-3A59-4165-80C2-1F7E202B967A}",
+      "lat": 46.52935785,
+      "lon": 9.72445819,
+      "tags": {
+        "name": "Chamanna Jenatsch CAS",
+        "tourism": "alpine_hut",
+        "ele": "2652"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{EAB30FCB-BCAE-4F25-91BE-0855CBD318A6}",
+      "lat": 46.40388241,
+      "lon": 9.88007319,
+      "tags": {
+        "name": "Chamanna da Tschierva CAS",
+        "tourism": "alpine_hut",
+        "ele": "2585"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{788226EF-A4A6-480C-B212-89458F591DE2}",
+      "lat": 46.32940797,
+      "lon": 9.98382212,
+      "tags": {
+        "name": "Bivacco Anghileri e Rusconi",
+        "tourism": "alpine_hut",
+        "ele": "2655"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{BD7713EF-07EE-4A67-96C9-15A29706F243}",
+      "lat": 46.73088612,
+      "lon": 9.64374183,
+      "tags": {
+        "name": "Ramozhütte SAC",
+        "tourism": "alpine_hut",
+        "ele": "2292"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Schutzhuette"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{D6780C47-D53D-4BED-AB76-1591E65D1B8D}",
+      "lat": 46.61147147,
+      "lon": 9.90283835,
+      "tags": {
+        "name": "Chamanna d'Es-cha CAS",
+        "tourism": "alpine_hut",
+        "ele": "2594"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    },
+    {
+      "type": "node",
+      "id": "swissnames3d:{231D4FA7-3762-4EF9-ABC6-E50FDF11B7D2}",
+      "lat": 46.38369447,
+      "lon": 9.83542915,
+      "tags": {
+        "name": "Chamanna Coaz CAS",
+        "tourism": "alpine_hut",
+        "ele": "2606"
+      },
+      "source": "©swisstopo · swissNAMES3D 2026",
+      "availability": "unknown",
+      "sourceClass": "Gasthof abgelegen"
+    }
+  ]
+}

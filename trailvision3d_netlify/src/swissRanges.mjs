@@ -5,7 +5,7 @@ export const SWISS_RANGES=Object.freeze([
  {id:'alpy-glarenskie',name:'Alpy Glarneńskie'},
  {id:'alpy-lepontynskie',name:'Alpy Lepontyńskie'},
  {id:'alpy-livigno',name:'Alpy Livigno'},
- {id:'alpy-retyckie',name:'Alpy Retyckie',mapId:'swiss-engadin',detail:'Dostępny obszar: Engadyna · St. Moritz'},
+ {id:'alpy-retyckie',name:'Alpy Retyckie',mapId:'swiss-engadin',detail:'Dostępny obszar: Engadyna · Davos · Klosters'},
  {id:'alpy-penninskie',name:'Alpy Pennińskie'},
  {id:'mont-blanc',name:'Masyw Mont Blanc'},
 ].map(range=>Object.freeze(range)));

@@ -12,5 +12,5 @@ export function swissUx(regionId,language='pl'){
  const copy=SWISS_UX[language]||SWISS_UX.pl;if(regionId!=='swiss-engadin')return copy;
  const area=swissArea(regionId,language);
  return {...copy,scope:({pl:'Zasięg routingu: ',en:'Routing area: ',de:'Routinggebiet: '}[language]||'')+area,
- outside:{pl:'To miejsce jest poza obszarem routingu Engadyny. Wybierz „Pokaż zasięg” i punkt wewnątrz granicy.',en:'This place is outside the Engadin routing area. Choose “Show coverage” and a point inside the boundary.',de:'Dieser Ort liegt ausserhalb des Engadin-Routennetzes. Wähle „Abdeckung zeigen“ und einen Punkt innerhalb der Grenze.'}[language]||copy.outside};
+ outside:{pl:'To miejsce jest poza obszarem routingu Engadyny, Davos i Klosters. Wybierz „Pokaż zasięg” i punkt wewnątrz granicy.',en:'This place is outside the Engadin, Davos and Klosters routing area. Choose “Show coverage” and a point inside the boundary.',de:'Dieser Ort liegt ausserhalb des Routennetzes Engadin–Davos–Klosters. Wähle „Abdeckung zeigen“ und einen Punkt innerhalb der Grenze.'}[language]||copy.outside};
 }

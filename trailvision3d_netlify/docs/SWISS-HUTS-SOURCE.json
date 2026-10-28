@@ -1,0 +1,11 @@
+{
+  "source": "https://data.geo.admin.ch/ch.swisstopo.swissnames3d/swissnames3d_2026/swissnames3d_2026_2056.csv.zip",
+  "sha256": "e488e19f10a392e75aec35f7dc0a915dde1fe859b16e86eb36756854424f96dd",
+  "license": "swisstopo OGD; attribution ©swisstopo",
+  "terms": "https://www.swisstopo.admin.ch/en/terms-and-conditions",
+  "filter": "Gebaeude: Schutzhuette or name ending SAC/CAS, inside routing bbox; names and positions only. No SAC website content or booking data. Elevations LN02 from source Z.",
+  "counts": {
+    "swiss-alps": 40,
+    "swiss-engadin": 18
+  }
+}
