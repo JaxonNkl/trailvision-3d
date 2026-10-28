@@ -6270,5 +6270,17 @@
   "Otwarcie i noclegi: brak potwierdzonych danych.": [
     "Opening and overnight stays: no confirmed information.",
     "Öffnung und Übernachtung: keine bestätigten Angaben."
+  ],
+  "Nocleg / schronisko": [
+    "Lodging / mountain hut",
+    "Unterkunft / Berghütte"
+  ],
+  "swisstopo · lokalny katalog nazw": [
+    "swisstopo · local name catalogue",
+    "swisstopo · lokales Namensverzeichnis"
+  ],
+  "{{0}} m n.p.m.": [
+    "{{0}} m above sea level",
+    "{{0}} m ü. M."
   ]
 }
