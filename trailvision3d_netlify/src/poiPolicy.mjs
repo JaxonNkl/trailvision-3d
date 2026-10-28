@@ -5,3 +5,12 @@ export function poiPolicy(category,cameraHeight,smart=true){
  if(!p||!Number.isFinite(cameraHeight)||cameraHeight>p.height)return {distance:0,limit:0};
  return {distance:p.distance,limit:smart?p.limit:p.limit*2};
 }
+
+// Swiss datasets cover large high-altitude areas. More clickable dots, while
+// the existing screen-space collision pass still limits overlapping text.
+export function swissPoiPolicy(category,cameraHeight,smart=true){
+ const policies={peaks:{height:60000,distance:90000,limit:12},nature:{height:45000,distance:60000,limit:18},huts:{height:45000,distance:60000,limit:12}};
+ const p=policies[category];if(!p)return poiPolicy(category,cameraHeight,smart);
+ if(!Number.isFinite(cameraHeight)||cameraHeight>p.height)return {distance:0,limit:0};
+ return {distance:p.distance,limit:smart?p.limit:p.limit*2};
+}
