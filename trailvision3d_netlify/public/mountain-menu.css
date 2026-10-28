@@ -21,3 +21,36 @@
 .mountain-menu-planned{padding:10px 12px;color:var(--muted);font-size:12px}.mountain-menu-planned span,.mountain-menu-planned small{display:block}.mountain-menu-planned small{font-size:10px;margin-top:3px}.swiss-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0;max-width:900px}.swiss-area-grid>section{padding:22px;border:1px solid var(--line);border-radius:16px;background:#12231fe8}.swiss-area-grid h2{font-size:23px;margin:0 0 12px}.swiss-area-grid p{font-size:13px;line-height:1.6}.swiss-area-grid .text-link{display:block;margin-top:14px}@media(max-width:700px){.swiss-area-grid{grid-template-columns:1fr}.swiss-area-grid>section{padding:18px}}
 
 .swiss-range-planned{background:#13221b99!important}.swiss-range-planned h2{color:var(--muted)}.swiss-range-status{color:var(--muted);font-size:12px}
+
+/* Available destinations first; future coverage never separates active links. */
+.mountain-menu-future{margin:6px 0 0;border-top:1px solid var(--line)}
+.mountain-menu-future>summary{padding:12px;min-height:44px;font-size:12px;color:var(--muted);cursor:pointer}
+.mountain-menu-future p{margin:0;padding:6px 12px;font-size:12px;color:var(--muted);line-height:1.5}
+@media(min-width:781px){
+ .mountain-menu{position:static}
+ .mountain-menu-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:620px;left:auto;right:18px;top:calc(100% - 10px);transform-origin:top right}
+ .mountain-menu-caption,.mountain-menu-panel>.mountain-menu-all{grid-column:1/-1}
+ .mountain-menu-group+.mountain-menu-group{border:0;margin:0;padding:0}
+ .mountain-menu-group>a{padding-inline:10px;gap:8px}
+}
+/* Keep the map a primary destination in the compact touch header. */
+.site-header-actions{display:contents}
+.mobile-map-link{display:none}
+@media(max-width:780px){
+ header.site-header>.site-header-actions{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+ header.site-header .site-header-actions .instagram-link{position:static;transform:none;width:40px;height:44px}
+ header.site-header .mobile-map-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px;border-radius:9px;background:var(--accent);color:#15271e;font-size:12px;font-weight:650;white-space:nowrap}
+ header.site-header .mobile-map-link svg{flex:none}
+ header.site-header>nav:first-of-type{gap:6px;flex-wrap:nowrap;min-width:0}
+ header.site-header>nav:first-of-type>.button{display:none}
+}
+@media(max-width:360px){
+ header.site-header>.brand{font-size:12px;letter-spacing:1.2px;gap:5px}
+ header.site-header>.brand svg{width:22px;height:22px}
+ header.site-header>.brand small{font-size:5px;letter-spacing:1px}
+ header.site-header>.language-nav a[data-language]{min-width:32px;padding-inline:3px}
+ header.site-header>nav:first-of-type{gap:5px}
+ header.site-header>nav:first-of-type>a:not(.button),header.site-header .mountain-menu>summary{font-size:11px}
+ header.site-header .mobile-map-link{padding-inline:6px;font-size:11px}
+ header.site-header .mobile-map-link svg{display:none}
+}

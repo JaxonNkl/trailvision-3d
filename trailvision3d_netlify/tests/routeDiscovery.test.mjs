@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {sitePages} from '../site/render.mjs';
 import {PUBLIC_TRIPS} from '../site/catalog.mjs';
 
-function fixture(isMobile=true){
+function fixture(isMobile=true,{saved=null,blocked=false}={}){
  const cards=PUBLIC_TRIPS.map(trip=>({dataset:{routeRegion:trip.region},hidden:false}));
  const buttons=['all','karkonosze','izery','tatry','bieszczady','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika','swiss-alps'].map(region=>({dataset:{region},attributes:{},setAttribute(key,value){this.attributes[key]=value;},closest(){return this;}}));
  const filters={hidden:true,querySelectorAll:()=>buttons,contains:button=>buttons.includes(button),addEventListener(_,fn){this.click=fn;}};
@@ -14,8 +14,10 @@ function fixture(isMobile=true){
  const empty={hidden:true},mobile={matches:isMobile,addEventListener(_,fn){this.change=fn;}};
  const nodes={'.route-filters':filters,'.route-results-count':count,'.route-show-more':more,'.route-empty':empty};
  const root={querySelector:s=>nodes[s],querySelectorAll:()=>cards};
- vm.runInNewContext(readFileSync(new URL('../public/route-discovery.js',import.meta.url),'utf8'),{document:{querySelector:()=>root},matchMedia:()=>mobile});
- return {cards,buttons,filters,shown,total,count,more,empty,mobile,moreLabel,lessLabel,choose(region){filters.click({target:buttons.find(b=>b.dataset.region===region)});},visible(){return cards.filter(card=>!card.hidden);}};
+ const events=new Map(),frames=[],history={state:saved,replaceState(value){if(blocked)throw Error('history unavailable');this.state=value;}},context={document:{querySelector:()=>root},matchMedia:()=>mobile,history,scrollY:1800,requestAnimationFrame:fn=>frames.push(fn),scrollTo:options=>context.restored=options};
+ context.window={addEventListener:(name,fn)=>events.set(name,fn)};
+ vm.runInNewContext(readFileSync(new URL('../public/route-discovery.js',import.meta.url),'utf8'),context);
+ return {context,events,history,flush(){while(frames.length)frames.shift()();},cards,buttons,filters,shown,total,count,more,empty,mobile,moreLabel,lessLabel,choose(region){filters.click({target:buttons.find(b=>b.dataset.region===region)});},visible(){return cards.filter(card=>!card.hidden);}};
 }
 
 test('discovery starts with three mobile ideas, expands and collapses without duplicating cards',()=>{
@@ -48,5 +50,20 @@ test('all route links and localized controls exist before JavaScript, with hones
   assert.match(html,/src="\/route-discovery.js" defer/);assert.match(html,/role="group" aria-label="[^"]+" hidden/);
   assert.ok(html.includes('pasmo=swiss-alps'));
   if(prefix){assert.ok(!html.includes('>Pokaż więcej tras<'));assert.ok(!html.includes('>Sprawdź w planerze<'));}
+ }
+});
+
+test('back navigation and reload restore the chosen range, expanded cards and position without touching other history state',()=>{
+ const f=fixture(true,{saved:{other:'keep'}});f.choose('swiss-alps');f.more.click();
+ f.context.scrollY=2700;f.events.get('pagehide')();assert.equal(f.history.state.other,'keep');
+ const returned=fixture(true,{saved:f.history.state});
+ assert.deepEqual(returned.buttons.filter(b=>b.attributes['aria-pressed']==='true').map(b=>b.dataset.region),['swiss-alps']);
+ assert.equal(returned.visible().length,PUBLIC_TRIPS.filter(t=>['swiss-alps','swiss-engadin'].includes(t.region)).length);
+ returned.events.get('pageshow')();returned.flush();assert.equal(returned.context.restored.top,2700);assert.equal(returned.context.restored.behavior,'instant');
+});
+test('fresh visits, stale range names and unavailable history never break catalogue controls',()=>{
+ for(const options of [{},{saved:{trailvisionDiscovery:{version:1,selected:'removed-range',expanded:true,y:123}}},{blocked:true}]){
+  const f=fixture(true,options);f.events.get('pageshow')();f.flush();assert.equal(f.context.restored,undefined);
+  assert.equal(f.visible().length,3);f.choose('tatry');assert.equal(f.total.textContent,'3');
  }
 });

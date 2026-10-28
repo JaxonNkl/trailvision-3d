@@ -123,3 +123,17 @@ test('reduced motion enabled before startup keeps photography static without hid
  assert.equal(f.photo.style.transform,'none');assert.ok(!f.classes.has('motion-ready'));
  f.context.scrollY=4000;f.listeners.get('scroll')();f.flush();assert.equal(f.photo.style.transform,'none');
 });
+
+
+test('compact public navigation keeps map access, grouped mountain cards and future coverage in all languages',()=>{
+ const pages=sitePages();
+ for(const [prefix,map,guide] of [['','Mapa','Jak to działa'],['/en','Map','How it works'],['/de','Karte','So funktioniert es']]){
+  const home=pages.get(prefix+'/'),header=home.slice(home.indexOf('<header'),home.indexOf('</header>'));
+  assert.match(header,/class="site-header-actions"/);assert.ok(header.includes('class="mobile-map-link"'));assert.ok(header.includes('<span>'+map+'</span>'));
+  assert.ok(home.includes('<h2>'+guide+'</h2>'));assert.doesNotMatch(home,/<h2>Twój następny krok/);
+  for(const family of ['sudety','karpaty','alpy'])assert.ok(home.includes('id="journey-family-'+family+'"'));
+  assert.equal((home.match(/class="region-card journey-region journey-reveal"/g)||[]).length,9);
+  assert.ok(header.indexOf('/swiss-engadin/')<header.indexOf('class="mountain-menu-future"'));
+  assert.match(header,/<details class="mountain-menu-future"><summary>/);
+ }
+});

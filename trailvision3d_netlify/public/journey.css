@@ -22,13 +22,10 @@
 .scenic-journey .section-heading>p{color:#e1e8e2;max-width:300px;font-size:14px;line-height:1.7}
 .journey-regions{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .journey-region{grid-column:span 2;min-height:330px;padding:0!important;background:#192b23!important;border-color:#d5e6cd4d!important;isolation:isolate}
-.journey-region:nth-child(-n+2){grid-column:span 3;min-height:360px}
 .journey-region>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s ease;opacity:.8}
 .journey-region::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b1915fc,#0b1915a6 52%,#0b191514)}
 .journey-region:hover>img{transform:scale(1.025)}
 .journey-region-copy{display:flex;flex-direction:column;justify-content:flex-end;min-height:inherit;padding:28px}
-.journey-region .eyebrow{font-size:9px;margin:0}
-.journey-region h3{font-size:36px;margin:12px 0 12px}
 .journey-region p:not(.eyebrow){font-size:12px;color:#e4eae3;line-height:1.65;margin:0 0 18px;max-width:420px}
 .journey-region .text-link{font-size:11px}
 .journey-credits{font-size:10px;color:var(--muted);margin-top:18px;max-width:780px}
@@ -67,8 +64,6 @@
  .scenic-journey .summit-note strong{font-size:29px}
  .journey-shortcuts{gap:16px}
  .journey-regions{grid-template-columns:repeat(2,minmax(0,1fr))}
- .journey-region,.journey-region:nth-child(-n+2){grid-column:auto;min-height:340px}
- .journey-region:last-child{grid-column:1/-1;min-height:290px}
  .journey-planner{padding:42px;gap:36px}
 }
 @media(max-width:780px){
@@ -90,8 +85,6 @@
  .scenic-journey .section-heading{padding:0 0 18px;margin:0;display:block}
  .scenic-journey .section-heading h2{font-size:clamp(34px,8vw,46px);line-height:1.09}
  .scenic-journey .section-heading>p{max-width:none;margin-top:18px;font-size:13px}
- .journey-region,.journey-region:nth-child(-n+2),.journey-region:last-child{min-height:320px}
- .journey-region h3{font-size:31px}
  .journey-region-copy{padding:24px}
  .journey-planner{grid-template-columns:1fr;padding:30px 24px;margin:20px 0 50px;gap:24px;scroll-margin-top:150px}
  .journey-planner h2{font-size:39px;line-height:1.08}
@@ -119,9 +112,7 @@
 .site-header>nav:first-of-type>a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 @media(max-width:600px){
  .journey-regions{gap:12px}
- .journey-region,.journey-region:nth-child(-n+2),.journey-region:last-child{min-height:220px}
  .journey-region-copy{padding:22px}
- .journey-region h3{font-size:29px;margin-block:10px}
  .journey-region .region-description-full{display:none}
  .journey-region .region-description-short{display:block;max-width:310px;margin-bottom:12px;font-size:13px}
  .scenic-journey .journey-chapter{padding-block:48px}
@@ -161,3 +152,40 @@
 @media(hover:none){.button:hover{transform:none}.button:active{transform:scale(.98)}}
 .button:focus-visible,.instagram-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none}}
+
+/* Grouped photographic choices reduce scrolling without hiding destinations. */
+.journey-family{margin:0 0 28px}
+.journey-family-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.journey-family .journey-regions{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.journey-family .journey-region,.journey-family .journey-region:nth-child(-n+2),.journey-family .journey-region:last-child{grid-column:auto;min-height:240px}
+.journey-family .journey-region-copy{padding:22px}
+.journey-family .journey-region h4{font-size:29px;line-height:1.12;margin:0 0 12px;letter-spacing:-.04em}
+.journey-family .journey-region .region-description-full{display:none}
+.journey-family .journey-region .region-description-short{display:block;margin-bottom:14px;font-size:13px}
+.scenic-journey .journey-chapter{padding-block:64px}
+@media(max-width:780px){
+ .journey-family .journey-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .journey-family .journey-region,.journey-family .journey-region:nth-child(-n+2),.journey-family .journey-region:last-child{min-height:150px}
+ .journey-family .journey-region-copy{padding:16px}
+ .journey-family .journey-region h4{font-size:24px;margin-bottom:12px;overflow-wrap:anywhere}
+ .journey-family .journey-region p{display:none!important}
+ .journey-family .journey-region .text-link{font-size:11px;line-height:1.5}
+ .journey-family:last-of-type .journey-region{grid-column:1/-1}
+ .scenic-journey .journey-chapter{padding-block:32px}
+ .scenic-journey .section-heading h2{font-size:34px}
+ .scenic-journey .section-heading>p{margin-block:12px 20px}
+ .scenic-journey .trip-card .card-body{padding:20px}
+ .scenic-journey .trip-card .route-diagram{max-height:125px}
+ .scenic-journey .trip-card h3{font-size:24px;line-height:1.15}
+ .scenic-journey .discovery-facts{margin-top:14px;padding-block:12px}
+ .scenic-journey .journey-guide .feature-strip{padding:6px 20px}
+ .journey-guide .feature-strip>div{padding-block:18px}
+ .journey-guide .feature-strip h3{margin-block:8px;font-size:19px}
+ .journey-guide .feature-strip p{font-size:13px;line-height:1.65}
+ .journey-planner{padding:24px;margin-block:16px 36px}
+ .journey-planner .hero-regions{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+ .journey-planner .hero-regions>a{font-size:12px;line-height:1.4}
+ .route-filters{gap:6px;margin-bottom:14px}
+ .route-filters button{font-size:12px;padding:9px 12px}
+}
+@media(max-width:360px){.journey-family .journey-region h4{font-size:21px}.journey-family .journey-region-copy{padding:13px}}
