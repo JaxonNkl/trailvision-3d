@@ -6,7 +6,7 @@ test('six Bernese public hikes resolve to real regional plans and computed dista
 });
 test('Bernese cards appear on home, Swiss hub and route pages in PL/EN/DE without breaking page budgets',()=>{
  const pages=sitePages();for(const prefix of ['', '/en','/de']){
- const home=pages.get(prefix+'/'),hub=pages.get(prefix+'/swiss-alps/');assert.ok(Buffer.byteLength(home)<100000);assert.ok(home.includes('data-route-region="swiss-alps"'));assert.ok([...home.matchAll(/data-route-region="([^"]+)"/g)].slice(0,3).some(m=>m[1]==='swiss-alps'));assert.ok(hub.includes('id="trasy-bernenskie"'));
+ const home=pages.get(prefix+'/'),hub=pages.get(prefix+'/swiss-oberland/');assert.ok(Buffer.byteLength(home)<100000);assert.ok(home.includes('data-route-region="swiss-alps"'));assert.ok([...home.matchAll(/data-route-region="([^"]+)"/g)].slice(0,3).some(m=>m[1]==='swiss-alps'));assert.ok(hub.includes('id="trasy-bernenskie"'));
  assert.equal((home.match(/id="route-diagram-background"/g)||[]).length,1);assert.ok(home.includes('href="#route-diagram-background"'));
  for(const trip of trips){assert.ok(home.includes('/trasy/'+trip.slug+'/'));assert.ok(hub.includes('/trasy/'+trip.slug+'/'));const page=pages.get(prefix+'/trasy/'+trip.slug+'/');assert.ok(page.includes('region=swiss-alps'));assert.match(page,/swissTLM3D/);assert.doesNotMatch(page,/https:\/\/kpn.gov|https:\/\/meteo.imgw/);if(prefix){assert.ok(!page.includes('Piesze podejście z Grindelwaldu'));assert.ok(!page.includes('Propozycja katalogu TRAILVISION'));assert.ok(!page.includes('ALPY SZWAJCARSKIE /'));}}
  if(prefix)assert.ok(!hub.includes('>Propozycje w Alpach Berneńskich<'));
@@ -16,4 +16,18 @@ test('Bernese cards appear on home, Swiss hub and route pages in PL/EN/DE withou
 test('typed Swiss features replace nearby generic pins without hiding summit/station alternatives',()=>{
  const legacy=[{lon:8.05,lat:46.66,tags:{name:'First'}},{lon:7.5,lat:46.5,tags:{name:'First'}}],prepared=[{lon:8.05,lat:46.66,tags:{name:'First',natural:'peak'}},{lon:8.0501,lat:46.66,tags:{name:'First',public_transport:'station'}}];
  const result=preferPreparedSwissPlaces(legacy,prepared);assert.equal(result.length,3);assert.ok(!result.includes(legacy[0]));assert.ok(result.includes(legacy[1]));for(const p of prepared)assert.ok(result.includes(p));
+});
+
+
+test('Bernese Alps has a dedicated localized page and direct navigation like Engadin',()=>{
+ const pages=sitePages();for(const prefix of ['', '/en','/de']){
+  const hub=pages.get(prefix+'/swiss-alps/'),bernese=pages.get(prefix+'/swiss-oberland/'),home=pages.get(prefix+'/');
+  assert.ok(bernese);assert.ok(bernese.includes('region=swiss-alps'));
+  assert.ok(bernese.includes('swiss-alps-landscape'));assert.ok(home.includes('href="'+prefix+'/swiss-oberland/"'));
+  assert.ok(hub.includes('href="'+prefix+'/swiss-oberland/"'));
+  assert.ok(bernese.includes('rel="canonical" href="https://trailvision.pl'+prefix+'/swiss-oberland/"'));
+  assert.equal((hub.match(/id="oberland"/g)||[]).length,1);
+  for(const trip of trips)assert.ok(pages.get(prefix+'/trasy/'+trip.slug+'/').includes('href="'+prefix+'/swiss-oberland/"'));
+  if(prefix)assert.doesNotMatch(bernese,/Grindelwald, Lauterbrunnen, Kandersteg, Adelboden i Meiringen/);
+ }
 });

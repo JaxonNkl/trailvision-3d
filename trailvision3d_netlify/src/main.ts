@@ -2266,6 +2266,7 @@ const planner = createPlanner({
   searchReady:()=>searchCatalogReady,
   search:(query,near)=>searchPlaces([...new Set(objectInfo.values())],query,6,{near}).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
   viewer: () => viewer,
+  fitSpace:()=>atlasUi?.fitSpace(),
   terrain: () => terrainReady,
   pause: () => {
     playing = false;

@@ -137,6 +137,6 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  // Let the opening mountain panorama show on phones; the existing peek card
  // opens planning with one tap. Deep links/opened routes still reveal the plan.
  if(mq.matches){panel.style.transition='none';sheet(false);panel.getBoundingClientRect();panel.style.transition='';}
- return {setMode};
+ return {setMode,fitSpace:()=>{if(mq.matches){sheet(false);if(innerHeight<500)panel.classList.add('collapsed');}}};
 }
 
