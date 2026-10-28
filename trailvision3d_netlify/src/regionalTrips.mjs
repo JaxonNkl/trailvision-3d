@@ -1,3 +1,4 @@
+import {BERNESE_EXTRA_TRIPS} from './berneseTrips.mjs';
 import {ENGADIN_CATALOG} from './engadinTrips.mjs';
 // Anchors verified against bundled OSM catalogues and offline connectivity audits.
 export const REGIONAL_CATALOG={
@@ -686,3 +687,6 @@ export const REGIONAL_CATALOG={
   ]
  }
 };
+
+REGIONAL_CATALOG['swiss-alps'].bases.push({id:'first',name:'First'});
+REGIONAL_CATALOG['swiss-alps'].local.push(...BERNESE_EXTRA_TRIPS);

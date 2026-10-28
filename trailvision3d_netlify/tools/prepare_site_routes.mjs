@@ -19,12 +19,14 @@ for(const id of ['karkonosze-izery','gory-sowie','rudawy-janowickie','gory-stolo
   console.log(trip.id,(route.distance/1000).toFixed(2),'km');
  }
 }
-const swissManifest=JSON.parse(readFileSync(new URL('../pilot-szwajcaria/engadin-manifest.json',import.meta.url)));
+for(const [regionId,manifestFile]of [['swiss-alps','graph-manifest.json'],['swiss-engadin','engadin-manifest.json']]){
+const swissManifest=JSON.parse(readFileSync(new URL('../pilot-szwajcaria/'+manifestFile,import.meta.url)));
 const swissData=validateSwissGraph(JSON.parse(gunzipSync(readFileSync(new URL('../public/data/swiss-pilot/'+swissManifest.file,import.meta.url)))),swissManifest),swissNetwork=createSwissGraph(swissData,'mountain');
-networkVersions['swiss-engadin']=swissData.version;
-for(const trip of PUBLIC_TRIPS.filter(trip=>trip.region==='swiss-engadin')){
+networkVersions[regionId]=swissData.version;
+for(const trip of PUBLIC_TRIPS.filter(trip=>trip.region===regionId)){
  const route=planSwissRoute(swissNetwork,swissData,trip.points.map(p=>p.point)),step=Math.max(1,Math.ceil(route.points.length/140));
- routes[trip.id]={regionId:'swiss-engadin',networkVersion:swissData.version,distance:Math.round(route.distance),outline:route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2)),maxSnap:Math.round(Math.max(...route.snapped.map(p=>p.distance)))};
+ routes[trip.id]={regionId,networkVersion:swissData.version,distance:Math.round(route.distance),outline:route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2)),maxSnap:Math.round(Math.max(...route.snapped.map(p=>p.distance)))};
  console.log(trip.id,(route.distance/1000).toFixed(2),'km');
+}
 }
 writeFileSync(new URL('../site/routes.json',import.meta.url),JSON.stringify({networkVersions,routes},null,2)+'\n');

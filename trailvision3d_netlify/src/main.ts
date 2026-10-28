@@ -752,7 +752,7 @@ function showRegion(duration=1){
 }
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
-  const namedLocations: { name: string; lat: number; lon: number }[] = [];
+  const namedLocations: { name: string; lat: number; lon: number; kind:string }[] = [];
   let batch=0;
   for (const feature of features) {
     if(++batch % 60 === 0) await new Promise(resolve=>setTimeout(resolve,0));
@@ -763,19 +763,20 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
     const lat = feature.lat ?? feature.center?.lat,
       lon = feature.lon ?? feature.center?.lon;
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const featureKind=t.natural==='peak'?'peak':t.mountain_pass?'pass':t.public_transport?'station':t.tourism==='viewpoint'?'viewpoint':'other';
     const key = `${feature.type}:${feature.id}`;
     if (
       seen.has(key) ||
       namedLocations.some(
         (p) =>
-          p.name === name.toLocaleLowerCase() &&
+          (!isSwiss || p.kind===featureKind) && p.name === name.toLocaleLowerCase() &&
           Math.abs(p.lat - lat) < 0.0018 &&
           Math.abs(p.lon - lon) < 0.0028,
       )
     )
       continue;
     seen.add(key);
-    namedLocations.push({ name: name.toLocaleLowerCase(), lat, lon });
+    namedLocations.push({ name: name.toLocaleLowerCase(), lat, lon,kind:featureKind });
     const peak=ACTIVE_REGION.id!==DEFAULT_REGION_ID && t.natural==="peak";
     const displayCategory:ExtendedPoiCategory=peak?"peaks":category;
     const symbol =
@@ -819,7 +820,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
           ? "Skała / formacja"
           : category === "towns"
             ? "Miejscowość"
-            : t.mountain_pass ? "Przełęcz" : t.public_transport ? "Stacja / przystanek" : t.waterway==="waterfall" ? "Wodospad" : "Przyroda / atrakcja",
+            : t.mountain_pass ? "Przełęcz" : t.public_transport ? "Stacja / przystanek" : t.waterway==="waterfall" ? "Wodospad" : t.tourism==="viewpoint"?"Punkt widokowy":"Przyroda / atrakcja",
       lat,
       lon,
       elevation:
