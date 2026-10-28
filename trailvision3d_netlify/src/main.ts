@@ -1,3 +1,4 @@
+import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
@@ -1863,6 +1864,8 @@ async function start() {
     window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});
     // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
     const canvas = viewer.scene.canvas;
+    const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
+    window.addEventListener('pagehide',unbindMapTouch,{once:true});
     canvas.addEventListener(
       "pointerdown",
       () => {
