@@ -21,7 +21,7 @@ test('group headings and all destination links follow each public page language'
   const panel=html.match(/<div class="mountain-menu-panel">([\s\S]*?)<a class="mountain-menu-all"/)?.[1];
   assert.ok(panel,path);
   for(const title of titles)assert.ok(panel.includes('>'+title+'</h2>'),path+' '+title);
-  const links=[...panel.matchAll(/href="([^"]+)"/g)].map(match=>new URL(match[1],'https://trailvision.pl').pathname);for(const region of publicRegions)assert.ok(links.includes((language==='pl'?'':'/'+language)+'/'+region.id+'/'),path+' '+region.id);
+  const links=[...panel.matchAll(/href="([^"]+)"/g)].map(match=>new URL(match[1],'https://trailvision.pl').pathname);for(const region of publicRegions)assert.ok(links.includes((language==='pl'?'':'/'+language)+'/'+(region.id==='swiss-alps'?'swiss-oberland':region.id)+'/'),path+' '+region.id);
  }
 });
 

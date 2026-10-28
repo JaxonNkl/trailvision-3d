@@ -1,6 +1,10 @@
 import {publicMountains,groupMountains} from '../src/mountainGroups.mjs';
 // Public-site copy stays out of the map's JavaScript bundle.
 export const JOURNEY_MESSAGES={
+ 'Alpy Berneńskie — Oberland, trasy i mapa 3D | TRAILVISION':['Bernese Alps — Oberland, hikes and 3D map | TRAILVISION','Berner Alpen — Oberland, Touren und 3D-Karte | TRAILVISION'],
+ 'SZWAJCARIA / OBERLAND BERNEŃSKI':['SWITZERLAND / BERNESE OBERLAND','SCHWEIZ / BERNER OBERLAND'],
+ 'Grindelwald, Lauterbrunnen, Kandersteg, Adelboden i Meiringen. Wybierz wycieczkę lub zaplanuj własną trasę w Alpach Berneńskich.':['Grindelwald, Lauterbrunnen, Kandersteg, Adelboden and Meiringen. Choose a hike or plan your own route in the Bernese Alps.','Grindelwald, Lauterbrunnen, Kandersteg, Adelboden und Meiringen. Wähle eine Wanderung oder plane deine eigene Tour in den Berner Alpen.'],
+
  'Góry':['Mountains','Berge'],
  'Mapa':['Map','Karte'],
  'Wybierz góry na wycieczkę.':['Choose mountains for your hike.','Wähle die Berge für deine Tour.'],
