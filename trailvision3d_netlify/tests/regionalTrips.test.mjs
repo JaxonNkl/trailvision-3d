@@ -9,7 +9,7 @@ test('recommendations and entry links never route another region through the act
  assert.throws(()=>getTripCatalog('../other'));assert.equal(resolveTripEntry('?region=tatry&trasa=bieszczady-tarnica'),undefined);
 });
 test('Swiss route ideas respect trail category, base, and A-to-B time gate',()=>{
- const c=getTripCatalog('swiss-alps');assert.equal(c.bases.length,6);assert.equal(c.local.length,10);assert.equal(c.regional.length,11);
+ const c=getTripCatalog('swiss-alps');assert.equal(c.bases.length,7);assert.equal(c.local.length,12);assert.equal(c.regional.length,11);
  for(const base of c.bases){
   const hiking=tripCandidates(base.id,6,'any','swiss-alps','hiking'),mountain=tripCandidates(base.id,6,'any','swiss-alps','mountain');
   assert.ok(hiking.every(t=>t.categories.includes('hiking')),base.id);assert.ok(mountain.every(t=>t.categories.includes('mountain')),base.id);

@@ -6298,5 +6298,93 @@
   "okolice: {{0}}": [
     "near: {{0}}",
     "bei: {{0}}"
+  ],
+  "Grindelwald – First i powrót": [
+    "Grindelwald – First and back",
+    "Grindelwald – First und zurück"
+  ],
+  "Grindelwald – Männlichen i powrót": [
+    "Grindelwald – Männlichen and back",
+    "Grindelwald – Männlichen und zurück"
+  ],
+  "Lauterbrunnen – Wengen i powrót": [
+    "Lauterbrunnen – Wengen and back",
+    "Lauterbrunnen – Wengen und zurück"
+  ],
+  "Lauterbrunnen – Mürren i powrót": [
+    "Lauterbrunnen – Mürren and back",
+    "Lauterbrunnen – Mürren und zurück"
+  ],
+  "First – Faulhorn i powrót": [
+    "First – Faulhorn and back",
+    "First – Faulhorn und zurück"
+  ],
+  "Kandersteg – Oeschinen pieszo": [
+    "Kandersteg – Oeschinen on foot",
+    "Kandersteg – Oeschinen zu Fuss"
+  ],
+  "Piesze podejście z Grindelwaldu na First i powrót do startu. Wariant nie zakłada przejazdu gondolą.": [
+    "Walk from Grindelwald up to First and back to the start. This route does not include a gondola ride.",
+    "Zu Fuss von Grindelwald hinauf nach First und zurück zum Start. Diese Route beinhaltet keine Gondelfahrt."
+  ],
+  "Z Lauterbrunnen do Wengen i z powrotem. Porównaj podejście i zejście na profilu trasy.": [
+    "From Lauterbrunnen to Wengen and back. Compare ascent and descent on the route profile.",
+    "Von Lauterbrunnen nach Wengen und zurück. Vergleiche Auf- und Abstieg im Höhenprofil."
+  ],
+  "Piesze wyjście z Lauterbrunnen do Mürren i powrót. Plan obejmuje również czerwone szlaki górskie.": [
+    "Walk from Lauterbrunnen to Mürren and back. The plan also uses red mountain trails.",
+    "Zu Fuss von Lauterbrunnen nach Mürren und zurück. Der Plan nutzt auch rote Bergwanderwege."
+  ],
+  "Podejście z Grindelwaldu do Männlichen i pieszy powrót. Cały dystans obejmuje drogę w obie strony.": [
+    "Walk up from Grindelwald to Männlichen and back. The total distance includes both directions.",
+    "Aufstieg von Grindelwald zum Männlichen und Rückweg zu Fuss. Die Gesamtdistanz umfasst Hin- und Rückweg."
+  ],
+  "Start i koniec na First. Podejście na Faulhorn i pieszy powrót; dojście lub dojazd na First zaplanuj osobno.": [
+    "Start and finish at First. Walk up to Faulhorn and back; arrange access to First separately.",
+    "Start und Ziel auf First. Aufstieg zum Faulhorn und Rückweg zu Fuss; plane die Anreise nach First separat."
+  ],
+  "Piesze podejście do górnej stacji Oeschinen i powrót. Ten wariant nie obejmuje dojścia nad jezioro Oeschinensee.": [
+    "Walk up to Oeschinen mountain station and back. This route does not include the walk to Lake Oeschinen.",
+    "Aufstieg zur Bergstation Oeschinen und Rückweg zu Fuss. Diese Variante beinhaltet den Weg zum Oeschinensee nicht."
+  ],
+  "Propozycje w Alpach Berneńskich": [
+    "Hikes in the Bernese Alps",
+    "Wanderungen in den Berner Alpen"
+  ],
+  "Wybierz wyjście i sprawdź jego przebieg w planerze.": [
+    "Choose a hike and check its route in the planner.",
+    "Wähle eine Wanderung und prüfe den Verlauf im Planer."
+  ],
+  "ALPY BERNEŃSKIE": [
+    "BERNESE ALPS",
+    "BERNER ALPEN"
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 28 października 2026. Dystans obliczony z lokalnych danych swissTLM3D ({{0}}), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 28 October 2026. Distance calculated on local swissTLM3D data ({{0}}), without field verification. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 28. Oktober 2026. Distanz aus lokalen swissTLM3D-Daten berechnet ({{0}}), ohne Prüfung vor Ort. Aktuellen Verlauf und Verhältnisse vor dem Aufbruch prüfen."
+  ],
+  "Przyroda / atrakcja": [
+    "Nature / attraction",
+    "Natur / Sehenswürdigkeit"
+  ],
+  "Np. Poranek w górach": [
+    "e.g. Morning in the mountains",
+    "z. B. Ein Morgen in den Bergen"
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 28 października 2026. Dystans obliczony z lokalnych danych swissTLM3D (bernese-oberland-swisstlm3d-2026-07-28-v1), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 28 October 2026. Distance calculated on local swissTLM3D data (bernese-oberland-swisstlm3d-2026-07-28-v1), without field verification. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 28. Oktober 2026. Distanz aus lokalen swissTLM3D-Daten berechnet (bernese-oberland-swisstlm3d-2026-07-28-v1), ohne Prüfung vor Ort. Aktuellen Verlauf und Verhältnisse vor dem Aufbruch prüfen."
+  ],
+  "Propozycja katalogu TRAILVISION · opracowanie 28 października 2026. Dystans obliczony z lokalnych danych swissTLM3D (grisons-swisstlm3d-2026-07-28-v2), bez audytu terenowego. Aktualny przebieg i warunki sprawdź przed wyjściem.": [
+    "TRAILVISION catalogue suggestion · prepared 28 October 2026. Distance calculated on local swissTLM3D data (grisons-swisstlm3d-2026-07-28-v2), without field verification. Check the current route and conditions before setting off.",
+    "TRAILVISION-Katalogvorschlag · erstellt am 28. Oktober 2026. Distanz aus lokalen swissTLM3D-Daten berechnet (grisons-swisstlm3d-2026-07-28-v2), ohne Prüfung vor Ort. Aktuellen Verlauf und Verhältnisse vor dem Aufbruch prüfen."
+  ],
+  "ALPY SZWAJCARSKIE / POWRÓT DO STARTU": [
+    "SWISS ALPS / RETURN TO START",
+    "SCHWEIZER ALPEN / ZURÜCK ZUM START"
+  ],
+  "ALPY SZWAJCARSKIE / PRZEJŚCIE A → B": [
+    "SWISS ALPS / POINT-TO-POINT",
+    "SCHWEIZER ALPEN / STRECKENWANDERUNG"
   ]
 }
