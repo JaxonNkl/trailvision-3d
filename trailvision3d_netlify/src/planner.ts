@@ -1,3 +1,4 @@
+import {routeViewport,routeCameraFrame} from './routeFraming.mjs';
 import {isSwissRegion,swissPlaces,swissQuickIds} from './swissRegions.mjs';
 import {routeWaypointSummary} from './routeSummary.mjs';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT} from './mapPresentation.mjs';
@@ -35,6 +36,7 @@ type Options = {
   changed?:()=>void;
   viewer: () => Cesium.Viewer | undefined;
   terrain: () => boolean;
+  fitSpace?: () => void;
   activate: (points: number[][], hasElevation: boolean) => void;
   pause: () => void;
   search: (query:string,near?:number[])=>{name:string;point:number[];detail?:string}[];
@@ -623,7 +625,29 @@ export function createPlanner(options: Options) {
   document.addEventListener('pointerdown',event=>{for(const role of ['start','end','via','edit']){const input=el(`plan-${role}-input`);const results=el(`plan-${role}-results`);if(event.target!==input&&!results.contains(event.target as Node)){results.hidden=true;input.setAttribute('aria-expanded','false');}}});
   el('plan-via-toggle').onclick=()=>{++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
   el('plan-map-pick').onclick=()=>void pick('append');
-  function fit(){const viewer=options.viewer();const coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);if(!viewer||!coords.length)return;options.pause();const positions=coords.map((p:number[])=>{const c=Cesium.Cartographic.fromDegrees(p[0],p[1]);return Cesium.Cartesian3.fromDegrees(p[0],p[1],options.terrain()?(viewer.scene.globe.getHeight(c)??p[2]??0):0);});const sphere=Cesium.BoundingSphere.fromPoints(positions);viewer.camera.flyToBoundingSphere(sphere,{duration:1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-60),Math.max(options.terrain()?2500:650,sphere.radius*2.9))});}
+  function fit(){
+    const viewer=options.viewer(),coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);
+    if(!viewer||!coords.length)return;
+    options.pause();viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+    const canvas=viewer.canvas.getBoundingClientRect(),mobile=matchMedia('(max-width:700px)').matches;
+    const frame=()=>{
+      const panel=document.querySelector('.panel')?.getBoundingClientRect();
+      return routeViewport({width:canvas.width,height:canvas.height,mobile,
+        panel:panel&&panel.width&&panel.height?{top:panel.top-canvas.top,bottom:panel.bottom-canvas.top,right:panel.right-canvas.left}:undefined,
+        toolsBottom:(document.querySelector('.map-tools')?.getBoundingClientRect().bottom??0)-canvas.top,
+        headerBottom:(document.querySelector('.atlas-header')?.getBoundingClientRect().bottom??0)-canvas.top});
+    };
+    let available=frame();
+    // A short landscape screen cannot show a route behind an expanded sheet.
+    if(mobile&&available.bottom-available.top<120){options.fitSpace?.();available=frame();}
+    const positions=coords.map((p:number[])=>{
+      const height=options.terrain()?(result?.hasElevation&&Number.isFinite(p[2])?p[2]:viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??p[2]??0):0;
+      return Cesium.Cartesian3.fromDegrees(p[0],p[1],height);
+    });
+    const camera=routeCameraFrame(positions,available,{fovy:(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3,minRange:options.terrain()?1200:650});
+    viewer.camera.flyToBoundingSphere(camera.sphere,{duration:1,offset:camera.offset});
+  }
+
   profileUi=installRouteProfile({mount:el('plan-profile-mount'),terrain:options.terrain,retry:()=>{if(result)void fetchElevations(result);},clear:clearProfileMarker,
     select:(point:number[],distance:number,focus:boolean)=>{
       const viewer=options.viewer();if(!viewer||!drawingVisible)return;
