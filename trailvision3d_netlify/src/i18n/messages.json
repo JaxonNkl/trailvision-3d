@@ -6294,5 +6294,9 @@
   "Wodospad": [
     "Waterfall",
     "Wasserfall"
+  ],
+  "okolice: {{0}}": [
+    "near: {{0}}",
+    "bei: {{0}}"
   ]
 }
