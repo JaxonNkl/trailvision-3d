@@ -8,7 +8,7 @@ test('Bernese cards appear on home, Swiss hub and route pages in PL/EN/DE withou
  const pages=sitePages();for(const prefix of ['', '/en','/de']){
  const home=pages.get(prefix+'/'),hub=pages.get(prefix+'/swiss-alps/');assert.ok(Buffer.byteLength(home)<100000);assert.ok(home.includes('data-route-region="swiss-alps"'));assert.ok([...home.matchAll(/data-route-region="([^"]+)"/g)].slice(0,3).some(m=>m[1]==='swiss-alps'));assert.ok(hub.includes('id="trasy-bernenskie"'));
  assert.equal((home.match(/id="route-diagram-background"/g)||[]).length,1);assert.ok(home.includes('href="#route-diagram-background"'));
- for(const trip of trips){assert.ok(home.includes('/trasy/'+trip.slug+'/'));assert.ok(hub.includes('/trasy/'+trip.slug+'/'));const page=pages.get(prefix+'/trasy/'+trip.slug+'/');assert.ok(page.includes('region=swiss-alps'));assert.match(page,/swissTLM3D/);assert.doesNotMatch(page,/https:\/\/kpn.gov|https:\/\/meteo.imgw/);if(prefix)assert.ok(!page.includes('Piesze podejście z Grindelwaldu'));}
+ for(const trip of trips){assert.ok(home.includes('/trasy/'+trip.slug+'/'));assert.ok(hub.includes('/trasy/'+trip.slug+'/'));const page=pages.get(prefix+'/trasy/'+trip.slug+'/');assert.ok(page.includes('region=swiss-alps'));assert.match(page,/swissTLM3D/);assert.doesNotMatch(page,/https:\/\/kpn.gov|https:\/\/meteo.imgw/);if(prefix){assert.ok(!page.includes('Piesze podejście z Grindelwaldu'));assert.ok(!page.includes('Propozycja katalogu TRAILVISION'));assert.ok(!page.includes('ALPY SZWAJCARSKIE /'));}}
  if(prefix)assert.ok(!hub.includes('>Propozycje w Alpach Berneńskich<'));
  }
 });
