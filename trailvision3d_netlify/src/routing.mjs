@@ -146,9 +146,7 @@ export class WalkingGraph {
     for (let i = 1; i < ids.length; i++) {
       const leg = this.route(ids[i - 1], ids[i], blocked);
       if (path.length + leg.length - (i === 1 ? 0 : 1) > 12000)
-        throw Error(
-          "Plan jest zbyt rozległy. Skróć trasę (limit 12 000 punktów).",
-        );
+        throw Object.assign(Error("Plan jest zbyt rozległy. Skróć trasę (limit 12 000 punktów)."),{code:"TOO_LONG"});
       const fromIndex=path.length?path.length-1:0;
       path.push(...(i === 1 ? leg : leg.slice(1)));
       legs.push({fromIndex,toIndex:path.length-1});
@@ -158,7 +156,7 @@ export class WalkingGraph {
       (sum, p, i) => sum + (i ? metres(points[i - 1], p) : 0),
       0,
     );
-    if (distance < 1) throw Error("Start i cel wskazują to samo miejsce.");
+    if (distance < 1) throw Object.assign(Error("Start i cel wskazują to samo miejsce."),{code:"SAME_POINT"});
     return { points, distance, ids: path, legs };
   }
 }

@@ -33,7 +33,7 @@ export function planSwissRoute(network,source,points){
  if(!Array.isArray(points)||points.length<2||points.length>12)throw Error('INVALID');
  const snapped=points.map(p=>network.snap(p));let plan;
  if(snapped.some(s=>network.graph.component[s.id]!==network.graph.component[snapped[0].id]))throw Error('NO_PATH');
- try{plan=network.graph.plan(snapped.map(p=>p.id));}catch{throw Error('NO_PATH');}
+ try{plan=network.graph.plan(snapped.map(p=>p.id));}catch(error){throw Error(['TOO_LONG','SAME_POINT'].includes(error?.code)?error.code:'NO_PATH');}
  const elevated=plan.ids.map(id=>source.nodes[network.original[id]].slice());
  const stats=analyseRoute({...plan,points:elevated,hasElevation:true},{smooth:true});
  const categoryMetres=[0,0];
@@ -57,7 +57,7 @@ export function createSwissRoutingService(load,regionId='swiss-alps'){
     }
    }
    return {id,result};
-  }catch(error){return {id,error:error instanceof Error&&['DATA','INVALID','OUTSIDE','NO_TRAIL','NO_PATH'].includes(error.message)?error.message:'DATA'};}
+  }catch(error){return {id,error:error instanceof Error&&['DATA','INVALID','OUTSIDE','NO_TRAIL','NO_PATH','TOO_LONG','SAME_POINT'].includes(error.message)?error.message:'DATA'};}
  };
 }
 export function swissGpx(route,name='TRAILVISION — Berneński Oberland'){

@@ -37,7 +37,7 @@ type Options = {
   terrain: () => boolean;
   activate: (points: number[][], hasElevation: boolean) => void;
   pause: () => void;
-  search: (query:string)=>{name:string;point:number[];detail?:string}[];
+  search: (query:string,near?:number[])=>{name:string;point:number[];detail?:string}[];
 };
 export function createPlanner(options: Options) {
   const shell = document.createElement("section");
@@ -115,7 +115,7 @@ export function createPlanner(options: Options) {
   const history=createPlanHistory({points,destinationSet,pendingEnd,schedule:currentSchedule()});
   let editingIndex:number|undefined;
   let operation=0;
-  const pendingLabels=new Map<string,{id:number;name:string}>();let choice=0;
+  const pendingLabels=new Map<string,{id:number;name:string;point:number[]}>();let choice=0;
   const pointQueue=createPointQueue((count:number)=>{
     updateSwissQuick();
     el('plan-pending').hidden=!count;
@@ -480,7 +480,7 @@ export function createPlanner(options: Options) {
     if(role==='edit'&&target===undefined){status('Wybierz punkt, który chcesz zmienić.');return false;}
     if(!options.viewer()){status('Poczekaj na uruchomienie mapy.');return false;}
     ++operation;
-    if(role==='start'||role==='end')pendingLabels.set(role,{id,name});
+    if(role==='start'||role==='end')pendingLabels.set(role,{id,name,point:[...point]});
     if(show){document.dispatchEvent(new Event('atlas:plan-edit'));reveal();}syncFields();
     try{
       return await pointQueue.run(role,async(valid:()=>boolean)=>{
@@ -600,7 +600,7 @@ export function createPlanner(options: Options) {
     const input=el(`plan-${role}-input`) as HTMLInputElement,results=el(`plan-${role}-results`);
     input.addEventListener('input',()=>{
       ++operation;mapSelection.stop();if(role!=='edit')closeEditor();
-      results.replaceChildren();const query=input.value.trim();const matches=query.length>=2?options.search(query):[];
+      results.replaceChildren();const query=input.value.trim();const matches=query.length>=2?options.search(query,isSwiss?(pendingLabels.get('start')?.point??points.at(-1)?.point):undefined):[];
       results.hidden=query.length<2;input.setAttribute('aria-expanded',String(!results.hidden));
       if(query.length>=2&&!matches.length){const message=document.createElement('p');message.textContent=options.searchReady?.()===false?'Lista miejsc jeszcze się wczytuje. Wyniki pojawią się tutaj automatycznie.':'Brak wyniku. Spróbuj innej nazwy lub wskaż miejsce na mapie.';results.append(message);}
       matches.forEach((place,index)=>{const item=document.createElement('button');item.type='button';item.setAttribute('role','option');item.textContent=place.name;if(place.detail){const detail=document.createElement('small');detail.textContent=place.detail;item.append(detail);}wirePlaceSelection(item,async()=>{
