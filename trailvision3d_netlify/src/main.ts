@@ -1,3 +1,4 @@
+import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
 import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
@@ -619,6 +620,7 @@ async function loadOsmPoiLabels() {
       registerObject({
         name,
         category: lift ? "Wyciąg / kolej" : "Nocleg / schronisko",
+        hut: isSwiss && !lift,
         lat,
         lon,
         elevation:
@@ -882,6 +884,7 @@ type ObjectInfo = {
   source: string;
   entity: Cesium.Entity;
   model?: Cesium.Entity;
+  hut?: boolean;
 };
 const objectInfo = new Map<Cesium.Entity, ObjectInfo>();
 let searchCatalogReady=false;
@@ -922,7 +925,7 @@ function openObject(info: ObjectInfo) {
   el("poi-elevation").textContent = Number.isFinite(info.elevation)
     ? `${info.elevation} m n.p.m.`
     : "Brak wysokości w katalogu";
-  el("poi-source").textContent = info.source;
+  el("poi-source").textContent = info.source+(info.hut?" · "+t("Otwarcie i noclegi: brak potwierdzonych danych."):"");
   el("poi-card").hidden = false;
   el("model-adjust").hidden = info.name !== "Obserwatorium na Śnieżce";
   if (info.name === "Obserwatorium na Śnieżce") syncModelControls();
@@ -1857,12 +1860,14 @@ async function start() {
     ctrl.enableZoom = true;
     ctrl.enableLook = true;
     ctrl.enableInputs = true;
-    const cameraMobile=matchMedia('(max-width:700px)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
+    const cameraMobile=matchMedia('(max-width:700px), (pointer:coarse)'),cameraReduced=matchMedia('(prefers-reduced-motion:reduce)');
     const tuneControls=()=>tuneCameraControls(ctrl,{mobile:cameraMobile.matches,reducedMotion:cameraReduced.matches});
     tuneControls();cameraMobile.addEventListener('change',tuneControls);cameraReduced.addEventListener('change',tuneControls);
     window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});
     // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
     const canvas = viewer.scene.canvas;
+    const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
+    window.addEventListener('pagehide',unbindMapTouch,{once:true});
     canvas.addEventListener(
       "pointerdown",
       () => {

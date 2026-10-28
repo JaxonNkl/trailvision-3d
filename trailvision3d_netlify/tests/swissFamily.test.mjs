@@ -7,7 +7,7 @@ test('Swiss Alps lists seven requested mountain ranges, with only verified maps 
 });
 test('map range list localizes names and preparation state without fake links or expanded graph coverage',()=>{
  for(const language of ['pl','en','de']){const tx=createTranslator(messages,language);for(const variant of ['list','cards']){
- const html=mountainGroupLinks({search:'?lang='+language,activeId:'swiss-engadin',translate:tx.text,variant});assert.equal((html.match(/aria-disabled="true"/g)||[]).length,5);for(const range of SWISS_RANGES){assert.ok(html.includes(tx.text(range.name)));if(!range.mapId)assert.ok(!html.includes('region='+range.id));}assert.ok(html.includes(tx.text('Dostępny obszar: Engadyna · St. Moritz')));assert.ok(html.includes('region=swiss-alps'));assert.ok(html.includes('region=swiss-engadin'));assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+ const html=mountainGroupLinks({search:'?lang='+language,activeId:'swiss-engadin',translate:tx.text,variant});assert.equal((html.match(/aria-disabled="true"/g)||[]).length,5);for(const range of SWISS_RANGES){assert.ok(html.includes(tx.text(range.name)));if(!range.mapId)assert.ok(!html.includes('region='+range.id));}assert.ok(html.includes(tx.text('Dostępny obszar: Engadyna · Davos · Klosters')));assert.ok(html.includes('region=swiss-alps'));assert.ok(html.includes('region=swiss-engadin'));assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
  }}
 });
 test('Swiss hub and menus expose geographic ranges, with planned ranges labelled and unavailable in every language',()=>{

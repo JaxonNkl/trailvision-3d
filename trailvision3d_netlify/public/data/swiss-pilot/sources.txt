@@ -13,3 +13,9 @@ Changes: outlines from 2021–2024 processed into a 20 m exclusion buffer. This 
 
 Walking category is not a SAC grade. Bidirectionality is an assumption. Access, closures, pedestrian directions and dog access are unconfirmed. Source heights: LN02 EPSG:5728, not ellipsoidal.
 Service terms and fair use: https://www.geo.admin.ch/en/general-terms-of-use-fsdi
+
+Regional expansion: Engadin / Davos / Klosters, bbox 9.55 46.32 10.12 46.98. Same verified swissTLM3D and GLAMOS sources; routes are computed, access unknown.
+Hut names, positions and source elevations: ©swisstopo, swissNAMES3D 2026 (LV95 / LN02).
+https://data.geo.admin.ch/ch.swisstopo.swissnames3d/swissnames3d_2026/swissnames3d_2026_2056.csv.zip
+https://www.swisstopo.admin.ch/en/terms-and-conditions
+Hut catalogue is a filtered OGD extract, not an official SAC integration. No SAC website descriptions, photographs, reservation or occupancy data are reproduced. Opening, lodging, access, and SAC grades unknown.

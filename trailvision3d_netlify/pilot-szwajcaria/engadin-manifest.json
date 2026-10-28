@@ -1,19 +1,19 @@
 {
   "format": "swiss-pilot-v1",
-  "version": "engadin-swisstlm3d-2026-07-28-v1",
+  "version": "grisons-swisstlm3d-2026-07-28-v2",
   "bbox": [
-    9.62,
+    9.55,
     46.32,
-    10.08,
-    46.65
+    10.12,
+    46.98
   ],
   "verticalDatum": "LN02 (EPSG:5728)",
-  "file": "swiss-graph-9956edfaa9eb.json.gz",
-  "hash": "9956edfaa9ebf73d579d59aead947be708fa0e955c3f0b7555c6c1d74071dda1",
-  "bytes": 10138645,
-  "compressedBytes": 3693106,
-  "nodeCount": 242395,
-  "pathCount": 6630,
+  "file": "swiss-graph-855e21276cb7.json.gz",
+  "hash": "855e21276cb711d5818e0e2962686581d6ad60def35156e978e47fb197c83b14",
+  "bytes": 27679168,
+  "compressedBytes": 10120877,
+  "nodeCount": 656975,
+  "pathCount": 19098,
   "sourceSha256": "fb87b78c3b169fbd7655fa47dd8fb7985bf27abc01471c99e9ceba377b7c4f57",
   "glacierSha256": "ecef353d4b70f760eda83c6131e5345a2fd999527ea560b0bda4b7c27823f9fb"
 }
