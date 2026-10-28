@@ -6282,5 +6282,17 @@
   "{{0}} m n.p.m.": [
     "{{0}} m above sea level",
     "{{0}} m ü. M."
+  ],
+  "Przełęcz": [
+    "Mountain pass",
+    "Pass"
+  ],
+  "Stacja / przystanek": [
+    "Station / stop",
+    "Station / Haltestelle"
+  ],
+  "Wodospad": [
+    "Waterfall",
+    "Wasserfall"
   ]
 }

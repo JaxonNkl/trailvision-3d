@@ -1,0 +1,46 @@
+{
+  "source": "©swisstopo · swissNAMES3D 2026",
+  "sourceUrl": "https://data.geo.admin.ch/ch.swisstopo.swissnames3d/swissnames3d_2026/swissnames3d_2026_2056.csv.zip",
+  "terms": "https://www.swisstopo.admin.ch/en/terms-and-conditions",
+  "selection": "Within region; snap within 200m to the main connected component in mountain mode. Per-kind quotas with spatial round-robin; not an accessibility or SAC grade claim.",
+  "quotas": {
+    "town": 150,
+    "peak": 160,
+    "pass": 100,
+    "station": 100,
+    "viewpoint": 50,
+    "waterfall": 40
+  },
+  "regions": {
+    "swiss-alps": {
+      "routingVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
+      "graphHash": "f23d03e7cf4456f11e8209986f0fa13570efb0fba0861c4f83e8e5e4566143cf",
+      "candidates": 3250,
+      "reachable": 1503,
+      "selected": 499,
+      "kinds": {
+        "town": 150,
+        "peak": 154,
+        "pass": 55,
+        "station": 100,
+        "viewpoint": 10,
+        "waterfall": 30
+      }
+    },
+    "swiss-engadin": {
+      "routingVersion": "grisons-swisstlm3d-2026-07-28-v2",
+      "graphHash": "855e21276cb711d5818e0e2962686581d6ad60def35156e978e47fb197c83b14",
+      "candidates": 1808,
+      "reachable": 799,
+      "selected": 452,
+      "kinds": {
+        "town": 150,
+        "peak": 110,
+        "pass": 81,
+        "station": 100,
+        "viewpoint": 5,
+        "waterfall": 6
+      }
+    }
+  }
+}

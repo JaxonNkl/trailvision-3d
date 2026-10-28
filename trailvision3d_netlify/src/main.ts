@@ -32,7 +32,7 @@ import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
 import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
 import { playbackViewport, cameraPlaneOffset, PLAYBACK_INK } from "./playbackView.mjs";
 import {entryOpening} from './mapEntry.mjs';
-import { poiPolicy } from "./poiPolicy.mjs";
+import { poiPolicy, swissPoiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
 import {createDeferredLabels} from './deferredLabels.mjs';
 import { installPlaybackSave } from "./playbackSave";
@@ -816,7 +816,7 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
           ? "Skała / formacja"
           : category === "towns"
             ? "Miejscowość"
-            : "Przyroda / atrakcja",
+            : t.mountain_pass ? "Przełęcz" : t.public_transport ? "Stacja / przystanek" : t.waterway==="waterfall" ? "Wodospad" : "Przyroda / atrakcja",
       lat,
       lon,
       elevation:
@@ -1170,7 +1170,14 @@ function refreshPlaces() {
   const smart = (el("smartlabels") as HTMLInputElement).checked;
   const camera = viewer.camera.positionWC;
   const cameraHeight=viewer.camera.positionCartographic.height;
-  const hutPolicy=poiPolicy("huts",cameraHeight,smart);
+  const inMapView=(position:Cesium.Cartesian3|undefined,elevation?:number)=>{
+    if(!position)return false;const cartographic=Cesium.Cartographic.fromCartesian(position);
+    const height=viewer.scene.globe.getHeight(cartographic)??elevation??0;
+    const world=Cesium.Cartesian3.fromRadians(cartographic.longitude,cartographic.latitude,height);
+    const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,world);
+    return Boolean(screen&&screen.x>=0&&screen.y>=0&&screen.x<=viewer.canvas.clientWidth&&screen.y<=viewer.canvas.clientHeight);
+  };
+  const hutPolicy=(isSwiss?swissPoiPolicy:poiPolicy)("huts",cameraHeight,smart);
   const active = poiEntities.filter((x) =>
     x.place.type === "peak" ? peaksOn : hutsOn,
   );
@@ -1194,12 +1201,13 @@ function refreshPlaces() {
       const position = e.position?.getValue(viewer.clock.currentTime);
       return {
         e,
+        inView:!isSwiss||inMapView(position,objectInfo.get(e)?.elevation),
         distance: position
           ? Cesium.Cartesian3.distance(camera, position)
           : Infinity,
       };
     })
-    .filter((x) => x.distance < hutPolicy.distance)
+    .filter((x) => x.inView && x.distance < hutPolicy.distance)
     .sort((a, b) => a.distance - b.distance);
   const chosenAdditional = new Set(
     additional.slice(0, hutPolicy.limit).map((x) => x.e),
@@ -1229,19 +1237,20 @@ function refreshPlaces() {
     "peaks",
   ] as ExtendedPoiCategory[]) {
     const enabled = (el(poiControls[category]) as HTMLInputElement).checked;
-    const policy=poiPolicy(category,cameraHeight,smart);
+    const policy=(isSwiss?swissPoiPolicy:poiPolicy)(category,cameraHeight,smart);
     const ranked = extendedPoiEntities
       .filter((x) => x.category === category)
       .map((x) => {
         const position = x.entity.position?.getValue(viewer.clock.currentTime);
         return {
           entity: x.entity,
+          inView:!isSwiss||inMapView(position,objectInfo.get(x.entity)?.elevation),
           distance: position
             ? Cesium.Cartesian3.distance(camera, position)
             : Infinity,
         };
       })
-      .filter((x) => x.distance < policy.distance)
+      .filter((x) => x.inView && x.distance < policy.distance)
       .sort((a, b) => a.distance - b.distance);
     const chosenExtended = new Set(
       ranked.slice(0,policy.limit).map((x)=>x.entity),
