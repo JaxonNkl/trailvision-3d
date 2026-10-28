@@ -2263,7 +2263,7 @@ const planner = createPlanner({
   },
   changed:()=>document.dispatchEvent(new Event("atlas:plan-changed")),
   searchReady:()=>searchCatalogReady,
-  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
+  search:(query,near)=>searchPlaces([...new Set(objectInfo.values())],query,6,{near}).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
   viewer: () => viewer,
   terrain: () => terrainReady,
   pause: () => {
