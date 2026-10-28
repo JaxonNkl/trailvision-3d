@@ -1,3 +1,4 @@
+import {swissLabelFits} from './swissPoiLayout.mjs';
 import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
@@ -106,7 +107,7 @@ el("object-search").addEventListener("input", () => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = info.name;
-    const detail=document.createElement("small");detail.textContent=describePlace(info,orientationPlaces);button.append(detail);
+    const detail=document.createElement("small");detail.textContent=describePlace(info,orientationPlaces,t);button.append(detail);
     button.onclick = () => {
       openObject(info);
       focusObject();
@@ -705,10 +706,12 @@ function refreshOrientationTowns(){
     const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,world);
     return screen?[{...town,labelWidth:measureMapLabel(town.name,town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT)+10,x:screen.x,y:screen.y,distance:Cesium.Cartesian3.distance(viewer.camera.positionWC,world)}]:[];
   });
+  const toolbar=document.querySelector('.map-tools')?.getBoundingClientRect();
+  const top=isSwiss?Math.max(mobile?125:100,(toolbar?.bottom??0)-viewer.canvas.getBoundingClientRect().top+8):(mobile?125:100);
   const selected=new Set(enabled?selectTownLabels(candidates,{width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
     close:viewer.camera.positionCartographic.height<22000,
     excludeLeft:!mobile&&!panel.classList.contains("collapsed")?Math.max(0,rect.right):0,
-    excludeBottom:mobile?Math.max(0,window.innerHeight-rect.top):0,excludeTop:mobile?125:100}):[]);
+    excludeBottom:mobile?Math.max(0,window.innerHeight-rect.top):0,excludeTop:top}):[]);
   for(const town of orientationEntities){town.entity.show=selected.has(town.id);crispLabels?.set(town.entity,town.entity.label!,town.entity.show);}
 }
 function showOpeningView(){
@@ -1170,12 +1173,14 @@ function refreshPlaces() {
   const smart = (el("smartlabels") as HTMLInputElement).checked;
   const camera = viewer.camera.positionWC;
   const cameraHeight=viewer.camera.positionCartographic.height;
+  const canvasBounds=isSwiss?viewer.canvas.getBoundingClientRect():{left:0,top:0};
+  const swissExclusions=isSwiss?[...document.querySelectorAll<HTMLElement>('.map-tools,.panel:not(.collapsed),#poi-card:not([hidden]),.atlas-header,#panel-toggle')].filter(element=>element.getClientRects().length).map(element=>{const r=element.getBoundingClientRect();return {left:r.left-canvasBounds.left,right:r.right-canvasBounds.left,top:r.top-canvasBounds.top,bottom:r.bottom-canvasBounds.top};}):[];
   const inMapView=(position:Cesium.Cartesian3|undefined,elevation?:number)=>{
     if(!position)return false;const cartographic=Cesium.Cartographic.fromCartesian(position);
     const height=viewer.scene.globe.getHeight(cartographic)??elevation??0;
     const world=Cesium.Cartesian3.fromRadians(cartographic.longitude,cartographic.latitude,height);
     const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,world);
-    return Boolean(screen&&screen.x>=0&&screen.y>=0&&screen.x<=viewer.canvas.clientWidth&&screen.y<=viewer.canvas.clientHeight);
+    return Boolean(screen&&screen.x>=0&&screen.y>=0&&screen.x<=viewer.canvas.clientWidth&&screen.y<=viewer.canvas.clientHeight&&!swissExclusions.some(r=>screen.x>=r.left&&screen.x<=r.right&&screen.y>=r.top&&screen.y<=r.bottom));
   };
   const hutPolicy=(isSwiss?swissPoiPolicy:poiPolicy)("huts",cameraHeight,smart);
   const active = poiEntities.filter((x) =>
@@ -1298,6 +1303,12 @@ function refreshPlaces() {
       ...osmGroups.viewpoints,
     ];
     const occupied: { x: number; y: number; w: number; h: number }[] = [];
+    if(isSwiss)for(const town of orientationEntities){
+      if(!town.entity.show)continue;
+      const height=viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(town.lon,town.lat))??0;
+      const screen=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,Cesium.Cartesian3.fromDegrees(town.lon,town.lat,height));
+      if(screen)occupied.push({x:screen.x,y:screen.y,w:measureMapLabel(town.name,town.kind==='village'?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT)+18,h:32});
+    }
     for (const entity of candidates) {
       if (
         !entity.show ||
@@ -1326,6 +1337,7 @@ function refreshPlaces() {
       const w = Math.max(70,measureMapLabel(text,poiLabels.font(entity,viewer.clock.currentTime))+18),
         h = 32;
       if (
+        (isSwiss&&!swissLabelFits({x:screen.x,y:screen.y,w,h},{width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,exclusions:swissExclusions})) ||
         screen.x < 0 ||
         screen.y < 0 ||
         screen.x > viewer.canvas.clientWidth ||
@@ -2251,7 +2263,7 @@ const planner = createPlanner({
   },
   changed:()=>document.dispatchEvent(new Event("atlas:plan-changed")),
   searchReady:()=>searchCatalogReady,
-  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces)})),
+  search:query=>searchPlaces([...new Set(objectInfo.values())],query).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
   viewer: () => viewer,
   terrain: () => terrainReady,
   pause: () => {
