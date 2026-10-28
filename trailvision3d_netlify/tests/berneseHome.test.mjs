@@ -17,3 +17,14 @@ test('typed Swiss features replace nearby generic pins without hiding summit/sta
  const legacy=[{lon:8.05,lat:46.66,tags:{name:'First'}},{lon:7.5,lat:46.5,tags:{name:'First'}}],prepared=[{lon:8.05,lat:46.66,tags:{name:'First',natural:'peak'}},{lon:8.0501,lat:46.66,tags:{name:'First',public_transport:'station'}}];
  const result=preferPreparedSwissPlaces(legacy,prepared);assert.equal(result.length,3);assert.ok(!result.includes(legacy[0]));assert.ok(result.includes(legacy[1]));for(const p of prepared)assert.ok(result.includes(p));
 });
+
+
+test('the Oberland anchor opens the Bernese section directly and Swiss card links to its proposals',()=>{
+ const pages=sitePages();for(const prefix of ['', '/en','/de']){
+  const hub=pages.get(prefix+'/swiss-alps/');
+  assert.match(hub,/<section class="section compact-section swiss-bernese-section" id="oberland"/);
+  assert.match(hub,/<a class="text-link" href="#oberland">/);
+  assert.equal((hub.match(/id="oberland"/g)||[]).length,1);
+  for(const trip of trips)assert.ok(pages.get(prefix+'/trasy/'+trip.slug+'/').includes('href="'+prefix+'/swiss-alps/#oberland"'));
+ }
+});
