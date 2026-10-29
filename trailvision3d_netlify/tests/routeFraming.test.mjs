@@ -23,7 +23,7 @@ test('production planner fit uses source heights, current panels and clears a sh
   const width=short?667:390,height=short?375:844,coords=[[8.03,46.62,1050],[8.05,46.66,2200],[8.03,46.62,1050]],flights=[];let hidden=false,cleared=0;
   const bounds=()=>hidden?{width:0,height:0,top:0,right:0,bottom:0}:{width:width-16,height:300,top:short?178:520,right:width-8,bottom:height-28};
   const viewer={canvas:{getBoundingClientRect:()=>({width,height,top:0,left:0})},scene:{globe:{getHeight:()=>0}},camera:{cancelFlight(){},lookAtTransform(){},frustum:{fovy:Math.PI/3},flyToBoundingSphere:(sphere,options)=>flights.push({sphere,offset:options.offset})}};
-  const context={Cesium,routeViewport,routeCameraFrame,Number,Math,document:{querySelector:s=>({getBoundingClientRect:s==='.panel'?bounds:()=>({bottom:s==='.map-tools'?168:112})})},matchMedia:()=>({matches:true}),options:{viewer:()=>viewer,terrain:()=>true,pause(){},fitSpace(){cleared++;hidden=true;}},result:{points:coords,hasElevation:true},points:[],pendingEnd:undefined};
+  const context={Cesium,routeViewport,routeCameraFrame,Number,Math,document:{getElementById:()=>undefined,querySelector:s=>({getBoundingClientRect:s==='.panel'?bounds:()=>({bottom:s==='.map-tools'?168:112})})},matchMedia:()=>({matches:true}),options:{viewer:()=>viewer,terrain:()=>true,pause(){},fitSpace(){cleared++;hidden=true;}},result:{points:coords,hasElevation:true},points:[],pendingEnd:undefined};
   vm.runInNewContext(ts.transpileModule(fn+'fit();',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
   assert.equal(flights.length,1);assert.equal(cleared,short?1:0);
   const frame=routeViewport({width,height,mobile:true,panel:hidden?undefined:bounds(),toolsBottom:168,headerBottom:112});

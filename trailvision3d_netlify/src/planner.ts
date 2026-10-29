@@ -174,7 +174,7 @@ export function createPlanner(options: Options) {
     const label=pending?'Dodawanie punktów…':calculating?'Wyznaczanie trasy…':'Zobacz trasę w 3D';
     if(button.dataset.stateLabel!==label){button.innerHTML=icon('play')+' '+label;button.dataset.stateLabel=label;}
   }
-  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,revision,summary:routeWaypointSummary(points,true)}}));}
+  function publishPlanState(){document.dispatchEvent(new CustomEvent('atlas:plan-state',{detail:{ready:Boolean(result)&&!pointQueue.pending&&!calculating,failed:calculationFailed,revision,summary:routeWaypointSummary(points,true)}}));}
   function status(text: string) {
     el("plan-status").textContent = text;
     el("plan-feedback").textContent = text;
@@ -645,7 +645,7 @@ export function createPlanner(options: Options) {
       return Cesium.Cartesian3.fromDegrees(p[0],p[1],height);
     });
     const camera=routeCameraFrame(positions,available,{fovy:(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3,minRange:options.terrain()?1200:650});
-    viewer.camera.flyToBoundingSphere(camera.sphere,{duration:1,offset:camera.offset});
+    viewer.camera.flyToBoundingSphere(camera.sphere,{duration:document.getElementById('map')?.classList.contains('map-preparing')?0:1,offset:camera.offset});
   }
 
   profileUi=installRouteProfile({mount:el('plan-profile-mount'),terrain:options.terrain,retry:()=>{if(result)void fetchElevations(result);},clear:clearProfileMarker,

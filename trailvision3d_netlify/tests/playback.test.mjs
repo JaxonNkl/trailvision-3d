@@ -18,7 +18,7 @@ function fixture(){
  let draws=0,updates=0,hidden=0,workspaceMode="plan";
  const viewer={camera:{cancelFlight(){},lookAtTransform(){}}};
  const startMarker={},finishMarker={},walker={};
- function schedulePlayback(){}function drawRoute(){draws++;}function recomputeDistances(){}function clearCameraSmoothing(){}function refreshCameraButtons(){}function update(){updates++;}function showOverview(){}function releaseCamera(){}
+ const previewLaunch={pending:false};function beginTrackingPreview(){mode="drone";playing=true;}function schedulePlayback(){}function drawRoute(){draws++;}function recomputeDistances(){}function clearCameraSmoothing(){}function refreshCameraButtons(){}function update(){updates++;}function showOverview(){}function releaseCamera(){}
  const atlasUi={setMode(mode){workspaceMode=mode;}};
  let result={points:[[15.7,50.7],[15.8,50.8]],hasElevation:false};
  const pointQueue={pending:0};let operation=0;function closeEditor(){}function clearProfileMarker(){}

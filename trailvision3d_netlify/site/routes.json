@@ -15,6 +15,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 4262,
+      "up": 204,
+      "down": 203,
+      "walkingMinutes": 96.58,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.7242031,
@@ -383,6 +387,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 8802,
+      "up": 407,
+      "down": 406,
+      "walkingMinutes": 197.06,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.7242031,
@@ -855,6 +863,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 16954,
+      "up": 845,
+      "down": 844,
+      "walkingMinutes": 389.5,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.7242031,
@@ -1403,6 +1415,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 5066,
+      "up": 232,
+      "down": 230,
+      "walkingMinutes": 112.98,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.522035,
@@ -1915,6 +1931,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 7247,
+      "up": 351,
+      "down": 350,
+      "walkingMinutes": 164.81,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.522035,
@@ -2443,6 +2463,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 12066,
+      "up": 742,
+      "down": 741,
+      "walkingMinutes": 299.71,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.522035,
@@ -2979,6 +3003,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 6383,
+      "up": 403,
+      "down": 405,
+      "walkingMinutes": 160.35,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.3333581,
@@ -3523,6 +3551,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 7318,
+      "up": 604,
+      "down": 604,
+      "walkingMinutes": 206.45,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.3333581,
@@ -4095,6 +4127,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 11927,
+      "up": 726,
+      "down": 726,
+      "walkingMinutes": 295.08,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.3333581,
@@ -4619,6 +4655,10 @@
       "regionId": "karkonosze-izery",
       "networkVersion": "sudety-zachodnie-2026-10-16-v2",
       "distance": 23583,
+      "up": 754,
+      "down": 507,
+      "walkingMinutes": 459.56,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.3038371,
@@ -5151,6 +5191,10 @@
       "regionId": "gory-sowie",
       "networkVersion": "gory-sowie-osm-2026-10-18-v1",
       "distance": 6803,
+      "up": 403,
+      "down": 401,
+      "walkingMinutes": 166.36,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.4728364,
@@ -5607,6 +5651,10 @@
       "regionId": "gory-sowie",
       "networkVersion": "gory-sowie-osm-2026-10-18-v1",
       "distance": 8914,
+      "up": 298,
+      "down": 298,
+      "walkingMinutes": 181.38,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.5268027,
@@ -6027,6 +6075,10 @@
       "regionId": "gory-sowie",
       "networkVersion": "gory-sowie-osm-2026-10-18-v1",
       "distance": 4676,
+      "up": 249,
+      "down": 248,
+      "walkingMinutes": 109.91,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.5268027,
@@ -6499,6 +6551,10 @@
       "regionId": "rudawy-janowickie",
       "networkVersion": "rudawy-janowickie-osm-2026-10-18-v1",
       "distance": 19132,
+      "up": 836,
+      "down": 835,
+      "walkingMinutes": 420.69,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.9212587,
@@ -7071,6 +7127,10 @@
       "regionId": "rudawy-janowickie",
       "networkVersion": "rudawy-janowickie-osm-2026-10-18-v1",
       "distance": 11932,
+      "up": 547,
+      "down": 546,
+      "walkingMinutes": 266.38,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           15.9212587,
@@ -7535,6 +7595,10 @@
       "regionId": "gory-stolowe",
       "networkVersion": "gory-stolowe-osm-2026-10-18-v1",
       "distance": 3010,
+      "up": 166,
+      "down": 166,
+      "walkingMinutes": 71.7,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.3387044,
@@ -8083,6 +8147,10 @@
       "regionId": "gory-stolowe",
       "networkVersion": "gory-stolowe-osm-2026-10-18-v1",
       "distance": 4508,
+      "up": 231,
+      "down": 231,
+      "walkingMinutes": 104.6,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.3252696,
@@ -8599,6 +8667,10 @@
       "regionId": "gory-stolowe",
       "networkVersion": "gory-stolowe-osm-2026-10-18-v1",
       "distance": 5473,
+      "up": 308,
+      "down": 308,
+      "walkingMinutes": 131.38,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.3387044,
@@ -9107,6 +9179,10 @@
       "regionId": "masyw-snieznika",
       "networkVersion": "masyw-snieznika-osm-2026-10-18-v1",
       "distance": 14884,
+      "up": 889,
+      "down": 889,
+      "walkingMinutes": 365.48,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.7668225,
@@ -9623,6 +9699,10 @@
       "regionId": "masyw-snieznika",
       "networkVersion": "masyw-snieznika-osm-2026-10-18-v1",
       "distance": 2903,
+      "up": 298,
+      "down": 297,
+      "walkingMinutes": 91.15,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.8078892,
@@ -10007,6 +10087,10 @@
       "regionId": "masyw-snieznika",
       "networkVersion": "masyw-snieznika-osm-2026-10-18-v1",
       "distance": 18054,
+      "up": 1003,
+      "down": 1002,
+      "walkingMinutes": 431.2,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           16.8078892,
@@ -10507,6 +10591,10 @@
       "regionId": "tatry",
       "networkVersion": "tatry-2026-10-18-v1",
       "distance": 3093,
+      "up": 180,
+      "down": 179,
+      "walkingMinutes": 75.17,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           19.9805211,
@@ -10835,6 +10923,10 @@
       "regionId": "tatry",
       "networkVersion": "tatry-2026-10-18-v1",
       "distance": 15610,
+      "up": 541,
+      "down": 541,
+      "walkingMinutes": 320.74,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           20.1022687,
@@ -11371,6 +11463,10 @@
       "regionId": "tatry",
       "networkVersion": "tatry-2026-10-18-v1",
       "distance": 11754,
+      "up": 443,
+      "down": 442,
+      "walkingMinutes": 247.18,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           19.8660059,
@@ -11911,6 +12007,10 @@
       "regionId": "bieszczady",
       "networkVersion": "bieszczady-2026-10-18-v1",
       "distance": 9241,
+      "up": 608,
+      "down": 606,
+      "walkingMinutes": 235.78,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           22.6808788,
@@ -12415,6 +12515,10 @@
       "regionId": "bieszczady",
       "networkVersion": "bieszczady-2026-10-18-v1",
       "distance": 5078,
+      "up": 492,
+      "down": 492,
+      "walkingMinutes": 154.86,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           22.568576,
@@ -12979,6 +13083,10 @@
       "regionId": "bieszczady",
       "networkVersion": "bieszczady-2026-10-18-v1",
       "distance": 10694,
+      "up": 653,
+      "down": 652,
+      "walkingMinutes": 264.78,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           22.7437242,
@@ -13507,6 +13615,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 18429,
+      "up": 1313,
+      "down": 1314,
+      "walkingMinutes": 486.52,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           8.03212647,
@@ -14079,6 +14191,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 19689,
+      "up": 1431,
+      "down": 1432,
+      "walkingMinutes": 524.28,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           8.03212647,
@@ -14639,6 +14755,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 5497,
+      "up": 455,
+      "down": 454,
+      "walkingMinutes": 155.18,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           7.90907336,
@@ -15147,6 +15267,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 12500,
+      "up": 893,
+      "down": 891,
+      "walkingMinutes": 330.28,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           7.90907336,
@@ -15687,6 +15811,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 11383,
+      "up": 583,
+      "down": 583,
+      "walkingMinutes": 264.04,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           8.05402089,
@@ -16239,6 +16367,10 @@
       "regionId": "swiss-alps",
       "networkVersion": "bernese-oberland-swisstlm3d-2026-07-28-v1",
       "distance": 6103,
+      "up": 504,
+      "down": 504,
+      "walkingMinutes": 172.13,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           7.67574698,
@@ -16759,6 +16891,10 @@
       "regionId": "swiss-engadin",
       "networkVersion": "grisons-swisstlm3d-2026-07-28-v2",
       "distance": 14306,
+      "up": 507,
+      "down": 505,
+      "walkingMinutes": 295.61,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           9.83681685,
@@ -17331,6 +17467,10 @@
       "regionId": "swiss-engadin",
       "networkVersion": "grisons-swisstlm3d-2026-07-28-v2",
       "distance": 12375,
+      "up": 128,
+      "down": 129,
+      "walkingMinutes": 206.18,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           9.90173091,
@@ -17871,6 +18011,10 @@
       "regionId": "swiss-engadin",
       "networkVersion": "grisons-swisstlm3d-2026-07-28-v2",
       "distance": 11646,
+      "up": 303,
+      "down": 303,
+      "walkingMinutes": 223.19,
+      "metricsModel": "standard-walk-smoothed-ascent-v1",
       "outline": [
         [
           9.79522469,
