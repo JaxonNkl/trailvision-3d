@@ -53,3 +53,9 @@ test('route preparation precedes the quiet tile period for the first visible cam
  time=4000;assert.equal(ready(true),false);opening.settle();assert.equal(ready(false),false);
  time=4100;assert.equal(ready(true),false);time=4549;assert.equal(ready(true),false);time=4550;assert.equal(ready(true),true);
 });
+
+ test('pause in whole-route view keeps the selected camera and resume launches tracking',()=>{
+ const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8'),handler=source.slice(source.indexOf('el("play").onclick ='),source.indexOf('el("reset").onclick ='));
+ const button={},launches=[];const scope=vm.createContext({el:()=>button,viewer:{camera:{cancelFlight(){}}},activeRoute:'plan',previewLaunch:createPreviewLaunch(),playing:true,mode:'overview',freeCamera:false,fraction:.25,clearCameraSmoothing(){},refreshCameraButtons(){},schedulePlayback(){},beginTrackingPreview:(...args)=>launches.push(args)});
+ vm.runInContext(handler,scope);button.onclick();assert.equal(scope.playing,false);assert.equal(scope.mode,'overview');assert.equal(launches.length,0);assert.equal(scope.fraction,.25);button.onclick();assert.deepEqual(launches,[['drone',true]]);
+ });

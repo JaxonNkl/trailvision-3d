@@ -2053,13 +2053,8 @@ el("play").onclick = () => {
   if (!viewer || !activeRoute) return;
   if(previewLaunch.pending){viewer.camera.cancelFlight();previewLaunch.cancel();playing=false;el('play').textContent='▶ Odtwórz';return;}
   if(fraction>=1){fraction=0;clearCameraSmoothing();}
-  if(mode==='overview'&&!freeCamera){beginTrackingPreview('drone',true);return;}
+  if(!playing&&mode==='overview'&&!freeCamera){beginTrackingPreview('drone',true);return;}
   viewer.camera.cancelFlight();
-  if (mode === "overview" && !freeCamera) {
-    mode = "drone";
-    for (const n of ["drone", "hiker", "overview"])
-      el(n).classList.toggle("active", n === "drone");
-  }
   refreshCameraButtons();
   if (fraction >= 1) {
     fraction = 0;
@@ -2181,8 +2176,8 @@ function beginTrackingPreview(targetMode:"drone"|"hiker",resume:boolean){
   const camera=trackingFlight([p[0],p[1],ground+(hiker?2.3:35)],heading,Cesium.Math.toRadians(waiting?-45:hiker?-8:-32),waiting?8000:hiker?32:430,playbackScreen(),(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3);
   el('play').textContent='Ⅱ Pauza';el('message').textContent='Przejście do punktu na trasie…';
   viewer.camera.flyToBoundingSphere(camera.sphere,{duration:cinematic&&!matchMedia('(prefers-reduced-motion:reduce)').matches ? .85 : 0,offset:camera.offset,
-    complete:()=>{if(!previewLaunch.finish(ticket)||pts!==launchPoints||freeCamera)return;mode=targetMode;playing=resume;clearCameraSmoothing();refreshCameraButtons();update();schedulePlayback();el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz';},
-    cancel:()=>{previewLaunch.cancel(ticket);el('play').textContent='▶ Odtwórz';}});
+    complete:()=>{if(!previewLaunch.finish(ticket)||pts!==launchPoints||freeCamera)return;el('message').textContent='';mode=targetMode;playing=resume;clearCameraSmoothing();refreshCameraButtons();update();schedulePlayback();el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz';},
+    cancel:()=>{previewLaunch.cancel(ticket);el('message').textContent='';el('play').textContent='▶ Odtwórz';}});
 }
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
   routeHeightsEllipsoidal=!(isSwiss&&source==="plan");
