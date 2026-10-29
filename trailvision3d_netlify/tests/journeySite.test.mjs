@@ -103,7 +103,7 @@ test('photographic descent continues through the full page rather than stopping 
  assert.equal(previous,1);assert.equal(f.frames.size,0);
 });
 test('photo progression is reversible and stays bounded during overscroll and restored scroll',()=>{
- for(const mobile of [false,true]){
+ for(const mobile of [false]){
   const f=motionFixture(true,{mobile});f.flush();
   f.context.scrollY=1800;f.listeners.get('scroll')();f.settle();const middle=f.photo.style.transform;
   f.context.scrollY=9200;f.listeners.get('scroll')();f.settle();const end=f.photo.style.transform;
@@ -144,11 +144,20 @@ test('compact public navigation keeps map access, grouped mountain cards and fut
  const transform=f.photo.style.transform,progress=f.properties.get('--journey-progress');
  f.context.innerHeight=900;f.listeners.get('resize')();f.settle();assert.equal(f.photo.style.transform,transform);assert.equal(f.properties.get('--journey-progress'),progress);
  f.context.innerHeight=760;f.listeners.get('resize')();f.settle();assert.equal(f.photo.style.transform,transform);
- f.context.innerWidth=844;f.context.innerHeight=390;f.listeners.get('resize')();f.settle();assert.notEqual(f.properties.get('--journey-progress'),progress);
+ f.context.innerWidth=844;f.context.innerHeight=390;f.listeners.get('resize')();f.settle();assert.equal(f.photo.style.transform,'');assert.equal(f.frames.size,0);
  });
- test('coarse mobile scroll delivery catches up smoothly, reverses and stops scheduling',()=>{
- const f=motionFixture(true,{mobile:true});f.settle();f.context.scrollY=2800;f.listeners.get('scroll')();f.flush();
- const first=Number(f.properties.get('--journey-progress'));assert.ok(first>0&&first<.82);assert.equal(f.frames.size,1);f.settle();assert.equal(f.properties.get('--journey-progress'),'0.8200');
- f.context.scrollY=0;f.listeners.get('scroll')();f.flush();assert.ok(Number(f.properties.get('--journey-progress'))>0);f.settle();assert.equal(f.properties.get('--journey-progress'),'0.0000');
- f.context.scrollY=2000;f.listeners.get('scroll')();f.flush();f.document.hidden=true;f.listeners.get('visibilitychange')();assert.equal(f.frames.size,0);
- });
+test('mobile scroll has native ownership without JS catch-up frames or photo transforms',()=>{
+ const f=motionFixture(true,{mobile:true});f.settle();assert.equal(f.photo.style.transform,'');
+ for(const y of [100,2800,0,9200,-50]){f.context.scrollY=y;f.listeners.get('scroll')();f.flush();assert.equal(f.frames.size,0);assert.equal(f.photo.style.transform,'');}
+ const g=motionFixture(true,{mobile:true,reduce:true});g.settle();assert.equal(g.photo.style.transform,'none');
+});
+test('all scenic pages load native mobile motion, with static and reduced-motion fallbacks',()=>{
+ const pages=sitePages();for(const prefix of ['', '/en','/de'])for(const path of ['/', '/trasy/','/poradnik/mapy/','/swiss-oberland/'])assert.ok(pages.get(prefix+path).includes('/mobile-parallax.css'));
+ const css=readFileSync(new URL('../public/mobile-parallax.css',import.meta.url),'utf8');assert.match(css,/@supports\(animation-timeline:scroll\(root block\)\)/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/animation:none!important/);assert.ok(Buffer.byteLength(css)<1500);
+});
+
+test('native motion stylesheet and scroll script are versioned together on scenic pages',()=>{
+ const pages=sitePages();for(const prefix of ['', '/en','/de'])for(const path of ['/', '/trasy/','/swiss-oberland/']){
+ const html=pages.get(prefix+path);assert.match(html,/href="\/mobile-parallax\.css\?v=[a-f0-9]{12}"/);assert.match(html,/src="\/mountain-scroll\.js\?v=[a-f0-9]{12}"/);
+ }
+});

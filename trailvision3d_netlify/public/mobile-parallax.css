@@ -1,0 +1,17 @@
+/* Native scroll ownership: no delayed JavaScript transform on touch devices. */
+@media(max-width:700px),(hover:none) and (pointer:coarse){
+ .mountain-scene{bottom:auto;height:100vh;height:100lvh;contain:paint}
+ .mountain-scene::before,.mountain-scene::after{transform:none;opacity:.45}
+ .mountain-scene>.journey-atmosphere{transform:none}
+ .mountain-photo{transform:none}
+ .hero-copy,.summit-note{transform:none!important}
+ .mountain-home.motion-ready .journey-reveal{opacity:1;transform:none;transition:none}
+ @supports(animation-timeline:scroll(root block)){
+  .mountain-photo{animation:mobile-descent 1s linear both;animation-timeline:scroll(root block)}
+ }
+}
+@keyframes mobile-descent{
+ from{transform:translate3d(0,0,0) scale(1)}
+ to{transform:translate3d(-2%,-10%,0) scale(1.24)}
+}
+@media(prefers-reduced-motion:reduce){.mountain-photo{animation:none!important}}
