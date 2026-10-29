@@ -1,0 +1,7 @@
+# Mobile photographic descent — 29 October 2026
+
+User supplied a 10.5s iPhone recording. Frames show Safari’s bottom chrome collapsing during a small scroll near the homepage hero. The previous fixed inset scene resized with the dynamic viewport; every height-only resize also remeasured the descent coordinates. Scroll delivery directly changed multiple photographic/atmospheric/text transforms.
+
+Keep the mobile scene on the large viewport height, anchored at the top, rather than resizing with Safari chrome. Ignore height-only mobile resize for descent measurements; retain real width/orientation resize, content resize, pageshow and visibility restoration. On mobile move only the photograph and keep atmospheric layers/hero text still. Use a short time-based catch-up for coarse scroll delivery, with a bounded error threshold and no animation loop once settled; stop on hidden/pagehide and respect reduced motion. Desktop photographic descent stays direct.
+
+Regression tests cover successive Safari-style height changes at a fixed scroll position, real width/orientation changes, coarse scroll input, reversing direction, overscroll, settling, visibility and reduced motion. Existing budgets remain unchanged. Browser viewport checks cannot reproduce Safari’s native toolbar, physical touch or prove on-device FPS; physical iPhone confirmation remains necessary. No map-engine, routing, language or saved-library changes.

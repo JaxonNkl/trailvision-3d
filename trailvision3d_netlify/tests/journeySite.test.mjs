@@ -45,17 +45,18 @@ test('home navigation targets real inline sections while full route and guide pa
 });
 
 function motionFixture(withNavigation=false,{mobile=false,reduce=false}={}){
- const listeners=new Map(),frames=new Map(),classes=new Set();let next=0,disconnected=false;
+ const listeners=new Map(),frames=new Map(),classes=new Set();let next=0,disconnected=false,clock=0;
  const reduced={matches:reduce,listeners:[],addEventListener(_,fn){this.listeners.push(fn);}};
  const small={matches:mobile,addEventListener(){}};
  const photo={style:{}},properties=new Map(),scene={style:{setProperty:(key,value)=>properties.set(key,value)}};
  const sections=['pasma','trasy','poradnik'].map((id,index)=>({id,getBoundingClientRect:()=>({top:800+index*1000-context.scrollY,bottom:1800+index*1000-context.scrollY})}));
  const links=sections.map(section=>({hash:'#'+section.id,attributes:new Map(),setAttribute(key,value){this.attributes.set(key,value);},removeAttribute(key){this.attributes.delete(key);}}));
  const document={hidden:false,documentElement:{scrollHeight:10000},body:{matches:()=>true,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}},querySelector:selector=>selector==='.mountain-photo'?photo:selector==='.site-header'?{getBoundingClientRect:()=>({bottom:120})}:scene,querySelectorAll:selector=>!withNavigation?[]:selector==='main section[id]'?sections:selector==='.site-header>nav:first-of-type>a'?links:[],addEventListener:(name,fn)=>listeners.set(name,fn)};
- const context={document,innerHeight:800,scrollY:0,matchMedia:query=>query.includes('reduced-motion')?reduced:small,requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),addEventListener:(name,fn)=>listeners.set(name,fn),IntersectionObserver:class{observe(){}unobserve(){}disconnect(){disconnected=true;}}};
+ const context={document,innerWidth:mobile?390:1440,innerHeight:800,scrollY:0,matchMedia:query=>query.includes('reduced-motion')?reduced:small,requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),addEventListener:(name,fn)=>listeners.set(name,fn),IntersectionObserver:class{observe(){}unobserve(){}disconnect(){disconnected=true;}}};
  context.window=context;vm.runInNewContext(readFileSync(new URL('../public/mountain-scroll.js',import.meta.url),'utf8'),context);
- const flush=()=>{const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn());};
- return {context,document,photo,properties,links,reduced,frames,classes,listeners,flush,disconnected:()=>disconnected};
+ const flush=()=>{clock+=16.67;const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn(clock));};
+ const settle=()=>{for(let i=0;frames.size&&i<100;i++)flush();assert.equal(frames.size,0);};
+ return {context,document,photo,properties,links,reduced,frames,classes,listeners,flush,settle,disconnected:()=>disconnected};
 }
 test('descent coalesces scroll events, clamps progress and has no animation loop at rest',()=>{
  const f=motionFixture();assert.equal(f.frames.size,1);f.flush();assert.equal(f.frames.size,0);
@@ -104,12 +105,12 @@ test('photographic descent continues through the full page rather than stopping 
 test('photo progression is reversible and stays bounded during overscroll and restored scroll',()=>{
  for(const mobile of [false,true]){
   const f=motionFixture(true,{mobile});f.flush();
-  f.context.scrollY=1800;f.listeners.get('scroll')();f.flush();const middle=f.photo.style.transform;
-  f.context.scrollY=9200;f.listeners.get('scroll')();f.flush();const end=f.photo.style.transform;
+  f.context.scrollY=1800;f.listeners.get('scroll')();f.settle();const middle=f.photo.style.transform;
+  f.context.scrollY=9200;f.listeners.get('scroll')();f.settle();const end=f.photo.style.transform;
   assert.match(end,new RegExp('scale\\('+(mobile?'1.3800':'1.6200')+'\\)'));
   f.context.scrollY=30000;f.listeners.get('scroll')();f.flush();assert.equal(f.photo.style.transform,end);
-  f.context.scrollY=1800;f.listeners.get('pageshow')();f.flush();assert.equal(f.photo.style.transform,middle);
-  f.context.scrollY=-100;f.listeners.get('scroll')();f.flush();assert.equal(f.properties.get('--journey-progress'),'0.0000');
+  f.context.scrollY=1800;f.listeners.get('pageshow')();f.settle();assert.equal(f.photo.style.transform,middle);
+  f.context.scrollY=-100;f.listeners.get('scroll')();f.settle();assert.equal(f.properties.get('--journey-progress'),'0.0000');
  }
 });
 test('hidden pages stop scheduling and restored visibility remeasures the descent',()=>{
@@ -137,3 +138,17 @@ test('compact public navigation keeps map access, grouped mountain cards and fut
   assert.match(header,/<details class="mountain-menu-future"><summary>/);
  }
 });
+
+ test('Safari toolbar resize preserves the mobile photo and descent coordinates',()=>{
+ const f=motionFixture(true,{mobile:true});f.settle();f.context.scrollY=9000;f.listeners.get('scroll')();f.settle();
+ const transform=f.photo.style.transform,progress=f.properties.get('--journey-progress');
+ f.context.innerHeight=900;f.listeners.get('resize')();f.settle();assert.equal(f.photo.style.transform,transform);assert.equal(f.properties.get('--journey-progress'),progress);
+ f.context.innerHeight=760;f.listeners.get('resize')();f.settle();assert.equal(f.photo.style.transform,transform);
+ f.context.innerWidth=844;f.context.innerHeight=390;f.listeners.get('resize')();f.settle();assert.notEqual(f.properties.get('--journey-progress'),progress);
+ });
+ test('coarse mobile scroll delivery catches up smoothly, reverses and stops scheduling',()=>{
+ const f=motionFixture(true,{mobile:true});f.settle();f.context.scrollY=2800;f.listeners.get('scroll')();f.flush();
+ const first=Number(f.properties.get('--journey-progress'));assert.ok(first>0&&first<.82);assert.equal(f.frames.size,1);f.settle();assert.equal(f.properties.get('--journey-progress'),'0.8200');
+ f.context.scrollY=0;f.listeners.get('scroll')();f.flush();assert.ok(Number(f.properties.get('--journey-progress'))>0);f.settle();assert.equal(f.properties.get('--journey-progress'),'0.0000');
+ f.context.scrollY=2000;f.listeners.get('scroll')();f.flush();f.document.hidden=true;f.listeners.get('visibilitychange')();assert.equal(f.frames.size,0);
+ });
