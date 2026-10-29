@@ -12,6 +12,3 @@
 .site-footer>.photo-credit{padding-top:10px;line-height:1.65}
 .site-footer>.visit-count{grid-column:1/-1;margin:0}
 @media(max-width:700px){.mountain-home footer.site-footer{padding:20px}.site-footer>nav{justify-content:flex-start;gap:2px 18px}.site-footer>nav>a{min-height:40px}.site-footer>.fineprint{padding-top:12px}}
-
-/* Stable iOS scene; only the photo moves on mobile. */
-@media(max-width:700px){.mountain-scene{bottom:auto;height:100vh;height:100lvh;contain:paint}.mountain-scene::before,.mountain-scene::after{transform:none;opacity:.45}.mountain-scene>.journey-atmosphere{transform:none}}

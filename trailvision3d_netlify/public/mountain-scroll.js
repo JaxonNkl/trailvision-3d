@@ -1,7 +1,7 @@
 (()=>{
 const photo=document.querySelector('.mountain-photo');if(!photo)return;
 const scene=document.querySelector('.mountain-scene');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:700px)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:700px), (hover:none) and (pointer:coarse)');
 const journey=document.body.matches('.scenic-journey,.scenic-catalog');
 const header=document.querySelector('.site-header');
 const sections=journey?[...document.querySelectorAll('main section[id]')].filter(section=>['pasma','trasy','poradnik'].includes(section.id)):[];
@@ -9,7 +9,7 @@ const links=[...document.querySelectorAll('.site-header>nav:first-of-type>a')];
 const hero=journey?document.querySelector('.hero-copy'):null;
 const note=journey?document.querySelector('.summit-note'):null;
 let active='',frame=0,range=1,headerBottom=0,positions=[],stops=[],lastProgress=-1;
-let viewWidth=innerWidth,viewHeight=innerHeight,shown=null,lastTime=0;
+let viewWidth=innerWidth,viewHeight=innerHeight;
 const clamp=value=>Math.min(1,Math.max(0,value));
 function progressAt(y){
 const position=Math.min(range,Math.max(0,y));
@@ -26,30 +26,30 @@ for(const section of positions)if(section.top<=marker&&section.bottom>marker)cur
 if(current===active)return;active=current;
 for(const link of links){if(link.hash==='#'+current&&current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
 }
-function draw(time){
+function draw(){
 frame=0;if(document.hidden)return;
 updateNavigation();
 if(reduced.matches){
 photo.style.transform='none';scene?.style.setProperty('--journey-progress','0');
 if(hero)hero.style.transform='none';if(note)note.style.transform='none';
-lastProgress=-1;shown=null;lastTime=0;return;
+lastProgress=-1;return;
 }
-const target=clamp(progressAt(window.scrollY)),mobile=small.matches;
-const dt=lastTime?Math.min(50,Math.max(1,time-lastTime)):16.67;lastTime=time;
-if(shown===null||!mobile)shown=target;
-else shown+=(target-shown)*(1-Math.exp(-dt/65));
-if(Math.abs(target-shown)<.00015)shown=target;
-const p=shown;
+// Touch scrolling and the photo must share the browser's scroll timeline.
+// No JS catch-up, moving text, or repeated style writes on mobile.
+if(small.matches){
+if(lastProgress!==0){photo.style.transform='';scene?.style.setProperty('--journey-progress','0');if(hero)hero.style.transform='none';if(note)note.style.transform='none';lastProgress=0;}
+return;
+}
+const p=clamp(progressAt(window.scrollY));
 if(p!==lastProgress){
 const approach=Math.log1p(p*1.6)/Math.log(2.6);
-photo.style.transform=`translate3d(${(-approach*(mobile?2:4)).toFixed(3)}%,${(-approach*(mobile?14:19)).toFixed(3)}%,0) scale(${(1+approach*(mobile?.38:.62)).toFixed(4)})`;
+photo.style.transform=`translate3d(${(-approach*4).toFixed(3)}%,${(-approach*19).toFixed(3)}%,0) scale(${(1+approach*.62).toFixed(4)})`;
 scene?.style.setProperty('--journey-progress',p.toFixed(4));
 lastProgress=p;
 }
 const departure=clamp(Math.max(0,window.scrollY)/Math.max(1,viewHeight));
-if(hero)hero.style.transform=mobile?'none':`translate3d(0,${(departure*64).toFixed(2)}px,0)`;
-if(note)note.style.transform=mobile?'none':`translate3d(0,${(-departure*32).toFixed(2)}px,0)`;
-if(p!==target)queue();
+if(hero)hero.style.transform=`translate3d(0,${(departure*64).toFixed(2)}px,0)`;
+if(note)note.style.transform=`translate3d(0,${(-departure*32).toFixed(2)}px,0)`;
 }
 function queue(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw);}
 function measure(){
