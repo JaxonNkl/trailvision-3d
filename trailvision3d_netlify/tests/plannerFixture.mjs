@@ -24,7 +24,7 @@ export const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 export function plannerFixture({restrictionInstaller,openGpx,expedition,nearest,stored,routingClient,searchReady,placeSearch,terrain=false,sampleTerrain,profileInstaller=()=>({update(){},restore(){}}),savedInstaller=()=>({refresh(){}})}={}){
  const elements=new Map(),listeners=new Map(),storage=new Map(stored?[['trailvision-plan-v5',JSON.stringify(stored)]]:[]),activated=[],plans=[],entities=[];
  let doc,blob;class Element{
-  constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.value='';this.disabled=false;this.hidden=false;this.listeners=new Map();this.attributes={};this.classList={remove(){},add(){}};}
+  constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.value='';this.disabled=false;this.hidden=false;this.listeners=new Map();this.attributes={};this.classList={remove(){},add(){},contains(){return false;}};}
   append(...items){for(const item of items){item.parentElement=this;this.children.push(item);}}
   closest(){return undefined;}
   getBoundingClientRect(){return {width:0,height:0,top:0,left:0,right:0,bottom:0};}

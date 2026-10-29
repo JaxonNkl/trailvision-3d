@@ -1,0 +1,7 @@
+/* Comparable, source-derived information; the same cards across public pages. */
+.route-card-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.route-card-facts div{min-width:0}.route-card-facts dt{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:5px}.route-card-facts dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.route-card-note{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-bottom:14px}
+.trip-card .discovery-action{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line);padding-top:12px;color:var(--accent);font-size:13px}
+.route-hero-estimate{color:var(--text);font-size:15px;margin-block:16px 8px;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.route-card-facts{column-gap:6px}.route-card-facts dd{font-size:12px}.route-card-facts dt{font-size:10px}}

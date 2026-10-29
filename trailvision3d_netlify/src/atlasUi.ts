@@ -35,6 +35,18 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
 
  const sheetToggle=document.createElement('button');sheetToggle.id='sheet-toggle';sheetToggle.setAttribute('aria-label','Zwiń lub rozwiń dolną kartę');sheetToggle.setAttribute('aria-expanded','true');sheetToggle.innerHTML='<span class="sheet-handle"></span><span class="sheet-toggle-label">Zobacz mapę</span>';
  const peek=document.createElement('div');peek.className='sheet-peek-content';peek.innerHTML='<div><span class="eyebrow">TWÓJ PLAN</span><strong id="sheet-peek-title">Zaplanuj trasę</strong></div><button id="sheet-expand" class="icon-button" aria-label="Rozwiń planowanie">'+icon('up')+'</button>';
+ const previewQuick=document.createElement('div');previewQuick.className='preview-quick-actions';
+ const quickPlay=document.createElement('button'),quickOverview=document.createElement('button');quickPlay.id='preview-quick-play';quickOverview.id='preview-quick-overview';quickOverview.innerHTML=icon('fit');
+ quickPlay.onclick=()=>el('play').click();quickOverview.onclick=()=>el('overview').click();
+ previewQuick.append(quickPlay,quickOverview);peek.insertBefore(previewQuick,peek.querySelector('#sheet-expand'));
+ const playLabelShowsPause=()=>el('play').textContent?.includes('Ⅱ')||el('play').textContent?.trim()===t('Pauza');
+ const syncPreviewQuick=()=>{
+  quickPlay.textContent=playLabelShowsPause()?'Ⅱ':'▶';quickPlay.setAttribute('aria-label',el('play').textContent||t('Odtwórz'));
+  quickPlay.disabled=(el('play') as HTMLButtonElement).disabled;quickOverview.disabled=(el('overview') as HTMLButtonElement).disabled;
+  quickOverview.setAttribute('aria-label',t('Cała trasa'));quickOverview.setAttribute('aria-pressed',String(el('overview').classList.contains('active')));
+ };
+ const quickObserver=new MutationObserver(syncPreviewQuick);quickObserver.observe(el('play'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});quickObserver.observe(el('overview'),{attributes:true,attributeFilter:['class','disabled']});
+ document.addEventListener('trailvision:language',syncPreviewQuick);syncPreviewQuick();
  const weatherSlot=document.createElement('div');weatherSlot.className='planner-weather';
  panel.prepend(sheetToggle,weatherSlot,peek);
  const playPane=document.createElement('section');playPane.className='workspace-pane playback-pane';playPane.setAttribute('aria-label','Odtwarzanie trasy');
@@ -119,7 +131,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  // Semantic button labels stay available even when compact controls use only icons.
  const decorate=(id:string,name:string,text:string)=>{el(id).innerHTML=icon(name)+`<span>${text}</span>`;};
  for(const [id,name,text] of [['reset','undo','Od początku'],['drone','eye','Dron'],['hiker','compass','Turysta'],['overview','fit','Cała trasa'],['freecam','compass','Wolna kamera'],['follow','pin','Śledź'],['osm-retry','undo','Wczytaj ponownie'],['observatory-shortcut','mountain','Obserwatorium na Śnieżce'],['poi-focus','eye','Pokaż z bliska'],['poi-plan-start','pin','Start tutaj'],['poi-plan-end','pin','Cel tutaj'],['poi-plan-via','plus','Dodaj do trasy']] as const)decorate(id,name,text);
- function decoratePlay(){if(!el('play').querySelector('svg')){const playing=el('play').textContent?.includes('Pauza');decorate('play',playing?'pause':'play',playing?'Pauza':'Odtwórz');}}
+ function decoratePlay(){if(!el('play').querySelector('svg')){const playing=playLabelShowsPause();decorate('play',playing?'pause':'play',playing?'Pauza':'Odtwórz');}}
  new MutationObserver(decoratePlay).observe(el('play'),{childList:true});decoratePlay();
  el('cinematic').querySelectorAll('option').forEach(option=>option.textContent=option.value==='cinematic'?'Filmowa · płynna':'Bezpośrednia');
  const optionLabels:Record<string,string>={hybrid:'Hybryda',satellite:'Satelita',map:'Mapa OSM'};el('layer').querySelectorAll('option').forEach(option=>option.textContent=optionLabels[option.value]);

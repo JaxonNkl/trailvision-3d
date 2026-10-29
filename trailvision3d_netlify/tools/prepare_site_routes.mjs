@@ -1,3 +1,5 @@
+import {routeMetrics} from '../site/routeMetrics.mjs';
+import {loadGraphElevations,elevatedPlan} from '../src/graphElevations.mjs';
 import {gunzipSync} from 'node:zlib';
 import {createSwissGraph,planSwissRoute,validateSwissGraph} from '../pilot-szwajcaria/routing.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -10,12 +12,13 @@ for(const id of ['karkonosze-izery','gory-sowie','rudawy-janowickie','gory-stolo
  const region=getRegion(id),root=new URL('../public'+region.dataPath,import.meta.url);
  const json=name=>JSON.parse(readFileSync(new URL(name,root))),index=json('routing.json'),binary=json('routing-binary.json');
  const data=await loadBinaryRouting(async name=>{const b=readFileSync(new URL(name,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);},binary,index),graph=new WalkingGraph(data);
+ data.elevations=await loadGraphElevations(async name=>{const b=readFileSync(new URL(name,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length);},json('routing-elevations.json'),index,binary.nodeCount);
  networkVersions[id]=data.version;
  for(const trip of PUBLIC_TRIPS.filter(trip=>REGIONS.find(r=>r.id===trip.region).mapRegion===id)){
   const anchors=trip.points.map(p=>graph.nearest(p.point));if(anchors.some(p=>p.distance>250))throw Error('Bad anchor: '+trip.id);
-  const route=graph.plan(anchors.map(p=>p.id)),step=Math.max(1,Math.ceil(route.points.length/140));
+  const route=elevatedPlan(graph.plan(anchors.map(p=>p.id)),data.elevations),step=Math.max(1,Math.ceil(route.points.length/140));
   const outline=route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2));
-  routes[trip.id]={regionId:id,networkVersion:data.version,distance:Math.round(route.distance),outline,maxSnap:Math.round(Math.max(...anchors.map(p=>p.distance)))};
+  routes[trip.id]={regionId:id,networkVersion:data.version,distance:Math.round(route.distance),...routeMetrics(route),outline,maxSnap:Math.round(Math.max(...anchors.map(p=>p.distance)))};
   console.log(trip.id,(route.distance/1000).toFixed(2),'km');
  }
 }
@@ -25,7 +28,7 @@ const swissData=validateSwissGraph(JSON.parse(gunzipSync(readFileSync(new URL('.
 networkVersions[regionId]=swissData.version;
 for(const trip of PUBLIC_TRIPS.filter(trip=>trip.region===regionId)){
  const route=planSwissRoute(swissNetwork,swissData,trip.points.map(p=>p.point)),step=Math.max(1,Math.ceil(route.points.length/140));
- routes[trip.id]={regionId,networkVersion:swissData.version,distance:Math.round(route.distance),outline:route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2)),maxSnap:Math.round(Math.max(...route.snapped.map(p=>p.distance)))};
+ routes[trip.id]={regionId,networkVersion:swissData.version,distance:Math.round(route.distance),...routeMetrics(route),outline:route.points.filter((_,i)=>i%step===0||i===route.points.length-1).map(p=>p.slice(0,2)),maxSnap:Math.round(Math.max(...route.snapped.map(p=>p.distance)))};
  console.log(trip.id,(route.distance/1000).toFixed(2),'km');
 }
 }

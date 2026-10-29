@@ -1,3 +1,5 @@
+import {createPreviewLaunch,trackingFlight} from './previewLaunch.mjs';
+import {createRouteOpening} from './routeOpening.mjs';
 import {swissLabelFits} from './swissPoiLayout.mjs';
 import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
@@ -172,6 +174,11 @@ let cameraTarget: Cesium.Cartesian3 | undefined,
 let cameraHeadingVelocity=0;
 let cameraViewBlend:ReturnType<typeof createCameraViewBlend>|undefined;
 let cameraTargetHeight=35;
+const previewLaunch=createPreviewLaunch();
+const openingParams=new URLSearchParams(location.search);
+const openingRoute=createRouteOpening({pending:Boolean(openingParams.get('trasa'))&&!openingParams.has('saved')&&!openingParams.has('expedition')&&!location.hash.startsWith('#plan='),now:()=>performance.now()});
+if(openingRoute.pending)el('map-loading').textContent=t('Przygotowujemy trasę i widok 3D…');
+document.addEventListener('atlas:plan-state',event=>{const state=(event as CustomEvent).detail;if(openingRoute.pending&&(state?.ready||state?.failed)){openingRoute.settle();if(state.ready)el('plan-feedback').textContent='Propozycja otwarta. Dopasuj godzinę wyjścia i punkty do siebie.';else el('plan-feedback').textContent='Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.';viewer?.scene.requestRender();}});
 function clearCameraSmoothing() {
   cameraViewBlend=undefined;
   cameraTarget = undefined;
@@ -278,7 +285,7 @@ function focusOnWalker(dt = 1 / 60) {
   // Missing tiles must not freeze tracking at the previous location. Keep a
   // wide, elevated view until terrain arrives; route elevation stays unknown.
   const waitingForTerrain = terrainReady && (!routeElevationAvailable||!routeHeightsEllipsoidal) && terrainHeight === undefined;
-  const rawGround = terrainReady ? (terrainHeight ?? ((routeElevationAvailable&&routeHeightsEllipsoidal) ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
+  const rawGround = terrainReady ? (terrainHeight ?? (routeElevationAvailable ? p[2]+(p[3]||0) : cameraGround ?? 0)) : 0;
   const ground=cinematic&&mode==="drone"&&cameraGround!==undefined&&!waitingForTerrain
     ? cameraGroundHeight(cameraGround,rawGround,dt) : rawGround;
   cameraGround = ground;
@@ -1984,23 +1991,18 @@ async function start() {
     el("message").textContent = "Mapa gotowa. Przygotowywanie terenu 3D…";
     update();
     // The panel is usable immediately; reveal the map after its first settled frame.
-    const startup=createMapStartup({now:()=>performance.now(),afterReveal:()=>{
-      // Let the first visible map paint before competing for bandwidth/CPU.
-      setTimeout(()=>{
-        if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});
-        else loadCatalog();
-      },250);
-    }});
+    const startup=createMapStartup({now:()=>performance.now()});
     let resourcesSettled=false;
     void Promise.allSettled([imageryStartup,activateTerrain()]).then(()=>{resourcesSettled=true;});
     const startupPulse=createStartupRenderPulse({requestRender:()=>viewer.scene.requestRender()});
     const removeStartup=viewer.scene.postRender.addEventListener(()=>{
-      if(!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){startupPulse.schedule();return;}
+      if(!openingRoute.canReveal()||!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){startupPulse.schedule();return;}
       startupPulse.dispose();
       refreshPlaces();
       el("map").classList.remove("map-preparing");
       el("map-loading").hidden=true;
       app.dataset.mapReadyMs=String(Math.round(performance.now()));
+      setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});else loadCatalog();},250);
       removeStartup();
     });
     const removeWeatherPaint=viewer.scene.postRender.addEventListener(()=>{
@@ -2046,27 +2048,13 @@ el("freecam").onclick = () => {
   el("message").textContent =
     "Kamera ręczna: lewy przycisk myszy — obrót, środkowy / Ctrl + przeciąganie — nachylenie, kółko — zoom.";
 };
-el("follow").onclick = () => {
-  if (!viewer) return;
-  viewer.camera.cancelFlight();
-  freeCamera = false;
-  clearCameraSmoothing();
-  if (mode === "overview") mode = "drone";
-  for (const n of ["drone", "hiker", "overview"])
-    el(n).classList.toggle("active", n === mode);
-  refreshCameraButtons();
-  focusOnWalker();
-  el("message").textContent =
-    "Kamera automatycznie śledzi turystę. Porusz myszą na mapie, by przejąć sterowanie.";
-};
+el("follow").onclick=()=>beginTrackingPreview(mode==='hiker'?'hiker':'drone',playing);
 el("play").onclick = () => {
   if (!viewer || !activeRoute) return;
+  if(previewLaunch.pending){viewer.camera.cancelFlight();previewLaunch.cancel();playing=false;el('play').textContent='▶ Odtwórz';return;}
+  if(fraction>=1){fraction=0;clearCameraSmoothing();}
+  if(!playing&&mode==='overview'&&!freeCamera){beginTrackingPreview('drone',true);return;}
   viewer.camera.cancelFlight();
-  if (mode === "overview" && !freeCamera) {
-    mode = "drone";
-    for (const n of ["drone", "hiker", "overview"])
-      el(n).classList.toggle("active", n === "drone");
-  }
   refreshCameraButtons();
   if (fraction >= 1) {
     fraction = 0;
@@ -2123,9 +2111,10 @@ for (const m of ["drone", "hiker", "overview"] as const) {
       selectOverviewCamera();
       return;
     }
+    if(mode==='overview'||freeCamera){beginTrackingPreview(m,playing);return;}
     viewer.camera.cancelFlight();
     if(mode===m&&!freeCamera){refreshCameraButtons();return;}
-    const blend=cinematic&&!freeCamera&&mode!=="overview"&&cameraPitch!==undefined&&cameraRange!==undefined
+    const blend=cinematic&&!freeCamera&&cameraPitch!==undefined&&cameraRange!==undefined
       &&!matchMedia('(prefers-reduced-motion:reduce)').matches
       ? createCameraViewBlend(cameraPitch,cameraRange,cameraTargetHeight) : undefined;
     mode = m;
@@ -2170,15 +2159,32 @@ function frame(now: number) {
   if(!playing&&activeRoute&&cameraViewBlend){focusOnWalker(dt);viewer?.scene.requestRender();}
   if((playing||cameraViewBlend)&&activeRoute)playbackFrame=requestAnimationFrame(frame);
 }
-window.addEventListener("resize", ()=>{playbackViewportCache=undefined;profile();if(viewer){refreshPlaces();if(activeRoute&&!freeCamera){if(mode==="overview")showOverview(0);else focusOnWalker();viewer.scene.requestRender();}}});
+window.addEventListener("resize", ()=>{playbackViewportCache=undefined;profile();if(viewer){refreshPlaces();if(activeRoute&&!freeCamera&&!previewLaunch.pending){if(mode==="overview")showOverview(0);else focusOnWalker();viewer.scene.requestRender();}}});
 profile();
 updateRemaining();
+function beginTrackingPreview(targetMode:"drone"|"hiker",resume:boolean){
+  if(!viewer||!activeRoute)return;
+  viewer.camera.cancelFlight();
+  const ticket=previewLaunch.begin(),launchPoints=pts,p=sample(fraction),hiker=targetMode==='hiker';
+  playing=false;freeCamera=false;mode='overview';clearCameraSmoothing();
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  const ahead=sample(Math.min(1,fraction+cameraLookAhead(targetMode,resume?total*playbackSpeed/BASE_DURATION_SECONDS:0)/Math.max(1,total)));
+  const heading=Math.atan2((ahead[0]-p[0])*Math.cos(p[1]*rad),ahead[1]-p[1]);
+  const terrainHeight=viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]));
+  const waiting=terrainReady&&(!routeElevationAvailable||!routeHeightsEllipsoidal)&&terrainHeight===undefined;
+  const ground=terrainReady?(terrainHeight??(routeElevationAvailable?p[2]+(p[3]||0):0)):0;
+  const camera=trackingFlight([p[0],p[1],ground+(hiker?2.3:35)],heading,Cesium.Math.toRadians(waiting?-45:hiker?-8:-32),waiting?8000:hiker?32:430,playbackScreen(),(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3);
+  el('play').textContent='Ⅱ Pauza';el('message').textContent='Przejście do punktu na trasie…';
+  viewer.camera.flyToBoundingSphere(camera.sphere,{duration:cinematic&&!matchMedia('(prefers-reduced-motion:reduce)').matches ? .85 : 0,offset:camera.offset,
+    complete:()=>{if(!previewLaunch.finish(ticket)||pts!==launchPoints||freeCamera)return;el('message').textContent='';mode=targetMode;playing=resume;clearCameraSmoothing();refreshCameraButtons();update();schedulePlayback();el('play').textContent=playing?'Ⅱ Pauza':'▶ Odtwórz';},
+    cancel:()=>{previewLaunch.cancel(ticket);el('message').textContent='';el('play').textContent='▶ Odtwórz';}});
+}
 function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"plan", name: string, summary: string, autoplay: boolean) {
   routeHeightsEllipsoidal=!(isSwiss&&source==="plan");
   activeRoute=source;pts=points;routeElevationAvailable=elevation;
   playbackRestrictionsMount.hidden=isSwiss||source!=="gpx";playbackRestrictions?.update();if(source==="gpx")void playbackRestrictions?.refresh();
   playbackSave.setDraft(source==="plan"?planner.savedDraft():createGpxPreviewDraft(points,elevation,name,summary));
-  playing=false;fraction=0;mode=autoplay?"drone":"overview";freeCamera=false;
+  playing=false;fraction=0;mode="overview";freeCamera=false;
   if(viewer){viewer.camera.cancelFlight();viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);}
   el("route-name").setAttribute("translate","no");el("route-name").textContent=name;el("route-kind").textContent=source==="plan"?"TWÓJ PLAN Z MAPY":"TWOJA TRASA GPX";
   el("route-summary").textContent=summary;
@@ -2193,10 +2199,10 @@ function selectPlaybackRoute(points: Pt[], elevation: boolean, source: "gpx"|"pl
     const end=pts.at(-1)!;
     if(finishMarker)setEntityPosition(finishMarker,Cesium.Cartesian3.fromDegrees(end[0],end[1]));
     if(!autoplay)showOverview(1);
-    playing=autoplay;
+    if(autoplay)beginTrackingPreview('drone',true);
     schedulePlayback();
   }
-  el("play").textContent=playing?"Ⅱ Pauza":"▶ Odtwórz";
+  el("play").textContent=playing||previewLaunch.pending?"Ⅱ Pauza":"▶ Odtwórz";
   refreshCameraButtons();update();
   el("message").textContent=source==="plan"?"Odtwarzasz plan wybrany na mapie.":"Wybrano wgrany GPX.";
 }
@@ -2354,11 +2360,11 @@ void start().then(async()=>{
  const id=params.get('trasa');if(!id||!viewer)return;
  const initialPoints=JSON.stringify(planner.snapshot().points);
  try{
-  const {resolveTripEntry}=await import('./routeEntry.mjs');const trip=resolveTripEntry(location.search);if(!trip||JSON.stringify(planner.snapshot().points)!==initialPoints)return;
+  const {resolveTripEntry}=await import('./routeEntry.mjs');const trip=resolveTripEntry(location.search);if(!trip||JSON.stringify(planner.snapshot().points)!==initialPoints){openingRoute.settle();viewer?.scene.requestRender();return;}
   el('plan-feedback').textContent='Otwieranie propozycji: '+trip.title+'…';
   const opened=await planner.openTrip(trip.points,{departure:'08:00',breakMinutes:30});
-  el('plan-feedback').textContent=opened?'Propozycja otwarta. Dopasuj godzinę wyjścia i punkty do siebie.':'Otwarcie przerwano, ponieważ plan został zmieniony.';
- }catch{el('plan-feedback').textContent='Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.';}
+  if(!opened){openingRoute.settle();el('plan-feedback').textContent='Otwarcie przerwano, ponieważ plan został zmieniony.';}else el('plan-feedback').textContent='Wyznaczanie trasy po sieci szlaków…';
+ }catch{openingRoute.settle();viewer?.scene.requestRender();el('plan-feedback').textContent='Nie udało się otworzyć propozycji. Możesz wskazać punkty w planerze.';}
 });
 
 
