@@ -33,7 +33,7 @@ let orientationPlaces:any[]=[];
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
-import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
+import { openingView, openingScreenPoint } from "./terrainView.mjs";
 import { playbackViewport, cameraPlaneOffset, PLAYBACK_INK } from "./playbackView.mjs";
 import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy, swissPoiPolicy } from "./poiPolicy.mjs";
@@ -191,6 +191,7 @@ function clearCameraSmoothing() {
   cameraHeadingVelocity=0;
 }
 function releaseCamera() {
+  document.dispatchEvent(new Event("atlas:camera-moved"));
   viewer.camera.cancelFlight();
   freeCamera = true;
   clearCameraSmoothing();
@@ -745,20 +746,10 @@ function showOpeningView(){
   viewer.camera.moveUp((screen.y-height/2)*metresPerPixel);
   viewer.scene.requestRender();
 }
-function showRegion(duration=1){
+// "Panorama" brings back the opening view people saw when the map appeared.
+function returnToOpeningView(){
   if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
-  const mobile=matchMedia("(max-width:700px)").matches;
-  const panel=document.querySelector(".panel") as HTMLElement;
-  const rect=panel.getBoundingClientRect(),hidden=panel.classList.contains("collapsed");
-  const extent=regionView({bbox:REGION_BBOX,width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
-    mobile,panelRight:hidden?0:rect.right,panelTop:hidden?viewer.canvas.clientHeight:rect.top});
-  const center=Cesium.Cartesian3.fromDegrees((extent.west+extent.east)/2,(extent.south+extent.north)/2,700);
-  const corners=[ [extent.west,extent.south],[extent.west,extent.north],[extent.east,extent.south],[extent.east,extent.north] ]
-    .map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1],700));
-  const radius=Math.max(...corners.map(p=>Cesium.Cartesian3.distance(center,p)));
-  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(center,radius),{duration,
-    offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(extent.pitch),0)});
-
+  showOpeningView();refreshPlaces();
 }
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
@@ -1905,7 +1896,7 @@ async function start() {
     const canvas = viewer.scene.canvas;
     const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
     window.addEventListener('pagehide',unbindMapTouch,{once:true});
-    const cameraGesture=createCameraRelease({release:()=>{if(!freeCamera)releaseCamera();}});
+    const cameraGesture=createCameraRelease({release:()=>{if(!freeCamera)releaseCamera();else document.dispatchEvent(new Event("atlas:camera-moved"));}});
     canvas.addEventListener("pointerdown",event=>cameraGesture.down(event),{passive:true});
     canvas.addEventListener("pointermove",event=>cameraGesture.move(event),{passive:true});
     for(const type of ["pointerup","pointercancel"])canvas.addEventListener(type,event=>cameraGesture.up(event as PointerEvent),{passive:true});
@@ -2169,6 +2160,7 @@ profile();
 updateRemaining();
 function beginTrackingPreview(targetMode:"drone"|"hiker",resume:boolean){
   if(!viewer||!activeRoute)return;
+  document.dispatchEvent(new Event("atlas:camera-moved"));
   viewer.camera.cancelFlight();
   const ticket=previewLaunch.begin(),launchPoints=pts,p=sample(fraction),hiker=targetMode==='hiker';
   playing=false;freeCamera=false;mode='overview';clearCameraSmoothing();
@@ -2304,7 +2296,7 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});

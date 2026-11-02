@@ -47,8 +47,22 @@ test('the way back to the hiker is offered only while a detached route is playin
 
 test('the map wires the gesture to releaseCamera and the button to the existing follow action',()=>{
  const source=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
- assert.match(source,/createCameraRelease\(\{release:\(\)=>\{if\(!freeCamera\)releaseCamera\(\);\}\}\)/);
+ assert.match(source,/createCameraRelease\(\{release:\(\)=>\{if\(!freeCamera\)releaseCamera\(\);else document\.dispatchEvent\(new Event\("atlas:camera-moved"\)\);\}\}\)/);
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel'])assert.ok(source.includes(`"${type}"`),type);
  assert.doesNotMatch(source,/"pointerdown",\s*\(\)\s*=>\s*\{\s*if \(!freeCamera\) releaseCamera\(\);/,'a bare pointerdown no longer detaches the camera');
  assert.match(source,/cameraReturn\.onclick=\(\)=>\{[^}]*el\("follow"\)\.click\(\)/);
+});
+
+test('Panorama returns to the opening view and the two framing buttons show which one set the view',()=>{
+ const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+ const atlas=fs.readFileSync(new URL('../src/atlasUi.ts',import.meta.url),'utf8');
+ assert.match(main,/region:\(\)=>returnToOpeningView\(\)/);
+ const back=main.slice(main.indexOf('function returnToOpeningView()'),main.indexOf('\n}\n',main.indexOf('function returnToOpeningView()')));
+ assert.match(back,/releaseCamera\(\)[\s\S]*showOpeningView\(\)/);
+ for(const id of ['map-fit','map-region'])assert.match(atlas,new RegExp(`id="${id}"[^>]*aria-pressed="false"`));
+ assert.match(atlas,/addEventListener\('atlas:camera-moved',\(\)=>pressView\(''\)\)/);
+ assert.match(atlas,/options\.region\(\);pressView\('map-region'\)/);
+ assert.match(atlas,/options\.overview\(\);pressView\('map-fit'\)/);
+ const release=main.slice(main.indexOf('function releaseCamera()'),main.indexOf('\n}\n',main.indexOf('function releaseCamera()')));
+ assert.match(release,/atlas:camera-moved/,'zoom, location and other manual camera changes clear the pressed state');
 });

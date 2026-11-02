@@ -36,8 +36,10 @@ test('home navigation targets real inline sections while full route and guide pa
  for(const prefix of ['', '/en', '/de']){
   const html=pages.get(prefix+'/');
   for(const id of ['pasma','trasy','poradnik'])assert.ok(html.includes('id="'+id+'"'));
-  const shortcuts=html.match(/<nav class="journey-shortcuts"[\s\S]*?<\/nav>/)?.[0];
-  assert.ok(shortcuts.includes('href="#trasy"'));
+  assert.ok(!html.includes('class="journey-shortcuts"'),'the hero has one way down, not a second shortcut row');
+  assert.match(html,/href="[^"]*#trasy"/);
+  assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="pasma"'),'"Jak to działa" comes right after the hero');
+  assert.ok(html.indexOf('class="journey-credits"')>html.indexOf('class="section faq"'),'photo credits sit at the end of the page');
   assert.ok(html.includes('href="'+prefix+'/trasy/"'));
   assert.ok(html.includes('href="'+prefix+'/poradnik/mapy/"'));
   assert.ok(pages.has(prefix+'/trasy/'));assert.ok(pages.has(prefix+'/poradnik/mapy/'));
