@@ -60,6 +60,6 @@
 .instagram-link{color:var(--text)}
 @media(min-width:781px){
  header.site-header>nav{margin-left:auto}
- header.site-header .instagram-link{position:static;transform:none;flex:none;width:44px;height:44px;border:1px solid #e8f1e22e;border-radius:9px}
+ header.site-header .instagram-link{position:static;transform:none;flex:none;grid-row:1;grid-column:-1;align-self:center;justify-self:end;width:44px;height:44px;border:1px solid #e8f1e22e;border-radius:9px}
  header.site-header .instagram-link:hover{border-color:var(--accent)}
 }
