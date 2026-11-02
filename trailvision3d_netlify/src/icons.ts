@@ -1,5 +1,10 @@
 // Small, original line-icon set. No font or remote assets required.
 const paths:Record<string,string>={
+ map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/>',
+ bookmark:'<path d="M6 3h12v19l-6-4-6 4V3Z"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ locate:'<circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
+
  grip:'<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>',
  mountain:'<path d="m2 19 7-13 5 8 3-5 5 10H2Z"/><path d="m6 11 3 2 2-3"/>',
  route:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h8a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h8"/>',

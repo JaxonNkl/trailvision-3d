@@ -6394,5 +6394,101 @@
   "Przejście do punktu na trasie…": [
     "Moving to the route point…",
     "Kamera bewegt sich zum Routenpunkt…"
+  ],
+  "Menu": [
+    "Menu",
+    "Menü"
+  ],
+  "Zamknij menu": [
+    "Close menu",
+    "Menü schließen"
+  ],
+  "Język": [
+    "Language",
+    "Sprache"
+  ],
+  "Widok mapy": [
+    "Map view",
+    "Kartenansicht"
+  ],
+  "Przybliż mapę": [
+    "Zoom in",
+    "Vergrößern"
+  ],
+  "Oddal mapę": [
+    "Zoom out",
+    "Verkleinern"
+  ],
+  "Pokaż moją lokalizację": [
+    "Show my location",
+    "Meinen Standort anzeigen"
+  ],
+  "Zamknij pogodę": [
+    "Close weather",
+    "Wetter schließen"
+  ],
+  "Brak danych pogodowych dla tego regionu.": [
+    "Weather data is unavailable for this region.",
+    "Für diese Region sind keine Wetterdaten verfügbar."
+  ],
+  "Brak danych": [
+    "No data",
+    "Keine Daten"
+  ],
+  "Wróć do mapy": [
+    "Back to map",
+    "Zurück zur Karte"
+  ],
+  "Importuj GPX": [
+    "Import GPX",
+    "GPX importieren"
+  ],
+  "Dostosuj trasę": [
+    "Adjust route",
+    "Tour anpassen"
+  ],
+  "Zmień punkty": [
+    "Edit points",
+    "Punkte ändern"
+  ],
+  "Marsz · ok.": [
+    "Walk · approx.",
+    "Gehzeit · ca."
+  ],
+  "Wróć do planu": [
+    "Back to plan",
+    "Zurück zum Plan"
+  ],
+  "Profil, GPX i dodatkowe sterowanie": [
+    "Profile, GPX and more controls",
+    "Profil, GPX und weitere Steuerung"
+  ],
+  "Lokalizacja jest niedostępna.": [
+    "Location is unavailable.",
+    "Standort ist nicht verfügbar."
+  ],
+  "Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.": [
+    "Could not determine your location. Check browser permissions.",
+    "Dein Standort konnte nicht ermittelt werden. Prüfe die Browserberechtigungen."
+  ],
+  "Zaplanuj pierwszą trasę": [
+    "Plan your first route",
+    "Erste Tour planen"
+  ],
+  "Zarządzaj zapisami": [
+    "Manage saved routes",
+    "Gespeicherte Touren verwalten"
+  ],
+  "Ustawienia podglądu": [
+    "Preview settings",
+    "Vorschaueinstellungen"
+  ],
+  "Znajdź miejsce": [
+    "Find a place",
+    "Ort suchen"
+  ],
+  "Mapa": [
+    "Map",
+    "Karte"
   ]
 }
