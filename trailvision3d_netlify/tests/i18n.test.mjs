@@ -56,8 +56,8 @@ test('public English and German pages are complete static alternatives with reci
  const pages=sitePages();assert.equal(pages.size,156);
  for(const [path,html] of pages){const lang=path.startsWith('/en/')?'en':path.startsWith('/de/')?'de':'pl';assert.ok(html.includes('<html lang="'+lang+'">'));for(const alternate of ['pl','en','de','x-default'])assert.ok(html.includes('hreflang="'+alternate+'"'));assert.ok(html.includes('rel="canonical" href="'+ORIGIN+path+'"'));if(lang!=='pl'){assert.ok(!html.includes('>Zaplanuj trasę<'));assert.ok(html.includes('lang='+lang));}}
  assert.match(pages.get('/en/'),/Your mountains/);assert.match(pages.get('/de/'),/Deine Berge/);
- assert.ok(pages.get('/en/poradnik/mapy/').includes('Open the map ↗'));
- assert.ok(pages.get('/de/poradnik/mapy/').includes('Karte öffnen ↗'));
+ assert.ok(pages.get('/en/poradnik/mapy/').includes('Open the map →'));
+ assert.ok(pages.get('/de/poradnik/mapy/').includes('Karte öffnen →'));
 });
 
 test('map section identity is independent of its translated heading',()=>{

@@ -59,8 +59,8 @@ headerBottom=header?.getBoundingClientRect().bottom||0;
 positions=sections.map(section=>{const box=section.getBoundingClientRect();return {id:section.id,top:box.top+y,bottom:box.bottom+y};});
 stops=[[0,0]];
 if(positions.length){
-const weights={pasma:.34,trasy:.62,poradnik:.82};
-for(const section of positions){const at=Math.min(range,Math.max(0,section.top));if(at>stops.at(-1)[0]&&at<range)stops.push([at,weights[section.id]]);}
+const weights=[.34,.62,.82];
+positions.forEach((section,i)=>{const at=Math.min(range,Math.max(0,section.top));if(at>stops.at(-1)[0]&&at<range)stops.push([at,weights[i]]);});
 }else if(range>viewHeight*1.4)stops.push([Math.min(range-1,viewHeight),.38]);
 stops.push([range,1]);lastProgress=-1;queue();
 }

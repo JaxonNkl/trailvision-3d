@@ -23,7 +23,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  languageControl(header.querySelector('.atlas-region')!);
  const refreshRegionCaptions=()=>{
   document.querySelectorAll('[data-region-countries]').forEach(node=>{node.textContent=t(ACTIVE_REGION.countries||'PL · CZ');});
-  document.getElementById('map-region')?.setAttribute('aria-label',t('Pokaż region '+activeMountainName()));
+  document.getElementById('map-region')?.setAttribute('aria-label',t('Wróć do widoku startowego'));
   const caption=document.getElementById('plan-region-caption');if(caption)caption.textContent=activeMountainName()+' · '+t(ACTIVE_REGION.countries||'PL · CZ')+'.';
  };
  refreshRegionCaptions();
@@ -90,7 +90,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const remaining=[...panel.children].filter(node=>node!==sheetToggle&&node!==peek&&node!==weatherSlot);
  const playbackHeading=document.createElement('div');playbackHeading.className='view-heading';playbackHeading.innerHTML='<span class="eyebrow">ZOBACZ TRASĘ Z INNEJ STRONY</span><h1>Podgląd trasy w 3D</h1>';
  playPane.append(playbackHeading,...remaining);panel.append(planPane,discoverPane,playPane);
- const mapTools=document.createElement('div');mapTools.className='map-tools';const helpLanguage=getMapHelpLanguage();mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę">${icon('fit')}<span>Cała trasa</span></button><button id="map-region" class="map-tool" aria-label="Pokaż region ${activeMountainName()}">${icon('compass')}<span>Panorama</span></button><button id="map-region-change" class="map-tool" aria-label="Wybierz góry" aria-expanded="false" aria-controls="region-picker">${icon('mountain')}<span>Góry</span></button><a id="map-help" class="map-tool map-help" href="/poradnik/mapy/" aria-label="${mapHelpLabels[helpLanguage].aria}"><span class="help-mark" aria-hidden="true">?</span><span>${mapHelpLabels[helpLanguage].label}</span></a>`;document.querySelector('#app')!.append(mapTools);
+ const mapTools=document.createElement('div');mapTools.className='map-tools';const helpLanguage=getMapHelpLanguage();mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę" aria-pressed="false">${icon('fit')}<span>Cała trasa</span></button><button id="map-region" class="map-tool" aria-label="Wróć do widoku startowego" aria-pressed="false">${icon('compass')}<span>Panorama</span></button><button id="map-region-change" class="map-tool" aria-label="Wybierz góry" aria-expanded="false" aria-controls="region-picker">${icon('mountain')}<span>Góry</span></button><a id="map-help" class="map-tool map-help" href="/poradnik/mapy/" aria-label="${mapHelpLabels[helpLanguage].aria}"><span class="help-mark" aria-hidden="true">?</span><span>${mapHelpLabels[helpLanguage].label}</span></a>`;document.querySelector('#app')!.append(mapTools);
  const helpLink=mapTools.querySelector<HTMLAnchorElement>('#map-help')!;helpLink.href=helpLanguage==='pl'?'/poradnik/mapy/':`/${helpLanguage}/poradnik/mapy/`;
  const installButton=document.createElement('button');installButton.type='button';installButton.className='map-tool';installButton.setAttribute('aria-label','Zainstaluj aplikację');installButton.innerHTML=icon('download')+'<span>Zainstaluj</span>';mapTools.append(installButton);initInstallUi(installButton);
  const regionPicker=document.createElement('aside');regionPicker.id='region-picker';regionPicker.hidden=true;regionPicker.setAttribute('aria-label','Wybierz góry');
@@ -117,14 +117,17 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  function updateFit(){(el('map-fit') as HTMLButtonElement).disabled=mode==='plan'&&el('plan-point-count').textContent?.startsWith('0 ')===true;}
  new MutationObserver(updateFit).observe(el('plan-point-count'),{childList:true});
  function layers(open:boolean){if(open)chooseRegion(false);layerPanel.hidden=!open;el('map-layers').setAttribute('aria-expanded',String(open));if(open)el('layers-close').focus({preventScroll:true});}
- el('map-region').onclick=()=>{options.region();if(matchMedia('(max-width:700px)').matches)sheet(false);};
+ // Show which of the two framing buttons set the current view, until the camera is moved.
+ const pressView=(id:string)=>{for(const button of ['map-fit','map-region'])el(button).setAttribute('aria-pressed',String(button===id));};
+ document.addEventListener('atlas:camera-moved',()=>pressView(''));
+ el('map-region').onclick=()=>{options.region();pressView('map-region');if(matchMedia('(max-width:700px)').matches)sheet(false);};
  function revealCameraView(){
   if(!matchMedia('(max-width:700px)').matches)return;
   sheet(false);el('panel-toggle').focus({preventScroll:true});
  }
  // Existing camera handlers run first; only then hide the mobile controls.
  for(const id of ['drone','hiker','overview','freecam','follow'])el(id).addEventListener('click',revealCameraView);
- el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus({preventScroll:true});};el('map-fit').onclick=()=>{if(mode==='plan')options.fit();else options.overview();revealCameraView();};
+ el('map-layers').onclick=()=>layers(layerPanel.hidden);el('layers-close').onclick=()=>{layers(false);el('map-layers').focus({preventScroll:true});};el('map-fit').onclick=()=>{if(mode==='plan')options.fit();else options.overview();pressView('map-fit');revealCameraView();};
  installPopoverDismiss(layerPanel,el('map-layers'),restore=>{layers(false);if(restore)el('map-layers').focus({preventScroll:true});});
  document.addEventListener('atlas:reveal-plan',()=>{setMode('plan');sheet(true);});
  document.addEventListener('atlas:picking',event=>{document.body.dataset.picking=String((event as CustomEvent).detail);if((event as CustomEvent).detail&&matchMedia('(max-width:700px)').matches)sheet(false);});

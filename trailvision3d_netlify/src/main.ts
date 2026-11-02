@@ -33,12 +33,13 @@ let orientationPlaces:any[]=[];
 import { orientationTowns, selectTownLabels } from "./townLabels.mjs";
 import { REGION_BBOX } from "./region";
 import { loadTerrain, withTimeout } from "./terrainLoading.mjs";
-import { regionView, openingView, openingScreenPoint } from "./terrainView.mjs";
+import { openingView, openingScreenPoint } from "./terrainView.mjs";
 import { playbackViewport, cameraPlaneOffset, PLAYBACK_INK } from "./playbackView.mjs";
 import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy, swissPoiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
 import {createDeferredLabels} from './deferredLabels.mjs';
+import {createCameraRelease,cameraReturnVisible} from './cameraRelease.mjs';
 import {createNearbyNames,foldName} from './nearbyNames.mjs';
 import {deferSkyBox} from './deferredSkyBox.mjs';
 import { installPlaybackSave } from "./playbackSave";
@@ -192,6 +193,7 @@ function clearCameraSmoothing() {
   cameraHeadingVelocity=0;
 }
 function releaseCamera() {
+  document.dispatchEvent(new Event("atlas:camera-moved"));
   viewer.camera.cancelFlight();
   freeCamera = true;
   clearCameraSmoothing();
@@ -727,20 +729,10 @@ function showOpeningView(){
   viewer.camera.moveUp((screen.y-height/2)*metresPerPixel);
   viewer.scene.requestRender();
 }
-function showRegion(duration=1){
+// "Panorama" brings back the opening view people saw when the map appeared.
+function returnToOpeningView(){
   if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
-  const mobile=matchMedia("(max-width:700px)").matches;
-  const panel=document.querySelector(".panel") as HTMLElement;
-  const rect=panel.getBoundingClientRect(),hidden=panel.classList.contains("collapsed");
-  const extent=regionView({bbox:REGION_BBOX,width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
-    mobile,panelRight:hidden?0:rect.right,panelTop:hidden?viewer.canvas.clientHeight:rect.top});
-  const center=Cesium.Cartesian3.fromDegrees((extent.west+extent.east)/2,(extent.south+extent.north)/2,700);
-  const corners=[ [extent.west,extent.south],[extent.west,extent.north],[extent.east,extent.south],[extent.east,extent.north] ]
-    .map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1],700));
-  const radius=Math.max(...corners.map(p=>Cesium.Cartesian3.distance(center,p)));
-  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(center,radius),{duration,
-    offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(extent.pitch),0)});
-
+  showOpeningView();refreshPlaces();
 }
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
@@ -1877,24 +1869,16 @@ async function start() {
     const tuneControls=()=>tuneCameraControls(ctrl,{mobile:cameraMobile.matches,reducedMotion:cameraReduced.matches});
     tuneControls();cameraMobile.addEventListener('change',tuneControls);cameraReduced.addEventListener('change',tuneControls);
     window.addEventListener('pagehide',()=>{cameraMobile.removeEventListener('change',tuneControls);cameraReduced.removeEventListener('change',tuneControls);},{once:true});
-    // Ruch myszą przełącza na kamerę ręczną, aby animacja nie resetowała kąta.
+    // Przeciągnięcie, drugi palec lub kółko przełącza na kamerę ręczną, aby animacja
+    // nie resetowała kąta. Samo kliknięcie w mapę nie odłącza kamery od turysty.
     const canvas = viewer.scene.canvas;
     const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
     window.addEventListener('pagehide',unbindMapTouch,{once:true});
-    canvas.addEventListener(
-      "pointerdown",
-      () => {
-        if (!freeCamera) releaseCamera();
-      },
-      { passive: true },
-    );
-    canvas.addEventListener(
-      "wheel",
-      () => {
-        if (!freeCamera) releaseCamera();
-      },
-      { passive: true },
-    );
+    const cameraGesture=createCameraRelease({release:()=>{if(!freeCamera)releaseCamera();else document.dispatchEvent(new Event("atlas:camera-moved"));}});
+    canvas.addEventListener("pointerdown",event=>cameraGesture.down(event),{passive:true});
+    canvas.addEventListener("pointermove",event=>cameraGesture.move(event),{passive:true});
+    for(const type of ["pointerup","pointercancel"])canvas.addEventListener(type,event=>cameraGesture.up(event as PointerEvent),{passive:true});
+    canvas.addEventListener("wheel",()=>cameraGesture.wheel(),{passive:true});
     viewer.scene.globe.depthTestAgainstTerrain = true;
     // A ground-clamped line follows the actual Cesium DEM; GPX elevation values
     // are not used to place the polyline, since GPS and terrain heights can differ.
@@ -2000,7 +1984,16 @@ async function start() {
     el("terrain-health").classList.add("limited");
   }
 }
+const cameraReturn=document.createElement("button");
+cameraReturn.type="button";cameraReturn.id="camera-return";cameraReturn.className="camera-return";cameraReturn.hidden=true;
+cameraReturn.innerHTML='<span>Wolna kamera</span><strong>Wróć do turysty</strong>';
+cameraReturn.onclick=()=>{cameraReturn.hidden=true;el("follow").click();};
+el("map").after(cameraReturn);
+function refreshCameraReturn(){
+  cameraReturn.hidden=!cameraReturnVisible({freeCamera,workspaceMode,activeRoute,playing});
+}
 function refreshCameraButtons() {
+  refreshCameraReturn();
   for (const m of ["drone", "hiker", "overview"])
     el(m).classList.toggle("active", !freeCamera && mode === m);
   el("freecam").classList.toggle("active", freeCamera);
@@ -2125,6 +2118,7 @@ function frame(now: number) {
     if (fraction >= 1) {
       playing = false;
       el("play").textContent = "▶ Odtwórz";
+      refreshCameraReturn();
     }
     if (now - lastUi > 100 || !playing) {
       update();
@@ -2145,6 +2139,7 @@ profile();
 updateRemaining();
 function beginTrackingPreview(targetMode:"drone"|"hiker",resume:boolean){
   if(!viewer||!activeRoute)return;
+  document.dispatchEvent(new Event("atlas:camera-moved"));
   viewer.camera.cancelFlight();
   const ticket=previewLaunch.begin(),launchPoints=pts,p=sample(fraction),hiker=targetMode==='hiker';
   playing=false;freeCamera=false;mode='overview';clearCameraSmoothing();
@@ -2280,7 +2275,7 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
