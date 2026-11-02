@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync}from'node:fs';import vm from'node:vm';
-import {mobileTabForMode,walkingStat,mobileZoomStep}from'../src/mobileAtlasState.mjs';import {playbackViewport}from'../src/playbackView.mjs';
+import {mobileTabForMode,walkingStat,mobileZoomStep,mobileLocationHeight}from'../src/mobileAtlasState.mjs';import {playbackViewport}from'../src/playbackView.mjs';
 test('mobile navigation maps discovery, planning and playback onto three stable destinations',()=>{assert.equal(mobileTabForMode('discover'),'map');assert.equal(mobileTabForMode('plan'),'plan');assert.equal(mobileTabForMode('playback'),'plan');});
 test('walking summary reads the existing estimate in PL EN DE without using total with breaks',()=>{
  for(const text of ['Marsz: ok. 2 h 35 min · bez przerw','Walking: about 2 h 35 min · excluding breaks','Gehzeit: ca. 2 h 35 min · ohne Pausen'])assert.equal(walkingStat(text),'2 h 35 min');
@@ -16,4 +16,9 @@ test('tracking framing reserves the mobile navigation and collapsed preview card
 test('switching mobile tabs ends picking without discarding queued or calculating points',()=>{
  const source=readFileSync(new URL('../src/planner.ts',import.meta.url),'utf8'),body=source.match(/pausePicking:\(\)=>\{([^}]+)\}/)[1];let closed=0,stopped=0;
  vm.runInNewContext(body,{closeEditor:()=>closed++,mapSelection:{stop:()=>stopped++},pointQueue:{cancel(){throw Error('must preserve pending choices');}}});assert.equal(closed,1);assert.equal(stopped,1);
+});
+
+test('one-shot location stays above alpine terrain and uses a safe unknown-height overview',()=>{
+ for(const h of [0,1800,3500,4800])assert.ok(mobileLocationHeight(h,30)>=h+1500);
+ assert.ok(mobileLocationHeight(undefined,30)>8849);assert.ok(Number.isFinite(mobileLocationHeight(NaN,NaN)));assert.ok(mobileLocationHeight(4000,10000000)<=104000);
 });

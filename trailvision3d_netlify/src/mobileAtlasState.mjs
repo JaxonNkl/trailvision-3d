@@ -6,3 +6,5 @@ export function mobileZoomStep(clearance,direction){
  const step=Math.min(25000,Math.max(2,clearance*.28));
  return direction>0?Math.min(step,Math.max(0,clearance-20)):-step;
 }
+
+export function mobileLocationHeight(ground,accuracy){return (Number.isFinite(ground)?Math.max(0,ground):8000)+Math.max(1500,Math.min(100000,Number.isFinite(accuracy)?accuracy*5:2000));}
