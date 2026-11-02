@@ -10,6 +10,7 @@
 - [Języki PL, EN i DE](JEZYKI.md)
 - [Publiczna beta i PWA](PUBLICZNA-BETA-PWA.md)
 - [Wydajność mapy i danych](PERFORMANCE-2026-10-19.md)
+- [Start mapy na telefonie (2.11.2026)](PERFORMANCE-2026-11-02.md)
 
 ## Funkcje i dane
 
