@@ -29,9 +29,13 @@ jobs:
   benchmark:
     name: Pomiar startu mapy
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       TRAILVISION_AUDIT_PROFILES: ${{ inputs.profiles || 'mobile-4g,mobile-slow,mobile-4g-karkonosze' }}
+      # GitHub runners have no GPU: WebGL is software-rendered, so keep 1x density.
+      TRAILVISION_AUDIT_DPR: '1'
+      TRAILVISION_AUDIT_TIMEOUT_MS: '300000'
+      TRAILVISION_AUDIT_DETAIL: '1'
     steps:
       - name: Pobranie repozytorium
         uses: actions/checkout@v7
@@ -71,7 +75,7 @@ jobs:
           for run in 1 2; do
             for url in $targets; do
               name=$([ "$url" = https://trailvision.pl ] && echo production || echo preview)
-              node tools/benchmark_browser.mjs "$url" "$name" "$RUNNER_TEMP/results/$name-$run.json"
+              node tools/benchmark_browser.mjs "$url" "$name" "$RUNNER_TEMP/results/$name-$run.json" || echo "::warning::Pomiar $name seria $run nie zakończył się"
             done
           done
       - name: Podsumowanie

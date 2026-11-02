@@ -8,8 +8,10 @@ const base=(process.argv[2]||'https://trailvision.pl').replace(/\/$/,''),label=p
 const output=process.argv[4]||'/tmp/trailvision-performance.json';
 const desktop={viewport:{width:1440,height:900}};
 // mobile-slow keeps the 21.10.2026 settings (1.6 Mb/s, 150 ms, CPU ×4) so results stay comparable.
-// mobile-4g is a mid-range phone on ordinary 4G: 9 Mb/s, 80 ms, CPU ×4, touch and 3× pixel density.
-const phone={viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true};
+// mobile-4g is a mid-range phone on ordinary 4G: 9 Mb/s, 80 ms, CPU ×4 and touch.
+// TRAILVISION_AUDIT_DPR sets pixel density (default 3). Use 1 on machines without a GPU,
+// where software WebGL makes high-density rendering unrepresentatively slow.
+const phone={viewport:{width:390,height:844},deviceScaleFactor:Number(process.env.TRAILVISION_AUDIT_DPR||3),isMobile:true,hasTouch:true};
 const PROFILES=[
  {id:'desktop-karkonosze',region:'karkonosze-izery',page:desktop},
  {id:'desktop-tatry',region:'tatry',page:desktop,frames:true},
@@ -40,7 +42,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{window.__audit={longTasks:[],frames:[],marks:[]};new PerformanceObserver(list=>{for(const entry of list.getEntries())window.__audit.longTasks.push({start:entry.startTime,duration:entry.duration});}).observe({type:'longtask',buffered:true});});
   await page.goto(base+'/mapa/?region='+region);
-  await page.waitForFunction(()=>!!document.querySelector('#app')?.dataset.catalogReadyMs,null,{timeout:180000});
+  await page.waitForFunction(()=>!!document.querySelector('#app')?.dataset.catalogReadyMs,null,{timeout:Number(process.env.TRAILVISION_AUDIT_TIMEOUT_MS||180000)});
   await page.waitForTimeout(1500);
   const startup=await page.evaluate(()=>({marks:{...document.querySelector('#app').dataset},heap:performance.memory?.usedJSHeapSize||null,longTasks:window.__audit.longTasks,paint:performance.getEntriesByType('paint').map(p=>({name:p.name,start:Math.round(p.startTime)})),resources:performance.getEntriesByType('resource').map(r=>({path:new URL(r.name).pathname,domain:new URL(r.name).hostname,transfer:r.transferSize,decoded:r.decodedBodySize,start:Math.round(r.startTime),end:Math.round(r.responseEnd),duration:r.duration})),terrain:document.querySelector('#terrain-connection-status')?.textContent}));
   const mapMs=Number(startup.marks.mapReadyMs),catalogMs=Number(startup.marks.catalogReadyMs);
@@ -58,6 +60,18 @@ try{
    }
   }
   reports.push(report);fs.writeFileSync(output,JSON.stringify(reports,null,2));
+  if(process.env.TRAILVISION_AUDIT_DETAIL){
+   const kb=v=>Math.round(v/1024),short=r=>(r.domain.endsWith('trailvision.pl')||r.domain.endsWith('pages.dev')?'':r.domain)+r.path.replace(/-[A-Za-z0-9_]{8}(\.\w+)$/,'$1').slice(-70);
+   const lt=(a,b)=>Math.round(startup.longTasks.filter(t=>t.start>=a&&t.start<b).reduce((s,t)=>s+t.duration,0));
+   console.log('  marks',JSON.stringify(startup.marks),'paint',JSON.stringify(startup.paint));
+   console.log('  long tasks ms: before shell',lt(0,Number(startup.marks.shellReadyMs)),'shell→map',lt(Number(startup.marks.shellReadyMs),mapMs),'map→catalog',lt(mapMs,catalogMs));
+   for(const [name,list] of [['before map',startup.resources.filter(r=>r.end<=mapMs)],['map→catalog',startup.resources.filter(r=>r.end>mapMs&&r.end<=catalogMs)]]){
+    console.log('  resources',name,JSON.stringify(Object.fromEntries(Object.entries(before(list,Infinity).group).map(([k,v])=>[k,v.requests+' req/'+kb(v.transfer)+' KB']))));
+    for(const r of [...list].sort((a,b)=>b.transfer-a.transfer).slice(0,12))console.log('   ',String(kb(r.transfer)).padStart(5),'KB',String(r.start).padStart(6),'→',String(r.end).padEnd(6),short(r));
+   }
+   const ion=startup.resources.filter(r=>r.domain.endsWith('cesium.com')&&r.end<=mapMs).sort((a,b)=>a.start-b.start).slice(0,8);
+   for(const r of ion)console.log('    ion',String(r.start).padStart(6),'→',String(r.end).padEnd(6),short(r));
+  }
   console.log(JSON.stringify({profile:profile.id,region,shellMs:startup.marks.shellReadyMs,mapMs,catalogMs,heapMB:Math.round(startup.heap/1048576),longTaskMs:Math.round(startup.longTasks.reduce((s,t)=>s+t.duration,0)),beforeMapKB:Math.round(report.beforeMap.transfer/1024),beforeMapRequests:report.beforeMap.requests,errors:errors.length,terrain:startup.terrain,samples:report.samples.map(s=>({on:s.trails,fps:s.record.fps,p95:s.record.p95ms}))}));await page.close();
  }
  fs.writeFileSync(output,JSON.stringify(reports,null,2));
