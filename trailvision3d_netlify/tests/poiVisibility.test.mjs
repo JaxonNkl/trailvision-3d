@@ -6,6 +6,7 @@ import ts from 'typescript';
 import {MAP_LABEL_SMALL_FONT} from '../src/mapPresentation.mjs';
 import {poiPolicy} from '../src/poiPolicy.mjs';
 import {createDeferredLabels} from '../src/deferredLabels.mjs';
+import {createNearbyNames} from '../src/nearbyNames.mjs';
 const labelStore=()=>createDeferredLabels({setVisible:(graphic,visible)=>{if(graphic.show?.setValue)graphic.show.setValue(visible);else graphic.show=visible;}});
 const source=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 test('region overview never exposes detailed POIs, even with smart labels disabled',()=>{
@@ -21,7 +22,7 @@ test('all loading batches create nature entities hidden before yielding or regis
   Cesium:{Cartesian3:{fromDegrees:(...p)=>p},Color:{fromCssColorString:s=>s,fromBytes:(...p)=>p,BLACK:'#000'},Cartesian2:Value,VerticalOrigin:{BOTTOM:0},HeightReference:{CLAMP_TO_GROUND:0}},
   viewer:{entities:{add(config){assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;}}},
   addCatalogEntity:config=>{assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;},
-  ACTIVE_REGION:{id:"karkonosze-izery"},DEFAULT_REGION_ID:"karkonosze-izery",
+  ACTIVE_REGION:{id:"karkonosze-izery"},DEFAULT_REGION_ID:"karkonosze-izery",createNearbyNames,
   orientationIds:new Set(),orientationEntities:[],extendedPoiEntities:[],registerObject(){}
  });
  const fn=source.slice(source.indexOf('async function addExtendedPoi('),source.indexOf('async function loadExtendedPoi()'));

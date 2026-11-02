@@ -40,6 +40,7 @@ import { poiPolicy, swissPoiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
 import {createDeferredLabels} from './deferredLabels.mjs';
 import {createNearbyNames,foldName} from './nearbyNames.mjs';
+import {deferSkyBox} from './deferredSkyBox.mjs';
 import { installPlaybackSave } from "./playbackSave";
 import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
@@ -1830,6 +1831,9 @@ async function start() {
       selectionIndicator: false,
       baseLayer: false,
     });
+    // Stars wait until start-up is done (deferredSkyBox.mjs); sun, moon and atmosphere are unchanged.
+    const stars=deferSkyBox(viewer.scene);
+    const removeStarsWatch=viewer.camera.changed.addEventListener(()=>{if(stars.restoreAbove(viewer.camera.positionCartographic.height))removeStarsWatch();});
     crispLabels=installCrispMapLabels(viewer,(entity,event)=>{
       const rect=viewer.canvas.getBoundingClientRect();
       if(event.detail!==0&&planner.handleClick(new Cesium.Cartesian2(event.clientX-rect.left,event.clientY-rect.top)))return;
@@ -1933,11 +1937,12 @@ async function start() {
     showOpeningView();
     addOrientationTowns();
     addPlaces();
-    const loadCatalog=()=>void Promise.allSettled([loadOsmPoiLabels(),loadExtendedPoi()]).then(()=>{
+    const loadCatalog=()=>{app.dataset.catalogStartMs=String(Math.round(performance.now()));void Promise.allSettled([loadOsmPoiLabels(),loadExtendedPoi()]).then(()=>{
       if(isSwiss)el("osm-poi-status").textContent="swisstopo · lokalny katalog nazw";
       searchCatalogReady=true;app.dataset.catalogReadyMs=String(Math.round(performance.now()));
+      if(stars.restore())removeStarsWatch();
       document.dispatchEvent(new Event('atlas:places-ready'));
-    });
+    });};
     el("terrain-status").textContent="Szlaki i punkty widokowe wczytujemy po włączeniu warstwy.";
     walker = viewer.entities.add({
       name: "Turysta",
