@@ -43,6 +43,7 @@ export function installMobileAtlas(o:{panel:HTMLElement;header:HTMLElement;mapTo
  const preserved=new Set<Element>([backPlan,camera,actions,o.playPane.querySelector('.view-heading')!]);for(const child of [...o.playPane.children])if(!preserved.has(child))advanced.append(child);
  o.playPane.append(advanced);
  const swissQuick=document.querySelector('.swiss-quick-start'),swissAnchor=document.createComment('swiss-quick-desktop');swissQuick?.before(swissAnchor);let moved=false,cameraDesktopOpen=camera.open;
+ let importingFromLibrary=false;
  let activeTab='map',composing=false,ready=false,toastTimer:ReturnType<typeof setTimeout>|undefined;
  const shell=()=>library.querySelector<HTMLDetailsElement>('.saved-routes');
  function announce(text:string){if(!mq.matches||!text)return;live.textContent=text;live.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>live.hidden=true,4200);}
@@ -65,7 +66,8 @@ export function installMobileAtlas(o:{panel:HTMLElement;header:HTMLElement;mapTo
  // Open the existing name form before its trusted click handler focuses it.
  el('plan-save').addEventListener('click',openSave,true);
  el('mobile-first-route').onclick=()=>selectTab('plan');
- el('mobile-import-gpx').onclick=()=>{closeAll();o.setMode('playback');o.sheet(true);el('gpx-choose').click();};
+ el('mobile-import-gpx').onclick=()=>{closeAll();o.setMode('playback');o.sheet(true);importingFromLibrary=true;el('gpx-choose').click();};
+ el('gpxfile').addEventListener('change',()=>importingFromLibrary=false);el('gpxfile').addEventListener('cancel',()=>{if(importingFromLibrary){importingFromLibrary=false;selectTab('saved');}});
  saved.querySelector<HTMLButtonElement>('[data-saved-back]')!.onclick=()=>selectTab(composing?'saved':'map');
  regionTrigger.addEventListener('click',()=>{if(mq.matches)closeExtras();});
  el('mobile-menu-toggle').onclick=()=>{const open=menu.hidden;closeAll();menu.hidden=!open;el('mobile-menu-toggle').setAttribute('aria-expanded',String(open));if(open)menu.querySelector<HTMLButtonElement>('[data-mobile-close]')!.focus({preventScroll:true});};
@@ -100,15 +102,16 @@ export function installMobileAtlas(o:{panel:HTMLElement;header:HTMLElement;mapTo
   const sync=()=>{quickSave.disabled=target.disabled;quickSave.setAttribute('aria-label',target.textContent||t('Zapisz w Moich trasach'));quickSave.title=status.textContent||'';};
   new MutationObserver(sync).observe(target,{childList:true,attributes:true,attributeFilter:['disabled']});new MutationObserver(()=>{sync();if(previewSaveRequested&&status.textContent){announce(status.textContent);previewSaveRequested=false;}}).observe(status,{childList:true});sync();
  });
+ new MutationObserver(()=>{if(mq.matches&&activeTab==='saved'&&(o.panel.classList.contains('sheet-peek')||o.panel.classList.contains('collapsed')))selectTab('map');}).observe(o.panel,{attributes:true,attributeFilter:['class']});
  document.addEventListener('atlas:mode-changed',()=>{if(!mq.matches)return;closeExtras();activeTab=mobileTabForMode(o.getMode());composing=false;reflect();if(o.getMode()==='playback'){const name=el('route-name').textContent;el('sheet-peek-title').textContent=name===t('Zaplanowana trasa')?(el('planner-sheet-route').textContent||name):name;}});
  document.addEventListener('atlas:plan-state',event=>{ready=Boolean((event as CustomEvent).detail?.ready);reflect();});
  function breakpoint(){
   closeExtras();
-  if(mq.matches){if(!moved)cameraDesktopOpen=camera.open;moved=true;if(swissQuick)o.plannerSheet.options.append(swissQuick);top.prepend(regionTrigger);regionTrigger.innerHTML=icon('mountain')+'<span translate="no">'+activeMountainName()+'</span>'+icon('chevron');regionTrigger.setAttribute('aria-label',t('Wybierz góry'));if(!tools.contains(layerTrigger))tools.prepend(layerTrigger);el('mobile-layers').hidden=true;layerTrigger.setAttribute('aria-label',t('Widok mapy'));saved.querySelector('.mobile-library-host')!.append(library);weather.append(o.weatherSlot);summaryActions.before(el('plan-save'));advanced.open=false;camera.open=true;activeTab=mobileTabForMode(o.getMode());reflect();}
+  if(mq.matches){if(!moved)cameraDesktopOpen=camera.open;moved=true;if(swissQuick)o.plannerSheet.options.append(swissQuick);top.prepend(regionTrigger);regionTrigger.innerHTML=icon('mountain')+'<span translate="no">'+activeMountainName()+'</span>'+icon('chevron');regionTrigger.setAttribute('aria-label',t('Wybierz góry')+' · '+activeMountainName());regionTrigger.title=activeMountainName();if(!tools.contains(layerTrigger))tools.prepend(layerTrigger);el('mobile-layers').hidden=true;layerTrigger.setAttribute('aria-label',t('Widok mapy'));saved.querySelector('.mobile-library-host')!.append(library);weather.append(o.weatherSlot);summaryActions.before(el('plan-save'));advanced.open=false;camera.open=true;activeTab=mobileTabForMode(o.getMode());reflect();}
   else{if(moved)camera.open=cameraDesktopOpen;moved=false;if(swissQuick)swissAnchor.after(swissQuick);regionAnchor.after(regionTrigger);regionTrigger.innerHTML=regionMarkup;layerAnchor.after(layerTrigger);layerTrigger.setAttribute('aria-label',t('Warstwy mapy'));libraryAnchor.after(library);weatherAnchor.after(o.weatherSlot);saveAnchor.after(el('plan-save'));advanced.open=true;saved.hidden=true;delete document.body.dataset.mobileTab;delete document.body.dataset.mobileCompose;}
   syncWeather();syncLibrary();syncWalking();const backup=library.querySelector<HTMLDetailsElement>('.mobile-library-backup');if(backup)backup.open=!mq.matches;library.querySelectorAll<HTMLDetailsElement>('.mobile-saved-more').forEach(d=>d.open=!mq.matches);
  }
- document.addEventListener('trailvision:language',()=>{const l=currentLanguage();help.href=l==='pl'?'/poradnik/mapy/':`/${l}/poradnik/mapy/`;syncLibrary();syncWeather();reflect();});
+ document.addEventListener('trailvision:language',()=>{const l=currentLanguage();if(mq.matches){regionTrigger.querySelector('span')!.textContent=activeMountainName();regionTrigger.setAttribute('aria-label',t('Wybierz góry')+' · '+activeMountainName());regionTrigger.title=activeMountainName();}help.href=l==='pl'?'/poradnik/mapy/':`/${l}/poradnik/mapy/`;syncLibrary();syncWeather();reflect();});
  mq.addEventListener('change',breakpoint);breakpoint();
  // Bare map opening starts with map discovery; deep links retain their planned route.
  const params=new URLSearchParams(location.search);if(mq.matches&&!['trasa','saved','expedition'].some(k=>params.has(k))&&!location.hash.startsWith('#plan='))selectTab('map');
