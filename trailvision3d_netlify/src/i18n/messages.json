@@ -2215,17 +2215,17 @@
     "Open",
     "Öffnen"
   ],
-  "Otwórz atlas ↗": [
-    "Open atlas ↗",
-    "Atlas öffnen ↗"
+  "Otwórz atlas →": [
+    "Open atlas →",
+    "Atlas öffnen →"
   ],
   "Otwórz mapę": [
     "Open map",
     "Karte öffnen"
   ],
-  "Otwórz mapę 3D ↗": [
-    "Open 3D map ↗",
-    "3D-Karte öffnen ↗"
+  "Otwórz mapę 3D →": [
+    "Open 3D map →",
+    "3D-Karte öffnen →"
   ],
   "Otwórz mapę i wybierz pasmo górskie. W „Zaplanuj” wpisz punkt startu i cel albo wskaż je na mapie. Dodawaj przystanki, jeśli chcesz; możesz zmienić ich kolejność.": [
     "Open the map and choose a mountain range. In “Plan”, enter a start and destination or select them on the map. Add stops if you like; you can change their order.",
@@ -2235,9 +2235,9 @@
     "Open the map and choose a mountain range. In Plan, enter your start and choose a place from the list. Then enter your destination and choose a result. The route is calculated automatically. Use Add stop to add waypoints.",
     "Öffne die Karte und wähle ein Gebirge. Gib unter Planen deinen Start ein und wähle einen Ort aus der Liste. Gib danach das Ziel ein und wähle einen Treffer. Die Route wird automatisch berechnet. Mit Zwischenziel hinzufügen ergänzt du weitere Punkte."
   ],
-  "Otwórz mapę ↗": [
-    "Open the map ↗",
-    "Karte öffnen ↗"
+  "Otwórz mapę →": [
+    "Open the map →",
+    "Karte öffnen →"
   ],
   "Otwórz menu przeglądarki ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Nazwa opcji zależy od przeglądarki.": [
     "Open the browser menu ⋮ and choose Install app or Add to home screen. The option name depends on your browser.",
@@ -2251,9 +2251,9 @@
     "Open the Alps planner ↗",
     "Alpenplaner öffnen ↗"
   ],
-  "Otwórz ten wariant w planerze ↗": [
-    "Open this variant in the planner ↗",
-    "Diese Variante im Planer öffnen ↗"
+  "Otwórz ten wariant w planerze →": [
+    "Open this variant in the planner →",
+    "Diese Variante im Planer öffnen →"
   ],
   "Otwórz trasę {{0}}": [
     "Open route {{0}}",
@@ -2987,9 +2987,9 @@
     "Your browser does not provide storage for saved routes.",
     "Dein Browser stellt keinen Speicher für Touren bereit."
   ],
-  "Przejdź do mapy ↗": [
-    "Go to map ↗",
-    "Zur Karte ↗"
+  "Przejdź do mapy →": [
+    "Go to map →",
+    "Zur Karte →"
   ],
   "Przejdź do treści": [
     "Skip to content",
@@ -3155,9 +3155,9 @@
     "Preparing SWISSIMAGE imagery…",
     "SWISSIMAGE wird vorbereitet…"
   ],
-  "Przygotuj wycieczkę ↗": [
-    "Plan your hike ↗",
-    "Tour vorbereiten ↗"
+  "Przygotuj wycieczkę →": [
+    "Plan your hike →",
+    "Tour vorbereiten →"
   ],
   "Przygotuj wycieczkę. Zobacz jej przebieg.": [
     "Plan your hike. Explore its route.",
@@ -4515,9 +4515,9 @@
     "More options {{0}}",
     "Weitere Optionen {{0}}"
   ],
-  "Więcej tras: {{0}} ↗": [
-    "More routes: {{0}} ↗",
-    "Weitere Touren: {{0}} ↗"
+  "Więcej tras: {{0}} →": [
+    "More routes: {{0}} →",
+    "Weitere Touren: {{0}} →"
   ],
   "Więcej warstw i ustawień": [
     "More layers and settings",
@@ -5211,9 +5211,9 @@
     "Plan a walk in the Sudetes, Tatras, Bieszczady and Swiss Alps. Compare routes, check the weather and preview your plan in 3D.",
     "Plane eine Wanderung in den Sudeten, der Tatra, den Bieszczady und den Schweizer Alpen. Vergleiche Touren, prüfe das Wetter und sieh deinen Plan in 3D an."
   ],
-  "Zaplanuj własną trasę ↗": [
-    "Plan your own route ↗",
-    "Eigene Tour planen ↗"
+  "Zaplanuj własną trasę →": [
+    "Plan your own route →",
+    "Eigene Tour planen →"
   ],
   "Zapowiedziane": [
     "Upcoming",
@@ -5331,9 +5331,9 @@
     "Find your",
     "Finde deinen"
   ],
-  "Znajdź trasę ↗": [
-    "Find a route ↗",
-    "Tour finden ↗"
+  "Znajdź trasę →": [
+    "Find a route →",
+    "Tour finden →"
   ],
   "Znajdź wycieczkę dla mnie": [
     "Find a hike for me",
@@ -5815,9 +5815,9 @@
     "Sources and terms",
     "Quellen und Bedingungen"
   ],
-  "Źródła i warunki ↗": [
-    "Sources and terms ↗",
-    "Quellen und Bedingungen ↗"
+  "Źródła i warunki →": [
+    "Sources and terms →",
+    "Quellen und Bedingungen →"
   ],
   "Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.": [
     "Data originates from Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy (IMGW-PIB, Poland). IMGW-PIB data has been processed.",
@@ -6155,9 +6155,9 @@
     "Trail and dog access are unconfirmed. Plan transport and breaks separately.",
     "Begehbarkeit und Hunderegeln sind unbestätigt. Anreise und Pausen separat planen."
   ],
-  "Otwórz planer 3D ↗": [
-    "Open the 3D planner ↗",
-    "3D-Planer öffnen ↗"
+  "Otwórz planer 3D →": [
+    "Open the 3D planner →",
+    "3D-Planer öffnen →"
   ],
   "Oberland Berneński": [
     "Bernese Oberland",
