@@ -310,3 +310,11 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .mountain-pick-planned{min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#ffffff03}.mountain-pick-planned strong{display:block;font-size:14px;font-weight:500;color:var(--muted)}.mountain-pick-planned small{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.mountain-picker-grid .mountain-pick-planned{padding:20px}.mountain-picker-grid .mountain-pick-planned strong{font-size:21px}
 
 .preview-quick-actions{display:none}@media(max-width:700px){body[data-mode=playback] .preview-quick-actions{display:flex;gap:6px;flex:none}.preview-quick-actions button{min-width:44px;min-height:44px;padding:10px;background:#91e0ca12}.preview-quick-actions button[aria-pressed=true]{border-color:var(--accent)}body[data-mode=playback] .sheet-peek-content>div:first-child{min-width:0;flex:1}body[data-mode=playback] .sheet-peek-content strong{font-size:15px;line-height:1.35}body[data-mode=playback] .sheet-peek-content{gap:8px;padding-inline:14px}}
+/* Shown when a playing route continues without the camera (after a drag on the map). */
+.camera-return{position:absolute;top:158px;left:50%;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid #9ce5ca99;border-radius:999px;background:#1a2225f0;backdrop-filter:blur(12px);box-shadow:0 5px 18px #0004;color:#f2efe6;font:inherit;font-size:12px;cursor:pointer}
+.camera-return span{color:#adbbb3}
+.camera-return strong{color:#9ce5ca;font-weight:650}
+.camera-return:hover{border-color:#9ce5ca}
+.camera-return:focus-visible{outline:2px solid #9ce5ca;outline-offset:3px}
+.camera-return[hidden]{display:none}
+@media(max-width:700px){.camera-return{top:118px;max-width:calc(100% - 120px);font-size:12px;padding-inline:12px;gap:6px}.camera-return span{display:none}}

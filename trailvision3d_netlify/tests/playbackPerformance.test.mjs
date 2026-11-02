@@ -24,7 +24,7 @@ test('new geometry, resize, pixel ratio and missing height invalidate the cached
 const source=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
 function loop(){
  const queue=new Map();let next=0,draws=0;
- const context=vm.createContext({performance:{now:()=>100},requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},viewer:{scene:{requestRender(){draws++;}}},Cesium:{},sample:()=>[15,50,100],setEntityPosition(){},focusOnWalker(){},update(){},el:()=>({textContent:''})});
+ const context=vm.createContext({performance:{now:()=>100},requestAnimationFrame:fn=>{queue.set(++next,fn);return next;},viewer:{scene:{requestRender(){draws++;}}},Cesium:{},sample:()=>[15,50,100],setEntityPosition(){},focusOnWalker(){},update(){},refreshCameraReturn(){context.returnRefreshes++;},returnRefreshes:0,el:()=>({textContent:''})});
  const code=source.slice(source.indexOf('let lastUi = 0;'),source.indexOf('window.addEventListener("resize",'));
  vm.runInContext('let cameraViewBlend;let last=0,playing=false,activeRoute="gpx",fraction=0,playbackSpeed=1,BASE_DURATION_SECONDS=1800,walker=undefined,freeCamera=true,mode="overview";'+ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,context);
  return {queue,run:code=>vm.runInContext(code,context),step:now=>{const [id,fn]=queue.entries().next().value;queue.delete(id);fn(now);},draws:()=>draws};
@@ -39,6 +39,7 @@ test('paused playback has no animation loop, resume schedules one loop, pause st
 test('reaching route end stops animation without an idle frame loop',()=>{
  const f=loop();f.run('fraction=.99999;playing=true;schedulePlayback()');f.step(200);
  assert.equal(f.run('fraction'),1);assert.equal(f.run('playing'),false);assert.equal(f.queue.size,0);
+ assert.equal(f.run('returnRefreshes'),1,'the way back to the hiker is hidden once the route has ended');
 });
 test('main map requests rendering on demand and preparing a batch keeps its readiness advancing',()=>{
  assert.match(source,/requestRenderMode:true/);assert.match(source,/maximumRenderTimeChange:Infinity/);
