@@ -1,0 +1,93 @@
+name: TRAILVISION mobile benchmark
+
+# Lab measurement of map start-up in headless Chrome with emulated phone CPU/network.
+# It does not build, deploy or change anything; it only reads public pages.
+# Push to a perf/** branch: compares production with that commit's Cloudflare Preview.
+on:
+  push:
+    branches: ['perf/**']
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Adres do pomiaru (np. podgląd Cloudflare)'
+        required: false
+        default: 'https://trailvision.pl'
+      profiles:
+        description: 'Profile, rozdzielone przecinkami'
+        required: false
+        default: 'mobile-4g,mobile-slow,mobile-4g-karkonosze'
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    name: Pomiar startu mapy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TRAILVISION_AUDIT_PROFILES: ${{ inputs.profiles || 'mobile-4g,mobile-slow,mobile-4g-karkonosze' }}
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: trailvision3d_netlify/.nvmrc
+      - name: Playwright (poza projektem)
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1
+          echo "TRAILVISION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Adres podglądu Cloudflare
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            run=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs" --jq '.check_runs[] | select(.name=="Cloudflare Pages")')
+            status=$(echo "$run" | jq -r '.status // empty'); conclusion=$(echo "$run" | jq -r '.conclusion // empty')
+            if [ "$status" = completed ]; then
+              [ "$conclusion" = success ] || { echo "Cloudflare Pages: $conclusion"; exit 1; }
+              url=$(echo "$run" | jq -r '.output.summary' | grep -oE "https://[a-z0-9]+\.trailvision-3d\.pages\.dev" | head -1)
+              [ -n "$url" ] || { echo "Brak adresu podglądu"; exit 1; }
+              echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"; echo "Podgląd: $url"; exit 0
+            fi
+            sleep 20
+          done
+          echo "Podgląd nie był gotowy w 20 min"; exit 1
+      - name: Pomiar (dwie serie, naprzemiennie)
+        working-directory: trailvision3d_netlify
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          targets="${{ inputs.url || 'https://trailvision.pl' }}"
+          [ -n "$PREVIEW_URL" ] && targets="https://trailvision.pl $PREVIEW_URL"
+          for run in 1 2; do
+            for url in $targets; do
+              name=$([ "$url" = https://trailvision.pl ] && echo production || echo preview)
+              node tools/benchmark_browser.mjs "$url" "$name" "$RUNNER_TEMP/results/$name-$run.json"
+            done
+          done
+      - name: Podsumowanie
+        if: always()
+        run: |
+          node -e '
+          const fs=require("fs"),dir=process.argv[1];const rows=[];
+          for(const f of fs.readdirSync(dir).sort())for(const r of JSON.parse(fs.readFileSync(dir+"/"+f,"utf8")))
+            rows.push(`| ${r.label} | ${f.match(/-(\d)\.json/)[1]} | ${r.profile} | ${r.startup.marks.shellReadyMs} | ${r.startup.marks.mapReadyMs} | ${r.startup.marks.catalogReadyMs} | ${Math.round(r.beforeMap.transfer/1024)} | ${r.beforeMap.requests} | ${Math.round(r.startup.heap/1048576)} | ${Math.round(r.startup.longTasks.reduce((s,t)=>s+t.duration,0))} | ${r.errors.length} |`);
+          const head="| Cel | Seria | Profil | Powłoka ms | Mapa ms | Katalog ms | KB do mapy | Żądania do mapy | Sterta MiB | Długie zadania ms | Błędy |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|";
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Start mapy (emulacja, nie fizyczny telefon)\n\n"+head+"\n"+rows.join("\n")+"\n");
+          console.log(head+"\n"+rows.join("\n"));
+          ' "$RUNNER_TEMP/results"
+      - name: Wyniki JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ github.sha }}
+          path: ${{ runner.temp }}/results/
