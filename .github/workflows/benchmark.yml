@@ -81,6 +81,7 @@ jobs:
       - name: Podsumowanie
         if: always()
         run: |
+          mkdir -p "$RUNNER_TEMP/results"
           node -e '
           const fs=require("fs"),dir=process.argv[1];const rows=[];
           for(const f of fs.readdirSync(dir).sort())for(const r of JSON.parse(fs.readFileSync(dir+"/"+f,"utf8")))

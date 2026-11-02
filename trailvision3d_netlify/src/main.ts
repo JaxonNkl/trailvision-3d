@@ -39,6 +39,7 @@ import {entryOpening} from './mapEntry.mjs';
 import { poiPolicy, swissPoiPolicy } from "./poiPolicy.mjs";
 import { createMapStartup,createStartupRenderPulse } from "./mapStartup.mjs";
 import {createDeferredLabels} from './deferredLabels.mjs';
+import {createNearbyNames,foldName} from './nearbyNames.mjs';
 import { installPlaybackSave } from "./playbackSave";
 import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
@@ -562,6 +563,9 @@ async function loadOsmPoiLabels() {
   try {
     const data = { elements: await loadLocalOsm("huts") };
     const seen = new Set<string>();
+    // Hand-placed hut labels, indexed once instead of re-normalised per comparison.
+    const placedHuts=createNearbyNames({latDelta:0.004,lonDelta:0.004});
+    for(const p of places)if(p.type!=="peak")placedHuts.add(foldName(p.name),p.lat,p.lon);
     let batch=0;
     for (const f of data.elements || []) {
       if(++batch % 40 === 0)await new Promise(resolve=>setTimeout(resolve,0));
@@ -572,34 +576,12 @@ async function loadOsmPoiLabels() {
         lat = f.lat ?? f.center?.lat;
       if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
       const lift = Boolean(t.aerialway);
-      const key = `${name
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(
-          /[\u0300-\u036f]/g,
-          "",
-        )}:${Math.round(lat * 1000)}:${Math.round(lon * 1000)}`;
+      const folded=foldName(name);
+      const key = `${folded}:${Math.round(lat * 1000)}:${Math.round(lon * 1000)}`;
       if (seen.has(key)) continue;
       seen.add(key);
       // Nie dubluj ręcznie umieszczonych etykiet schronisk.
-      if (
-        !lift &&
-        places.some(
-          (p) =>
-            p.type !== "peak" &&
-            p.name
-              .toLowerCase()
-              .normalize("NFD")
-              .replace(/[\u0300-\u036f]/g, "") ===
-              name
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "") &&
-            Math.abs(p.lat - lat) < 0.004 &&
-            Math.abs(p.lon - lon) < 0.004,
-        )
-      )
-        continue;
+      if (!lift && placedHuts.has(folded, lat, lon)) continue;
       const e = addCatalogEntity({
         name: (lift ? "Wyciąg / kolej: " : "Schronisko / obiekt: ") + name,
         show: false,
@@ -761,7 +743,8 @@ function showRegion(duration=1){
 }
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
   const seen = new Set<string>();
-  const namedLocations: { name: string; lat: number; lon: number; kind:string }[] = [];
+  // Same name within ~200 m: one bucket lookup per feature, not a scan of all earlier ones.
+  const namedLocations=createNearbyNames({latDelta:0.0018,lonDelta:0.0028,sameKind:isSwiss});
   let batch=0;
   for (const feature of features) {
     if(++batch % 60 === 0) await new Promise(resolve=>setTimeout(resolve,0));
@@ -774,18 +757,10 @@ async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
     const featureKind=t.natural==='peak'?'peak':t.mountain_pass?'pass':t.public_transport?'station':t.tourism==='viewpoint'?'viewpoint':'other';
     const key = `${feature.type}:${feature.id}`;
-    if (
-      seen.has(key) ||
-      namedLocations.some(
-        (p) =>
-          (!isSwiss || p.kind===featureKind) && p.name === name.toLocaleLowerCase() &&
-          Math.abs(p.lat - lat) < 0.0018 &&
-          Math.abs(p.lon - lon) < 0.0028,
-      )
-    )
-      continue;
+    const lowerName=name.toLocaleLowerCase();
+    if (seen.has(key) || namedLocations.has(lowerName, lat, lon, featureKind)) continue;
     seen.add(key);
-    namedLocations.push({ name: name.toLocaleLowerCase(), lat, lon,kind:featureKind });
+    namedLocations.add(lowerName, lat, lon, featureKind);
     const peak=ACTIVE_REGION.id!==DEFAULT_REGION_ID && t.natural==="peak";
     const displayCategory:ExtendedPoiCategory=peak?"peaks":category;
     const symbol =
@@ -852,11 +827,10 @@ async function loadExtendedPoi() {
   };
   const label=(category:ExtendedPoiCategory)=>t(labels[category]);
   try {
-    for (const category of [
-      "rocks",
-      "towns",
-      "nature",
-    ] as ExtendedPoiCategory[]) {
+    const categories=["rocks","towns","nature"] as ExtendedPoiCategory[];
+    // Download all catalogs together; they are still added in the same order below.
+    for(const category of categories)if(!extendedPoiReady.has(category))loadLocalOsm(category).catch(()=>{});
+    for (const category of categories) {
       if (extendedPoiReady.has(category)) continue;
       status.textContent = t("OSM: pobieranie — {{0}}…").replace("{{0}}",label(category));
       let features: any[];
