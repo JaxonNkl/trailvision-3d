@@ -635,7 +635,7 @@ export function createPlanner(options: Options) {
       return routeViewport({width:canvas.width,height:canvas.height,mobile,
         panel:panel&&panel.width&&panel.height?{top:panel.top-canvas.top,bottom:panel.bottom-canvas.top,right:panel.right-canvas.left}:undefined,
         toolsBottom:(document.querySelector('.map-tools')?.getBoundingClientRect().bottom??0)-canvas.top,
-        headerBottom:(document.querySelector('.atlas-header')?.getBoundingClientRect().bottom??0)-canvas.top});
+        headerBottom:Math.max(document.querySelector('.atlas-header')?.getBoundingClientRect().bottom??0,document.querySelector('.mobile-atlas-header')?.getBoundingClientRect().bottom??0)-canvas.top});
     };
     let available=frame();
     // A short landscape screen cannot show a route behind an expanded sheet.
@@ -724,6 +724,7 @@ export function createPlanner(options: Options) {
     play,
     hasPoints:()=>points.length>0||Boolean(pendingEnd)||pointQueue.pending>0,
     hide:()=>{drawingVisible=false;clearDrawing();clearProfileMarker();},
+    pausePicking:()=>{closeEditor();mapSelection.stop();},
     stopPicking:()=>{pointQueue.cancel();pendingLabels.clear();++operation;closeEditor();mapSelection.stop();},
     refresh:()=>{drawingVisible=true;draw();profileUi?.restore();},
     terrainChanged:()=>{if(result&&!result.hasElevation)void fetchElevations(result);},

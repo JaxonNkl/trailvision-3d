@@ -83,5 +83,5 @@ export function installPlannerSheet(panel:HTMLElement,show:(open:boolean)=>void)
  mobile.addEventListener('change',()=>view(current));
  document.addEventListener('trailvision:language',()=>{optionsTitle.textContent=t('Opcje trasy');});
  view('edit');
- return {options,extras};
+ return {options,extras,view};
 }

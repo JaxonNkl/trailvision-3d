@@ -1,3 +1,4 @@
+import {mobileZoomStep} from './mobileAtlasState.mjs';
 import {createPreviewLaunch,trackingFlight} from './previewLaunch.mjs';
 import {createRouteOpening} from './routeOpening.mjs';
 import {swissLabelFits} from './swissPoiLayout.mjs';
@@ -253,7 +254,8 @@ function playbackScreen(){
     playbackViewportCache=playbackViewport({width:viewer.canvas.clientWidth,height:viewer.canvas.clientHeight,
       mobile:matchMedia('(max-width:700px)').matches,
       panelRight:panel&&!panel.classList.contains('collapsed')?panel.getBoundingClientRect().right:0,
-      toolsBottom:tools?.getBoundingClientRect().bottom||84});
+      toolsBottom:Math.max(tools?.getBoundingClientRect().bottom||0,document.querySelector('.mobile-atlas-header')?.getBoundingClientRect().bottom||0,84),
+      bottomInset:document.querySelector('.mobile-bottom-nav')?.getBoundingClientRect().height?document.querySelector('.mobile-bottom-nav')!.getBoundingClientRect().height+156:160});
   }
   return playbackViewportCache;
 }
@@ -1182,7 +1184,7 @@ function refreshPlaces() {
   const camera = viewer.camera.positionWC;
   const cameraHeight=viewer.camera.positionCartographic.height;
   const canvasBounds=isSwiss?viewer.canvas.getBoundingClientRect():{left:0,top:0};
-  const swissExclusions=isSwiss?[...document.querySelectorAll<HTMLElement>('.map-tools,.panel:not(.collapsed),#poi-card:not([hidden]),.atlas-header,#panel-toggle')].filter(element=>element.getClientRects().length).map(element=>{const r=element.getBoundingClientRect();return {left:r.left-canvasBounds.left,right:r.right-canvasBounds.left,top:r.top-canvasBounds.top,bottom:r.bottom-canvasBounds.top};}):[];
+  const swissExclusions=isSwiss?[...document.querySelectorAll<HTMLElement>('.map-tools,.panel:not(.collapsed),#poi-card:not([hidden]),.atlas-header,#panel-toggle,.mobile-atlas-header,.mobile-bottom-nav,.mobile-weather-chip,.mobile-map-tools,#mobile-menu:not([hidden]),#mobile-weather:not([hidden])')].filter(element=>element.getClientRects().length).map(element=>{const r=element.getBoundingClientRect();return {left:r.left-canvasBounds.left,right:r.right-canvasBounds.left,top:r.top-canvasBounds.top,bottom:r.bottom-canvasBounds.top};}):[];
   const inMapView=(position:Cesium.Cartesian3|undefined,elevation?:number)=>{
     if(!position)return false;const cartographic=Cesium.Cartographic.fromCartesian(position);
     const height=viewer.scene.globe.getHeight(cartographic)??elevation??0;
@@ -2299,7 +2301,7 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.stopPicking,fit:planner.fit,overview:selectOverviewCamera,onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan")planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>showRegion(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,Math.max(2000,position.coords.accuracy*5)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
