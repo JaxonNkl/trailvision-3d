@@ -5,7 +5,8 @@ import {swissLabelFits} from './swissPoiLayout.mjs';
 import {bindMapTouchLifecycle} from './mapTouchLifecycle.mjs';
 import {isSwissRegion} from './swissRegions.mjs';
 import {installCrispMapLabels} from './crispMapLabels';
-import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
+import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT,MAP_LABEL_EMPHASIS_FONT,DESKTOP_PIXEL_BUDGET,MAP_PIXEL_BUDGET,mapResolution,createLabelMeasure} from './mapPresentation.mjs';
+import {globeScreenSpaceError} from './mapDetail.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRate,playbackTimeLabel} from './playbackTiming.mjs';
 
@@ -740,7 +741,11 @@ function mapCenterOnGround(){
   const ray=viewer.camera.getPickRay(middle);
   return (ray&&viewer.scene.globe.pick(ray,viewer.scene))||viewer.camera.pickEllipsoid(middle);
 }
+function applyMapDetail(){
+  if(viewer)viewer.scene.globe.maximumScreenSpaceError=globeScreenSpaceError({tilted:mapTilted||workspaceMode==="playback",mobile:matchMedia("(max-width:700px)").matches});
+}
 function refreshTiltButtons(){
+  applyMapDetail();
   document.body.dataset.mapView=mapTilted?"3d":"flat";
   for(const id of ["map-tilt","mobile-tilt"]){const button=document.getElementById(id);if(!button)continue;button.setAttribute("aria-pressed",String(mapTilted));button.setAttribute("aria-label",t(mapTilted?"Widok z góry":"Widok 3D"));}
 }
@@ -1803,7 +1808,7 @@ async function activateTerrain(){
     terrainReady=true;
     const globe=viewer.scene.globe;
     globe.enableLighting=!isSwiss;globe.dynamicAtmosphereLighting=false;
-    globe.maximumScreenSpaceError=matchMedia("(max-width:700px)").matches?3:2;
+    applyMapDetail();
     const local=Cesium.Transforms.eastNorthUpToFixedFrame(Cesium.Cartesian3.fromDegrees(15.45,50.8));
     const direction=Cesium.Matrix4.multiplyByPointAsVector(local,new Cesium.Cartesian3(-.4,.5,-.8),new Cesium.Cartesian3());
     Cesium.Cartesian3.normalize(direction,direction);
@@ -1877,7 +1882,8 @@ async function start() {
     // Retina-aware rendering with bounded supersampling; never reduce below CSS resolution.
     viewer.useBrowserRecommendedResolution=false;
     const updateResolution=()=>{
-      const {scale}=mapResolution(viewer.canvas.clientWidth,viewer.canvas.clientHeight,window.devicePixelRatio);
+      const desktop=matchMedia('(pointer:fine) and (min-width:701px)').matches;
+      const {scale}=mapResolution(viewer.canvas.clientWidth,viewer.canvas.clientHeight,window.devicePixelRatio,desktop?DESKTOP_PIXEL_BUDGET:MAP_PIXEL_BUDGET);
       viewer.resolutionScale=scale;viewer.scene.requestRender();
     };
     let densityQuery:MediaQueryList;
@@ -2317,7 +2323,7 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();applyMapDetail();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});

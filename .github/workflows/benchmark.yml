@@ -36,6 +36,8 @@ jobs:
       TRAILVISION_AUDIT_DPR: '1'
       TRAILVISION_AUDIT_TIMEOUT_MS: '300000'
       TRAILVISION_AUDIT_DETAIL: '1'
+      # Flat-map sharpness is compared with this branch's preview alias (until the flat start is in production).
+      SHARPNESS_BASELINE: 'https://perf-map-defaults.trailvision-3d.pages.dev'
     steps:
       - name: Pobranie repozytorium
         uses: actions/checkout@v7
@@ -70,6 +72,10 @@ jobs:
         if: env.PREVIEW_URL != ''
         working-directory: trailvision3d_netlify
         run: node tools/check_map_view_browser.mjs "$PREVIEW_URL"
+      - name: Porównanie ostrości mapy (podgląd vs gałąź bazowa)
+        if: always() && env.PREVIEW_URL != '' && env.SHARPNESS_BASELINE != ''
+        working-directory: trailvision3d_netlify
+        run: node tools/check_map_sharpness_browser.mjs "$SHARPNESS_BASELINE" "$PREVIEW_URL"
       - name: Kontrola panelu i przeciągania trasy (podgląd)
         if: always() && env.PREVIEW_URL != ''
         working-directory: trailvision3d_netlify
