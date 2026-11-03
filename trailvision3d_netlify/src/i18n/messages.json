@@ -251,9 +251,9 @@
     "BETA",
     "BETA"
   ],
-  "Bardzo długa trasa przez Izery i grań Karkonoszy. Meta przy Wang w górnym Karpaczu; rozważ podział na etapy.": [
-    "A very long route across the Jizera Mountains and the Karkonosze ridge. Finish at Wang in upper Karpacz; consider splitting it into stages.",
-    "Sehr lange Tour durch das Isergebirge und über den Riesengebirgskamm. Ziel ist Wang im oberen Karpacz; erwäge mehrere Etappen."
+  "Bardzo długa trasa przez Izery i Grzbiet Główny Karkonoszy. Meta przy Wang w górnym Karpaczu; rozważ podział na etapy.": [
+    "A very long route across the Jizera Mountains and the main Karkonosze ridge. Finish at Wang in upper Karpacz; consider splitting it into stages.",
+    "Sehr lange Tour durch das Isergebirge und über den Hauptkamm des Riesengebirges. Ziel ist Wang im oberen Karpacz; erwäge mehrere Etappen."
   ],
   "Bardzo długi wariant przez Halę Ornak i główną grań. Wymaga zaplanowania etapów, warunków oraz powrotu.": [
     "A very long route via Hala Ornak and the main ridge. Plan stages, conditions and your return journey.",
@@ -951,9 +951,9 @@
     "Save the completed plan under your own name.",
     "Speichere den fertigen Plan unter einem eigenen Namen."
   ],
-  "Grań Karkonoszy": [
-    "Karkonosze ridge",
-    "Riesengebirgskamm"
+  "Grzbiet Główny Karkonoszy": [
+    "Main Karkonosze ridge",
+    "Hauptkamm des Riesengebirges"
   ],
   "GÓRY IZERSKIE": [
     "IZERY MOUNTAINS",
@@ -2047,7 +2047,7 @@
     "From the Jungfrau valleys across the Oberland.",
     "Von den Jungfrau-Tälern durch das Berner Oberland."
   ],
-  "Od grani.": [
+  "Od grzbietu.": [
     "From the ridge.",
     "Vom Bergkamm."
   ],
@@ -3003,9 +3003,9 @@
     "A → B via Dolina Pięciu Stawów and Murowaniec. Allow for section difficulty and return transport.",
     "Streckentour A → B über Dolina Pięciu Stawów und Murowaniec. Berücksichtige Schwierigkeit und Rückfahrt."
   ],
-  "Przejście granią przez Słonecznik i Odrodzenie. Podejście na Śnieżkę i zejście ze Szrenicy nie są wliczone.": [
-    "Ridge traverse via Słonecznik and Odrodzenie. The ascent to Śnieżka and descent from Szrenica are excluded.",
-    "Kammwanderung über Słonecznik und Odrodzenie. Aufstieg zur Śnieżka und Abstieg von Szrenica sind nicht enthalten."
+  "Przejście Grzbietem Głównym przez Słonecznik i Odrodzenie. Podejście na Śnieżkę i zejście ze Szrenicy nie są wliczone.": [
+    "Walk along the main ridge via Słonecznik and Odrodzenie. The ascent to Śnieżka and descent from Szrenica are excluded.",
+    "Wanderung über den Hauptkamm via Słonecznik und Odrodzenie. Aufstieg zur Śnieżka und Abstieg von Szrenica sind nicht enthalten."
   ],
   "Przejście przez Chatkę Puchatka i Przełęcz Orłowicza. Powrót z Wetliny do Brzegów Górnych organizujesz osobno.": [
     "Via Chatka Puchatka and Przełęcz Orłowicza. Arrange the return from Wetlina to Brzegi Górne separately.",
@@ -6498,5 +6498,13 @@
   "Wróć do widoku startowego": [
     "Back to the starting view",
     "Zurück zur Startansicht"
+  ],
+  "Widok 3D": [
+    "3D view",
+    "3D-Ansicht"
+  ],
+  "Widok z góry": [
+    "Top-down view",
+    "Draufsicht"
   ]
 }

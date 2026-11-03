@@ -58,7 +58,7 @@ test('Polish file button opens native picker without displaying its localized la
  const f=fixture();f.el('gpx-choose').onclick();assert.equal(f.el('gpxfile').clicked,true);
  assert.match(main, /id="gpxfile" type="file" hidden/);
  assert.match(main, /id="gpx-choose" type="button">Wybierz plik GPX/);
- assert.match(main, /id="osm-trails" type="checkbox"\//);
+ assert.match(main, /id="osm-trails" type="checkbox" checked\//);
 });
 
 test('playback navigation from planning selects the plan and blocks stale GPX while plan is incomplete',()=>{

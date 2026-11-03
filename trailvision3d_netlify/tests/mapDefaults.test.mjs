@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=path=>fs.readFileSync(new URL('../src/'+path,import.meta.url),'utf8');
+const main=read('main.ts');
+
+test('the map opens on the OSM map with marked trails switched on',()=>{
+ assert.match(main,/<option value="map" selected>🗺 Mapa OSM<\/option>/);
+ assert.match(main,/<input id="osm-trails" type="checkbox" checked\/>/);
+ const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
+ assert.match(reveal,/showOsmGroup\("trails",true\)/,'trail data loads once the map is visible, not before');
+});
+
+test('satellite imagery is requested only when a satellite view is chosen',()=>{
+ assert.match(main,/const imageryStartup=\(el\("layer"\) as HTMLSelectElement\)\.value==="map"\?Promise\.resolve\(\):loadSatellite\(\);/);
+ assert.match(main,/loadSatellite=\(\)=>satelliteRequest\?\?=/,'repeated choices reuse one request');
+ const change=main.slice(main.indexOf('(el("layer") as HTMLSelectElement).onchange'),main.indexOf('el("freecam").onclick'));
+ assert.match(change,/if \(value !== "map" && !satelliteLayer\) void loadSatellite\?\.\(\);/);
+});
+
+test('the opening view looks straight down, north up, unless 3D is on',()=>{
+ assert.match(main,/const FLAT_PITCH=-90,TILTED_PITCH=-40;\nlet mapTilted=false;/);
+ const opening=main.slice(main.indexOf('function showOpeningView(){'),main.indexOf('viewer.camera.lookAt(',main.indexOf('function showOpeningView(){')));
+ assert.match(opening,/const view=mapTilted\?scenic:\{\.\.\.scenic,heading:0,pitch:FLAT_PITCH/);
+});
+
+test('one 3D button on desktop and on phones tilts around the middle of the map and reports its state',()=>{
+ assert.match(read('atlasUi.ts'),/<button id="map-tilt"[^>]*aria-pressed="false"/);
+ assert.match(read('mobileAtlasUi.ts'),/<button id="mobile-tilt"[^>]*aria-pressed="false"/);
+ const tilt=main.slice(main.indexOf('function setMapTilt('),main.indexOf('\n}\n',main.indexOf('function setMapTilt(')));
+ assert.match(tilt,/mapCenterOnGround\(\)/);
+ assert.match(tilt,/tilted\?TILTED_PITCH:FLAT_PITCH/);
+ assert.match(tilt,/workspaceMode==="playback"&&!freeCamera&&playing\)\)return/,'a following 3D preview camera is left alone');
+ assert.match(main,/closest\?\.\("#map-tilt,#mobile-tilt"\)\)setMapTilt\(!mapTilted\)/);
+ assert.match(main,/camera\.moveEnd\.addEventListener\(\(\)=>\{\n\s*if\(workspaceMode==="playback"&&!freeCamera\)return;\n\s*const tilted=Cesium\.Math\.toDegrees\(viewer\.camera\.pitch\)>-75;/,'tilting by hand updates the button');
+});
+
+test('route framing in the planner follows the flat or tilted view',()=>{
+ assert.match(main,/pitch:\(\)=>Cesium\.Math\.toRadians\(mapTilted\?-60:FLAT_PITCH\)/);
+ assert.match(read('planner.ts'),/\.\.\.\(options\.pitch\?\{pitch:options\.pitch\(\)\}:\{\}\)/);
+});

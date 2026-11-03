@@ -30,6 +30,7 @@ import { createMapSelection } from "./mapSelection.mjs";
 import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
+  pitch?:()=>number;
   expedition?:(record:any)=>Promise<boolean>;
   openGpx?:(record:any)=>void;
   searchReady?:()=>boolean;
@@ -644,7 +645,7 @@ export function createPlanner(options: Options) {
       const height=options.terrain()?(result?.hasElevation&&Number.isFinite(p[2])?p[2]:viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??p[2]??0):0;
       return Cesium.Cartesian3.fromDegrees(p[0],p[1],height);
     });
-    const camera=routeCameraFrame(positions,available,{fovy:(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3,minRange:options.terrain()?1200:650});
+    const camera=routeCameraFrame(positions,available,{fovy:(viewer.camera.frustum as Cesium.PerspectiveFrustum).fovy??Math.PI/3,minRange:options.terrain()?1200:650,...(options.pitch?{pitch:options.pitch()}:{})});
     viewer.camera.flyToBoundingSphere(camera.sphere,{duration:document.getElementById('map')?.classList.contains('map-preparing')?0:1,offset:camera.offset});
   }
 
@@ -657,7 +658,7 @@ export function createPlanner(options: Options) {
         label:{text:'',font:MAP_LABEL_SMALL_FONT,showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
       profileMarker.position=position as any;
       profileMarker.label!.text=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m` as any;
-      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-55),1800)});}
+      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,options.pitch?options.pitch():Cesium.Math.toRadians(-55),1800)});}
     },
   });
   const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
