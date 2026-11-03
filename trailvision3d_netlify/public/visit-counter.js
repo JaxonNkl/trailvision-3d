@@ -6,9 +6,10 @@
   const language=document.documentElement.lang||'pl';
   const number=new Intl.NumberFormat(language).format(count);
   visits=count;
-  document.querySelectorAll('[data-visit-count]').forEach(node=>{
-   node.textContent=`${labels[language]||labels.pl}: ${number}`;
-  });
+  const text=`${labels[language]||labels.pl}: ${number}`;
+  // Writing text is itself a DOM change: only write when it differs, or the
+  // observer below would repaint forever and freeze the page.
+  document.querySelectorAll('[data-visit-count]').forEach(node=>{if(node.textContent!==text)node.textContent=text;});
  };
  const update=()=>{
   if(request)return request;
@@ -36,7 +37,14 @@
   })();
   return request;
  };
- const observer=new MutationObserver(()=>{if(!document.querySelector('[data-visit-count]'))return;if(visits!==null)paint(visits);else void update();});
+ // Only react to new counter elements appearing (e.g. a re-rendered footer),
+ // never to changes inside a counter, which this script makes itself.
+ const insideCounter=node=>(node.nodeType===1?node:node.parentElement)?.closest?.('[data-visit-count]');
+ const observer=new MutationObserver(records=>{
+  if(records.every(record=>insideCounter(record.target)))return;
+  if(!document.querySelector('[data-visit-count]'))return;
+  if(visits!==null)paint(visits);else void update();
+ });
  observer.observe(document.documentElement,{childList:true,subtree:true});
  document.addEventListener('trailvision:language',()=>{if(visits!==null)paint(visits);});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>void update(),{once:true});
