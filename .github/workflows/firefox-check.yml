@@ -1,0 +1,29 @@
+name: TRAILVISION Firefox check
+
+# Diagnostic only: opens production and an earlier deployment in Firefox.
+on:
+  push:
+    branches: ['check/firefox']
+
+permissions:
+  contents: read
+
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: trailvision3d_netlify/.nvmrc
+      - name: Playwright z Firefoksem
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1
+          (cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps firefox)
+          echo "TRAILVISION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Firefox — produkcja i wersja z 2.11 rano
+        working-directory: trailvision3d_netlify
+        run: node tools/check_firefox_browser.mjs https://trailvision.pl https://54581177.trailvision-3d.pages.dev
