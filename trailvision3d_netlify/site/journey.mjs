@@ -41,7 +41,7 @@ export const JOURNEY_MESSAGES={
  'Jak to działa':['How it works','So funktioniert es'],
  'Poradnik':['Guide','Anleitung'],
  'Odkrywaj TRAILVISION':['Explore TRAILVISION','TRAILVISION entdecken'],
- 'Od grani do własnej drogi.':['From the ridge to your own path.','Vom Grat zu deinem eigenen Weg.'],
+ 'Od grzbietu do własnej drogi.':['From the ridge to your own path.','Vom Bergkamm zu deinem eigenen Weg.'],
  'Przewiń. Znajdź swój kierunek.':['Scroll. Find your direction.','Scrollen. Deinen Weg finden.'],
  'Wybierz góry':['Choose your mountains','Wähle dein Gebirge'],
  'Znajdź trasę':['Find a route','Finde eine Tour'],
@@ -90,7 +90,7 @@ export function homeJourney({regions,trips,cards,regionMap,photoCredit}){
  <p class="hero-lead">Odkryj góry. Zaplanuj swój szlak i zobacz go w 3D.</p>
  <div class="hero-actions"><a class="button primary" href="/mapa/">Zaplanuj trasę <span aria-hidden="true">→</span></a><a class="button ghost" href="#pasma">Wybierz góry <span aria-hidden="true">↓</span></a></div>
  <p class="hero-note">Bezpłatna publiczna beta · bez zakładania konta</p></div>
- <figure class="summit-note"><figcaption><span class="eyebrow">50°46′N · 15°33′E</span><strong id="journey-title">Od grani.<br>Do własnej drogi.</strong><span class="summit-location">Śnieżne Kotły · Karkonosze</span></figcaption></figure>
+ <figure class="summit-note"><figcaption><span class="eyebrow">50°46′N · 15°33′E</span><strong id="journey-title">Od grzbietu.<br>Do własnej drogi.</strong><span class="summit-location">Śnieżne Kotły · Karkonosze</span></figcaption></figure>
  <div class="journey-hero-bottom"><a class="descent-link" href="#poradnik">Przewiń. Znajdź swój kierunek. <span aria-hidden="true">↓</span></a>
 </div>
  </section>

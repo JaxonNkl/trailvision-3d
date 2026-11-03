@@ -66,7 +66,12 @@ jobs:
             sleep 20
           done
           echo "Podgląd nie był gotowy w 20 min"; exit 1
+      - name: Kontrola widoku mapy (podgląd)
+        if: env.PREVIEW_URL != ''
+        working-directory: trailvision3d_netlify
+        run: node tools/check_map_view_browser.mjs "$PREVIEW_URL"
       - name: Pomiar (dwie serie, naprzemiennie)
+        if: always()
         working-directory: trailvision3d_netlify
         run: |
           mkdir -p "$RUNNER_TEMP/results"
