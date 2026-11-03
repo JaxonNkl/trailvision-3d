@@ -56,6 +56,6 @@ test('map entry skips only its document transition without preventing navigation
  assert.equal(skipped,2);assert.equal(consumed,2);
  for(const url of ['https://trailvision.pl/en/tatry/','https://external.invalid/mapa/','https://trailvision.pl/mapa-other/'])swap({viewTransition:transition,activation:{entry:{url}}});
  swap({viewTransition:null});swap({viewTransition:transition,activation:null});assert.equal(skipped,2);
- for(const html of pages.values())assert.ok(html.includes('<script src="/site-transitions.js" defer></script>'));
+ for(const html of pages.values())assert.ok(/<script src="\/site-transitions\.js\?v=[0-9a-f]{12}" defer><\/script>/.test(html));
  const css=readFileSync(new URL('../public/site-transitions.css',import.meta.url),'utf8');assert.match(css,/@view-transition\{navigation:auto\}/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/@view-transition\{navigation:none\}/);
 });
