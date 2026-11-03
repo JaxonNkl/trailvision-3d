@@ -277,12 +277,12 @@ export function createPlanner(options: Options) {
   let routeWorldCache:{route:any;world:Cesium.Cartesian3[]}|undefined;
   let dragPreview:Cesium.Entity[]=[],dragTarget:Cesium.Cartesian3|undefined,suppressClick=false;
   function routeWorld(viewer:Cesium.Viewer){
-    if(routeWorldCache?.route!==result){
-      const globe=viewer.scene.globe;
-      routeWorldCache={route:result,world:result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
-        Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)))};
-    }
-    return routeWorldCache.world;
+    if(routeWorldCache?.route===result)return routeWorldCache.world;
+    const globe=viewer.scene.globe;
+    const world=result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
+      Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)));
+    routeWorldCache={route:result,world};
+    return world;
   }
   function groundAt(viewer:Cesium.Viewer,x:number,y:number){
     const position=new Cesium.Cartesian2(x,y),ray=viewer.camera.getPickRay(position);
