@@ -339,3 +339,4 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 .route-facts-inline{display:none}
 body:not([data-mode=plan]) .route-facts-floating{display:none}
 @media(max-width:700px){.route-facts-floating{display:none}.route-facts-inline:not([hidden]){display:block;margin:12px 0;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff08}}
+.route-facts-hint{margin:2px 14px 12px;color:#adbbb3;font-size:11px;line-height:1.5}

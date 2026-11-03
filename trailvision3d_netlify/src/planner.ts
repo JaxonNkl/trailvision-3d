@@ -19,6 +19,7 @@ import { wirePlaceSelection } from "./placeSelection.mjs";
 import { installRouteProfile } from "./routeProfileUi";
 import { installRouteFacts, type FactsPlace } from "./routeFactsUi";
 import { kilometreMarks } from "./routeFacts.mjs";
+import { createRouteDrag, nearestSegment, legOfSegment, insertWaypointAt } from "./routeDrag.mjs";
 import { analyseRoute, elevationIndices, applyElevations, formatDuration } from "./routeProfile.mjs";
 import { withTimeout } from "./terrainLoading.mjs";
 import { installSavedRoutes } from "./savedRoutesUi";
@@ -269,6 +270,91 @@ export function createPlanner(options: Options) {
     const viewer = options.viewer();
     if (viewer) entities.forEach((e) => viewer.entities.remove(e));
     entities = [];
+  }
+
+  // Drag the planned line on the map to send it another way: the release point
+  // becomes a new stop inside the grabbed leg (see routeDrag.mjs). Undo works as usual.
+  let routeWorldCache:{route:any;world:Cesium.Cartesian3[]}|undefined;
+  let dragPreview:Cesium.Entity[]=[],dragTarget:Cesium.Cartesian3|undefined,suppressClick=false;
+  function routeWorld(viewer:Cesium.Viewer){
+    if(routeWorldCache?.route!==result){
+      const globe=viewer.scene.globe;
+      routeWorldCache={route:result,world:result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
+        Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)))};
+    }
+    return routeWorldCache.world;
+  }
+  function groundAt(viewer:Cesium.Viewer,x:number,y:number){
+    const position=new Cesium.Cartesian2(x,y),ray=viewer.camera.getPickRay(position);
+    return (ray&&viewer.scene.globe.pick(ray,viewer.scene))||viewer.camera.pickEllipsoid(position);
+  }
+  function clearDragPreview(){
+    const viewer=options.viewer();if(viewer)dragPreview.forEach(e=>viewer.entities.remove(e));
+    dragPreview=[];dragTarget=undefined;viewer?.scene.requestRender();
+  }
+  function restoreCamera(){const viewer=options.viewer();if(viewer)viewer.scene.screenSpaceCameraController.enableInputs=true;viewer?.canvas.style.removeProperty('cursor');}
+  async function addAlongRoute(point:number[],leg:number){
+    if(isSwiss&&!insideSwissPilot(point,ACTIVE_REGION.id)){status(swissCopy().outside);return;}
+    ++operation;status('Przeliczamy trasę przez nowy punkt…');
+    await pointQueue.run('via',async(valid:()=>boolean)=>{
+      try{
+        const network=await loadGraph();if(!valid())return false;
+        const snapped=await network.nearest(point);if(!valid())return false;
+        const updated=insertWaypointAt({points,destinationSet,pendingEnd},{...snapped,name:'Punkt na trasie'},leg+1);
+        if(!commitPlan(updated,enabled.checked,true))status('To miejsce jest już na trasie.');
+        return true;
+      }catch(error){if(valid())status(error instanceof Error?error.message:String(error));return false;}
+    });
+  }
+  function hitRoute(x:number,y:number,type:string){
+    const viewer=options.viewer();
+    if(!viewer||!result?.legs?.length||!drawingVisible||!destinationSet||calculating||pointQueue.pending||document.body.dataset.picking==='true')return;
+    if(points.length+(pendingEnd?1:0)>=12)return;
+    const screen=routeWorld(viewer).map(w=>{const c=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,w);return c?[c.x,c.y]:undefined;});
+    const near=nearestSegment(screen,x,y);if(!near||near.distance>(type==='touch'?18:10))return;
+    const leg=legOfSegment(result.legs,near.segment);return leg<0?undefined:{leg};
+  }
+  const routeDrag=createRouteDrag({
+    hit:hitRoute,
+    begin:()=>{const viewer=options.viewer();if(viewer){viewer.scene.screenSpaceCameraController.enableInputs=false;viewer.canvas.style.cursor='grabbing';}},
+    move:(x:number,y:number,{leg}:{leg:number})=>{
+      const viewer=options.viewer();if(!viewer)return;
+      const ground=groundAt(viewer,x,y);if(!ground)return;dragTarget=ground;
+      if(!dragPreview.length){
+        const ends=[points[leg],points[leg+1]].map(p=>Cesium.Cartesian3.fromDegrees(p.point[0],p.point[1],viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(p.point[0],p.point[1]))??0));
+        const color=Cesium.Color.fromCssColorString('#f3e1b6');
+        dragPreview.push(viewer.entities.add({name:'Nowy przebieg trasy',polyline:{positions:new Cesium.CallbackProperty(()=>dragTarget?[ends[0],dragTarget,ends[1]]:ends,false) as any,width:3,
+          material:new Cesium.PolylineDashMaterialProperty({color,dashLength:14}),depthFailMaterial:new Cesium.PolylineDashMaterialProperty({color,dashLength:14})}}));
+        dragPreview.push(viewer.entities.add({name:'Nowy punkt trasy',position:new Cesium.CallbackProperty(()=>dragTarget,false) as any,
+          point:{pixelSize:14,color,outlineColor:Cesium.Color.fromCssColorString('#311b42'),outlineWidth:3,disableDepthTestDistance:Infinity}}));
+      }
+      viewer.scene.requestRender();
+    },
+    end:(x:number,y:number,{leg}:{leg:number})=>{
+      const viewer=options.viewer();restoreCamera();suppressClick=true;
+      const ground=viewer&&groundAt(viewer,x,y);clearDragPreview();
+      if(!ground){status('Nie odczytano powierzchni mapy. Upuść punkt w innym miejscu.');return;}
+      const c=Cesium.Cartographic.fromCartesian(ground);
+      void addAlongRoute([Cesium.Math.toDegrees(c.longitude),Cesium.Math.toDegrees(c.latitude)],leg);
+    },
+    cancel:()=>{restoreCamera();clearDragPreview();},
+  });
+  {
+    const map=document.getElementById('map')!;let hoverFrame=0;
+    const local=(event:PointerEvent)=>{const box=(options.viewer()?.canvas??map).getBoundingClientRect();return {x:event.clientX-box.left,y:event.clientY-box.top,button:event.button,pointerId:event.pointerId,isPrimary:event.isPrimary,pointerType:event.pointerType};};
+    map.addEventListener('pointerdown',event=>{if(routeDrag.down(local(event))){event.stopPropagation();map.setPointerCapture?.(event.pointerId);}},{capture:true});
+    map.addEventListener('pointermove',event=>{
+      if(routeDrag.pressed){routeDrag.move(local(event));event.stopPropagation();return;}
+      // A grab cursor over the line tells mouse users it can be dragged (checked once per frame).
+      if(event.pointerType!=='mouse'||event.buttons!==0||hoverFrame)return;
+      const p=local(event);
+      hoverFrame=requestAnimationFrame(()=>{hoverFrame=0;const viewer=options.viewer();if(!viewer||routeDrag.pressed)return;
+        if(hitRoute(p.x,p.y,'mouse'))viewer.canvas.style.cursor='grab';else viewer.canvas.style.removeProperty('cursor');});
+    },{capture:true});
+    const finish=(event:PointerEvent)=>{if(routeDrag.pressed){routeDrag.up(local(event));event.stopPropagation();}};
+    map.addEventListener('pointerup',finish,{capture:true});
+    map.addEventListener('pointercancel',()=>routeDrag.cancel(),{capture:true});
+    map.addEventListener('click',event=>{if(suppressClick){suppressClick=false;event.stopPropagation();event.preventDefault();}},{capture:true});
   }
   function draw() {
     const viewer = options.viewer();

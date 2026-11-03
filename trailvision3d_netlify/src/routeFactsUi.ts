@@ -36,7 +36,7 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
   const total=formatKm(route.distance/1000);
   const climb=[Number.isFinite(route.up)?`↗ ${Math.round(route.up!)} m`:'',Number.isFinite(route.down)?`↘ ${Math.round(route.down!)} m`:''].filter(Boolean).join(' · ');
   for(const panel of [floating,inline]){
-   panel.innerHTML=`<details open><summary><span>${t('Na trasie')}</span><strong>${total}</strong></summary>${climb?`<p class="route-facts-climb">${climb}</p>`:''}<ol class="route-facts-list"></ol></details>`;
+   panel.innerHTML=`<details open><summary><span>${t('Na trasie')}</span><strong>${total}</strong></summary>${climb?`<p class="route-facts-climb">${climb}</p>`:''}<ol class="route-facts-list"></ol><p class="route-facts-hint">${t('Przeciągnij linię trasy na mapie, aby poprowadzić ją inną drogą.')}</p></details>`;
    const list=panel.querySelector('ol')!;
    for(const row of rows){
     const item=document.createElement('li');item.dataset.kind=row.kind;
