@@ -17,6 +17,8 @@ import { tripTiming, arrivalLabel } from './tripTiming.mjs';
 import { createPointQueue } from "./pointQueue.mjs";
 import { wirePlaceSelection } from "./placeSelection.mjs";
 import { installRouteProfile } from "./routeProfileUi";
+import { installRouteFacts, type FactsPlace } from "./routeFactsUi";
+import { kilometreMarks } from "./routeFacts.mjs";
 import { analyseRoute, elevationIndices, applyElevations, formatDuration } from "./routeProfile.mjs";
 import { withTimeout } from "./terrainLoading.mjs";
 import { installSavedRoutes } from "./savedRoutesUi";
@@ -31,6 +33,7 @@ import { createRoutingClient } from "./routingClient";
 type Waypoint = { id: number; point: number[]; name: string; distance: number };
 type Options = {
   pitch?:()=>number;
+  places?:()=>FactsPlace[];
   expedition?:(record:any)=>Promise<boolean>;
   openGpx?:(record:any)=>void;
   searchReady?:()=>boolean;
@@ -102,7 +105,7 @@ export function createPlanner(options: Options) {
    const labels=()=>{const copy=ROUTE_COPY[currentLanguage() as keyof typeof ROUTE_COPY]||ROUTE_COPY.pl,ux=swissCopy();scopeText.textContent=ux.scope;coverageButton.textContent=ux.coverage;caption.textContent=copy.mode;for(const option of category.options)option.textContent=copy[option.value as 'hiking'|'mountain'];description.textContent=ux[category.value as 'hiking'|'mountain'];unknown.textContent=ux.unknown;summary.textContent=ux.details;note.textContent=(ACTIVE_REGION.id==='swiss-engadin'?ux.scope:copy.scope)+' '+copy.unknown;link.textContent=currentLanguage()==='de'?'Offizielle Karte':currentLanguage()==='en'?'Official map':'Oficjalna mapa';updateSwissQuick();};
    updateSwissLabels=labels;category.addEventListener('change',labels);document.addEventListener('trailvision:language',labels);
    // Run once state has been initialized below; no network request or camera change.
-   queueMicrotask(labels);document.addEventListener('atlas:places-ready',()=>showCoverage());
+   queueMicrotask(labels);document.addEventListener('atlas:places-ready',()=>{showCoverage();refreshFacts();});
    document.querySelector('.route-disclaimer')!.textContent='©swisstopo · dostępność szlaków niepotwierdzona.';
   }
   function updateSwissQuick(){if(!isSwiss)return;swissQuick.hidden=points.length>=2;quickHeading.textContent=points.length?swissCopy().end:swissCopy().start;for(const button of swissQuick.querySelectorAll<HTMLButtonElement>('button')){const place=PLACES.find(p=>p.id===button.dataset.swissPlace)!;button.disabled=Boolean(pointQueue.pending)||points.some(p=>Math.hypot(p.point[0]-place.point[0],p.point[1]-place.point[1])<0.0001);}}
@@ -139,6 +142,7 @@ export function createPlanner(options: Options) {
   let result: any;
   let profileAnalysis:any;
   let profileUi:ReturnType<typeof installRouteProfile>|undefined;
+  let routeFactsUi:ReturnType<typeof installRouteFacts>|undefined;
   let profileMarker:Cesium.Entity|undefined;
   let elevationGeneration=0;
   let elevationPending=false;
@@ -289,6 +293,19 @@ export function createPlanner(options: Options) {
           },
         }),
       );
+    // Kilometre marks along the planned line (every 1, 5 or 10 km by length).
+    if (result)
+      for (const mark of kilometreMarks(result.points))
+        entities.push(viewer.entities.add({
+          name: `Kilometr ${mark.km}`,
+          position: Cesium.Cartesian3.fromDegrees(mark.point[0], mark.point[1]),
+          point: {pixelSize: 7, color: Cesium.Color.WHITE, outlineColor: Cesium.Color.fromCssColorString("#311b42"), outlineWidth: 2,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Infinity},
+          label: {text: `${mark.km} km`, font: MAP_LABEL_SMALL_FONT, fillColor: Cesium.Color.WHITE, showBackground: true,
+            backgroundColor: Cesium.Color.fromCssColorString("#311b42e6"), backgroundPadding: new Cesium.Cartesian2(5, 3),
+            pixelOffset: new Cesium.Cartesian2(0, -15), heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+            disableDepthTestDistance: Infinity, distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 60000)},
+        }));
     const displayPoints=pendingEnd?[...points,pendingEnd]:points;
     displayPoints.forEach((p, i) =>
       entities.push(
@@ -407,8 +424,9 @@ export function createPlanner(options: Options) {
       result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
     renderTiming();restrictionUi?.update();
-    draw();savedRoutesUi?.refresh();updateProfile();options.changed?.();publishPlanState();
+    draw();savedRoutesUi?.refresh();updateProfile();refreshFacts();options.changed?.();publishPlanState();
   }
+  function refreshFacts(){routeFactsUi?.update(result,points.map(p=>p.name),options.places?.()??[]);}
   function updateProfile(){const stats=profileAnalysis?{...profileAnalysis,legs:profileAnalysis.legs.map((leg:any)=>({...leg,minutes:walkingEstimate(leg,currentSchedule().pace)?.minutes}))}:undefined;profileUi?.update(result,stats,points.map(p=>p.name));}
   async function calculate() {
     const current = ++revision;
@@ -626,6 +644,16 @@ export function createPlanner(options: Options) {
   document.addEventListener('pointerdown',event=>{for(const role of ['start','end','via','edit']){const input=el(`plan-${role}-input`);const results=el(`plan-${role}-results`);if(event.target!==input&&!results.contains(event.target as Node)){results.hidden=true;input.setAttribute('aria-expanded','false');}}});
   el('plan-via-toggle').onclick=()=>{++operation;mapSelection.stop();closeEditor();el('plan-via-field').hidden=!el('plan-via-field').hidden;if(!el('plan-via-field').hidden)el('plan-via-input').focus();};
   el('plan-map-pick').onclick=()=>void pick('append');
+  function showRoutePoint(point:number[],distance:number,focus=true){
+      const viewer=options.viewer();if(!viewer||!drawingVisible)return;
+      const position=Cesium.Cartesian3.fromDegrees(point[0],point[1]);
+      if(!profileMarker)profileMarker=viewer.entities.add({name:'Punkt profilu planowanej trasy',position,
+        point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#91e0ca'),outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
+        label:{text:'',font:MAP_LABEL_SMALL_FONT,showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
+      profileMarker.position=position as any;
+      profileMarker.label!.text=`${(distance/1000).toFixed(2)} km${Number.isFinite(point[2])?` · ${Math.round(point[2])} m`:''}` as any;
+      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,options.pitch?options.pitch():Cesium.Math.toRadians(-55),1800)});}
+  }
   function fit(){
     const viewer=options.viewer(),coords=result?.points||(pendingEnd?[...points,pendingEnd]:points).map(p=>p.point);
     if(!viewer||!coords.length)return;
@@ -650,17 +678,9 @@ export function createPlanner(options: Options) {
   }
 
   profileUi=installRouteProfile({mount:el('plan-profile-mount'),terrain:options.terrain,retry:()=>{if(result)void fetchElevations(result);},clear:clearProfileMarker,
-    select:(point:number[],distance:number,focus:boolean)=>{
-      const viewer=options.viewer();if(!viewer||!drawingVisible)return;
-      const position=Cesium.Cartesian3.fromDegrees(point[0],point[1]);
-      if(!profileMarker)profileMarker=viewer.entities.add({name:'Punkt profilu planowanej trasy',position,
-        point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#91e0ca'),outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
-        label:{text:'',font:MAP_LABEL_SMALL_FONT,showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
-      profileMarker.position=position as any;
-      profileMarker.label!.text=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m` as any;
-      if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,options.pitch?options.pitch():Cesium.Math.toRadians(-55),1800)});}
-    },
+    select:showRoutePoint,
   });
+  routeFactsUi=installRouteFacts({parent:document.querySelector<HTMLElement>('#app')!,inlineBefore:el('plan-profile-mount'),select:(point,distance)=>showRoutePoint(point,distance,true)});
   const savedDraft=()=>({regionId:graph?.regionId??ACTIVE_REGION.id,...selectedRoutingOptions(),points:points.map(p=>({name:p.name,point:[...p.point]})),schedule:currentSchedule(),ready:Boolean(result)&&destinationSet&&!pendingEnd&&!pointQueue.pending&&Boolean(tripTiming(result,currentSchedule().departure,currentSchedule().breakMinutes,currentSchedule().pace)?.arrival),networkVersion:graph?.version,stats:result?{distance:result.distance,up:result.up,down:result.down}:undefined});
   savedRoutesUi=installSavedRoutes({
     mount:el('my-routes-mount'),
