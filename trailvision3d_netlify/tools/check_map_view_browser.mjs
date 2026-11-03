@@ -9,7 +9,10 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 let failures=0;
 const check=(ok,message)=>{console.log((ok?'OK   ':'FAIL ')+message);if(!ok)failures++;};
 async function canvasHash(page){
- const shot=await page.locator('#map canvas').first().screenshot();
+ // Only the middle of the map, away from buttons whose pressed state also changes.
+ // Software WebGL on CI runners is slow: allow a generous timeout for the capture.
+ const {width,height}=page.viewportSize();
+ const shot=await page.screenshot({timeout:120000,animations:'disabled',clip:{x:Math.round(width*.42),y:Math.round(height*.34),width:Math.round(width*.3),height:Math.round(height*.22)}});
  let h=0;for(let i=0;i<shot.length;i+=97)h=(h*31+shot[i])>>>0;return {h,size:shot.length};
 }
 try{
