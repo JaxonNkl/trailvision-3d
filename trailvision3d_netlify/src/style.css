@@ -340,3 +340,9 @@ body[data-expedition=true] .panel,body[data-expedition=true] #panel-toggle,body[
 body:not([data-mode=plan]) .route-facts-floating{display:none}
 @media(max-width:700px){.route-facts-floating{display:none}.route-facts-inline:not([hidden]){display:block;margin:12px 0;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff08}}
 .route-facts-hint{margin:2px 14px 12px;color:#adbbb3;font-size:11px;line-height:1.5}
+/* Mapy.com logo: required, clickable, above the map while its tiles are shown. */
+.mapy-logo{position:absolute;right:10px;bottom:26px;z-index:2;display:block;line-height:0}
+.mapy-logo img{height:30px;width:auto;display:block}
+.mapy-logo[hidden]{display:none}
+/* Phones: the bottom sheet covers the lower map, so the logo sits top-left under the weather chip. */
+@media(max-width:700px){body[data-mobile-tab] .mapy-logo{top:calc(max(12px,env(safe-area-inset-top)) + 116px);bottom:auto;left:14px;right:auto}.mapy-logo img{height:26px}}

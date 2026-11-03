@@ -11,11 +11,13 @@ test('the map opens on the OSM map with marked trails switched on',()=>{
  assert.match(reveal,/showOsmGroup\("trails",true\)/,'trail data loads once the map is visible, not before');
 });
 
-test('satellite imagery is requested only when a satellite view is chosen',()=>{
- assert.match(main,/const imageryStartup=\(el\("layer"\) as HTMLSelectElement\)\.value==="map"\?Promise\.resolve\(\):loadSatellite\(\);/);
+test('satellite imagery is requested only when photos are shown',()=>{
+ assert.match(main,/const imageryStartup=startBase==="map"\|\|startBase==="outdoor"\?Promise\.resolve\(\):loadSatellite\(\);/);
  assert.match(main,/loadSatellite=\(\)=>satelliteRequest\?\?=/,'repeated choices reuse one request');
+ const apply=main.slice(main.indexOf('function applyBaseLayers(){'),main.indexOf('\n}\n',main.indexOf('function applyBaseLayers(){')));
+ assert.match(apply,/if\(base!=="map"&&base!=="outdoor"&&!satelliteLayer\)void loadSatellite\?\.\(\);/);
  const change=main.slice(main.indexOf('(el("layer") as HTMLSelectElement).onchange'),main.indexOf('el("freecam").onclick'));
- assert.match(change,/if \(value !== "map" && !satelliteLayer\) void loadSatellite\?\.\(\);/);
+ assert.match(change,/applyBaseLayers\(\);/);
 });
 
 test('the opening view looks straight down, north up, unless 3D is on',()=>{

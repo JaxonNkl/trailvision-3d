@@ -11,6 +11,7 @@
 - [Publiczna beta i PWA](PUBLICZNA-BETA-PWA.md)
 - [Wydajność mapy i danych](PERFORMANCE-2026-10-19.md)
 - [Start mapy na telefonie (2.11.2026)](PERFORMANCE-2026-11-02.md)
+- [Mapa Mapy.com](MAPY-COM.md)
 
 ## Funkcje i dane
 
