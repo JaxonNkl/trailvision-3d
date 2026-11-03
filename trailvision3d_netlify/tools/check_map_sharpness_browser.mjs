@@ -22,7 +22,8 @@ try{
   // Count map tiles by source and zoom. URLs are never printed: Mapy.com URLs carry the API key.
   const tiles=[],sources={};page.on('request',r=>{const u=r.url();const m=u.match(/tile\.openstreetmap\.org\/(\d+)\//)||u.match(/\/v1\/maptiles\/[a-z-]+\/[^/]+\/(\d+)\//);if(!m)return;tiles.push(Number(m[1]));const source=u.includes('tile.openstreetmap.org')?'osm':'mapy-'+u.match(/\/v1\/maptiles\/([a-z-]+)\//)[1];sources[source]=(sources[source]||0)+1;});
   await page.goto(base+'/mapa/?region=karkonosze-izery&pasmo=karkonosze');
-  await page.waitForFunction(()=>!!document.querySelector('#app')?.dataset.mapReadyMs,null,{timeout:240000});
+  // Retina density on a GPU-less runner is slow; this is a quality comparison, not a timing.
+  await page.waitForFunction(()=>!!document.querySelector('#app')?.dataset.mapReadyMs,null,{timeout:720000});
   await page.waitForFunction(()=>document.querySelector('#terrain-status')?.textContent.includes('Szlaki'),null,{timeout:120000}).catch(()=>{});
   await page.waitForTimeout(15000);
   const panel=await page.locator('.panel').boundingBox();
