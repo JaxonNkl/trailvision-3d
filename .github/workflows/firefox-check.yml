@@ -26,4 +26,4 @@ jobs:
           echo "TRAILVISION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
       - name: Firefox — produkcja i wersja z 2.11 rano
         working-directory: trailvision3d_netlify
-        run: node tools/check_firefox_browser.mjs https://trailvision.pl https://54581177.trailvision-3d.pages.dev
+        run: node tools/check_firefox_browser.mjs https://54581177.trailvision-3d.pages.dev https://trailvision.pl
