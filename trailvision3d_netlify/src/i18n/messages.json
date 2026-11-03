@@ -6578,5 +6578,33 @@
   "Nie można dodać punktu w tym miejscu trasy.": [
     "A point cannot be added at this place on the route.",
     "An dieser Stelle der Route kann kein Punkt hinzugefügt werden."
+  ],
+  "🥾 Mapa turystyczna Mapy.com": [
+    "🥾 Mapy.com hiking map",
+    "🥾 Mapy.com Wanderkarte"
+  ],
+  "mapa i zdjęcia:": [
+    "map and photos:",
+    "Karte und Fotos:"
+  ],
+  "mapa: OSM": [
+    "map: OSM",
+    "Karte: OSM"
+  ],
+  "Mapa turystyczna Mapy.com jest teraz niedostępna. Wyświetlamy mapę OSM ze szlakami.": [
+    "The Mapy.com hiking map is unavailable right now. Showing the OSM map with trails.",
+    "Die Mapy.com-Wanderkarte ist gerade nicht verfügbar. Es wird die OSM-Karte mit Wegen angezeigt."
+  ],
+  "Zdjęcia Mapy.com · teren 3D: Cesium World Terrain": [
+    "Mapy.com photos · 3D terrain: Cesium World Terrain",
+    "Mapy.com-Luftbilder · 3D-Gelände: Cesium World Terrain"
+  ],
+  "Mapa turystyczna Mapy.com · teren 3D: Cesium World Terrain": [
+    "Mapy.com hiking map · 3D terrain: Cesium World Terrain",
+    "Mapy.com-Wanderkarte · 3D-Gelände: Cesium World Terrain"
+  ],
+  "Mapa turystyczna Mapy.com · teren 3D: swisstopo": [
+    "Mapy.com hiking map · 3D terrain: swisstopo",
+    "Mapy.com-Wanderkarte · 3D-Gelände: swisstopo"
   ]
 }
