@@ -6506,5 +6506,53 @@
   "Widok z góry": [
     "Top-down view",
     "Draufsicht"
+  ],
+  "Na trasie": [
+    "On the route",
+    "Unterwegs"
+  ],
+  "start": [
+    "start",
+    "Start"
+  ],
+  "cel": [
+    "destination",
+    "Ziel"
+  ],
+  "przystanek planu": [
+    "planned stop",
+    "geplanter Halt"
+  ],
+  "schronisko": [
+    "mountain hut",
+    "Hütte"
+  ],
+  "szczyt": [
+    "summit",
+    "Gipfel"
+  ],
+  "przełęcz": [
+    "pass",
+    "Pass"
+  ],
+  "przystanek": [
+    "bus stop or station",
+    "Haltestelle"
+  ],
+  "kolej linowa": [
+    "cable car or lift",
+    "Seilbahn oder Lift"
+  ],
+  "wodospad": [
+    "waterfall",
+    "Wasserfall"
+  ],
+  "punkt widokowy": [
+    "viewpoint",
+    "Aussichtspunkt"
+  ],
+  "pokaż na mapie": [
+    "show on the map",
+    "auf der Karte zeigen"
   ]
 }

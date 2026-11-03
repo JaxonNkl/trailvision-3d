@@ -2275,6 +2275,7 @@ async function openSavedExpedition(record:any){
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
   pitch:()=>Cesium.Math.toRadians(mapTilted?-60:FLAT_PITCH),
+  places:()=>[...new Set(objectInfo.values())].map(({name,lat,lon,category})=>({name,lat,lon,category})),
   expedition:openSavedExpedition,
   openGpx:(record:any)=>{
     const points=record.track.points.map((p:number[])=>[...p]) as Pt[];
