@@ -47,7 +47,7 @@ test('all route links and localized controls exist before JavaScript, with hones
   const html=sitePages().get(prefix+'/');
   assert.equal((html.match(/data-route-region=/g)||[]).length,PUBLIC_TRIPS.length);
   for(const trip of PUBLIC_TRIPS)assert.ok(html.includes('href="'+prefix+'/trasy/'+trip.slug+'/"'));
-  assert.match(html,/src="\/route-discovery.js" defer/);assert.match(html,/role="group" aria-label="[^"]+" hidden/);
+  assert.match(html,/src="\/route-discovery\.js\?v=[0-9a-f]{12}" defer/);assert.match(html,/role="group" aria-label="[^"]+" hidden/);
   assert.ok(html.includes('pasmo=swiss-alps'));
   if(prefix){assert.ok(!html.includes('>Pokaż więcej tras<'));assert.ok(!html.includes('>Sprawdź w planerze<'));}
  }
