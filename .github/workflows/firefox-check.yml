@@ -26,4 +26,6 @@ jobs:
           echo "TRAILVISION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
       - name: Firefox — produkcja i wersja z 2.11 rano
         working-directory: trailvision3d_netlify
+        env:
+          FF_PATHS: '/mapa/?region=tatry|/mapa/?region=karkonosze-izery&pasmo=karkonosze&trasa=karpacz-polana'
         run: node tools/check_firefox_browser.mjs https://54581177.trailvision-3d.pages.dev https://trailvision.pl

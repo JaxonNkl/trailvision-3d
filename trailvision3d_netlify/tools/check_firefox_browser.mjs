@@ -13,7 +13,8 @@ for(const base of process.argv.slice(2).map(u=>u.replace(/\/$/,''))){
   console.log(`\n== ${base}${path}${nojs?' (JavaScript off)':''}`);
   let browser;
   try{
-   browser=await firefox.launch({headless:true});
+   // CI machines have no GPU: force WebGL on with software rendering so the map can start.
+   browser=await firefox.launch({headless:true,firefoxUserPrefs:{'webgl.force-enabled':true,'webgl.disabled':false,'webgl.enable-webgl2':true,'webgl.disable-fail-if-major-performance-caveat':true,'gfx.webrender.software':true,'layers.acceleration.force-enabled':true}});
    const context=await browser.newContext({viewport:{width:1440,height:900},javaScriptEnabled:!nojs});
    const page=await context.newPage();
    page.on('pageerror',e=>console.log(t(),'PAGEERROR',e.message,'|',(e.stack||'').split('\n').slice(0,4).join(' | ')));
