@@ -7,13 +7,13 @@ test('without a usable key the map stays on OSM',()=>{
  assert.equal(mapyKey('  abcDEF123_-xyz  '),'abcDEF123_-xyz');
 });
 
-test('the tourist map uses Retina 512 px tiles; aerial photos come at 256 px',()=>{
+test('the tourist map uses Retina images; aerial photos come at 256 px',()=>{
  const outdoor=mapyTiles('outdoor','KEY123456');
  assert.equal(outdoor.url,'https://api.mapy.com/v1/maptiles/outdoor/256@2x/{z}/{x}/{y}?apikey=KEY123456&lang=pl');
- assert.equal(outdoor.tileSize,512);
+ assert.equal(outdoor.tileSize,256,'declared at 256 px so names keep their designed size');assert.equal(outdoor.retina,true);
  const aerial=mapyTiles('aerial','KEY123456');
  assert.equal(aerial.url,'https://api.mapy.com/v1/maptiles/aerial/256/{z}/{x}/{y}?apikey=KEY123456&lang=pl');
- assert.equal(aerial.tileSize,256);assert.equal(aerial.maximumLevel,20);
+ assert.equal(aerial.tileSize,256);assert.equal(aerial.retina,false);assert.equal(aerial.maximumLevel,20);
  assert.match(mapyTiles('outdoor','a&b=c12345').url,/apikey=a%26b%3Dc12345&/,'the key cannot break the URL');
 });
 

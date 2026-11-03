@@ -16,8 +16,10 @@ export function mapyTiles(mapset,key){
  const retina=RETINA.has(mapset);
  return {
   url:`https://api.mapy.com/v1/maptiles/${mapset}/${retina?'256@2x':'256'}/{z}/{x}/{y}?apikey=${encodeURIComponent(key)}&lang=pl`,
-  // A 512 px Retina tile covers the same area as a 256 px one at the same z.
-  tileSize:retina?512:256,maximumLevel:mapset==='aerial'?20:19,
+  // Declared as 256 px even for 512 px Retina images: Cesium then picks the zoom
+  // level as for an ordinary web map, so printed names keep their designed size,
+  // and the extra pixels make them sharp (like Leaflet's detectRetina).
+  tileSize:256,retina,maximumLevel:mapset==='aerial'?20:19,
  };
 }
 

@@ -701,7 +701,7 @@ function applyBaseLayers(){
   if(osmLayer)osmLayer.show=base==="map";
   if(mapyLayer)mapyLayer.show=base==="outdoor";
   if(satelliteLayer)satelliteLayer.show=base==="satellite"||base==="hybrid";
-  refreshBaseCredit();viewer?.scene.requestRender();
+  refreshBaseCredit();if(viewer)refreshPlaces();viewer?.scene.requestRender();
 }
 function overlaysEnabled() {
   return currentBase() !== "satellite";
@@ -722,7 +722,8 @@ function addOrientationTowns(){
   }
 }
 function refreshOrientationTowns(){
-  const enabled=(el("osm-towns") as HTMLInputElement).checked;
+  // The tourist map prints town names itself; ours would only duplicate them.
+  const enabled=(el("osm-towns") as HTMLInputElement).checked&&currentBase()!=="outdoor";
   const panel=document.querySelector(".panel") as HTMLElement;
   const mobile=matchMedia("(max-width:700px)").matches;
   const rect=panel.getBoundingClientRect();
