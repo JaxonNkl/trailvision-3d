@@ -19,7 +19,7 @@ test('satellite imagery is requested only when a satellite view is chosen',()=>{
 });
 
 test('the opening view looks straight down, north up, unless 3D is on',()=>{
- assert.match(main,/const FLAT_PITCH=-90,TILTED_PITCH=-40;\nlet mapTilted=false;/);
+ assert.match(main,/const FLAT_PITCH=-90,TILTED_PITCH=-40;\nlet mapTilted=false,tiltGesture=false;/);
  const opening=main.slice(main.indexOf('function showOpeningView(){'),main.indexOf('viewer.camera.lookAt(',main.indexOf('function showOpeningView(){')));
  assert.match(opening,/const view=mapTilted\?scenic:\{\.\.\.scenic,heading:0,pitch:FLAT_PITCH/);
 });
@@ -32,7 +32,8 @@ test('one 3D button on desktop and on phones tilts around the middle of the map 
  assert.match(tilt,/tilted\?TILTED_PITCH:FLAT_PITCH/);
  assert.match(tilt,/workspaceMode==="playback"&&!freeCamera&&playing\)\)return/,'a following 3D preview camera is left alone');
  assert.match(main,/closest\?\.\("#map-tilt,#mobile-tilt"\)\)setMapTilt\(!mapTilted\)/);
- assert.match(main,/camera\.moveEnd\.addEventListener\(\(\)=>\{\n\s*if\(workspaceMode==="playback"&&!freeCamera\)return;\n\s*const tilted=Cesium\.Math\.toDegrees\(viewer\.camera\.pitch\)>-75;/,'tilting by hand updates the button');
+ assert.match(main,/camera\.moveEnd\.addEventListener\(\(\)=>\{\n\s*if\(!tiltGesture\)return;tiltGesture=false;\n\s*if\(workspaceMode==="playback"&&!freeCamera\)return;\n\s*const tilted=Cesium\.Math\.toDegrees\(viewer\.camera\.pitch\)>-75;/,'tilting by hand updates the button');
+ assert.match(main,/createCameraRelease\(\{release:\(\)=>\{tiltGesture=true;/,'only a gesture on the map counts, never programmatic framing');
 });
 
 test('route framing in the planner follows the flat or tilted view',()=>{

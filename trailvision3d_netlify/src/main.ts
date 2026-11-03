@@ -23,7 +23,7 @@ let trailDisplayManifest:any,surfaceDisplayManifest:any;
 let loadSatellite:(()=>Promise<unknown>)|undefined;
 // Flat top-down map by default; "3D" tilts the view around the point in the middle of the map.
 const FLAT_PITCH=-90,TILTED_PITCH=-40;
-let mapTilted=false;
+let mapTilted=false,tiltGesture=false;
 import * as Cesium from "cesium";
 
 Cesium.Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_TOKEN || "";
@@ -741,6 +741,7 @@ function mapCenterOnGround(){
   return (ray&&viewer.scene.globe.pick(ray,viewer.scene))||viewer.camera.pickEllipsoid(middle);
 }
 function refreshTiltButtons(){
+  document.body.dataset.mapView=mapTilted?"3d":"flat";
   for(const id of ["map-tilt","mobile-tilt"]){const button=document.getElementById(id);if(!button)continue;button.setAttribute("aria-pressed",String(mapTilted));button.setAttribute("aria-label",t(mapTilted?"Widok z góry":"Widok 3D"));}
 }
 function setMapTilt(tilted:boolean){
@@ -1887,8 +1888,10 @@ async function start() {
     window.addEventListener('resize',updateResolution);
     window.addEventListener('pagehide',()=>{resolutionObserver.disconnect();densityQuery.removeEventListener('change',densityChanged);window.removeEventListener('resize',updateResolution);},{once:true});
     viewer.scene.globe.preloadSiblings=false;
-    // Keep the 3D button honest when the map is tilted or flattened by hand (outside a 3D preview).
+    // Keep the 3D button honest when the map is tilted or flattened by hand. Only a
+    // gesture on the map counts; programmatic framing never changes the chosen mode.
     viewer.camera.moveEnd.addEventListener(()=>{
+      if(!tiltGesture)return;tiltGesture=false;
       if(workspaceMode==="playback"&&!freeCamera)return;
       const tilted=Cesium.Math.toDegrees(viewer.camera.pitch)>-75;
       if(tilted!==mapTilted){mapTilted=tilted;refreshTiltButtons();}
@@ -1909,7 +1912,7 @@ async function start() {
     const canvas = viewer.scene.canvas;
     const unbindMapTouch=bindMapTouchLifecycle(canvas,{requestRender:()=>viewer.scene.requestRender()});
     window.addEventListener('pagehide',unbindMapTouch,{once:true});
-    const cameraGesture=createCameraRelease({release:()=>{if(!freeCamera)releaseCamera();else document.dispatchEvent(new Event("atlas:camera-moved"));}});
+    const cameraGesture=createCameraRelease({release:()=>{tiltGesture=true;if(!freeCamera)releaseCamera();else document.dispatchEvent(new Event("atlas:camera-moved"));}});
     canvas.addEventListener("pointerdown",event=>cameraGesture.down(event),{passive:true});
     canvas.addEventListener("pointermove",event=>cameraGesture.move(event),{passive:true});
     for(const type of ["pointerup","pointercancel"])canvas.addEventListener(type,event=>cameraGesture.up(event as PointerEvent),{passive:true});

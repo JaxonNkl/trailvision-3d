@@ -47,7 +47,7 @@ test('the way back to the hiker is offered only while a detached route is playin
 
 test('the map wires the gesture to releaseCamera and the button to the existing follow action',()=>{
  const source=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
- assert.match(source,/createCameraRelease\(\{release:\(\)=>\{if\(!freeCamera\)releaseCamera\(\);else document\.dispatchEvent\(new Event\("atlas:camera-moved"\)\);\}\}\)/);
+ assert.match(source,/createCameraRelease\(\{release:\(\)=>\{tiltGesture=true;if\(!freeCamera\)releaseCamera\(\);else document\.dispatchEvent\(new Event\("atlas:camera-moved"\)\);\}\}\)/);
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel'])assert.ok(source.includes(`"${type}"`),type);
  assert.doesNotMatch(source,/"pointerdown",\s*\(\)\s*=>\s*\{\s*if \(!freeCamera\) releaseCamera\(\);/,'a bare pointerdown no longer detaches the camera');
  assert.match(source,/cameraReturn\.onclick=\(\)=>\{[^}]*el\("follow"\)\.click\(\)/);
