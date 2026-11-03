@@ -1,6 +1,6 @@
 name: TRAILVISION Firefox check
 
-# Diagnostic only: opens production and an earlier deployment in Firefox.
+# Diagnostic only: what trailvision.pl serves compared with the deployment.
 on:
   push:
     branches: ['check/firefox']
@@ -9,23 +9,17 @@ permissions:
   contents: read
 
 jobs:
-  firefox:
+  serve:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: trailvision3d_netlify/.nvmrc
-      - name: Playwright z Firefoksem
+      - name: Nagłówki i treść
         run: |
-          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1
-          (cd "$RUNNER_TEMP/pw" && npx playwright install --with-deps firefox)
-          echo "TRAILVISION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
-      - name: Firefox — produkcja i wersja z 2.11 rano
-        working-directory: trailvision3d_netlify
-        env:
-          FF_PATHS: '/mapa/?region=tatry|/mapa/?region=karkonosze-izery&pasmo=karkonosze&trasa=karpacz-polana'
-        run: node tools/check_firefox_browser.mjs https://54581177.trailvision-3d.pages.dev https://trailvision.pl
+          for base in https://trailvision.pl https://www.trailvision.pl https://trailvision-3d.pages.dev; do
+            echo "=== $base/"
+            curl -sS -D - -o /tmp/home.html "$base/" | grep -iE "^(HTTP|cache-control|cf-cache-status|age|etag|last-modified|location|server|x-)" || true
+            grep -oE '<script src="/visit-counter\.js[^"]*"' /tmp/home.html || echo "no counter script tag"
+            echo "--- $base/visit-counter.js"
+            curl -sS -D - -o /tmp/vc.js "$base/visit-counter.js" | grep -iE "^(HTTP|cache-control|cf-cache-status|age|etag)" || true
+            grep -c insideCounter /tmp/vc.js || echo "OLD SCRIPT (no fix)"
+          done
