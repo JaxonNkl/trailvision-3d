@@ -276,10 +276,10 @@ export function createPlanner(options: Options) {
   // becomes a new stop inside the grabbed leg (see routeDrag.mjs). Undo works as usual.
   let routeWorldCache:{route:any;world:Cesium.Cartesian3[]}|undefined;
   let dragPreview:Cesium.Entity[]=[],dragTarget:Cesium.Cartesian3|undefined,suppressClick=false;
-  function routeWorld(viewer:Cesium.Viewer){
-    if(routeWorldCache?.route===result)return routeWorldCache.world;
+  function routeWorld(viewer:Cesium.Viewer):Cesium.Cartesian3[]{
+    if(routeWorldCache&&routeWorldCache.route===result)return routeWorldCache.world;
     const globe=viewer.scene.globe;
-    const world=result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
+    const world:Cesium.Cartesian3[]=result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
       Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)));
     routeWorldCache={route:result,world};
     return world;
@@ -310,7 +310,7 @@ export function createPlanner(options: Options) {
     const viewer=options.viewer();
     if(!viewer||!result?.legs?.length||!drawingVisible||!destinationSet||calculating||pointQueue.pending||document.body.dataset.picking==='true')return;
     if(points.length+(pendingEnd?1:0)>=12)return;
-    const screen=routeWorld(viewer).map(w=>{const c=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,w);return c?[c.x,c.y]:undefined;});
+    const screen=routeWorld(viewer).map((w:Cesium.Cartesian3)=>{const c=Cesium.SceneTransforms.worldToWindowCoordinates(viewer.scene,w);return c?[c.x,c.y]:undefined;});
     const near=nearestSegment(screen,x,y);if(!near||near.distance>(type==='touch'?18:10))return;
     const leg=legOfSegment(result.legs,near.segment);return leg<0?undefined:{leg};
   }
