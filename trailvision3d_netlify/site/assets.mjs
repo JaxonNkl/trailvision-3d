@@ -1,7 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-const files=['site.css','site-transitions.css','journey.css','mountain-menu.css','mountain-menu.js','mountain-scroll.js','mobile-parallax.css'];
-const versions=new Map(files.map(name=>[name,createHash('sha256').update(readFileSync(new URL('../public/'+name,import.meta.url))).digest('hex').slice(0,12)]));
+// Every public-site stylesheet and script is linked with a content hash, so a fixed
+// file reaches visitors at once instead of waiting for their browser cache.
+export const VERSIONED_ASSETS=['site.css','site-transitions.css','journey.css','mountain-menu.css','mobile-parallax.css',
+ 'mountain-menu.js','mountain-scroll.js','visit-counter.js','route-discovery.js','site-entry.js','site-transitions.js','language-switch.js'];
+const versions=new Map(VERSIONED_ASSETS.map(name=>[name,createHash('sha256').update(readFileSync(new URL('../public/'+name,import.meta.url))).digest('hex').slice(0,12)]));
+const pattern=new RegExp('(href|src)="/('+VERSIONED_ASSETS.map(name=>name.replace(/[.]/g,'\\.')).join('|')+')"','g');
 export function versionPublicAssets(html){
- return html.replace(/(href|src)="\/(site\.css|site-transitions\.css|journey\.css|mountain-menu\.css|mountain-menu\.js|mountain-scroll\.js|mobile-parallax\.css)"/g,(_,attribute,name)=>attribute+'="/'+name+'?v='+versions.get(name)+'"');
+ return html.replace(pattern,(_,attribute,name)=>attribute+'="/'+name+'?v='+versions.get(name)+'"');
 }
