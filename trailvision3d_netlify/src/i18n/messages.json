@@ -6554,5 +6554,29 @@
   "pokaż na mapie": [
     "show on the map",
     "auf der Karte zeigen"
+  ],
+  "Przeciągnij linię trasy na mapie, aby poprowadzić ją inną drogą.": [
+    "Drag the route line on the map to send it another way.",
+    "Ziehe die Routenlinie auf der Karte, um einen anderen Weg zu wählen."
+  ],
+  "Przeliczamy trasę przez nowy punkt…": [
+    "Recalculating the route through the new point…",
+    "Die Route wird über den neuen Punkt neu berechnet…"
+  ],
+  "To miejsce jest już na trasie.": [
+    "This place is already on the route.",
+    "Dieser Ort liegt bereits auf der Route."
+  ],
+  "Nie odczytano powierzchni mapy. Upuść punkt w innym miejscu.": [
+    "The map surface could not be read. Drop the point somewhere else.",
+    "Die Kartenoberfläche konnte nicht gelesen werden. Lege den Punkt an einer anderen Stelle ab."
+  ],
+  "Punkt na trasie": [
+    "Point on the route",
+    "Punkt auf der Route"
+  ],
+  "Nie można dodać punktu w tym miejscu trasy.": [
+    "A point cannot be added at this place on the route.",
+    "An dieser Stelle der Route kann kein Punkt hinzugefügt werden."
   ]
 }

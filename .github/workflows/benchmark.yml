@@ -70,6 +70,10 @@ jobs:
         if: env.PREVIEW_URL != ''
         working-directory: trailvision3d_netlify
         run: node tools/check_map_view_browser.mjs "$PREVIEW_URL"
+      - name: Kontrola panelu i przeciągania trasy (podgląd)
+        if: always() && env.PREVIEW_URL != ''
+        working-directory: trailvision3d_netlify
+        run: node tools/check_route_tools_browser.mjs "$PREVIEW_URL"
       - name: Pomiar (dwie serie, naprzemiennie)
         if: always()
         working-directory: trailvision3d_netlify
