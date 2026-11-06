@@ -54,12 +54,17 @@
   for(const {item,host,clip,text} of labels){host.prepend(...text.childNodes);clip.remove();item.classList.remove('nav-slider-item');item.style.cssText='';clip.style.cssText='';}
   root.before(...items);root.remove();root=null;
  }
- // Home page: the tab follows the section in view.
+ // Home page: the tab of the last section whose top has passed 40% of the screen;
+ // above the first section (the hero) the first tab.
  function watchSections(){
   const sections=items.map(el=>{const href=el.getAttribute('href')||'';const id=el.matches('details')?'pasma':href.includes('#')?href.split('#')[1]:'';return id&&document.getElementById(id);});
-  if(!sections.some(Boolean)||!('IntersectionObserver' in window))return;
-  observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const i=sections.indexOf(entry.target);if(i>=0&&i!==current){current=i;wake();}}},{rootMargin:'-35% 0px -60% 0px'});
-  sections.forEach(section=>section&&observer.observe(section));
+  if(!sections.some(Boolean))return;
+  let pending=0;
+  const update=()=>{pending=0;const line=innerHeight*0.4;let best=-1,top=-Infinity;
+   sections.forEach((section,i)=>{if(!section)return;const y=section.getBoundingClientRect().top;if(y<=line&&y>top){top=y;best=i;}});
+   const next=best<0?0:best;if(next!==current){current=next;wake();}};
+  const onScroll=()=>{if(!pending)pending=requestAnimationFrame(update);};
+  addEventListener('scroll',onScroll,{passive:true});observer={disconnect:()=>removeEventListener('scroll',onScroll)};update();
  }
  function resize(){const dpr=Math.min(3,window.devicePixelRatio||1),w=root.clientWidth+80;canvas.width=Math.round(w*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=w+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,40*dpr,0);}
  function wake(){if(root&&!frame){last=performance.now();frame=requestAnimationFrame(tick);}}
