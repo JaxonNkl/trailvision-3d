@@ -8,6 +8,7 @@ import {mountainGroupLinks} from './mountainPicker.mjs';
 import { icon } from './icons';
 import { initInstallUi } from './install';
 import { installTrailColorUi } from './trailColorUi';
+import {springTo,rubberBand,nearestSnap} from './motion.mjs';
 import {shouldPeekPlaybackPanel,panelAfterBreakpoint,dismissPanelKeyboard} from './mobilePanelState.mjs';
 type Mode='discover'|'plan'|'playback';
 type Language='pl'|'en'|'de';
@@ -112,7 +113,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  function setMode(next:Mode){layers(false);chooseRegion(false);const weather=weatherSlot.querySelector<HTMLDetailsElement>('.weather-panel');if(weather)weather.open=false;mode=next;options.onMode(next);document.body.dataset.mode=next;Object.entries(modes).forEach(([key,pane])=>{pane.hidden=key!==next;});header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===next)));if(next!=='plan')options.stopPicking();if(next!=='playback')options.pause();panel.classList.remove('collapsed','sheet-peek');el('panel-toggle').setAttribute('aria-expanded','true');el('panel-toggle').textContent=matchMedia('(max-width:700px)').matches?'Zobacz mapę':'Ukryj panel';sheetToggle.querySelector('.sheet-toggle-label')!.textContent=el('panel-toggle').textContent;peek.querySelector('.eyebrow')!.textContent=next==='plan'?'TWÓJ PLAN':next==='discover'?'ODKRYWAJ':'PODGLĄD 3D';el('sheet-expand').setAttribute('aria-label',next==='plan'?'Rozwiń planowanie':next==='playback'?'Pokaż sterowanie':'Pokaż miejsca');el('sheet-peek-title').textContent=next==='plan'?'Zaplanuj trasę':next==='discover'?'Odkrywaj '+activeMountainName():'Podgląd trasy w 3D';document.dispatchEvent(new Event('atlas:plan-mode'));if(shouldPeekPlaybackPanel(next,matchMedia('(max-width:700px)').matches))sheet(false);updateFit();document.dispatchEvent(new CustomEvent('atlas:mode-changed',{detail:next}));requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  header.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button=>button.onclick=()=>{if(button.dataset.mode==='playback'&&options.beforePlayback())return;setMode(button.dataset.mode as Mode);});
  function sheet(open:boolean){if(!open)dismissPanelKeyboard(panel);panel.classList.remove('collapsed');panel.classList.toggle('sheet-peek',!open);sheetToggle.setAttribute('aria-expanded',String(open));el('panel-toggle').setAttribute('aria-expanded',String(open));el('panel-toggle').textContent=open?'Zobacz mapę':mode==='plan'?'Pokaż plan':mode==='playback'?'Pokaż sterowanie':'Pokaż miejsca';sheetToggle.querySelector('.sheet-toggle-label')!.textContent=el('panel-toggle').textContent;setTimeout(()=>window.dispatchEvent(new Event('resize')),250);}
- sheetToggle.onclick=()=>sheet(panel.classList.contains('sheet-peek'));el('sheet-expand').onclick=()=>sheet(true);
+ let draggedSheet=false;sheetToggle.onclick=()=>{if(draggedSheet){draggedSheet=false;return;}sheet(panel.classList.contains('sheet-peek'));};el('sheet-expand').onclick=()=>sheet(true);
  el('panel-toggle').onclick=()=>{if(matchMedia('(max-width:700px)').matches)sheet(panel.classList.contains('sheet-peek')||panel.classList.contains('collapsed'));else{const hidden=panel.classList.toggle('collapsed');el('panel-toggle').textContent=hidden?'Pokaż panel':'Ukryj panel';el('panel-toggle').setAttribute('aria-expanded',String(!hidden));}if(!panel.classList.contains('sheet-peek')&&!panel.classList.contains('collapsed')&&document.activeElement===el('panel-toggle')){const next=[...panel.querySelectorAll<HTMLButtonElement>('button')].find(button=>button.getClientRects().length&&!button.disabled);next?.focus({preventScroll:true});}};
  function updateFit(){(el('map-fit') as HTMLButtonElement).disabled=mode==='plan'&&el('plan-point-count').textContent?.startsWith('0 ')===true;}
  new MutationObserver(updateFit).observe(el('plan-point-count'),{childList:true});
@@ -141,7 +142,31 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const optionLabels:Record<string,string>={hybrid:'Hybryda',satellite:'Satelita',map:'Mapa OSM'};el('layer').querySelectorAll('option').forEach(option=>option.textContent=optionLabels[option.value]);
  const cleanLabels:Record<string,string>={showpeaks:'Szczyty',showhuts:'Schroniska i budowle',showlifts:'Wyciągi i koleje','osm-rocks':'Skały i formacje','osm-towns':'Miejscowości','osm-nature':'Przyroda i atrakcje',smartlabels:'Inteligentne etykiety','terrain-slope':'Nachylenie zboczy','terrain-contours':'Poziomice · 20 m','terrain-aspect':'Ekspozycja zboczy','osm-surface':'Nawierzchnia','osm-trails':'Kolorowe szlaki','osm-viewpoints':'Punkty widokowe'};
  for(const [id,label] of Object.entries(cleanLabels)){const input=el(id);const parent=input.parentElement!;parent.replaceChildren(input,document.createTextNode(label));}
- let touchStart=0;sheetToggle.addEventListener('touchstart',event=>{touchStart=event.touches[0].clientY;},{passive:true});sheetToggle.addEventListener('touchend',event=>{const dy=event.changedTouches[0].clientY-touchStart;if(Math.abs(dy)>25)sheet(dy<0);},{passive:true});
+ // Drag the sheet by its handle: it follows the finger, stretches with resistance past
+ // its limits and settles on the nearest height (or the next one after a flick) on the spring.
+ let drag:{id:number;y:number;start:number;last:number;time:number;v:number;peek:number;open:number;moved:boolean}|undefined;
+ const sheetHeights=()=>{const peek=panel.classList.contains('sheet-peek');panel.classList.add('sheet-peek');const low=panel.offsetHeight;panel.classList.remove('sheet-peek');const high=panel.offsetHeight;panel.classList.toggle('sheet-peek',peek);return {low,high};};
+ sheetToggle.addEventListener('pointerdown',event=>{
+  if(!matchMedia('(max-width:700px)').matches||event.button!==0||panel.classList.contains('collapsed'))return;
+  const {low,high}=sheetHeights();drag={id:event.pointerId,y:event.clientY,start:panel.offsetHeight,last:event.clientY,time:performance.now(),v:0,peek:low,open:high,moved:false};
+  sheetToggle.setPointerCapture(event.pointerId);
+ });
+ sheetToggle.addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.id)return;const dy=event.clientY-drag.y;
+  if(!drag.moved){if(Math.abs(dy)<6)return;drag.moved=true;panel.classList.add('is-dragging');panel.classList.remove('sheet-peek');panel.style.maxHeight='none';}
+  const now=performance.now();drag.v=(event.clientY-drag.last)/Math.max(1,now-drag.time)*1000;drag.last=event.clientY;drag.time=now;
+  let height=drag.start-dy;
+  if(height>drag.open)height=drag.open+rubberBand(height-drag.open,80);else if(height<drag.peek)height=drag.peek+rubberBand(height-drag.peek,50);
+  panel.style.height=height+'px';
+ });
+ const endDrag=(event:PointerEvent)=>{
+  if(!drag||event.pointerId!==drag.id)return;const done=drag;drag=undefined;if(!done.moved)return;draggedSheet=true;setTimeout(()=>{draggedSheet=false;},350);
+  const from=panel.offsetHeight,target=nearestSnap(from,[done.peek,done.open],done.v);
+  void springTo('sheet',from,target,value=>{panel.style.height=value+'px';},{velocity:-done.v}).then(()=>{
+   panel.classList.remove('is-dragging');panel.style.height='';panel.style.maxHeight='';sheet(target===done.open);
+  });
+ };
+ sheetToggle.addEventListener('pointerup',endDrag);sheetToggle.addEventListener('pointercancel',endDrag);
  const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',()=>{
   const expanded=!panel.classList.contains('sheet-peek')&&!panel.classList.contains('collapsed'),state=panelAfterBreakpoint(mq.matches,expanded);
   panel.classList.toggle('sheet-peek',state.peek);panel.classList.toggle('collapsed',state.collapsed);

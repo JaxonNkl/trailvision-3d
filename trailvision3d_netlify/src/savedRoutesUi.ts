@@ -1,5 +1,6 @@
 import {tripTiming,arrivalLabel} from './tripTiming.mjs';
 import {formatDuration} from './routeProfile.mjs';
+import {showToast} from './toast';
 import {createSavedRoutes,routeFingerprint,ROUTE_LIBRARY_KEY,ROUTE_LIBRARY_BACKUP_LIMIT} from './savedRoutes.mjs';
 type Draft={points:{name:string;point:number[]}[];ready:boolean;regionId?:string;routingOptions?:any;networkVersion?:string;stats?:any;schedule?:{departure:string;breakMinutes:number;pace?:string}};
 export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;open:(record:any)=>Promise<boolean>;expedition?:(record:any)=>Promise<boolean>}){
@@ -60,7 +61,7 @@ export function installSavedRoutes(options:{mount:HTMLElement;draft:()=>Draft;op
  }
  function persist(replace:boolean){
   if(busy)return;
-  try{const draft=options.draft();if(!draft.ready)throw Error('Wyznacz trasę i uzupełnij poprawnie godzinę wyjścia oraz minuty przerw.');const item=replace?library.update(active,name.value,draft):library.save(name.value,draft);active=item;baseline=routeFingerprint(draft);name.value=item.name;render();message(replace?'Zaktualizowano zapis trasy.':'Zapisano nową trasę na tym urządzeniu.');}
+  try{const draft=options.draft();if(!draft.ready)throw Error('Wyznacz trasę i uzupełnij poprawnie godzinę wyjścia oraz minuty przerw.');const item=replace?library.update(active,name.value,draft):library.save(name.value,draft);active=item;baseline=routeFingerprint(draft);name.value=item.name;render();message(replace?'Zaktualizowano zapis trasy.':'Zapisano nową trasę na tym urządzeniu.');showToast(replace?'Zapis trasy zaktualizowany.':'Trasa zapisana w Moich trasach.');}
   catch(error){message(error instanceof Error?error.message:String(error));}
  }
  save.onclick=()=>persist(false);update.onclick=()=>persist(true);name.addEventListener('input',refresh);

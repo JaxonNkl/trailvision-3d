@@ -19,6 +19,8 @@ import { wirePlaceSelection } from "./placeSelection.mjs";
 import { installRouteProfile } from "./routeProfileUi";
 import { installRouteFacts, type FactsPlace } from "./routeFactsUi";
 import { kilometreMarks } from "./routeFacts.mjs";
+import { rollText } from "./motion.mjs";
+import { showToast } from "./toast";
 import { createRouteDrag, nearestSegment, legOfSegment, insertWaypointAt } from "./routeDrag.mjs";
 import { analyseRoute, elevationIndices, applyElevations, formatDuration } from "./routeProfile.mjs";
 import { withTimeout } from "./terrainLoading.mjs";
@@ -501,13 +503,10 @@ export function createPlanner(options: Options) {
     (el("plan-clear") as HTMLButtonElement).disabled = !points.length&&!pendingEnd&&!pointQueue.pending;
     refreshPreviewAction();
     (el("plan-export") as HTMLButtonElement).disabled = !result||Boolean(pointQueue.pending);
-    el("plan-distance").textContent = result
-      ? `${(result.distance / 1000).toFixed(2)} km`
-      : "—";
-    el("plan-up").textContent =
-      result?.up !== undefined ? `${Math.round(result.up)} m` : "—";
-    el("plan-down").textContent =
-      result?.down !== undefined ? `${Math.round(result.down)} m` : "—";
+    // Totals roll like an odometer when the route changes (motion.mjs).
+    rollText(el("plan-distance"), result ? `${(result.distance / 1000).toFixed(2)} km` : "—");
+    rollText(el("plan-up"), result?.up !== undefined ? `${Math.round(result.up)} m` : "—");
+    rollText(el("plan-down"), result?.down !== undefined ? `${Math.round(result.down)} m` : "—");
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
     renderTiming();restrictionUi?.update();
     draw();savedRoutesUi?.refresh();updateProfile();refreshFacts();options.changed?.();publishPlanState();
@@ -663,6 +662,7 @@ export function createPlanner(options: Options) {
     anchor.href = url;
     anchor.download = "TRAILVISION-plan.gpx";
     anchor.click();
+    showToast("Plik GPX pobrany.");
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   el("plan-restore").onclick = async () => {
