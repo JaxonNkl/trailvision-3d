@@ -2050,7 +2050,10 @@ async function start() {
     // The panel is usable immediately; reveal the map after its first settled frame.
     const startup=createMapStartup({now:()=>performance.now()});
     let resourcesSettled=false;
-    void Promise.allSettled([imageryStartup,activateTerrain()]).then(()=>{resourcesSettled=true;});
+    // The map opens flat, seen from above, where 3D relief adds nothing to the first
+    // picture: reveal it as soon as the map tiles are in and fetch the terrain right after.
+    const flatStart=!mapTilted&&workspaceMode!=="playback";
+    void Promise.allSettled([imageryStartup,flatStart?Promise.resolve():activateTerrain()]).then(()=>{resourcesSettled=true;});
     const startupPulse=createStartupRenderPulse({requestRender:()=>viewer.scene.requestRender()});
     const removeStartup=viewer.scene.postRender.addEventListener(()=>{
       if(!openingRoute.canReveal()||!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){startupPulse.schedule();return;}
@@ -2059,6 +2062,7 @@ async function start() {
       el("map").classList.remove("map-preparing");
       el("map-loading").hidden=true;
       app.dataset.mapReadyMs=String(Math.round(performance.now()));
+      if(flatStart)void activateTerrain()?.then(()=>{if(terrainReady)app.dataset.terrainReadyMs=String(Math.round(performance.now()));});
       if((el("osm-trails") as HTMLInputElement).checked)showOsmGroup("trails",true);
       setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});else loadCatalog();},250);
       removeStartup();
