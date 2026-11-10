@@ -162,7 +162,7 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const endDrag=(event:PointerEvent)=>{
   if(!drag||event.pointerId!==drag.id)return;const done=drag;drag=undefined;if(!done.moved)return;draggedSheet=true;setTimeout(()=>{draggedSheet=false;},350);
   const from=panel.offsetHeight,target=nearestSnap(from,[done.peek,done.open],done.v);
-  void springTo('sheet',from,target,value=>{panel.style.height=value+'px';},{velocity:-done.v}).then(()=>{
+  void springTo('sheet',from,target,(value:number)=>{panel.style.height=value+'px';},{velocity:-done.v}).then(()=>{
    panel.classList.remove('is-dragging');panel.style.height='';panel.style.maxHeight='';sheet(target===done.open);
   });
  };
