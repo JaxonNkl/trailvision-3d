@@ -3,10 +3,10 @@ import {runtimeDataHeaders} from './tools/runtime_data_headers.mjs';
 import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import { sitePages } from "./site/render.mjs";
-import { readFileSync } from "node:fs";
+import lock from "./package-lock.json";
 // Cesium's workers and assets keep their names between releases, so they live under a
 // folder named after the Cesium version and can be cached for a year (see public/_headers).
-const CESIUM_VERSION=JSON.parse(readFileSync(new URL("./node_modules/cesium/package.json",import.meta.url),"utf8")).version;
+const CESIUM_VERSION:string=lock.packages["node_modules/cesium"].version;
 const CESIUM_DIR=`cesium-${CESIUM_VERSION}`;
 export default defineConfig({
   appType: "mpa",
