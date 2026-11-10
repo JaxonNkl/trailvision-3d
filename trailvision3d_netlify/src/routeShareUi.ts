@@ -15,7 +15,7 @@ export async function showRouteShare(draft:any,mountainId:string){
  const actions=document.createElement('div');actions.className='saved-actions';
  const copy=document.createElement('button');copy.type='button';copy.className='primary-button';copy.textContent=t('Kopiuj link');
  const status=document.createElement('p');status.setAttribute('role','status');
- copy.onclick=()=>{void navigator.clipboard?.writeText(url).then(()=>{status.textContent=t('Link skopiowany.');}).catch(()=>{input.focus();input.select();status.textContent=t('Zaznaczony link możesz skopiować ręcznie.');});if(!navigator.clipboard){input.focus();input.select();status.textContent=t('Zaznaczony link możesz skopiować ręcznie.');}};
+ copy.onclick=()=>{void navigator.clipboard?.writeText(url).then(()=>{status.textContent=t('Link skopiowany.');copy.classList.add('button-done');copy.textContent=t('Skopiowano');setTimeout(()=>{copy.classList.remove('button-done');copy.textContent=t('Kopiuj link');},1600);}).catch(()=>{input.focus();input.select();status.textContent=t('Zaznaczony link możesz skopiować ręcznie.');});if(!navigator.clipboard){input.focus();input.select();status.textContent=t('Zaznaczony link możesz skopiować ręcznie.');}};
  actions.append(copy);
  if(navigator.share){const share=document.createElement('button');share.type='button';share.className='secondary-button';share.textContent=t('Udostępnij');share.onclick=()=>{void navigator.share({title:'TRAILVISION',url}).catch(error=>{if(error.name!=='AbortError')status.textContent=t('Nie udało się udostępnić. Skopiuj link.');});};actions.append(share);}
  actions.append(close);dialog.append(note,input,actions,status);dialog.showModal();
