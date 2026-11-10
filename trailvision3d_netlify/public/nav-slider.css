@@ -1,0 +1,13 @@
+/* Header tab slider (desktop, see nav-slider.js). Monochrome: dots, a bold line and the name. */
+@media(min-width:781px){
+ header.site-header .nav-slider{position:relative;flex:none;height:52px;margin-inline:2px 6px}
+ .nav-slider-canvas{position:absolute;left:-40px;top:0;pointer-events:none}
+ .nav-slider>.nav-slider-item{position:absolute;left:0;top:0;height:52px;margin:0;padding:0}
+ .nav-slider a.nav-slider-item,header.site-header .nav-slider .mountain-menu>summary{display:block;height:52px;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:rgba(242,239,230,.6);font:600 13px/24px Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:3px;text-transform:uppercase;text-decoration:none}
+ header.site-header .nav-slider .mountain-menu>summary:hover,.nav-slider a.nav-slider-item:hover,header.site-header .nav-slider .mountain-menu[open]>summary{color:rgba(242,239,230,.6);background:none}
+ .nav-slider .mountain-menu>summary>svg{display:none}
+ .nav-slider a.nav-slider-item:focus-visible,.nav-slider .mountain-menu>summary:focus-visible{outline:1px solid rgba(242,239,230,.5);outline-offset:-2px}
+ .nav-slider-clip{position:absolute;left:25px;top:2px;height:24px;overflow:hidden;white-space:nowrap;pointer-events:none}
+ .nav-slider-label{display:inline-block;white-space:nowrap}
+ .nav-slider .mountain-menu-panel{top:52px;left:0}
+}

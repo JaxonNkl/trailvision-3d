@@ -39,5 +39,7 @@ assert.ok(statSync(root+'/route-discovery.js').size<4000,'Route discovery exceed
 assert.ok(statSync(root+'/journey.css').size<16000,'Scenic styles exceed the public-site budget');
 assert.ok(statSync(root+'/site-transitions.css').size<4000,'Document transitions exceed the public-site budget');
 assert.ok(statSync(root+'/mountain-scroll.js').size<5000,'Scenic motion exceeds the public-site budget');
+assert.ok(statSync(root+'/nav-slider.js').size<9000,'Header slider script exceeds the public-site budget');
+assert.ok(statSync(root+'/nav-slider.css').size<2500,'Header slider styles exceed the public-site budget');
 assert.ok(readFileSync(root+'/images/trailvision-share.png').subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')));
 console.log('SEO verified:',pages.size,'static pages, unique metadata, JSON-LD, links, sitemap and lightweight entry');
