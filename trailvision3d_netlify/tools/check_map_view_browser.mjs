@@ -23,12 +23,12 @@ try{
   await page.waitForFunction(()=>!!document.querySelector('#app')?.dataset.mapReadyMs,null,{timeout:240000});
   await page.waitForFunction(()=>document.querySelector('#terrain-status')?.textContent.includes('Szlaki'),null,{timeout:120000}).catch(()=>{});
   await page.waitForTimeout(4000);
-  const state=await page.evaluate(()=>({view:document.body.dataset.mapView,pressed:document.querySelector('#map-tilt,#mobile-tilt')?.getAttribute('aria-pressed'),layer:document.querySelector('#layer').value,trails:document.querySelector('#osm-trails').checked,trailStatus:document.querySelector('#terrain-status')?.textContent,satellite:performance.getEntriesByType('resource').some(r=>/assets\/(2|3954)\b|virtualearth|World_Imagery|maptiles\/aerial/i.test(r.name)),mapyOutdoor:performance.getEntriesByType('resource').filter(r=>r.name.includes('/v1/maptiles/outdoor/256@2x/')).length,logo:!document.querySelector('.mapy-logo')?.hidden,credit:document.getElementById('base-credit')?.textContent}));
+  const state=await page.evaluate(()=>({view:document.body.dataset.mapView,pressed:document.querySelector('#map-tilt,#mobile-tilt')?.getAttribute('aria-pressed'),layer:document.querySelector('#layer').value,trails:document.querySelector('#osm-trails').checked,trailStatus:document.querySelector('#terrain-status')?.textContent,satellite:performance.getEntriesByType('resource').some(r=>/assets\/(2|3954)\b|virtualearth|World_Imagery|maptiles\/aerial/i.test(r.name)),mapyOutdoor:performance.getEntriesByType('resource').filter(r=>/\/v1\/maptiles\/outdoor\/256(@2x)?\//.test(r.name)).length,logo:!document.querySelector('.mapy-logo')?.hidden,credit:document.getElementById('base-credit')?.textContent}));
   // Never print tile URLs: they carry the API key.
   console.log(label,JSON.stringify(state));
   check(state.view==='flat'&&state.pressed==='false',label+': opens flat, 3D not pressed');
   if(state.layer==='outdoor'){
-   check(state.mapyOutdoor>0,label+': Mapy.com tourist map tiles (Retina) loaded');
+   check(state.mapyOutdoor>0,label+': Mapy.com tourist map tiles loaded');
    check(!state.trails,label+': OSM trail overlay off (the tourist map has its own trails)');
    check(state.logo&&/Seznam/.test(state.credit||''),label+': Mapy.com logo and copyright shown');
   }else{

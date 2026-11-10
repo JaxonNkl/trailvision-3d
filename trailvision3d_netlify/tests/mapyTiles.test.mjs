@@ -17,6 +17,14 @@ test('the tourist map uses Retina images; aerial photos come at 256 px',()=>{
  assert.match(mapyTiles('outdoor','a&b=c12345').url,/apikey=a%26b%3Dc12345&/,'the key cannot break the URL');
 });
 
+test('1x screens get ordinary 256 px tourist tiles, Retina screens 512 px',()=>{
+ assert.match(mapyTiles('outdoor','KEY123456',{dpr:1}).url,/\/outdoor\/256\/\{z\}/);
+ assert.equal(mapyTiles('outdoor','KEY123456',{dpr:1}).retina,false);
+ assert.match(mapyTiles('outdoor','KEY123456',{dpr:1.25}).url,/\/outdoor\/256\//);
+ for(const dpr of [1.5,2,3])assert.match(mapyTiles('outdoor','KEY123456',{dpr}).url,/\/outdoor\/256@2x\//);
+ for(const dpr of [1,3])assert.equal(mapyTiles('outdoor','KEY123456',{dpr}).tileSize,256);
+});
+
 test('the tourist map turns into photos in 3D; explicit choices are kept',()=>{
  assert.equal(effectiveBase('outdoor',{view3d:false}),'outdoor');
  assert.equal(effectiveBase('outdoor',{view3d:true}),'satellite');

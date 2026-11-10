@@ -48,3 +48,10 @@ test('the flat opening map is shown without waiting for 3D terrain, which loads 
  const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
  assert.match(reveal,/if\(flatStart\)void activateTerrain\(\)/,'terrain still loads, once the map is visible');
 });
+
+test('parent tiles wait until the map is shown; the screen pixel ratio picks the tourist tiles',()=>{
+ assert.match(main,/viewer\.scene\.globe\.preloadAncestors=false;/);
+ const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
+ assert.match(reveal,/viewer\.scene\.globe\.preloadAncestors=true;/);
+ assert.match(main,/mapyTiles\("outdoor",MAPY_KEY,\{dpr:window\.devicePixelRatio\}\)/);
+});

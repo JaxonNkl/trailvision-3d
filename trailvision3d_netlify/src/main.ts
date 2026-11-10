@@ -1894,7 +1894,7 @@ async function start() {
     osmLayer=new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"}));
     viewer.imageryLayers.add(osmLayer);osmLayer.show=(el("layer") as HTMLSelectElement).value==="map";
     if(MAPY_KEY){
-      const tiles:{url:string;tileSize:number;maximumLevel:number}=mapyTiles("outdoor",MAPY_KEY);
+      const tiles:{url:string;tileSize:number;maximumLevel:number}=mapyTiles("outdoor",MAPY_KEY,{dpr:window.devicePixelRatio});
       const provider=new Cesium.UrlTemplateImageryProvider({url:tiles.url,tilingScheme:new Cesium.WebMercatorTilingScheme(),tileWidth:tiles.tileSize,tileHeight:tiles.tileSize,maximumLevel:tiles.maximumLevel});
       mapyLayer=new Cesium.ImageryLayer(provider);viewer.imageryLayers.add(mapyLayer);
       provider.errorEvent.addEventListener((error:Cesium.TileProviderError)=>{
@@ -1942,6 +1942,10 @@ async function start() {
     window.addEventListener('resize',updateResolution);
     window.addEventListener('pagehide',()=>{resolutionObserver.disconnect();densityQuery.removeEventListener('change',densityChanged);window.removeEventListener('resize',updateResolution);},{once:true});
     viewer.scene.globe.preloadSiblings=false;
+    // Coarser parent tiles (whole countries) are only a fallback while zooming out. At
+    // start they queued behind the visible tiles and held the reveal by seconds: load
+    // them only once the map is shown.
+    viewer.scene.globe.preloadAncestors=false;
     // Keep the 3D button honest when the map is tilted or flattened by hand. Only a
     // gesture on the map counts; programmatic framing never changes the chosen mode.
     viewer.camera.moveEnd.addEventListener(()=>{
@@ -2062,6 +2066,7 @@ async function start() {
       el("map").classList.remove("map-preparing");
       el("map-loading").hidden=true;
       app.dataset.mapReadyMs=String(Math.round(performance.now()));
+      viewer.scene.globe.preloadAncestors=true;
       if(flatStart)void activateTerrain()?.then(()=>{if(terrainReady)app.dataset.terrainReadyMs=String(Math.round(performance.now()));});
       if((el("osm-trails") as HTMLInputElement).checked)showOsmGroup("trails",true);
       setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});else loadCatalog();},250);
