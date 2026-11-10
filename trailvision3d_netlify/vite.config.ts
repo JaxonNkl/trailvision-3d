@@ -3,6 +3,11 @@ import {runtimeDataHeaders} from './tools/runtime_data_headers.mjs';
 import { defineConfig } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import { sitePages } from "./site/render.mjs";
+import lock from "./package-lock.json";
+// Cesium's workers and assets keep their names between releases, so they live under a
+// folder named after the Cesium version and can be cached for a year (see public/_headers).
+const CESIUM_VERSION:string=lock.packages["node_modules/cesium"].version;
+const CESIUM_DIR=`cesium-${CESIUM_VERSION}`;
 export default defineConfig({
   appType: "mpa",
   worker: {format: 'es'},
@@ -26,7 +31,7 @@ export default defineConfig({
       },
     },
   },
-  define: { CESIUM_BASE_URL: JSON.stringify("/cesiumStatic") },
+  define: { CESIUM_BASE_URL: JSON.stringify(`/${CESIUM_DIR}`) },
   plugins: [localizationPlugin(),runtimeDataHeaders(),
     {
       name: "public-atlas-pages",
@@ -46,19 +51,19 @@ export default defineConfig({
       targets: [
         {
           src: "node_modules/cesium/Build/Cesium/Workers",
-          dest: "cesiumStatic",
+          dest: CESIUM_DIR,
         },
         {
           src: "node_modules/cesium/Build/Cesium/ThirdParty",
-          dest: "cesiumStatic",
+          dest: CESIUM_DIR,
         },
         {
           src: "node_modules/cesium/Build/Cesium/Assets",
-          dest: "cesiumStatic",
+          dest: CESIUM_DIR,
         },
         {
           src: "node_modules/cesium/Build/Cesium/Widgets",
-          dest: "cesiumStatic",
+          dest: CESIUM_DIR,
         },
       ],
     }),

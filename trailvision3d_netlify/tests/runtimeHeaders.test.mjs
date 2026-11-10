@@ -18,3 +18,12 @@ test('Cloudflare keeps compression scoped and sets a minimal policy compatible w
  assert.match(headers,/Referrer-Policy: strict-origin-when-cross-origin/);assert.match(headers,/X-Content-Type-Options: nosniff/);
  assert.match(headers,/Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'/);
 });
+
+test('Cesium workers and assets sit in a versioned folder cached for a year',()=>{
+ const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
+ assert.match(headers,/\/cesium-\*\n  Cache-Control: public, max-age=31536000, immutable/);
+ const config=readFileSync(new URL('../vite.config.ts',import.meta.url),'utf8');
+ assert.match(config,/const CESIUM_DIR=`cesium-\$\{CESIUM_VERSION\}`;/);
+ assert.match(config,/CESIUM_BASE_URL: JSON\.stringify\(`\/\$\{CESIUM_DIR\}`\)/);
+ assert.doesNotMatch(config,/"cesiumStatic"/,'no unversioned copy is left behind');
+});

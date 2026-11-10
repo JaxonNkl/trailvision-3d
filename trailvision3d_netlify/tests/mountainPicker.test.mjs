@@ -34,6 +34,6 @@ test('map guide has one responsive licensed mountain scene, readable article and
  const pages=sitePages();for(const prefix of ['', '/en','/de']){
   const page=pages.get(prefix+'/poradnik/mapy/');assert.match(page,/scenic-guide/);
   assert.equal((page.match(/class="mountain-scene"/g)||[]).length,1);assert.ok(page.includes('/images/kotly-portrait-800.avif'));assert.ok(page.includes('/map-guide.css'));assert.ok(page.includes('/mountain-scroll.js'));
-  assert.ok(page.includes('CC BY-SA 4.0'));assert.ok(page.includes('map-guide-gallery'));assert.ok(!page.includes('cesiumStatic'));
+  assert.ok(page.includes('CC BY-SA 4.0'));assert.ok(page.includes('map-guide-gallery'));assert.ok(!page.includes('cesiumStatic')&&!/\/cesium-[0-9]/.test(page));
  }
 });

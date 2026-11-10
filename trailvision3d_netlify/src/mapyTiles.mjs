@@ -12,8 +12,10 @@ export function mapyKey(raw){
 }
 
 const RETINA=new Set(['basic','outdoor']);
-export function mapyTiles(mapset,key){
- const retina=RETINA.has(mapset);
+// Retina images only on screens that can show them (device pixel ratio 1.5 and up):
+// on an ordinary 1x monitor a 512 px tile is scaled down anyway and costs ~3x the bytes.
+export function mapyTiles(mapset,key,{dpr=2}={}){
+ const retina=RETINA.has(mapset)&&Number(dpr)>=1.5;
  return {
   url:`https://api.mapy.com/v1/maptiles/${mapset}/${retina?'256@2x':'256'}/{z}/{x}/{y}?apikey=${encodeURIComponent(key)}&lang=pl`,
   // Declared as 256 px even for 512 px Retina images: Cesium then picks the zoom

@@ -42,3 +42,16 @@ test('route framing in the planner follows the flat or tilted view',()=>{
  assert.match(main,/pitch:\(\)=>Cesium\.Math\.toRadians\(mapTilted\?-60:FLAT_PITCH\)/);
  assert.match(read('planner.ts'),/\.\.\.\(options\.pitch\?\{pitch:options\.pitch\(\)\}:\{\}\)/);
 });
+
+test('the flat opening map is shown without waiting for 3D terrain, which loads right after',()=>{
+ assert.match(main,/const flatStart=!mapTilted&&workspaceMode!=="playback";\n\s*void Promise\.allSettled\(\[imageryStartup,flatStart\?Promise\.resolve\(\):activateTerrain\(\)\]\)/);
+ const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
+ assert.match(reveal,/if\(flatStart\)void activateTerrain\(\)/,'terrain still loads, once the map is visible');
+});
+
+test('parent tiles wait until the map is shown; the screen pixel ratio picks the tourist tiles',()=>{
+ assert.match(main,/viewer\.scene\.globe\.preloadAncestors=false;/);
+ const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
+ assert.match(reveal,/viewer\.scene\.globe\.preloadAncestors=true;/);
+ assert.match(main,/mapyTiles\("outdoor",MAPY_KEY,\{dpr:window\.devicePixelRatio\}\)/);
+});

@@ -16,6 +16,10 @@ on:
         description: 'Profile, rozdzielone przecinkami'
         required: false
         default: 'mobile-4g,mobile-slow,mobile-4g-karkonosze'
+      dpr:
+        description: 'Gęstość pikseli (1 szybciej na CI; 2–3 jak prawdziwy telefon)'
+        required: false
+        default: '1'
 
 permissions:
   contents: read
@@ -33,7 +37,7 @@ jobs:
     env:
       TRAILVISION_AUDIT_PROFILES: ${{ inputs.profiles || 'mobile-4g,mobile-slow,mobile-4g-karkonosze' }}
       # GitHub runners have no GPU: WebGL is software-rendered, so keep 1x density.
-      TRAILVISION_AUDIT_DPR: '1'
+      TRAILVISION_AUDIT_DPR: ${{ inputs.dpr || '1' }}
       TRAILVISION_AUDIT_TIMEOUT_MS: '300000'
       TRAILVISION_AUDIT_DETAIL: '1'
       # Flat-map sharpness is compared with this branch's preview alias (until the flat start is in production).
