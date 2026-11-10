@@ -274,14 +274,17 @@ export function createPlanner(options: Options) {
 
   // Drag the planned line on the map to send it another way: the release point
   // becomes a new stop inside the grabbed leg (see routeDrag.mjs). Undo works as usual.
-  let routeWorldCache:{route:any;world:Cesium.Cartesian3[]}|undefined;
+  let routeWorldCache:{route:any;terrain:boolean;world:Cesium.Cartesian3[]}|undefined;
   let dragPreview:Cesium.Entity[]=[],dragTarget:Cesium.Cartesian3|undefined,suppressClick=false;
   function routeWorld(viewer:Cesium.Viewer):Cesium.Cartesian3[]{
-    if(routeWorldCache&&routeWorldCache.route===result)return routeWorldCache.world;
+    // The line is clamped to the ground: until 3D terrain is in (the flat map opens
+    // without it) that ground is the ellipsoid, so the hit test must use height 0 too.
+    const terrain=options.terrain();
+    if(routeWorldCache&&routeWorldCache.route===result&&routeWorldCache.terrain===terrain)return routeWorldCache.world;
     const globe=viewer.scene.globe;
     const world:Cesium.Cartesian3[]=result.points.map((p:number[])=>Cesium.Cartesian3.fromDegrees(p[0],p[1],
-      Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)));
-    routeWorldCache={route:result,world};
+      !terrain?0:Number.isFinite(p[2])?p[2]+(p[3]||0):(globe.getHeight(Cesium.Cartographic.fromDegrees(p[0],p[1]))??0)));
+    routeWorldCache={route:result,terrain,world};
     return world;
   }
   function groundAt(viewer:Cesium.Viewer,x:number,y:number){

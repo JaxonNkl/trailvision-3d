@@ -55,3 +55,11 @@ test('parent tiles wait until the map is shown; the screen pixel ratio picks the
  assert.match(reveal,/viewer\.scene\.globe\.preloadAncestors=true;/);
  assert.match(main,/mapyTiles\("outdoor",MAPY_KEY,\{dpr:window\.devicePixelRatio\}\)/);
 });
+
+test('dragging the route works before 3D terrain arrives: the hit test uses the drawn (ground) height',()=>{
+ const planner=read('planner.ts');
+ const world=planner.slice(planner.indexOf('function routeWorld('),planner.indexOf('function groundAt('));
+ assert.match(world,/const terrain=options\.terrain\(\);/);
+ assert.match(world,/routeWorldCache\.terrain===terrain/,'the cache is rebuilt once terrain is in');
+ assert.match(world,/!terrain\?0:/,'on the bare ellipsoid the line lies at height 0');
+});
