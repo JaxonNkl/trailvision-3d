@@ -6606,5 +6606,21 @@
   "Mapa turystyczna Mapy.com · teren 3D: swisstopo": [
     "Mapy.com hiking map · 3D terrain: swisstopo",
     "Mapy.com-Wanderkarte · 3D-Gelände: swisstopo"
+  ],
+  "Plik GPX pobrany.": [
+    "GPX file downloaded.",
+    "GPX-Datei heruntergeladen."
+  ],
+  "Zapis trasy zaktualizowany.": [
+    "Saved route updated.",
+    "Gespeicherte Route aktualisiert."
+  ],
+  "Trasa zapisana w Moich trasach.": [
+    "Route saved to My routes.",
+    "Route in Meine Routen gespeichert."
+  ],
+  "Skopiowano": [
+    "Copied",
+    "Kopiert"
   ]
 }

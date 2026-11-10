@@ -38,7 +38,9 @@ test('home navigation targets real inline sections while full route and guide pa
   for(const id of ['pasma','trasy','poradnik'])assert.ok(html.includes('id="'+id+'"'));
   assert.ok(!html.includes('class="journey-shortcuts"'),'the hero has one way down, not a second shortcut row');
   assert.match(html,/href="[^"]*#trasy"/);
-  assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="pasma"'),'"Jak to działa" comes right after the hero');
+  // Sections follow the header tabs (Góry, Trasy, Poradnik), so the slider moves left to right.
+  const order=['id="pasma"','id="trasy"','id="mapa"','id="poradnik"','class="section faq"'].map(mark=>html.indexOf(mark));
+  assert.deepEqual([...order].sort((a,b)=>a-b),order,'Góry, Trasy, Ruszaj, then "Jak to działa" next to the FAQ');
   assert.ok(html.indexOf('class="journey-credits"')>html.indexOf('class="section faq"'),'photo credits sit at the end of the page');
   assert.ok(html.includes('href="'+prefix+'/trasy/"'));
   assert.ok(html.includes('href="'+prefix+'/poradnik/mapy/"'));
@@ -87,7 +89,7 @@ test('section navigation follows scrolling in both directions, including reduced
 test('guide precedes the planner promotion and all nine compact summaries are localized',()=>{
  const pages=sitePages();
  for(const prefix of ['', '/en', '/de']){
-  const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')<html.indexOf('id="mapa"'));
+  const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')>html.indexOf('id="mapa"'));
   assert.equal((html.match(/class="region-description-short"/g)||[]).length,9);
   if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
  }

@@ -4,7 +4,7 @@ import {indexAtDistance,profilePlotIndices,formatDuration} from '../src/routePro
 import {plannerFixture,tick} from './plannerFixture.mjs';
 function viewFixture(options){
  const elements=new Map();class Element{
-  constructor(){this.children=[];this.listeners=new Map();this.attributes={};this.value='';this.hidden=false;this.disabled=false;}
+  constructor(){this.children=[];this.listeners=new Map();this.attributes={};this.value='';this.hidden=false;this.disabled=false;this.dataset={};const classes=new Set();this.classes=classes;this.classList={add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)};}
   querySelector(k){if(!elements.has(k))elements.set(k,new Element());return elements.get(k);}
   append(...items){this.children.push(...items);}replaceChildren(){this.children=[];}
   setAttribute(k,v){this.attributes[k]=v;}removeAttribute(k){delete this.attributes[k];}remove(){}
@@ -37,4 +37,14 @@ test('failed heights leave the route playable and retry fills profile and GPX',a
  assert.equal(view.el('[data-retry]').hidden,false);assert.equal(f.el('plan-use').disabled,false);
  view.el('[data-retry]').onclick();await tick();await tick();assert.equal(view.el('[data-chart]').hidden,false);assert.equal(view.el('[data-min]').textContent,'500 m');
  f.el('plan-export').click();assert.match(await f.blob().text(),/<ele>500.0<\/ele>/);
+});
+
+test('a new profile draws itself when it is first seen, and only once',async()=>{
+ let view;const f=plannerFixture({terrain:true,sampleTerrain:async(_p,cs)=>cs.map((p,i)=>({...p,height:100+i*100})),profileInstaller:options=>{view=viewFixture(options);return view.ui;}});
+ await f.add([15.3,50.9],'Stóg','start');await f.add([15.31,50.9],'Cel','end');await tick();
+ const svg=view.el('[data-svg]'),details=view.el('.profile-details');
+ assert.equal(svg.dataset.fresh,'1','drawn later, when the collapsed details are opened');assert.equal(svg.classes.has('is-drawing'),false);
+ details.open=true;details.event('toggle');
+ assert.equal(svg.classes.has('is-drawing'),true);assert.equal(svg.dataset.fresh,undefined);
+ assert.match(svg.innerHTML,/class="profile-line" pathLength="1"/);
 });
