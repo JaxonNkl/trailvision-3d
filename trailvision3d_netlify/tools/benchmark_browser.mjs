@@ -28,7 +28,7 @@ const reports=[];
 // Bytes and requests that finished before a startup milestone, grouped by kind.
 function before(resources,ms){
  const done=resources.filter(r=>r.end<=ms),group={};
- for(const r of done){const kind=r.domain.endsWith('cesium.com')?'cesium-ion':/\/assets\/.*\.js$/.test(r.path)?'app-js':/\/cesiumStatic\//.test(r.path)?'cesium-static':/\/data\//.test(r.path)?'app-data':'other';group[kind]??={requests:0,transfer:0};group[kind].requests++;group[kind].transfer+=r.transfer;}
+ for(const r of done){const kind=r.domain.endsWith('cesium.com')?'cesium-ion':/\/assets\/.*\.js$/.test(r.path)?'app-js':/\/(cesiumStatic|cesium-[0-9.]+)\//.test(r.path)?'cesium-static':/\/data\//.test(r.path)?'app-data':'other';group[kind]??={requests:0,transfer:0};group[kind].requests++;group[kind].transfer+=r.transfer;}
  return {requests:done.length,transfer:done.reduce((s,r)=>s+r.transfer,0),group};
 }
 try{

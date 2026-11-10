@@ -20,7 +20,7 @@ test('home and route catalogue keep complete, localized, directly linked content
    const header=html.slice(html.indexOf('<header'),html.indexOf('</header>'));
    for(const section of ['pasma','trasy','poradnik'])assert.ok(header.includes('href="'+prefix+'/#'+section+'"'));
    assert.match(html,/CC BY-SA 4.0/);
-   assert.doesNotMatch(html,/<canvas|cesiumStatic|src\/bootstrap|assets\/main-|journey-trace/);
+   assert.doesNotMatch(html,/<canvas|cesiumStatic|\/cesium-[0-9]|src\/bootstrap|assets\/main-|journey-trace/);
   }
   const home=pages.get(prefix+'/');
   for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
