@@ -99,7 +99,7 @@ card.id = "poi-card";
 card.hidden = true;
 card.setAttribute("aria-label", "Szczegóły obiektu");
 card.innerHTML =
-  '<button id="poi-cl="Zamknij szczegóły obiektu">×</button><span class="eyebrow" id="poi-category"></span><h2 id="poi-name"></h2><p id="poi-elevation"></p><p id="poi-source"></p><p id="poi-hut-status" hidden></p><button id="poi-focus">Pokaż z bliska</button><div class="plan-object-actions"><button id="poi-plan-start">Ustaw start</button><button id="poi-plan-via">Dodaj punkt pośredni</button><button id="poi-plan-end">Ustaw cel</button></div><div id="model-adjust" hidden><details><summary>Dopasowanie modelu</summary><label for="model-heading">Obrót <output id="heading-value"></output></label><input id="model-heading" type="range" min="-180" max="180" step="1"><label for="model-height">Wysokość nad terenem <output id="height-value"></output></label><input id="model-height" type="range" min="-10" max="15" step="0.1"><label for="model-scale">Skala <output id="scale-value"></output></label><input id="model-scale" type="range" min="0.5" max="1.5" step="0.01"><button id="model-defaults">Przywróć ustawienia</button><small>Ustawienia zapisują się w tej przeglądarce. Wysokość i obrót wymagają wizualnego dopasowania do terenu.</small></details></div>';
+  '<button id="poi-close" aria-label="Zamknij szczegóły obiektu">×</button><span class="eyebrow" id="poi-category"></span><h2 id="poi-name"></h2><p id="poi-elevation"></p><p id="poi-source"></p><p id="poi-hut-status" hidden></p><button id="poi-focus">Pokaż z bliska</button><div class="plan-object-actions"><button id="poi-plan-start">Ustaw start</button><button id="poi-plan-via">Dodaj punkt pośredni</button><button id="poi-plan-end">Ustaw cel</button></div><div id="model-adjust" hidden><details><summary>Dopasowanie modelu</summary><label for="model-heading">Obrót <output id="heading-value"></output></label><input id="model-heading" type="range" min="-180" max="180" step="1"><label for="model-height">Wysokość nad terenem <output id="height-value"></output></label><input id="model-height" type="range" min="-10" max="15" step="0.1"><label for="model-scale">Skala <output id="scale-value"></output></label><input id="model-scale" type="range" min="0.5" max="1.5" step="0.01"><button id="model-defaults">Przywróć ustawienia</button><small>Ustawienia zapisują się w tej przeglądarce. Wysokość i obrót wymagają wizualnego dopasowania do terenu.</small></details></div>';
 app.append(card);
 const search = document.createElement("div");
 search.className = "object-search";
@@ -710,7 +710,7 @@ function overlaysEnabled() {
 const orientationEntities: {entity:Cesium.Entity;name:string;id:number;kind:string;lon:number;lat:number}[]=[];
 const orientationIds=new Set<number>();
 function addOrientationTowns(){
-  for(const town of orientationTowns(orientationPlaces){
+  for(const town of orientationTowns(orientationPlaces)){
     orientationIds.add(town.id);
     const entity=viewer.entities.add({name:town.name,position:Cesium.Cartesian3.fromDegrees(town.lon,town.lat),show:false,label:{
       show:false,text:town.name,font:town.kind==="village"?MAP_LABEL_SMALL_FONT:MAP_LABEL_EMPHASIS_FONT,fillColor:Cesium.Color.fromCssColorString("#f3f0e8"),
@@ -1800,7 +1800,7 @@ async function buildOsmFeatures() {
                 12000,
               ),
               pixelOffset: new Cesium.Cartesian2(0, -22),
-              hightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+              heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
               disableDepthTestDistance: Number.POSITIVE_INFINITY,
             },
             show: false,
