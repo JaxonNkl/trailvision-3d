@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createTranslator} from '../src/i18n/core.mjs';
 import {languageFromUrl} from '../src/i18n/runtime.mjs';
-import {localizeSource} from '../tools/localize_source.mjs';
+import {localizeSource,localizationPlugin} from '../tools/localize_source.mjs';
 import {sitePages,ORIGIN} from '../site/render.mjs';
 const messages=JSON.parse(readFileSync(new URL('../src/i18n/messages.json',import.meta.url)));
 test('every translated message retains its interpolation slots in both languages',()=>{
@@ -86,4 +86,9 @@ test('live weather distinguishes translated station observations from model fore
   Function('document','refresh','button','t',output)({getElementById:id=>({addEventListener:()=>lookups.push(id)})},()=>{},{},t);
   assert.deepEqual(lookups,['plan-start-input','plan-end-input','plan-via-input','plan-edit-input']);
  }
+});
+
+test('planning search categories stay canonical across languages for deduplication',()=>{
+ const source=readFileSync(new URL('../src/planningCatalog.mjs',import.meta.url),'utf8');
+ assert.equal(localizationPlugin().transform(source,'/app/src/planningCatalog.mjs'),undefined);
 });

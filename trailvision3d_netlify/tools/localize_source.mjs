@@ -41,4 +41,4 @@ export function localizeSource(code,filename){
  return {code:count?'import {t as __tvT,tt as __tvTT,currentLocale as __tvLocale} from "/src/i18n/runtime.mjs";\n'+output:code,count};
 }
 /** @returns {import("vite").Plugin} */
-export function localizationPlugin(){return {name:'trailvision-source-messages',enforce:'pre',transform(code,id){if(!/\/src\/.*\.(?:ts|mjs)$/.test(id)||id.includes('/i18n/')||/regionCatalog|routingWorker/.test(id))return;const result=localizeSource(code,id);return result.count?{code:result.code,map:null}:undefined;}};}
+export function localizationPlugin(){return {name:'trailvision-source-messages',enforce:'pre',transform(code,id){if(!/\/src\/.*\.(?:ts|mjs)$/.test(id)||id.includes('/i18n/')||/regionCatalog|planningCatalog|routingWorker/.test(id))return;const result=localizeSource(code,id);return result.count?{code:result.code,map:null}:undefined;}};}
