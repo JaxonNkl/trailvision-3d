@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "images": {
+    "karkonosze": {
+      "source": "kotly-valley-2560.webp",
+      "files": [
+        {
+          "filename": "karkonosze-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 38370,
+          "sha256": "80b388f6dc8e297154e52d49cd67fd09bf2a2ea856e7a254bdb7c98cacc0292c"
+        },
+        {
+          "filename": "karkonosze-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 150026,
+          "sha256": "cd9da7eb4b4491d92f07c3641d917d1dc27fc37ec0d675a0895c03a97e51b5cc"
+        },
+        {
+          "filename": "karkonosze-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 233606,
+          "sha256": "d965162b1feb22b77ab73cc81b84e8846aeb12a864b2f4af1ec24b6a7b50d47e"
+        }
+      ]
+    },
+    "izery": {
+      "source": "izery-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "izery-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 18826,
+          "sha256": "cf786b31d4708e5ed5fcf6ea754dc85866890209cd93c53d6f42d71c884def0d"
+        },
+        {
+          "filename": "izery-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 69492,
+          "sha256": "937a03bb61888e2b14dbd46618a1bb9059caaeb8e27fbd21a6d55966975abe41"
+        },
+        {
+          "filename": "izery-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 103044,
+          "sha256": "d19c0ca22b07a2b577081795c15b91feddd0622879e2886e913bc150705558cf"
+        }
+      ]
+    },
+    "rudawy-janowickie": {
+      "source": "rudawy-janowickie-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "rudawy-janowickie-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 24158,
+          "sha256": "4a9cfc1da329448913e7f4a0e29715240a83ce4270485d6911e9665b12124e48"
+        },
+        {
+          "filename": "rudawy-janowickie-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 82020,
+          "sha256": "3512132221f451e179e88d1c958a28e79601494d0a225a5dc1d5a48760f93b1b"
+        },
+        {
+          "filename": "rudawy-janowickie-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 99842,
+          "sha256": "bc1dc17e3bd7e43ae4bfe201730088517c6648a0edb8f7314a4f9f9b19ceb0ca"
+        }
+      ]
+    },
+    "gory-sowie": {
+      "source": "gory-sowie-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "gory-sowie-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 30572,
+          "sha256": "c7faa1a6751a6b26dcd0f615f8305c4651c20d33bd4f5bc66fed70e8562ea229"
+        },
+        {
+          "filename": "gory-sowie-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 104362,
+          "sha256": "719dbde4a88cd17bad7e06f70056f83eaebc95e61310a48fb65a43b8c9973078"
+        },
+        {
+          "filename": "gory-sowie-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 151172,
+          "sha256": "fc5ea9b1edebb1eea7089059d90eaec721c0364ab13620fa4ffcaaa08eaf5e7c"
+        }
+      ]
+    },
+    "gory-stolowe": {
+      "source": "gory-stolowe-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "gory-stolowe-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 32202,
+          "sha256": "7fc1167de73c9774a6a87f4804bfe611b38cdacc0a631bfcb5ac0fc30acd72b8"
+        },
+        {
+          "filename": "gory-stolowe-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 114580,
+          "sha256": "6e8ddb04308c70092ab6dd2f8e5078967a411626e3fe769df71e60f2a572a154"
+        },
+        {
+          "filename": "gory-stolowe-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 160748,
+          "sha256": "c45a7efebc8cb06f41dba2ef6c360796aac9e85880c17af8457d930a6fb8a183"
+        }
+      ]
+    },
+    "masyw-snieznika": {
+      "source": "masyw-snieznika-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "masyw-snieznika-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 10296,
+          "sha256": "d70ae85b1fd01ab91c690a98bcac20ad62b1168628243b11d56bf7b20ba53ea7"
+        },
+        {
+          "filename": "masyw-snieznika-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 36144,
+          "sha256": "0afeaed811681a62f4abba185ef8b6b94f48130df219e6efe698fa3e109e8e86"
+        },
+        {
+          "filename": "masyw-snieznika-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 52580,
+          "sha256": "b737da3b6c9255c3b0d18ff7453e292399d4d84e431e9d77020b22c9e3b8c0a3"
+        }
+      ]
+    },
+    "tatry": {
+      "source": "tatry-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "tatry-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 25060,
+          "sha256": "9d21f2c3f3cb5890edc33a716a5872353b30bdde177f6262672d011d4fadb965"
+        },
+        {
+          "filename": "tatry-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 91500,
+          "sha256": "6da313b11227d0623d5aa10bdc204ce6604baba6e7ccca6d6cea57715064e1c9"
+        },
+        {
+          "filename": "tatry-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 122808,
+          "sha256": "3a395674efdaf19192e003d166093e0d42e3357b3f6c4316164e70c038f7445f"
+        }
+      ]
+    },
+    "bieszczady": {
+      "source": "bieszczady-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "bieszczady-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 14290,
+          "sha256": "f59f17a90068e32c078675601f9d1bc50ccc6d2505bdc1fcdbe654b08319e804"
+        },
+        {
+          "filename": "bieszczady-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 46726,
+          "sha256": "6f65663336ec85a9af073ea8f3efc3470d86c38a8fbc39fc230d337dc739c9af"
+        },
+        {
+          "filename": "bieszczady-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 63676,
+          "sha256": "05cb1407bd6a4e0173894d63850cac581748fe9f41bddc48a19e83d40a4c41a4"
+        }
+      ]
+    },
+    "swiss-alps": {
+      "source": "swiss-alps-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "swiss-alps-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 21956,
+          "sha256": "f0e53e664abaf2b68bccf34b9c4b3c6e34fe6e4007bff431427de7dc3ad62f9c"
+        },
+        {
+          "filename": "swiss-alps-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 78242,
+          "sha256": "e1d2a7f7842937130b8bc6677d64f7e52244fffa8ee0da63303c83f6f05bd524"
+        },
+        {
+          "filename": "swiss-alps-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 103902,
+          "sha256": "ae3b95e423aef593d087d782b90741e999fbb5bb07a5fb4797fc3ce76d5780f9"
+        }
+      ]
+    }
+  }
+}

@@ -18,7 +18,7 @@ test('the planner keeps the panel in step with the route and the place catalogue
  assert.match(planner,/routeFactsUi\?\.update\(result,points\.map\(p=>p\.name\),options\.places\?\.\(\)\?\?\[\]\)/);
  assert.match(planner,/select:showRoutePoint,/,'the profile and the panel share one way of showing a point');
  assert.match(planner,/for \(const mark of kilometreMarks\(result\.points\)\)/);
- assert.match(read('main.ts'),/places:\(\)=>\[\.\.\.new Set\(objectInfo\.values\(\)\)\]/);
+ assert.match(read('main.ts'),/places:\(\)=>\[\.\.\.planningSearch,\.\.\.new Set\(objectInfo\.values\(\)\)\]/);
 });
 
 test('the profile label does not print NaN before heights arrive',()=>{

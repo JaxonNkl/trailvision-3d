@@ -43,10 +43,12 @@ test('route framing in the planner follows the flat or tilted view',()=>{
  assert.match(read('planner.ts'),/\.\.\.\(options\.pitch\?\{pitch:options\.pitch\(\)\}:\{\}\)/);
 });
 
-test('the flat opening map is shown without waiting for 3D terrain, which loads right after',()=>{
- assert.match(main,/const flatStart=!mapTilted&&workspaceMode!=="playback";\n\s*void Promise\.allSettled\(\[imageryStartup,flatStart\?Promise\.resolve\(\):activateTerrain\(\)\]\)/);
+test('the flat map leaves terrain idle until a 3D view or preview is requested',()=>{
+ assert.match(main,/const flatStart=!mapTilted&&workspaceMode!=="playback";\n\s*void Promise\.allSettled\(\[imageryStartup,flatStart\?Promise\.resolve\(\):ensureTerrain\(\)\]\)/);
  const reveal=main.slice(main.indexOf('app.dataset.mapReadyMs='),main.indexOf('removeStartup();',main.indexOf('app.dataset.mapReadyMs=')));
- assert.match(reveal,/if\(flatStart\)void activateTerrain\(\)/,'terrain still loads, once the map is visible');
+ assert.doesNotMatch(reveal,/activateTerrain|ensureTerrain/,'a flat view does not switch the terrain provider in the background');
+ assert.match(main,/if\(tilted\)void ensureTerrain\(\)/,'button and manual tilt can request terrain');
+ assert.match(main,/if\(next==="playback"\)void ensureTerrain\(\)/,'a route preview also requests terrain');
 });
 
 test('parent tiles wait until the map is shown; the screen pixel ratio picks the tourist tiles',()=>{

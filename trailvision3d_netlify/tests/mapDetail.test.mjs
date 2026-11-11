@@ -23,7 +23,7 @@ test('the map applies the detail setting on tilt, mode and terrain changes, and 
  const main=fs.readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
  assert.match(main,/globeScreenSpaceError\(\{tilted:mapTilted\|\|workspaceMode==="playback",mobile:/);
  assert.match(main,/function refreshTiltButtons\(\)\{\n  applyMapDetail\(\);/);
- assert.match(main,/onMode:next=>\{workspaceMode=next;refreshCameraReturn\(\);applyMapDetail\(\);/);
+ assert.match(main,/onMode:next=>\{workspaceMode=next;if\(next==="playback"\)void ensureTerrain\(\);refreshCameraReturn\(\);applyMapDetail\(\);/);
  assert.doesNotMatch(main,/globe\.maximumScreenSpaceError=matchMedia/);
  assert.match(main,/desktop=matchMedia\('\(pointer:fine\) and \(min-width:701px\)'\)\.matches;[\s\S]{0,200}desktop\?DESKTOP_PIXEL_BUDGET:MAP_PIXEL_BUDGET/);
 });

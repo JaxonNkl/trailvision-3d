@@ -36,3 +36,5 @@ __pycache__/
 /public/data/tatry/
 /public/data/bieszczady/
 /regional-sources/*.json.gz
+# Small search indexes are rebuilt from the versioned catalogues.
+public/data/**/planning-places.json
