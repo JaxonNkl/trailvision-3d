@@ -17,6 +17,10 @@ export function localizeSource(code,filename){
 
     if(ts.isPropertyAssignment(node.parent)&&node.parent.name===node)return node;
     if(node.text.length<2)return node;
+    // Lowercase ASCII tokens are program values (roles, states, storage keys),
+    // even when the dictionary also contains the same word as visible copy.
+    // Display text can still use explicit t() or the DOM translation observer.
+    if(/^[a-z][a-z0-9_-]*$/.test(node.text))return node;
     if(messages[node.text]?.every(value=>value===node.text))return node;
     if(node.text==='pl-PL'){count++;return f.createCallExpression(f.createIdentifier('__tvLocale'),undefined,[]);}
     if(!known(node.text)&&!naturalText(node.text))return node;

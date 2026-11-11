@@ -23,3 +23,11 @@ Płaska mapa nie uruchamia providera DEM po mapReady. Wczytanie następuje po pr
 Planowanie i profil korzystają nadal ze zweryfikowanych wysokości grafu; nie trzeba pobierać kafelków 3D, aby obliczyć trasę. Poprawka przeciągania linii przed załadowaniem DEM pozostaje. Nie zmieniono formatu zapisów, PWA, dostawców map ani ich atrybucji.
 
 Testy regresji obejmują odraczanie zdjęć, fallback bez obserwatora, kompletne strony PL/EN/DE, hashe/budżety obrazów, przygotowanie indeksów wszystkich polskich regionów, wyszukiwanie bez Entity i niewłaściwe dane. Kontrole integracji zachowują start płaski i aktywację terenu dla widoków 3D. Wyniki przeglądarkowe i CI należy raportować z faktycznie wykonanego przebiegu; sam build nie potwierdza FPS ani działania fizycznego iPhone’a.
+
+## Pomiar podglądu f8d7e49
+
+Izolowany profil Brave 390×844/DPR3, bez ograniczenia CPU/sieci, pojedynczy przebieg: na wejściu strona pobrała tylko zdjęcie główne, bez dziewięciu zdjęć kart (około 2,90 MB mniej niż baza). Płaska mapa: 41 żądań Mapy.com / 41 unikalnych URL-i, zero żądań .terrain; baza miała 82 / 41 i 41 plików terenu. Liczba żądań nie jest pomiarem bajtów na łączu ani naliczeń dostawcy.
+
+mapReady: 1944 ms vs 2210 ms; searchReady: 752 ms, dekoracyjny katalog: 2883 ms. To pojedyncza obserwacja laboratoryjna, nie gwarancja przyspieszenia ani test fizycznego telefonu. Brak pomiaru FPS i Core Web Vitals. Trasa Karpacz–Szrenica została wyznaczona przed aktywacją DEM; przycisk podglądu uruchomił rzeczywisty teren 3D.
+
+Kontrola DE wykryła także istniejącą kolizję tłumaczenia słowa start z wewnętrzną rolą pola formularza. Transformacja źródła zachowuje teraz małe tokeny ASCII; teksty widoczne nadal tłumaczą jawne t() i obserwator DOM. Test regresji wykonuje wiązanie pól we wszystkich trzech językach, zachowując te same identyfikatory DOM.
