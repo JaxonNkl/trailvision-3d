@@ -17,6 +17,10 @@ export function localizeSource(code,filename){
 
     if(ts.isPropertyAssignment(node.parent)&&node.parent.name===node)return node;
     if(node.text.length<2)return node;
+    // Lowercase ASCII tokens are program values (roles, states, storage keys),
+    // even when the dictionary also contains the same word as visible copy.
+    // Display text can still use explicit t() or the DOM translation observer.
+    if(/^[a-z][a-z0-9_-]*$/.test(node.text))return node;
     if(messages[node.text]?.every(value=>value===node.text))return node;
     if(node.text==='pl-PL'){count++;return f.createCallExpression(f.createIdentifier('__tvLocale'),undefined,[]);}
     if(!known(node.text)&&!naturalText(node.text))return node;
@@ -37,4 +41,4 @@ export function localizeSource(code,filename){
  return {code:count?'import {t as __tvT,tt as __tvTT,currentLocale as __tvLocale} from "/src/i18n/runtime.mjs";\n'+output:code,count};
 }
 /** @returns {import("vite").Plugin} */
-export function localizationPlugin(){return {name:'trailvision-source-messages',enforce:'pre',transform(code,id){if(!/\/src\/.*\.(?:ts|mjs)$/.test(id)||id.includes('/i18n/')||/regionCatalog|routingWorker/.test(id))return;const result=localizeSource(code,id);return result.count?{code:result.code,map:null}:undefined;}};}
+export function localizationPlugin(){return {name:'trailvision-source-messages',enforce:'pre',transform(code,id){if(!/\/src\/.*\.(?:ts|mjs)$/.test(id)||id.includes('/i18n/')||/regionCatalog|planningCatalog|routingWorker/.test(id))return;const result=localizeSource(code,id);return result.count?{code:result.code,map:null}:undefined;}};}

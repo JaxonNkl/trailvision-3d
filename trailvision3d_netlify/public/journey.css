@@ -20,7 +20,7 @@
 .scenic-journey .section-heading>p{color:#e1e8e2;max-width:560px;margin-top:16px;font-size:16px;line-height:1.6}
 .journey-regions{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .journey-region{grid-column:span 2;min-height:330px;padding:0!important;background:#192b23!important;border-color:#d5e6cd4d!important;isolation:isolate}
-.journey-region>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s ease;opacity:.8}
+.journey-region>img,.journey-region>noscript>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s ease;opacity:.8}
 .journey-region::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b1915fc,#0b1915a6 52%,#0b191514)}
 .journey-region:hover>img{transform:scale(1.025)}
 .journey-region-copy{display:flex;flex-direction:column;justify-content:flex-end;min-height:inherit;padding:28px}
@@ -99,7 +99,7 @@
 @media(max-width:360px){.scenic-journey .hero-copy{padding-top:32px}}
 @media(prefers-reduced-motion:reduce){
  .journey-atmosphere,.motion-ready .journey-reveal{transform:none!important;transition:none!important;opacity:1}
- .journey-region>img{transition:none}.journey-region:hover>img{transform:none}
+ .journey-region>img,.journey-region>noscript>img{transition:none}.journey-region:hover>img{transform:none}
 }
 /* Compact choice cards keep the guide within reach on phones. */
 .journey-region .region-description-short{display:none}

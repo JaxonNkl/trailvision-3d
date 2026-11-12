@@ -6622,5 +6622,9 @@
   "Skopiowano": [
     "Copied",
     "Kopiert"
+  ],
+  "Teren 3D wczytamy po wybraniu widoku 3D.": [
+    "3D terrain loads when you choose the 3D view.",
+    "Das 3D-Gelände wird beim Wechsel zur 3D-Ansicht geladen."
   ]
 }

@@ -53,6 +53,7 @@ import {deferSkyBox} from './deferredSkyBox.mjs';
 import { installPlaybackSave } from "./playbackSave";
 import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
+import { planningPlaces, readPlanningCatalog } from "./planningCatalog.mjs";
 import {createPlaybackProfile} from "./playbackProfile.mjs";
 import {APP_VERSION} from "./appVersion.mjs";
 import {advanceCameraHeading,cameraLookAhead,cameraGroundHeight} from './cameraMotion.mjs';
@@ -779,6 +780,7 @@ function refreshTiltButtons(){
 }
 function setMapTilt(tilted:boolean){
   mapTilted=tilted;refreshTiltButtons();
+  if(tilted)void ensureTerrain();
   if(!viewer||(workspaceMode==="playback"&&!freeCamera&&playing))return;
   const target=mapCenterOnGround();if(!target)return;
   const range=Cesium.Cartesian3.distance(viewer.camera.positionWC,target);
@@ -926,6 +928,28 @@ type ObjectInfo = {
 };
 const objectInfo = new Map<Cesium.Entity, ObjectInfo>();
 let searchCatalogReady=false;
+let planningSearch:ReturnType<typeof planningPlaces>=[];
+let planningSearchRequest:Promise<void>|undefined;
+function loadPlanningSearch(){
+ if(!regionalAssets||planningSearchRequest)return planningSearchRequest;
+ app.dataset.searchStartMs=String(Math.round(performance.now()));
+ planningSearchRequest=(async()=>{
+  if(isSwiss)planningSearch=planningPlaces(regionalAssets.catalog||{});
+  else{
+   const response=await fetch(ACTIVE_REGION.dataPath+'planning-places.json');
+   if(!response.ok)throw Error('Planning search unavailable');
+   const data=await response.json();
+   if(data.regionId!==ACTIVE_REGION.id)throw Error('Planning search region mismatch');
+   planningSearch=readPlanningCatalog(data);
+  }
+  searchCatalogReady=true;app.dataset.searchReadyMs=String(Math.round(performance.now()));
+  document.dispatchEvent(new Event('atlas:places-ready'));
+ })().catch(()=>{
+  // The existing entity catalogue still supplies names if this small index fails.
+  planningSearchRequest=undefined;
+ });
+ return planningSearchRequest;
+}
 let searchRefreshTimer:ReturnType<typeof setTimeout>|undefined;
 let selectedObject: ObjectInfo | undefined;
 const modelDefaults = { heading: 0, height: 0, scale: 1 };
@@ -1856,10 +1880,16 @@ async function activateTerrain(){
   })().finally(()=>{terrainRequest=undefined;(el("terrain-retry") as HTMLButtonElement).disabled=!isSwiss&&!Cesium.Ion.defaultAccessToken;});
   return terrainRequest;
 }
+async function ensureTerrain(){
+ if(!viewer||terrainReady)return;
+ await activateTerrain();
+ if(terrainReady)app.dataset.terrainReadyMs=String(Math.round(performance.now()));
+}
 el("terrain-retry").onclick=()=>void activateTerrain();
 async function start() {
   try {
     const assets=await loadRegionAssets(ACTIVE_REGION.id);regionalAssets=assets;
+    void loadPlanningSearch();
     trailDisplayManifest=assets.trail;surfaceDisplayManifest=assets.surface;orientationPlaces=assets.orientation;
     if(ACTIVE_REGION.id!==DEFAULT_REGION_ID)places.length=0;
     const terrain = new Cesium.EllipsoidTerrainProvider();
@@ -1952,7 +1982,7 @@ async function start() {
       if(!tiltGesture)return;tiltGesture=false;
       if(workspaceMode==="playback"&&!freeCamera)return;
       const tilted=Cesium.Math.toDegrees(viewer.camera.pitch)>-75;
-      if(tilted!==mapTilted){mapTilted=tilted;refreshTiltButtons();}
+      if(tilted!==mapTilted){mapTilted=tilted;refreshTiltButtons();if(tilted)void ensureTerrain();}
     });
     refreshTiltButtons();
     const ctrl = viewer.scene.screenSpaceCameraController;
@@ -2057,7 +2087,8 @@ async function start() {
     // The map opens flat, seen from above, where 3D relief adds nothing to the first
     // picture: reveal it as soon as the map tiles are in and fetch the terrain right after.
     const flatStart=!mapTilted&&workspaceMode!=="playback";
-    void Promise.allSettled([imageryStartup,flatStart?Promise.resolve():activateTerrain()]).then(()=>{resourcesSettled=true;});
+    void Promise.allSettled([imageryStartup,flatStart?Promise.resolve():ensureTerrain()]).then(()=>{resourcesSettled=true;});
+    if(flatStart)setTerrainStatus(t("Teren 3D wczytamy po wybraniu widoku 3D."));
     const startupPulse=createStartupRenderPulse({requestRender:()=>viewer.scene.requestRender()});
     const removeStartup=viewer.scene.postRender.addEventListener(()=>{
       if(!openingRoute.canReveal()||!startup.update({resourcesSettled,tilesLoaded:viewer.scene.globe.tilesLoaded})){startupPulse.schedule();return;}
@@ -2067,7 +2098,6 @@ async function start() {
       el("map-loading").hidden=true;
       app.dataset.mapReadyMs=String(Math.round(performance.now()));
       viewer.scene.globe.preloadAncestors=true;
-      if(flatStart)void activateTerrain()?.then(()=>{if(terrainReady)app.dataset.terrainReadyMs=String(Math.round(performance.now()));});
       if((el("osm-trails") as HTMLInputElement).checked)showOsmGroup("trails",true);
       setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(loadCatalog,{timeout:1200});else loadCatalog();},250);
       removeStartup();
@@ -2335,7 +2365,7 @@ async function openSavedExpedition(record:any){
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
   pitch:()=>Cesium.Math.toRadians(mapTilted?-60:FLAT_PITCH),
-  places:()=>[...new Set(objectInfo.values())].map(({name,lat,lon,category})=>({name,lat,lon,category})),
+  places:()=>[...planningSearch,...new Set(objectInfo.values())].map(({name,lat,lon,category})=>({name,lat,lon,category})),
   expedition:openSavedExpedition,
   openGpx:(record:any)=>{
     const points=record.track.points.map((p:number[])=>[...p]) as Pt[];
@@ -2348,7 +2378,7 @@ const planner = createPlanner({
   },
   changed:()=>document.dispatchEvent(new Event("atlas:plan-changed")),
   searchReady:()=>searchCatalogReady,
-  search:(query,near)=>searchPlaces([...new Set(objectInfo.values())],query,6,{near}).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
+  search:(query,near)=>searchPlaces([...planningSearch,...new Set(objectInfo.values())],query,6,{near}).map((info:ObjectInfo)=>({name:info.name,point:[info.lon,info.lat],detail:describePlace(info,orientationPlaces,t)})),
   viewer: () => viewer,
   fitSpace:()=>atlasUi?.fitSpace(),
   terrain: () => terrainReady,
@@ -2377,7 +2407,7 @@ for (const [id, role] of [
       el("poi-card").hidden = true;
     }
   };
-atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;refreshCameraReturn();applyMapDetail();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
+atlasUi=initAtlasUi({region:()=>returnToOpeningView(),beforePlayback:()=>{if(workspaceMode==="plan" && planner.hasPoints()){if(!planner.play())atlasUi.setMode("plan");return true;}return false;},pause:()=>{playing=false;el("play").textContent="▶ Odtwórz";if(viewer)releaseCamera();},stopPicking:planner.pausePicking,fit:planner.fit,overview:selectOverviewCamera,zoom:direction=>{if(!viewer)return;releaseCamera();const p=viewer.camera.positionCartographic,ground=viewer.scene.globe.getHeight(p)??0;viewer.camera.zoomIn(mobileZoomStep(Math.max(0,p.height-ground),direction));viewer.scene.requestRender();},locate:()=>new Promise<void>((resolve,reject)=>{if(!viewer||!navigator.geolocation){reject(Error(t('Lokalizacja jest niedostępna.')));return;}navigator.geolocation.getCurrentPosition(position=>{if(!viewer){resolve();return;}releaseCamera();viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(position.coords.longitude,position.coords.latitude,mobileLocationHeight(viewer.scene.globe.getHeight(Cesium.Cartographic.fromDegrees(position.coords.longitude,position.coords.latitude)),position.coords.accuracy)),duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:.7});resolve();},()=>reject(Error(t('Nie udało się ustalić lokalizacji. Sprawdź uprawnienia przeglądarki.'))),{enableHighAccuracy:false,maximumAge:60000,timeout:12000});}),onMode:next=>{workspaceMode=next;if(next==="playback")void ensureTerrain();refreshCameraReturn();applyMapDetail();if(next==="playback" && !routeSegments.length)drawRoute();for(const entity of [...routeSegments,startMarker,finishMarker,walker])if(entity)entity.show=next==="playback" && activeRoute!==null;if(next==="plan"||(next==="discover"&&matchMedia("(max-width:700px)").matches))planner.refresh();else planner.hide();}});
 const playbackSave=installPlaybackSave(el('route-summary'));
 const playbackRestrictionsMount=document.createElement('section');playbackRestrictionsMount.id='gpx-restrictions-mount';playbackRestrictionsMount.hidden=true;document.querySelector('.route-controls')!.append(playbackRestrictionsMount);
 const playbackRestrictions=isSwiss?undefined:installRestrictions(playbackRestrictionsMount,{points:()=>activeRoute==='gpx'?pts.map(p=>[p[0],p[1]]):undefined,viewer:()=>viewer,gpx:true});
