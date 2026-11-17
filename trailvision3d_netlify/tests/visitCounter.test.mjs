@@ -4,12 +4,16 @@ import {onRequestGet,onRequestPost} from '../functions/api/visits.js';
 
 function makeContext(initial=0){
  let total=initial;
- const env={VISITS_DB:{prepare(sql){return {bind(){return this;},async first(){
+ const daily=new Map();
+ const env={VISITS_DB:{prepare(sql){let args=[];return {bind(...a){args=a;return this;},async first(){
   if(sql.startsWith('SELECT'))return total?{total}:null;
-  if(sql.startsWith('INSERT'))return {total:++total};
+  if(sql.startsWith('INSERT INTO site_visit_counter'))return {total:++total};
+  throw Error('Unexpected SQL');
+ },async run(){
+  if(sql.startsWith('INSERT INTO site_visit_daily')){daily.set(args[0],(daily.get(args[0])||0)+1);return {success:true};}
   throw Error('Unexpected SQL');
  }}}}};
- return {context:{env},count:()=>total};
+ return {context:{env},count:()=>total,daily};
 }
 
 test('visit count fails safely while the D1 binding is missing',async()=>{
@@ -29,6 +33,22 @@ test('visit count returns aggregate and increments atomically through D1',async(
 
 // The browser script with a working counter: writing the number is itself a DOM
 // change, which the script's MutationObserver sees. It must settle, not loop.
+test('each visit also increments today\'s daily tally',async()=>{
+ const {context,daily}=makeContext();
+ await onRequestPost(context);
+ await onRequestPost(context);
+ const today=new Date().toISOString().slice(0,10);
+ assert.equal(daily.get(today),2);
+});
+
+test('a failing daily tally does not break the total',async()=>{
+ const context={env:{VISITS_DB:{prepare(sql){return {bind(){return this;},async first(){
+  if(sql.startsWith('INSERT INTO site_visit_counter'))return {total:5};
+  throw Error('Unexpected SQL');
+ },async run(){throw Error('daily table missing');}}}}}};
+ assert.deepEqual(await (await onRequestPost(context)).json(),{visits:5});
+});
+
 test('the page script paints the count once and does not repaint its own changes',async()=>{
  const {readFileSync}=await import('node:fs');const vm=await import('node:vm');
  const source=readFileSync(new URL('../public/visit-counter.js',import.meta.url),'utf8');
