@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS site_visit_daily (
+  day TEXT PRIMARY KEY,
+  total INTEGER NOT NULL DEFAULT 0 CHECK (total >= 0)
+);
