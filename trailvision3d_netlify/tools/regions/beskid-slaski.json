@@ -1,0 +1,64 @@
+{
+  "id": "beskid-slaski",
+  "name": "Beskid Śląski",
+  "bbox": [
+    18.74,
+    49.54,
+    19.12,
+    49.8
+  ],
+  "status": "preparation-only",
+  "routingVersion": "beskid-slaski-osm-pending-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/czech-republic/moravskoslezsky-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Szczyrk": [
+      19.029,
+      49.7185
+    ],
+    "Skrzyczne": [
+      19.03,
+      49.6847
+    ],
+    "Wisła": [
+      18.862,
+      49.655
+    ],
+    "Barania Góra": [
+      19.0097,
+      49.6114
+    ],
+    "Ustroń": [
+      18.809,
+      49.72
+    ],
+    "Czantoria Wielka": [
+      18.803,
+      49.678
+    ],
+    "Klimczok": [
+      19.0006,
+      49.7625
+    ]
+  },
+  "auditPairs": [
+    [
+      "Szczyrk",
+      "Skrzyczne"
+    ],
+    [
+      "Wisła",
+      "Barania Góra"
+    ],
+    [
+      "Ustroń",
+      "Czantoria Wielka"
+    ],
+    [
+      "Szczyrk",
+      "Klimczok"
+    ]
+  ]
+}

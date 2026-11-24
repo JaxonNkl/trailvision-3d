@@ -1,0 +1,128 @@
+name: TRAILVISION region data
+
+# Builds the verified data package of new mountain ranges from public sources
+# (OSM extracts from Geofabrik, Copernicus GLO-30 heights, EGM2008 geoid) and
+# commits it to the same branch. Runs only on region/** branches when a range
+# config or this workflow changes; never at map startup or during Cloudflare builds.
+on:
+  push:
+    branches: ['region/**']
+    paths:
+      - 'trailvision3d_netlify/tools/regions/*.json'
+      - '.github/workflows/prepare-region.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    name: Przygotowanie danych pasm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      REGIONS: beskid-slaski beskid-zywiecki
+      DEM_TILES: N49_00_E018_00 N49_00_E019_00
+      NOTICE_TILES: N49 E018 i E019
+    defaults:
+      run:
+        working-directory: trailvision3d_netlify
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v7
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: trailvision3d_netlify/.nvmrc
+          cache: npm
+          cache-dependency-path: trailvision3d_netlify/package-lock.json
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Zależności
+        run: |
+          npm ci
+          python -m pip install -r tools/region-preparation-requirements.txt
+      - name: Źródła OSM
+        run: |
+          mkdir -p "$RUNNER_TEMP/inputs"
+          python - <<'EOF' > "$RUNNER_TEMP/urls.txt"
+          import json, os
+          urls = []
+          for region in os.environ['REGIONS'].split():
+              for url in json.load(open(f'tools/regions/{region}.json'))['sources']:
+                  if url not in urls:
+                      urls.append(url)
+          print('\n'.join(urls))
+          EOF
+          while read -r url; do
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/inputs/$(basename "$url")" "$url"
+          done < "$RUNNER_TEMP/urls.txt"
+          ls -la "$RUNNER_TEMP/inputs"
+      - name: Wysokości Copernicus i geoida
+        run: |
+          DEM="$RUNNER_TEMP/dem"; mkdir -p "$DEM"
+          entries=()
+          for tile in $DEM_TILES; do
+            name="Copernicus_DSM_COG_10_${tile}_DEM"
+            url="https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif"
+            curl -fsSL --retry 3 -o "$DEM/${name}.tif" "$url"
+            entries+=("${name}.tif|${url}")
+          done
+          curl -fsSL --retry 3 -o "$DEM/geoid.tif" https://cdn.proj.org/us_nga_egm08_25.tif
+          entries+=("geoid.tif|https://cdn.proj.org/us_nga_egm08_25.tif")
+          printf '%s\n' "${entries[@]}" | python -c '
+          import hashlib, json, os, sys
+          dem = os.environ["RUNNER_TEMP"] + "/dem"
+          out = []
+          for line in sys.stdin.read().split():
+              name, url = line.split("|", 1)
+              path = os.path.join(dem, name)
+              out.append({"file": name, "url": url, "sha256": hashlib.sha256(open(path, "rb").read()).hexdigest(), "bytes": os.path.getsize(path)})
+          json.dump(out, open(os.path.join(dem, "sources.json"), "w"), indent=2)
+          '
+          cat "$DEM/sources.json"
+      - name: Grafy, wysokości i paczki
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/work"; mkdir -p "$T"
+          for id in $REGIONS; do
+            echo "::group::$id"
+            config="tools/regions/$id.json"
+            first=$(python -c "import json;print(json.load(open('$config'))['sources'][0].rsplit('/',1)[1])")
+            stamp=$(python -c "import osmium;print(osmium.io.Reader('$RUNNER_TEMP/inputs/$first', osmium.osm.osm_entity_bits.NOTHING).header().get('osmosis_replication_timestamp'))")
+            day="${stamp:0:10}"
+            python - "$config" "$id-osm-$day-v1" <<'EOF'
+          import json, sys
+          path, version = sys.argv[1], sys.argv[2]
+          config = json.load(open(path))
+          config['routingVersion'] = version
+          open(path, 'w').write(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
+          EOF
+            python tools/prepare_region_osm.py --config "$config" --inputs "$RUNNER_TEMP/inputs" --output "$T/$id-staging"
+            python tools/audit_region_osm.py "$T/$id-staging"
+            python tools/prepare_region_elevations.py "$T/$id-staging" --dem-cache "$RUNNER_TEMP/dem"
+            python tools/export_region_runtime.py "$T/$id-staging" --config "$config" --inputs "$RUNNER_TEMP/inputs" --output "$T/$id-runtime"
+            node tools/build_routing_binary.mjs --staging "$T/$id-runtime" --config "$config"
+            node tools/build_trail_display.mjs --staging "$T/$id-runtime" --config "$config"
+            node tools/build_surface_display.mjs --staging "$T/$id-runtime" --config "$config"
+            sed -e "s/kafle N50 E016 i E017/kafle ${NOTICE_TILES}/" -e "s/Pobrano 2026-10-26/Pobrano $(date -u +%F)/" tools/regions/NOTICE-template.txt > "$T/$id-runtime/NOTICE.txt"
+            rm -rf "prepared-regions/$id"
+            node tools/region_candidate.mjs "$T/$id-runtime" "prepared-regions/$id" "$config"
+            cp "$T/$id-staging/source-manifest.json" "tools/regions/$id-sources-$day.json"
+            cp "$T/$id-staging/connectivity-audit.json" "tools/regions/$id-audit-$day.json"
+            cp "$T/$id-staging/elevation-manifest.json" "tools/regions/$id-elevations-$day.json"
+            echo "::endgroup::"
+          done
+      - name: Zapis do gałęzi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prepared-regions tools/regions
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Prepared region data: $REGIONS"
+          git push
