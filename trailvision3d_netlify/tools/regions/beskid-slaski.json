@@ -11,7 +11,7 @@
   "routingVersion": "beskid-slaski-osm-pending-v1",
   "sources": [
     "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
-    "https://download.geofabrik.de/europe/czech-republic/moravskoslezsky-latest.osm.pbf"
+    "https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf"
   ],
   "auditSamples": {
     "Szczyrk": [
