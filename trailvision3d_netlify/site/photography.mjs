@@ -2,6 +2,8 @@
 export const REGION_PHOTOS={
  'swiss-engadin':{author:'Tiia Monto',file:'Silvaplana 4.jpg',location:'Silvaplana i jezioro Silvaplana · Engadyna',width:4907,height:3308,license:'4.0'},
  'gory-stolowe':{author:'Arkadiusz Martyniak',file:'Szczeliniec Panorama na Karłów.jpg',location:'Widok ze Szczelińca na Karłów · Góry Stołowe',width:6772,height:3809,license:'3.0',licenseType:'by'},
+ 'beskid-slaski':{author:'Jakub Hałun',file:'Widok na Skrzyczne ze szlaku na Klimczok w Beskidzie Śląskim, 20251004 1015 4818.jpg',location:'Skrzyczne ze szlaku na Klimczok · Beskid Śląski',width:5336,height:3544,license:'4.0',licenseType:'by'},
+ 'beskid-zywiecki':{author:'Jakub Hałun',file:'Babia Góra, 20230304 0651 3162.jpg',location:'Szczyt Babiej Góry o wschodzie słońca · Beskid Żywiecki',width:5253,height:3507,license:'4.0'},
  'masyw-snieznika':{author:'Jacek Halicki',file:'2016 Panorama ze Śnieżnika.jpg',location:'Panorama ze Śnieżnika · Masyw Śnieżnika',width:5184,height:2187,license:'4.0'},
  'gory-sowie':{author:'Fallaner',file:'Przelecz Jugowska view 2016 P01 Wielka Sowa.jpg',location:'Widok z Przełęczy Jugowskiej · Góry Sowie',width:5184,height:1728,license:'4.0'},
  'rudawy-janowickie':{author:'Pudelek',file:'Rudawy Janowickie, widok z Sokolika 01.jpg',location:'Widok z Sokolika · Rudawy Janowickie',width:3456,height:2304,license:'3.0',licenseType:'by'},

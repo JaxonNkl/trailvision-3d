@@ -33,3 +33,10 @@ Zmiany: skalowanie, kompresja WebP i kadrowanie mobilne. Autor, źródło i lice
 - Masyw Śnieżnika: Jacek Halicki, [2016 Panorama ze Śnieżnika.jpg](https://commons.wikimedia.org/wiki/File:2016_Panorama_ze_%C5%9Anie%C5%BCnika.jpg), CC BY-SA 4.0. Centralny kadr 5184×2187 ze źródła 12268×2187, kompresja WebP i kadr pionowy. Wersje zmienione na CC BY-SA 4.0.
 
 Rozmiary i SHA-256 źródeł oraz wszystkich sześciu plików zapisano w `site/photo-assets.json`. Źródła i licencje pozostają dostępne w podpisach zdjęć.
+
+## Beskid Śląski i Beskid Żywiecki — 24.11.2026
+
+- Beskid Śląski: Jakub Hałun, [Widok na Skrzyczne ze szlaku na Klimczok w Beskidzie Śląskim, 20251004 1015 4818.jpg](https://commons.wikimedia.org/wiki/File:Widok_na_Skrzyczne_ze_szlaku_na_Klimczok_w_Beskidzie_%C5%9Al%C4%85skim,_20251004_1015_4818.jpg), CC BY 4.0. Źródło 5336×3544, kompresja WebP i kadr pionowy.
+- Beskid Żywiecki: Jakub Hałun, [Babia Góra, 20230304 0651 3162.jpg](https://commons.wikimedia.org/wiki/File:Babia_G%C3%B3ra,_20230304_0651_3162.jpg), CC BY-SA 4.0. Źródło 5253×3507, kompresja WebP i kadr pionowy. Wersje zmienione na CC BY-SA 4.0.
+
+Oryginały pobrał workflow `region-photos.yml` przez API Wikimedia Commons; licencje, autorzy i SHA-256 źródeł są w `tools/regions/photo-sources.json`, a pliki wynikowe w `site/photo-assets.json`.

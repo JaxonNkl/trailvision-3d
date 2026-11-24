@@ -12,7 +12,7 @@ test('map range list localizes names and preparation state without fake links or
 });
 test('Swiss hub and menus expose geographic ranges, with planned ranges labelled and unavailable in every language',()=>{
  const pages=sitePages();for(const prefix of ['','/en','/de']){
- const language=prefix.slice(1)||'pl',tx=createTranslator(messages,language),home=pages.get(prefix+'/'),hub=pages.get(prefix+'/swiss-alps/'),area=pages.get(prefix+'/swiss-engadin/');assert.equal((home.match(/class="region-card journey-region journey-reveal"/g)||[]).length,9);assert.ok(!home.includes('data-region="swiss-engadin"'));assert.equal((home.match(/class="mountain-menu-planned"/g)||[]).length,5);assert.equal((hub.match(/class="swiss-range-planned"/g)||[]).length,5);
+ const language=prefix.slice(1)||'pl',tx=createTranslator(messages,language),home=pages.get(prefix+'/'),hub=pages.get(prefix+'/swiss-alps/'),area=pages.get(prefix+'/swiss-engadin/');assert.equal((home.match(/class="region-card journey-region journey-reveal"/g)||[]).length,11);assert.ok(!home.includes('data-region="swiss-engadin"'));assert.equal((home.match(/class="mountain-menu-planned"/g)||[]).length,5);assert.equal((hub.match(/class="swiss-range-planned"/g)||[]).length,5);
  for(const range of SWISS_RANGES){assert.ok(hub.includes(tx.text(range.name)));assert.ok(home.includes(tx.text(range.name)));}assert.match(hub,/id="oberland"/);assert.match(hub,/id="engadin"/);assert.match(hub,/region=swiss-alps/);assert.match(hub,/region=swiss-engadin/);assert.ok(area.includes('href="'+prefix+'/swiss-alps/"'));if(prefix)assert.doesNotMatch(hub,/>W przygotowaniu</);
  }
 });

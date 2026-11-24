@@ -1,5 +1,5 @@
 // Display-only Douglas–Peucker in SVG viewBox units. Never used by routing.
-export function compactDiagram(points,tolerance=.6){
+export function compactDiagram(points,tolerance=1){
  if(points.length<3)return points;
  const keep=new Set([0,points.length-1]),stack=[[0,points.length-1]];
  while(stack.length){

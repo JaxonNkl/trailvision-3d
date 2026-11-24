@@ -6626,5 +6626,209 @@
   "Teren 3D wczytamy po wybraniu widoku 3D.": [
     "3D terrain loads when you choose the 3D view.",
     "Das 3D-Gelände wird beim Wechsel zur 3D-Ansicht geladen."
+  ],
+  "Babia Góra leży w Babiogórskim Parku Narodowym: sprawdź komunikaty parku przed wyjściem. Region ma własny graf ze słowacką stroną grzbietu. Zamknięcia nie są aktualizowane automatycznie; ostrzeżenia IMGW dotyczą powiatów żywieckiego i suskiego.": [
+    "Babia Góra lies in Babia Góra National Park: check the park's notices before you set off. The region has its own graph including the Slovak side of the ridge. Closures are not updated automatically; IMGW warnings cover the Żywiec and Sucha counties.",
+    "Die Babia Góra liegt im Nationalpark Babia Góra: Prüfe vor dem Aufbruch die Mitteilungen des Parks. Die Region hat einen eigenen Graphen mit der slowakischen Seite des Kamms. Sperrungen werden nicht automatisch aktualisiert; IMGW-Warnungen gelten für die Landkreise Żywiec und Sucha."
+  ],
+  "Babia Góra z Przełęczy Krowiarki": [
+    "Babia Góra from Krowiarki Pass",
+    "Babia Góra vom Krowiarki-Pass"
+  ],
+  "Babia Góra z Przełęczy Krowiarki — trasa piesza": [
+    "Babia Góra from Krowiarki Pass — hiking route",
+    "Babia Góra vom Krowiarki-Pass — Wanderroute"
+  ],
+  "Babia Góra z Zawoi Markowej": [
+    "Babia Góra from Zawoja Markowa",
+    "Babia Góra ab Zawoja Markowa"
+  ],
+  "Babia Góra z Zawoi Markowej — przez Markowe Szczawiny": [
+    "Babia Góra from Zawoja Markowa — via Markowe Szczawiny",
+    "Babia Góra ab Zawoja Markowa — über Markowe Szczawiny"
+  ],
+  "Babia Góra · Pilsko · Hala Miziowa": [
+    "Babia Góra · Pilsko · Hala Miziowa",
+    "Babia Góra · Pilsko · Hala Miziowa"
+  ],
+  "Babia Góra, Pilsko i Hala Miziowa.": [
+    "Babia Góra, Pilsko and Hala Miziowa.",
+    "Babia Góra, Pilsko und Hala Miziowa."
+  ],
+  "Babia Góra, Pilsko i Hala Miziowa. Porównaj wyjścia z Przełęczy Krowiarki, Zawoi i Korbielowa w planerze 3D.": [
+    "Babia Góra, Pilsko and Hala Miziowa. Compare hikes from Krowiarki Pass, Zawoja and Korbielów in the 3D planner.",
+    "Babia Góra, Pilsko und Hala Miziowa. Vergleiche Touren vom Krowiarki-Pass, aus Zawoja und Korbielów im 3D-Planer."
+  ],
+  "Babiogórski Park Narodowy": [
+    "Babia Góra National Park",
+    "Nationalpark Babia Góra"
+  ],
+  "Beskid Śląski": [
+    "Silesian Beskids",
+    "Schlesische Beskiden"
+  ],
+  "Beskid Żywiecki": [
+    "Żywiec Beskids",
+    "Saybuscher Beskiden"
+  ],
+  "Beskidzie Śląskim": [
+    "the Silesian Beskids",
+    "den Schlesischen Beskiden"
+  ],
+  "Beskidzie Żywieckim": [
+    "the Żywiec Beskids",
+    "den Saybuscher Beskiden"
+  ],
+  "Brak automatycznej warstwy zamknięć Babiogórskiego Parku Narodowego. Sprawdź komunikaty parku; ostrzeżenia IMGW obejmują powiaty żywiecki i suski, bez strony słowackiej.": [
+    "No automatic closure layer for Babia Góra National Park. Check the park's notices; IMGW warnings cover the Żywiec and Sucha counties, not the Slovak side.",
+    "Keine automatische Sperrungsebene für den Nationalpark Babia Góra. Prüfe die Mitteilungen des Parks; IMGW-Warnungen gelten für die Landkreise Żywiec und Sucha, nicht für die slowakische Seite."
+  ],
+  "Brak automatycznej warstwy zamknięć dla Beskidu Śląskiego. Dostępność szlaków pozostaje niepotwierdzona; ostrzeżenia IMGW obejmują powiaty bielski i cieszyński oraz Bielsko-Białą, bez strony czeskiej.": [
+    "No automatic closure layer for the Silesian Beskids. Trail availability remains unconfirmed; IMGW warnings cover the Bielsko and Cieszyn counties and Bielsko-Biała, not the Czech side.",
+    "Keine automatische Sperrungsebene für die Schlesischen Beskiden. Die Begehbarkeit der Wege bleibt unbestätigt; IMGW-Warnungen gelten für die Landkreise Bielsko und Cieszyn sowie Bielsko-Biała, nicht für die tschechische Seite."
+  ],
+  "Dojazd do Korbielowa zaplanuj osobno. Zamknięcia szlaków nie są aktualizowane automatycznie.": [
+    "Plan your journey to Korbielów separately. Trail closures are not updated automatically.",
+    "Plane die Anreise nach Korbielów separat. Wegsperrungen werden nicht automatisch aktualisiert."
+  ],
+  "Dojazd i parking w Szczyrku zaplanuj osobno. Zamknięcia szlaków nie są aktualizowane automatycznie.": [
+    "Plan your journey and parking in Szczyrk separately. Trail closures are not updated automatically.",
+    "Plane Anreise und Parken in Szczyrk separat. Wegsperrungen werden nicht automatisch aktualisiert."
+  ],
+  "Dojazd zaplanuj osobno. Zamknięcia szlaków nie są aktualizowane automatycznie.": [
+    "Plan your journey separately. Trail closures are not updated automatically.",
+    "Plane die Anreise separat. Wegsperrungen werden nicht automatisch aktualisiert."
+  ],
+  "Grzbiet graniczny nad Ustroniem": [
+    "Border ridge above Ustroń",
+    "Grenzkamm über Ustroń"
+  ],
+  "Klimczok ze Szczyrku": [
+    "Klimczok from Szczyrk",
+    "Klimczok ab Szczyrk"
+  ],
+  "Klimczok ze Szczyrku — trasa piesza": [
+    "Klimczok from Szczyrk — hiking route",
+    "Klimczok ab Szczyrk — Wanderroute"
+  ],
+  "Najwyższy szczyt Beskidu Śląskiego": [
+    "Highest peak of the Silesian Beskids",
+    "Höchster Gipfel der Schlesischen Beskiden"
+  ],
+  "Najwyższy szczyt polskich Beskidów": [
+    "Highest peak of the Polish Beskids",
+    "Höchster Gipfel der polnischen Beskiden"
+  ],
+  "Pilsko z Korbielowa": [
+    "Pilsko from Korbielów",
+    "Pilsko ab Korbielów"
+  ],
+  "Pilsko z Korbielowa — przez Halę Miziową": [
+    "Pilsko from Korbielów — via Hala Miziowa",
+    "Pilsko ab Korbielów — über die Hala Miziowa"
+  ],
+  "Planer wybiera przebieg po grafie i nie odróżnia trudności szlaków. Akademicka Perć bywa zamykana; sprawdź jej stan osobno.": [
+    "The planner picks the line on the graph and does not tell trail difficulty apart. Akademicka Perć is sometimes closed; check its status separately.",
+    "Der Planer wählt den Verlauf im Graphen und unterscheidet nicht nach Schwierigkeit. Die Akademicka Perć ist zeitweise gesperrt; prüfe ihren Zustand separat."
+  ],
+  "Pod szczytem stoi schronisko PTTK Klimczok. Cały pokazany dystans obejmuje powrót.": [
+    "The PTTK Klimczok hut stands below the summit. The whole distance shown includes the return.",
+    "Unterhalb des Gipfels steht die PTTK-Hütte Klimczok. Die gesamte angezeigte Strecke enthält den Rückweg."
+  ],
+  "Podejście z Ustronia na Czantorię Wielką na granicy polsko-czeskiej i powrót.": [
+    "Climb from Ustroń to Czantoria Wielka on the Polish–Czech border and back.",
+    "Aufstieg von Ustroń auf die Czantoria Wielka an der polnisch-tschechischen Grenze und zurück."
+  ],
+  "Podejście z Ustronia na Czantorię Wielką na granicy z Czechami i powrót.": [
+    "Climb from Ustroń to Czantoria Wielka on the Czech border and back.",
+    "Aufstieg von Ustroń auf die Czantoria Wielka an der tschechischen Grenze und zurück."
+  ],
+  "Podejście ze Szczyrku na Skrzyczne i pieszy powrót.": [
+    "Climb from Szczyrk to Skrzyczne and walk back.",
+    "Aufstieg von Szczyrk auf den Skrzyczne und zu Fuß zurück."
+  ],
+  "Podejście ze Szczyrku na najwyższy szczyt Beskidu Śląskiego i pieszy powrót.": [
+    "Climb from Szczyrk to the highest peak of the Silesian Beskids and walk back.",
+    "Aufstieg von Szczyrk auf den höchsten Gipfel der Schlesischen Beskiden und zu Fuß zurück."
+  ],
+  "Przez Halę Miziową na Pilsko i powrót do Korbielowa.": [
+    "Via Hala Miziowa to Pilsko and back to Korbielów.",
+    "Über die Hala Miziowa auf den Pilsko und zurück nach Korbielów."
+  ],
+  "Przez schronisko na Markowych Szczawinach na Babią Górę i powrót do Zawoi.": [
+    "Via the Markowe Szczawiny hut to Babia Góra and back to Zawoja.",
+    "Über die Hütte Markowe Szczawiny auf die Babia Góra und zurück nach Zawoja."
+  ],
+  "Schronisko pod Pilskiem": [
+    "Hut below Pilsko",
+    "Hütte unterhalb des Pilsko"
+  ],
+  "Skrzyczne ze Szczyrku": [
+    "Skrzyczne from Szczyrk",
+    "Skrzyczne ab Szczyrk"
+  ],
+  "Skrzyczne ze Szczyrku — trasa piesza": [
+    "Skrzyczne from Szczyrk — hiking route",
+    "Skrzyczne ab Szczyrk — Wanderroute"
+  ],
+  "Skrzyczne ze szlaku na Klimczok · Beskid Śląski": [
+    "Skrzyczne from the Klimczok trail · Silesian Beskids",
+    "Skrzyczne vom Weg zum Klimczok · Schlesische Beskiden"
+  ],
+  "Skrzyczne · Barania Góra · Czantoria": [
+    "Skrzyczne · Barania Góra · Czantoria",
+    "Skrzyczne · Barania Góra · Czantoria"
+  ],
+  "Skrzyczne, Klimczok i Czantoria Wielka. Zaplanuj wyjście ze Szczyrku lub Ustronia i obejrzyj grzbiety w 3D.": [
+    "Skrzyczne, Klimczok and Czantoria Wielka. Plan a hike from Szczyrk or Ustroń and see the ridges in 3D.",
+    "Skrzyczne, Klimczok und Czantoria Wielka. Plane eine Tour ab Szczyrk oder Ustroń und sieh dir die Kämme in 3D an."
+  ],
+  "Sprawdź komunikaty Babiogórskiego Parku Narodowego i opłaty za wejście. Dojazd do Zawoi Markowej zaplanuj osobno.": [
+    "Check Babia Góra National Park notices and entry fees. Plan your journey to Zawoja Markowa separately.",
+    "Prüfe die Mitteilungen und Eintrittsgebühren des Nationalparks Babia Góra. Plane die Anreise nach Zawoja Markowa separat."
+  ],
+  "Sprawdź komunikaty Babiogórskiego Parku Narodowego i opłaty za wejście. Parking na przełęczy zaplanuj osobno.": [
+    "Check Babia Góra National Park notices and entry fees. Plan parking at the pass separately.",
+    "Prüfe die Mitteilungen und Eintrittsgebühren des Nationalparks Babia Góra. Plane das Parken am Pass separat."
+  ],
+  "Szczyt Babiej Góry o wschodzie słońca · Beskid Żywiecki": [
+    "Babia Góra summit at sunrise · Żywiec Beskids",
+    "Gipfel der Babia Góra bei Sonnenaufgang · Saybuscher Beskiden"
+  ],
+  "Szczyt Pilska leży po słowackiej stronie granicy. Na Hali Miziowej stoi schronisko PTTK.": [
+    "The summit of Pilsko lies on the Slovak side of the border. A PTTK hut stands on Hala Miziowa.",
+    "Der Gipfel des Pilsko liegt auf der slowakischen Seite der Grenze. Auf der Hala Miziowa steht eine PTTK-Hütte."
+  ],
+  "Szczyt nad Halą Miziową": [
+    "Summit above Hala Miziowa",
+    "Gipfel über der Hala Miziowa"
+  ],
+  "Szlak prowadzi przez Babiogórski Park Narodowy. Na grzbiecie jest odsłonięty teren i szybko zmienia się pogoda.": [
+    "The trail runs through Babia Góra National Park. The ridge is exposed and the weather changes quickly.",
+    "Der Weg führt durch den Nationalpark Babia Góra. Der Kamm ist exponiert und das Wetter schlägt schnell um."
+  ],
+  "Wariant nie zakłada przejazdu kolejką linową. Na szczycie jest schronisko PTTK; godziny otwarcia sprawdź osobno.": [
+    "This option does not use the cable car. There is a PTTK hut on the summit; check its opening hours separately.",
+    "Diese Variante nutzt die Seilbahn nicht. Auf dem Gipfel steht eine PTTK-Hütte; prüfe die Öffnungszeiten separat."
+  ],
+  "Wariant nie zakłada przejazdu kolejką na Czantorię. Szczyt leży na granicy; część grzbietu jest po czeskiej stronie.": [
+    "This option does not use the Czantoria chairlift. The summit lies on the border; part of the ridge is on the Czech side.",
+    "Diese Variante nutzt den Sessellift auf die Czantoria nicht. Der Gipfel liegt an der Grenze; ein Teil des Kamms ist auf tschechischer Seite."
+  ],
+  "Wyjście z Przełęczy Krowiarki na Babią Górę i powrót tą samą drogą.": [
+    "Hike from Krowiarki Pass to Babia Góra and back the same way.",
+    "Tour vom Krowiarki-Pass auf die Babia Góra und auf demselben Weg zurück."
+  ],
+  "Wyjście ze Szczyrku na Klimczok i powrót do startu.": [
+    "Hike from Szczyrk to Klimczok and back to the start.",
+    "Tour von Szczyrk auf den Klimczok und zurück zum Start."
+  ],
+  "Zacznij w Szczyrku albo w Ustroniu. Sprawdź cały dystans, podejścia, prognozę i czas powrotu. Region ma własny graf, z czeską stroną grzbietu granicznego; nie łączy tras z Beskidem Żywieckim. Zamknięcia nie są aktualizowane automatycznie; ostrzeżenia IMGW dotyczą powiatów bielskiego i cieszyńskiego oraz Bielska-Białej.": [
+    "Start in Szczyrk or Ustroń. Check the whole distance, climbs, forecast and time to get back. The region has its own graph including the Czech side of the border ridge; it does not join routes with the Żywiec Beskids. Closures are not updated automatically; IMGW warnings cover the Bielsko and Cieszyn counties and Bielsko-Biała.",
+    "Starte in Szczyrk oder Ustroń. Prüfe die gesamte Strecke, die Anstiege, die Vorhersage und die Zeit für den Rückweg. Die Region hat einen eigenen Graphen mit der tschechischen Seite des Grenzkamms; Routen werden nicht mit den Saybuscher Beskiden verbunden. Sperrungen werden nicht automatisch aktualisiert; IMGW-Warnungen gelten für die Landkreise Bielsko und Cieszyn sowie Bielsko-Biała."
+  ],
+  "Źródła Wisły": [
+    "Sources of the Vistula",
+    "Quellen der Weichsel"
   ]
 }

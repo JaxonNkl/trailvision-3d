@@ -24,7 +24,7 @@ test('home and route catalogue keep complete, localized, directly linked content
   }
   const home=pages.get(prefix+'/');
   for(const id of ['karkonosze','izery','tatry','bieszczady','swiss-alps','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika'])assert.ok(home.includes('href="'+prefix+'/'+id+'/"'));
-  assert.equal((home.match(/loading="lazy"/g)||[]).length,9);
+  assert.equal((home.match(/loading="lazy"/g)||[]).length,11);
   if(language!=='pl')for(const source of Object.keys(JOURNEY_MESSAGES)){
    if(pages.get('/').includes('>'+source+'<'))assert.ok(!home.includes('>'+source+'<'),'Untranslated '+language+': '+source);
   }
@@ -86,11 +86,11 @@ test('section navigation follows scrolling in both directions, including reduced
  f.reduced.matches=true;f.context.scrollY=1700;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),['#trasy']);
  f.context.scrollY=5000;f.listeners.get('scroll')();f.flush();assert.deepEqual(current(),[]);assert.equal(f.frames.size,0);
 });
-test('guide precedes the planner promotion and all nine compact summaries are localized',()=>{
+test('guide precedes the planner promotion and all eleven compact summaries are localized',()=>{
  const pages=sitePages();
  for(const prefix of ['', '/en', '/de']){
   const html=pages.get(prefix+'/');assert.ok(html.indexOf('id="poradnik"')>html.indexOf('id="mapa"'));
-  assert.equal((html.match(/class="region-description-short"/g)||[]).length,9);
+  assert.equal((html.match(/class="region-description-short"/g)||[]).length,11);
   if(prefix)assert.ok(!html.includes('>Schroniska, wodospady i górskie grzbiety.<'));
  }
 });
@@ -137,7 +137,7 @@ test('compact public navigation keeps map access, grouped mountain cards and fut
   assert.match(header,/class="site-header-actions"/);assert.ok(header.includes('class="mobile-map-link"'));assert.ok(header.includes('<span>'+map+'</span>'));
   assert.ok(home.includes('<h2>'+guide+'</h2>'));assert.doesNotMatch(home,/<h2>Twój następny krok/);
   for(const family of ['sudety','karpaty','alpy'])assert.ok(home.includes('id="journey-family-'+family+'"'));
-  assert.equal((home.match(/class="region-card journey-region journey-reveal"/g)||[]).length,9);
+  assert.equal((home.match(/class="region-card journey-region journey-reveal"/g)||[]).length,11);
   assert.ok(header.indexOf('/swiss-engadin/')<header.indexOf('class="mountain-menu-future"'));
   assert.match(header,/<details class="mountain-menu-future"><summary>/);
  }
