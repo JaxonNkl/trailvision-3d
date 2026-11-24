@@ -1,0 +1,163 @@
+{
+  "regionId": "beskid-slaski",
+  "routableNodes": 243205,
+  "directedEdges": 505218,
+  "weakComponents": 543,
+  "largestComponentNodes": 236253,
+  "estimatedRuntimeArrayBytes": 13845180,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 1945640,
+    "offsetsEncoded": 486410,
+    "targets": 2020872,
+    "component": 972820,
+    "derivedLengths": 4041744
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 0,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          18.74,
+          49.54,
+          19.12,
+          49.8
+        ],
+        "ownedNodes": 243205,
+        "boundaryTargetNodes": 0,
+        "directedEdges": 505218,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1945640,
+          "offsetsEncoded": 486410,
+          "targets": 2020872,
+          "component": 972820,
+          "derivedLengths": 4041744
+        },
+        "originalOsmIdBytes": 1945640,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Szczyrk": {
+      "index": 177510,
+      "osmNodeId": 9814206916,
+      "point": [
+        19.0288685,
+        49.7183232
+      ],
+      "snapMetres": 21.81,
+      "mainComponent": true
+    },
+    "Skrzyczne": {
+      "index": 210644,
+      "osmNodeId": 12055141196,
+      "point": [
+        19.0301578,
+        49.6846016
+      ],
+      "snapMetres": 15.77,
+      "mainComponent": true
+    },
+    "Wisła": {
+      "index": 50815,
+      "osmNodeId": 2486799489,
+      "point": [
+        18.8619606,
+        49.6550533
+      ],
+      "snapMetres": 6.57,
+      "mainComponent": true
+    },
+    "Barania Góra": {
+      "index": 84758,
+      "osmNodeId": 3189902843,
+      "point": [
+        19.0097153,
+        49.6113733
+      ],
+      "snapMetres": 3.17,
+      "mainComponent": true
+    },
+    "Ustroń": {
+      "index": 164846,
+      "osmNodeId": 9007162490,
+      "point": [
+        18.8091452,
+        49.7199358
+      ],
+      "snapMetres": 12.65,
+      "mainComponent": true
+    },
+    "Czantoria Wielka": {
+      "index": 78342,
+      "osmNodeId": 3077964667,
+      "point": [
+        18.8029879,
+        49.6789277
+      ],
+      "snapMetres": 103.16,
+      "mainComponent": true
+    },
+    "Klimczok": {
+      "index": 3800,
+      "osmNodeId": 468393554,
+      "point": [
+        18.9999726,
+        49.762743
+      ],
+      "snapMetres": 52.54,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Szczyrk",
+      "end": "Skrzyczne",
+      "connected": true,
+      "auditSeconds": 0.06,
+      "distanceMetres": 4878.5,
+      "originalPoints": 210,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Wisła",
+      "end": "Barania Góra",
+      "connected": true,
+      "auditSeconds": 0.055,
+      "distanceMetres": 14432.0,
+      "originalPoints": 502,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Ustroń",
+      "end": "Czantoria Wielka",
+      "connected": true,
+      "auditSeconds": 0.053,
+      "distanceMetres": 6050.1,
+      "originalPoints": 223,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Szczyrk",
+      "end": "Klimczok",
+      "connected": true,
+      "auditSeconds": 0.053,
+      "distanceMetres": 7185.4,
+      "originalPoints": 333,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.97,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

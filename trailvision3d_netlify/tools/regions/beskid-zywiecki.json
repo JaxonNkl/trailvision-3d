@@ -8,7 +8,7 @@
     49.68
   ],
   "status": "preparation-only",
-  "routingVersion": "beskid-zywiecki-osm-pending-v1",
+  "routingVersion": "beskid-zywiecki-osm-2026-11-23-v1",
   "sources": [
     "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
     "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",

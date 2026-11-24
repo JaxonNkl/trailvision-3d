@@ -1,0 +1,98 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "beskid-slaski",
+  "bbox": [
+    18.74,
+    49.54,
+    19.12,
+    49.8
+  ],
+  "preparedAt": "2026-11-24T16:05:01.859385+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "slaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+      "sha256": "e0b44fe884ad6182f27797783cbd26d2ec2af276bd53bd71534f867e64c91875",
+      "bytes": 187123899,
+      "osmTimestamp": "2026-11-23T21:21:17Z"
+    },
+    {
+      "file": "czech-republic-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf",
+      "sha256": "94bec9fd5cd5b28ed6493024e41f643ff00b595ee2979a697042e8f829dcecbf",
+      "bytes": 954057732,
+      "osmTimestamp": "2026-11-23T21:21:17Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 1806,
+    "missingEndpointSegments": 6380,
+    "restrictedNodeSegments": 101,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 390,
+    "nodes": 267727,
+    "ways": 32605,
+    "relations": 7635,
+    "edges": 505218,
+    "way_colours": 4262
+  },
+  "runtimeReady": false,
+  "pedestrianPolicyVersion": 2,
+  "auditSamples": {
+    "Szczyrk": [
+      19.029,
+      49.7185
+    ],
+    "Skrzyczne": [
+      19.03,
+      49.6847
+    ],
+    "Wisła": [
+      18.862,
+      49.655
+    ],
+    "Barania Góra": [
+      19.0097,
+      49.6114
+    ],
+    "Ustroń": [
+      18.809,
+      49.72
+    ],
+    "Czantoria Wielka": [
+      18.803,
+      49.678
+    ],
+    "Klimczok": [
+      19.0006,
+      49.7625
+    ]
+  },
+  "auditPairs": [
+    [
+      "Szczyrk",
+      "Skrzyczne"
+    ],
+    [
+      "Wisła",
+      "Barania Góra"
+    ],
+    [
+      "Ustroń",
+      "Czantoria Wielka"
+    ],
+    [
+      "Szczyrk",
+      "Klimczok"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}

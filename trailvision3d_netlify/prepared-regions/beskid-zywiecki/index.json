@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "beskid-zywiecki",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 36,
+  "bytes": 7091811,
+  "hash": "c3e5475adc6b29e1f6b01673336fa5b9642ee35341de348d9881c8c7ce861733",
+  "expandedBytes": 26263339
+}
