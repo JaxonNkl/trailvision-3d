@@ -59,8 +59,11 @@ jobs:
                       urls.append(url)
           print('\n'.join(urls))
           EOF
+          curl -fsS https://download.geofabrik.de/europe/poland.html | grep -oE 'poland/[a-z-]+-latest\.osm\.pbf' | sort -u || true
+          curl -fsS https://download.geofabrik.de/europe/czech-republic.html | grep -oE 'czech-republic/[a-z-]+-latest\.osm\.pbf' | sort -u || true
           while read -r url; do
-            curl -fsSL --retry 8 --retry-delay 30 --retry-all-errors --connect-timeout 30 -o "$RUNNER_TEMP/inputs/$(basename "$url")" "$url"
+            echo "Pobieram $url"
+            curl -fsSL --retry 4 --retry-delay 20 --retry-all-errors --connect-timeout 30 -o "$RUNNER_TEMP/inputs/$(basename "$url")" "$url"
           done < "$RUNNER_TEMP/urls.txt"
           ls -la "$RUNNER_TEMP/inputs"
       - name: Wysokości Copernicus i geoida
@@ -70,10 +73,10 @@ jobs:
           for tile in $DEM_TILES; do
             name="Copernicus_DSM_COG_10_${tile}_DEM"
             url="https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif"
-            curl -fsSL --retry 8 --retry-delay 30 --retry-all-errors --connect-timeout 30 -o "$DEM/${name}.tif" "$url"
+            curl -fsSL --retry 4 --retry-delay 20 --retry-all-errors --connect-timeout 30 -o "$DEM/${name}.tif" "$url"
             entries+=("${name}.tif|${url}")
           done
-          curl -fsSL --retry 8 --retry-delay 30 --retry-all-errors --connect-timeout 30 -o "$DEM/geoid.tif" https://cdn.proj.org/us_nga_egm08_25.tif
+          curl -fsSL --retry 4 --retry-delay 20 --retry-all-errors --connect-timeout 30 -o "$DEM/geoid.tif" https://cdn.proj.org/us_nga_egm08_25.tif
           entries+=("geoid.tif|https://cdn.proj.org/us_nga_egm08_25.tif")
           printf '%s\n' "${entries[@]}" | python -c '
           import hashlib, json, os, sys
