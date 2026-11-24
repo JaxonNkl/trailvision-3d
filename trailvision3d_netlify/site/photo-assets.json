@@ -185,5 +185,55 @@
       "width": 5184,
       "height": 2187
     }
+  },
+  "beskid-slaski": {
+    "sourceSha256": "54faefc67a30a3d8dbb8997c2b8f43966ec2124fc538f6b2dcfdbe18cbb71ed1",
+    "originalSize": [
+      5336,
+      3544
+    ],
+    "landscapeSize": [
+      5336,
+      3544
+    ],
+    "files": {
+      "beskid-slaski-landscape-1920.webp": {
+        "bytes": 438054,
+        "sha256": "097799ff3c3c39ed46fd01319d0867e430735c375be475b1c76627aa7429446a"
+      },
+      "beskid-slaski-landscape-3840.webp": {
+        "bytes": 1536124,
+        "sha256": "c0ccfd2e2a41c997fc257b5026457aa85867cc351a2e8ea215992f5864b7c36c"
+      },
+      "beskid-slaski-portrait-960.webp": {
+        "bytes": 234802,
+        "sha256": "8d5a20f202ddc4af2df297840c8324faa301ecba852216c3f94a6c7133d1c0be"
+      }
+    }
+  },
+  "beskid-zywiecki": {
+    "sourceSha256": "aa646d8480bab37b8c296a4628c02db83de6d5ad9e21ebe9f6eba726828aa256",
+    "originalSize": [
+      5253,
+      3507
+    ],
+    "landscapeSize": [
+      5253,
+      3507
+    ],
+    "files": {
+      "beskid-zywiecki-landscape-1920.webp": {
+        "bytes": 239040,
+        "sha256": "76d64cd17f879675f4af815e1bb6327fd8232402d2e5ac6d87df04fa6359a749"
+      },
+      "beskid-zywiecki-landscape-3840.webp": {
+        "bytes": 651818,
+        "sha256": "33bc3efeb8020bf5bb74aed7ca7daec4c063e430b746df7bd108ba35a46d29bd"
+      },
+      "beskid-zywiecki-portrait-960.webp": {
+        "bytes": 142896,
+        "sha256": "a79ec27a52757c2c7c0c57b996968c5d715be85bcbde10cb4c0ea331de3d798f"
+      }
+    }
   }
 }

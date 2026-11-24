@@ -8,22 +8,22 @@
           "filename": "karkonosze-card-480.webp",
           "width": 480,
           "height": 300,
-          "bytes": 38370,
-          "sha256": "80b388f6dc8e297154e52d49cd67fd09bf2a2ea856e7a254bdb7c98cacc0292c"
+          "bytes": 38352,
+          "sha256": "c433e9faf45bc67bd4a35a808006bcd3c22d20ef8c88f3cec33ac9ca3ab3caf2"
         },
         {
           "filename": "karkonosze-card-960.webp",
           "width": 960,
           "height": 600,
-          "bytes": 150026,
-          "sha256": "cd9da7eb4b4491d92f07c3641d917d1dc27fc37ec0d675a0895c03a97e51b5cc"
+          "bytes": 150006,
+          "sha256": "970d9a5ef49d7fbd1351045b753649e04568bba6b9ea4f70a0b92e1e70090a0b"
         },
         {
           "filename": "karkonosze-card-1440.webp",
           "width": 1440,
           "height": 900,
-          "bytes": 233606,
-          "sha256": "d965162b1feb22b77ab73cc81b84e8846aeb12a864b2f4af1ec24b6a7b50d47e"
+          "bytes": 233552,
+          "sha256": "2bf4e3f866637ec10e3c7a3eb7e944d62810933fed96a608bf1dd48fd45c5591"
         }
       ]
     },
@@ -35,14 +35,14 @@
           "width": 480,
           "height": 300,
           "bytes": 18826,
-          "sha256": "cf786b31d4708e5ed5fcf6ea754dc85866890209cd93c53d6f42d71c884def0d"
+          "sha256": "041d3069fc2f653e1bc7ad3d599a8dc6bb38429135a6fc89a46533dfa7426d4a"
         },
         {
           "filename": "izery-card-960.webp",
           "width": 960,
           "height": 600,
-          "bytes": 69492,
-          "sha256": "937a03bb61888e2b14dbd46618a1bb9059caaeb8e27fbd21a6d55966975abe41"
+          "bytes": 69668,
+          "sha256": "9d705bc259444aa60cbd77fc2defc96ccd12931cc81b8a822904b8b67316c53c"
         },
         {
           "filename": "izery-card-1440.webp",
@@ -180,6 +180,58 @@
           "height": 900,
           "bytes": 122808,
           "sha256": "3a395674efdaf19192e003d166093e0d42e3357b3f6c4316164e70c038f7445f"
+        }
+      ]
+    },
+    "beskid-slaski": {
+      "source": "beskid-slaski-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "beskid-slaski-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 19522,
+          "sha256": "0c999c13c111a0bdfafbd2e367ad8cf9f570558cbb3d9bbe521e375d8c5f5151"
+        },
+        {
+          "filename": "beskid-slaski-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 76826,
+          "sha256": "6752288366ab4d4a23c42d111f515e1806b1785337c8c6ac8e125eb527dc5cd4"
+        },
+        {
+          "filename": "beskid-slaski-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 112484,
+          "sha256": "1e398da8c1cbc813a3ac8132c548b2dd09c2cb8290baaa832fdc7cd1a2df59fb"
+        }
+      ]
+    },
+    "beskid-zywiecki": {
+      "source": "beskid-zywiecki-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "beskid-zywiecki-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 16202,
+          "sha256": "b42e210c24360c713610eae3fa5cd37a47176af7f1c5553539bfc7f6c665b415"
+        },
+        {
+          "filename": "beskid-zywiecki-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 55508,
+          "sha256": "4bb8db64b4a942fddf823abf7504f98a974c399a4f27d55c96dbcd687c964a06"
+        },
+        {
+          "filename": "beskid-zywiecki-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 65386,
+          "sha256": "239f1fb6fd4a74047ac47759b3034c58ec82dc66d89351637e4f897c4ddc4ec1"
         }
       ]
     },
