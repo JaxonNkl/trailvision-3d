@@ -5,7 +5,7 @@ import {cumulativeDistances,placesAlongRoute,waypointKilometres,formatKm,pointAt
 import {t} from './i18n/runtime.mjs';
 import {rollText} from './motion.mjs';
 
-export type FactsPlace={name:string;lat:number;lon:number;category:string};
+export type FactsPlace={name:string;lat:number;lon:number;category:string;mountainHut?:boolean};
 type Route={points:number[][];distance:number;legs?:{fromIndex:number;toIndex:number}[];up?:number;down?:number};
 
 // Catalogue categories worth a line in the panel, with their short label.
@@ -30,7 +30,7 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
   if(!route?.points?.length){floating.hidden=inline.hidden=true;floating.replaceChildren();inline.replaceChildren();points=[];return;}
   points=route.points;cumulative=cumulativeDistances(points);
   const stops=waypointKilometres(route.legs||[],cumulative,names).map(stop=>({...stop,label:stop.kind==='start'?'start':stop.kind==='end'?'cel':'przystanek planu'}));
-  const along=placesAlongRoute(points,places.filter(place=>factKind(place.category)),{cumulative})
+  const along=placesAlongRoute(points,places.filter(place=>factKind(place.category)&&!(place.mountainHut===false&&factKind(place.category)==='schronisko')),{cumulative})
    .filter(place=>!stops.some(stop=>stop.name===place.name))
    .slice(0,MAX_PLACES).map(place=>({name:place.name,km:place.km,kind:'place',label:factKind(place.category)!}));
   const rows=[...stops,...along].sort((a,b)=>a.km-b.km||(a.kind==='end'?1:b.kind==='end'?-1:0));

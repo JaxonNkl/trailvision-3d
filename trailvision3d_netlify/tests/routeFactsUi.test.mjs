@@ -31,3 +31,12 @@ test('desktop shows the panel at the right of the map in planning; phones show i
  assert.match(css,/body:not\(\[data-mode=plan\]\) \.route-facts-floating\{display:none\}/);
  assert.match(css,/@media\(max-width:700px\)\{\.route-facts-floating\{display:none\}\.route-facts-inline:not\(\[hidden\]\)\{display:block/);
 });
+
+test('hotels and guest houses do not appear as huts along the route; real huts and unknown lodging do',async()=>{
+ const {MOUNTAIN_HUT,planningPlaces}=await import('../src/planningCatalog.mjs');
+ assert.equal(MOUNTAIN_HUT({tourism:'alpine_hut'}),true);assert.equal(MOUNTAIN_HUT({tourism:'hotel'}),false);assert.equal(MOUNTAIN_HUT({amenity:'shelter'}),true);
+ const places=planningPlaces({huts:[{lon:19.03,lat:49.68,tags:{name:'Schronisko PTTK Skrzyczne',tourism:'alpine_hut'}},{lon:19.02,lat:49.71,tags:{name:'Hotel Belvedere',tourism:'hotel'}}]});
+ assert.deepEqual(places.map(p=>[p.name,p.mountainHut]),[['Schronisko PTTK Skrzyczne',true],['Hotel Belvedere',false]]);
+ const source=read('routeFactsUi.ts');
+ assert.match(source,/place\.mountainHut===false&&factKind\(place\.category\)==='schronisko'/);
+});

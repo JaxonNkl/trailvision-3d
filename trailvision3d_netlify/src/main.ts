@@ -53,7 +53,7 @@ import {deferSkyBox} from './deferredSkyBox.mjs';
 import { installPlaybackSave } from "./playbackSave";
 import { createGpxPreviewDraft } from "./playbackSaveState.mjs";
 import { searchPlaces, describePlace } from "./placeSearch.mjs";
-import { planningPlaces, readPlanningCatalog } from "./planningCatalog.mjs";
+import { planningPlaces, readPlanningCatalog, MOUNTAIN_HUT } from "./planningCatalog.mjs";
 import {createPlaybackProfile} from "./playbackProfile.mjs";
 import {APP_VERSION} from "./appVersion.mjs";
 import {advanceCameraHeading,cameraLookAhead,cameraGroundHeight} from './cameraMotion.mjs';
@@ -626,6 +626,7 @@ async function loadOsmPoiLabels() {
         name,
         category: lift ? "Wyciąg / kolej" : "Nocleg / schronisko",
         hut: isSwiss && !lift,
+        mountainHut: lift ? undefined : isSwiss || MOUNTAIN_HUT(t),
         lat,
         lon,
         elevation:
@@ -925,6 +926,7 @@ type ObjectInfo = {
   entity: Cesium.Entity;
   model?: Cesium.Entity;
   hut?: boolean;
+  mountainHut?: boolean;
 };
 const objectInfo = new Map<Cesium.Entity, ObjectInfo>();
 let searchCatalogReady=false;
@@ -2365,7 +2367,7 @@ async function openSavedExpedition(record:any){
 let atlasUi: ReturnType<typeof initAtlasUi>;
 const planner = createPlanner({
   pitch:()=>Cesium.Math.toRadians(mapTilted?-60:FLAT_PITCH),
-  places:()=>[...planningSearch,...new Set(objectInfo.values())].map(({name,lat,lon,category})=>({name,lat,lon,category})),
+  places:()=>[...planningSearch,...new Set(objectInfo.values())].map(({name,lat,lon,category,mountainHut}:{name:string;lat:number;lon:number;category:string;mountainHut?:boolean})=>({name,lat,lon,category,mountainHut})),
   expedition:openSavedExpedition,
   openGpx:(record:any)=>{
     const points=record.track.points.map((p:number[])=>[...p]) as Pt[];

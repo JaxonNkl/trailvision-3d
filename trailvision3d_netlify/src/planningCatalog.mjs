@@ -1,4 +1,5 @@
 // Search data is independent of Cesium entities: an unrendered place remains searchable.
+export const MOUNTAIN_HUT=tags=>['alpine_hut','wilderness_hut'].includes(tags.tourism)||tags.amenity==='shelter';
 export function planningPlaces(catalog){
  const out=[],seen=new Set();
  for(const [kind,features] of Object.entries(catalog))for(const feature of features||[]){
@@ -8,7 +9,9 @@ export function planningPlaces(catalog){
   const category=kind==='huts'?(tags.aerialway?'Wyciąg / kolej':'Nocleg / schronisko'):tags.natural==='peak'?'Szczyt':kind==='towns'?'Miejscowość':kind==='rocks'?'Skała / formacja':tags.mountain_pass?'Przełęcz':tags.public_transport?'Stacja / przystanek':tags.waterway==='waterfall'?'Wodospad':tags.tourism==='viewpoint'?'Punkt widokowy':'Przyroda / atrakcja';
   const key=JSON.stringify([name,category,lon,lat]);if(seen.has(key))continue;seen.add(key);
   const elevation=tags.ele!==undefined&&String(tags.ele).trim()!==''?Number(tags.ele):NaN;
-  out.push({name,lon,lat,category,...(Number.isFinite(elevation)?{elevation}:{})});
+  // Hotels and guest houses share the lodging category; only real huts count as "schronisko" along a route.
+  const mountainHut=kind==='huts'&&!tags.aerialway?MOUNTAIN_HUT(tags):undefined;
+  out.push({name,lon,lat,category,...(Number.isFinite(elevation)?{elevation}:{}),...(mountainHut===undefined?{}:{mountainHut})});
  }
  return out;
 }
