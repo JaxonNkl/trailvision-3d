@@ -18,6 +18,16 @@ export const REGIONAL_WEATHER={
   {id:'szczeliniec',name:'Szczeliniec Wielki',station:null,lat:50.4848143,lon:16.3410065,altitude:919},
   {id:'pasterka',name:'Pasterka',station:null,lat:50.494834,lon:16.3254863,altitude:700},
  ],
+ 'beskid-slaski':[
+  {id:'szczyrk',name:'Szczyrk',station:null,lat:49.7165976,lon:19.0254613,altitude:515},
+  {id:'skrzyczne',name:'Skrzyczne',station:null,lat:49.6845736,lon:19.0302741,altitude:1257},
+  {id:'barania-gora',name:'Barania Góra',station:null,lat:49.6114783,lon:19.0105355,altitude:1220},
+ ],
+ 'beskid-zywiecki':[
+  {id:'krowiarki',name:'Przełęcz Krowiarki',station:null,lat:49.5881498,lon:19.5826943,altitude:1010},
+  {id:'babia-gora',name:'Babia Góra',station:null,lat:49.5730231,lon:19.5293303,altitude:1723},
+  {id:'pilsko',name:'Pilsko',station:null,lat:49.5279702,lon:19.3167987,altitude:1557},
+ ],
  'masyw-snieznika':[
   {id:'miedzygorze',name:'Międzygórze',station:null,lat:50.2279399,lon:16.7668681,altitude:580},
   {id:'snieznik',name:'Śnieżnik',station:null,lat:50.207,lon:16.848,altitude:1425},

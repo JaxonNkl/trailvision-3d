@@ -183,6 +183,58 @@
         }
       ]
     },
+    "beskid-slaski": {
+      "source": "beskid-slaski-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "beskid-slaski-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 19522,
+          "sha256": "0c999c13c111a0bdfafbd2e367ad8cf9f570558cbb3d9bbe521e375d8c5f5151"
+        },
+        {
+          "filename": "beskid-slaski-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 76826,
+          "sha256": "6752288366ab4d4a23c42d111f515e1806b1785337c8c6ac8e125eb527dc5cd4"
+        },
+        {
+          "filename": "beskid-slaski-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 112484,
+          "sha256": "1e398da8c1cbc813a3ac8132c548b2dd09c2cb8290baaa832fdc7cd1a2df59fb"
+        }
+      ]
+    },
+    "beskid-zywiecki": {
+      "source": "beskid-zywiecki-landscape-1920.webp",
+      "files": [
+        {
+          "filename": "beskid-zywiecki-card-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 16202,
+          "sha256": "b42e210c24360c713610eae3fa5cd37a47176af7f1c5553539bfc7f6c665b415"
+        },
+        {
+          "filename": "beskid-zywiecki-card-960.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 55508,
+          "sha256": "4bb8db64b4a942fddf823abf7504f98a974c399a4f27d55c96dbcd687c964a06"
+        },
+        {
+          "filename": "beskid-zywiecki-card-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "bytes": 65386,
+          "sha256": "239f1fb6fd4a74047ac47759b3034c58ec82dc66d89351637e4f897c4ddc4ec1"
+        }
+      ]
+    },
     "bieszczady": {
       "source": "bieszczady-landscape-1920.webp",
       "files": [

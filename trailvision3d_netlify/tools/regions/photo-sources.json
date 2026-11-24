@@ -1,0 +1,30 @@
+{
+  "beskid-slaski": {
+    "title": "File:Widok na Skrzyczne ze szlaku na Klimczok w Beskidzie Śląskim, 20251004 1015 4818.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "View of Skrzyczne from the trail to Klimczok in the Silesian Beskids",
+    "width": 5336,
+    "height": 3544,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Widok_na_Skrzyczne_ze_szlaku_na_Klimczok_w_Beskidzie_%C5%9Al%C4%85skim%2C_20251004_1015_4818.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "thumb": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Widok_na_Skrzyczne_ze_szlaku_na_Klimczok_w_Beskidzie_%C5%9Al%C4%85skim,_20251004_1015_4818.jpg",
+    "sha256": "54faefc67a30a3d8dbb8997c2b8f43966ec2124fc538f6b2dcfdbe18cbb71ed1",
+    "bytes": 20153759
+  },
+  "beskid-zywiecki": {
+    "title": "File:Babia Góra, 20230304 0651 3162.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Hiking trail from the Babia Góra in a ground blizzard. Misty valleys below",
+    "width": 5253,
+    "height": 3507,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Babia_G%C3%B3ra%2C_20230304_0651_3162.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "thumb": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Babia_G%C3%B3ra,_20230304_0651_3162.jpg",
+    "sha256": "aa646d8480bab37b8c296a4628c02db83de6d5ad9e21ebe9f6eba726828aa256",
+    "bytes": 13402265
+  }
+}

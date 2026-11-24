@@ -8,8 +8,8 @@ test('generic entry asks for a range; explicit regions and legacy route links op
  for(const search of ['', '?foo=bar','?region=unknown','?region=unknown&trasa=karpacz-samotnia'])assert.equal(needsMountainChoice(search),true);
  for(const search of ['?region=karkonosze-izery','?region=tatry','?region=bieszczady','?trasa=karpacz-samotnia','?saved=legacy-id'])assert.equal(needsMountainChoice(search),false);
 });
-test('ten mountain choices select the correct graph without dropping links or anchors',()=>{
- assert.equal(MOUNTAIN_CHOICES.length,10);
+test('twelve mountain choices select the correct graph without dropping links or anchors',()=>{
+ assert.equal(MOUNTAIN_CHOICES.length,12);
  for(const choice of MOUNTAIN_CHOICES){
   const url=new URL(mountainUrl(choice.id,'?saved=my-id&region=bad','#details'),'https://trailvision.pl');
   assert.equal(regionFromSearch(url.search).id,choice.regionId);

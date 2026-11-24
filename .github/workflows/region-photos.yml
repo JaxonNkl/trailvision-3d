@@ -1,0 +1,61 @@
+name: TRAILVISION region photos
+
+# Two steps, both on region/** branches:
+# 1. photo-search.json lists search terms -> candidates (thumbnail, author,
+#    licence, size from Wikimedia Commons) are committed for a human/agent pick.
+# 2. photo-choice.json lists chosen Commons files -> originals are downloaded,
+#    encoded like the existing range photos and committed with their hashes.
+on:
+  push:
+    branches: ['region/**']
+    paths:
+      - 'trailvision3d_netlify/tools/regions/photo-search.json'
+      - 'trailvision3d_netlify/tools/regions/photo-choice.json'
+      - '.github/workflows/region-photos.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    name: Zdjęcia pasm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: trailvision3d_netlify
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v7
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: trailvision3d_netlify/.nvmrc
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Zależności
+        run: python -m pip install pillow==11.0.0 requests==2.32.3
+      - name: Kandydaci z Wikimedia Commons
+        if: hashFiles('trailvision3d_netlify/tools/regions/photo-search.json') != ''
+        run: python tools/commons_photos.py search tools/regions/photo-search.json tools/regions/photo-candidates
+      - name: Wybrane zdjęcia
+        if: hashFiles('trailvision3d_netlify/tools/regions/photo-choice.json') != ''
+        run: |
+          python tools/commons_photos.py fetch tools/regions/photo-choice.json "$RUNNER_TEMP/originals"
+          python tools/build_region_photos.py "$RUNNER_TEMP/originals" $(python -c "import json;print(' '.join(json.load(open('tools/regions/photo-choice.json'))))")
+          npm install --no-save sharp@0.33.5
+          node tools/prepare_region_cards.mjs
+      - name: Zapis do gałęzi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/regions public/images site
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Region photos from Wikimedia Commons"
+          git push

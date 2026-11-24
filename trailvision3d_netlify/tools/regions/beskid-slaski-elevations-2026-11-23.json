@@ -1,0 +1,45 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "beskid-slaski",
+  "sourceManifestHash": "f69610555660b5f8d10313fbeb30077dacc6d6721875fb2435a854afb7e075e0",
+  "nodeIdsHash": "2a792cb2c45634c8801551369ae8c4f406113af66aabc4575a71e015dc83bc36",
+  "nodeCount": 243205,
+  "bytes": 972820,
+  "hash": "aaa9154f6aad2726c8220d5ea1a37fd5373dc3859ef2686c946a2404aecf3b50",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N49_00_E018_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E018_00_DEM/Copernicus_DSM_COG_10_N49_00_E018_00_DEM.tif",
+      "sha256": "ac839342304923bd945d0f2e423b3119877f125a01ffd9c908dd713a422784f9",
+      "bytes": 43539786
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N49_00_E019_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E019_00_DEM/Copernicus_DSM_COG_10_N49_00_E019_00_DEM.tif",
+      "sha256": "5447343ad28e0cbd87ebe60c4edcd560f0c1dec3b8496c090dbcf5bcc716c690",
+      "bytes": 42275885
+    },
+    {
+      "file": "geoid.tif",
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 243205,
+    "missing": 0,
+    "heightRange": [
+      288.16299938367337,
+      1254.932287399239
+    ],
+    "geoidRange": [
+      41.833357310719265,
+      42.774549990767994
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}

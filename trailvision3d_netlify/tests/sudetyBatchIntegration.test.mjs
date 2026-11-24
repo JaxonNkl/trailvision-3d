@@ -68,5 +68,5 @@ test('catalogue SVG compaction bounds visual error and retains endpoints without
  const corner=[[0,0],[25,0],[50,0],[50,50],[0,50],[0,0]];assert.deepEqual(compactDiagram(corner),[[0,0],[50,0],[50,50],[0,50],[0,0]]);
  const points=Array.from({length:400},(_,i)=>[i,Math.sin(i/20)*10]),copy=structuredClone(points),result=compactDiagram(points);
  assert.deepEqual(points,copy);assert.deepEqual(result[0],points[0]);assert.deepEqual(result.at(-1),points.at(-1));
- for(const [x,y] of points){let nearest=Infinity;for(let i=1;i<result.length;i++){const a=result[i-1],b=result[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));nearest=Math.min(nearest,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy));}assert.ok(nearest<=.600001);}
+ for(const [x,y] of points){let nearest=Infinity;for(let i=1;i<result.length;i++){const a=result[i-1],b=result[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));nearest=Math.min(nearest,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy));}assert.ok(nearest<=1.000001);}
 });

@@ -7,5 +7,7 @@ export const routingDatasets:Record<string,()=>Promise<any>>={
  'gory-stolowe':()=>import('./datasets/stolowe'),
  'masyw-snieznika':()=>import('./datasets/snieznik'),
  'tatry':()=>import('./datasets/tatry'),
+ 'beskid-slaski':()=>import('./datasets/slaski'),
+ 'beskid-zywiecki':()=>import('./datasets/zywiecki'),
  'bieszczady':()=>import('./datasets/bieszczady'),
 };

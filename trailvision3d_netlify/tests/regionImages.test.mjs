@@ -23,13 +23,13 @@ test('browsers without the observer still show every mountain photo',()=>{
 test('PL EN DE retain direct links, no-script photos and responsive images',()=>{
  for(const prefix of ['','/en','/de']){
   const html=sitePages().get(prefix+'/');
-  assert.equal((html.match(/data-region-image/g)||[]).length,9);assert.equal((html.match(/<noscript><img/g)||[]).length,9);
+  assert.equal((html.match(/data-region-image/g)||[]).length,11);assert.equal((html.match(/<noscript><img/g)||[]).length,11);
   assert.match(html,/region-images\.js\?v=[a-f0-9]{12}/);assert.match(html,/card-480\.webp 480w/);assert.match(html,/card-1440\.webp 1440w/);
  }
 });
 test('the prepared photos have reproducible hashes, three sizes and bounded card bytes',()=>{
  const manifest=JSON.parse(readFileSync(new URL('../site/region-card-assets.json',import.meta.url),'utf8'));
- assert.equal(Object.keys(manifest.images).length,9);
+ assert.equal(Object.keys(manifest.images).length,11);
  for(const entry of Object.values(manifest.images)){
   assert.deepEqual(entry.files.map(f=>f.width),[480,960,1440]);
   for(const file of entry.files){const b=readFileSync(new URL('../public/images/'+file.filename,import.meta.url));assert.equal(b.length,file.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),file.sha256);assert.ok(b.length<240000);}

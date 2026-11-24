@@ -1,0 +1,101 @@
+{
+  "format": "osm-region-staging-v1",
+  "regionId": "beskid-zywiecki",
+  "bbox": [
+    19.15,
+    49.45,
+    19.7,
+    49.68
+  ],
+  "preparedAt": "2026-11-24T16:08:23.551473+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "sources": [
+    {
+      "file": "slaskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+      "sha256": "e0b44fe884ad6182f27797783cbd26d2ec2af276bd53bd71534f867e64c91875",
+      "bytes": 187123899,
+      "osmTimestamp": "2026-11-23T21:21:17Z"
+    },
+    {
+      "file": "malopolskie-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",
+      "sha256": "10ab4e7effe9a3af3e4f92f8e50d01ccd92cfe5ef557fa82c816c121bc77601b",
+      "bytes": 204102577,
+      "osmTimestamp": "2026-11-23T21:21:17Z"
+    },
+    {
+      "file": "slovakia-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/slovakia-latest.osm.pbf",
+      "sha256": "9d25db45203b7e233e78cd476c03f3fe0cac42e3155e6f97ed45cde16cbfd8c8",
+      "bytes": 349114254,
+      "osmTimestamp": "2026-11-23T21:21:17Z"
+    }
+  ],
+  "counts": {
+    "excludedWays": 646,
+    "missingEndpointSegments": 5529,
+    "restrictedNodeSegments": 25,
+    "unknownDirectionWays": 0,
+    "unresolvedRelations": 344,
+    "nodes": 178576,
+    "ways": 16215,
+    "relations": 4228,
+    "edges": 339114,
+    "way_colours": 2008
+  },
+  "runtimeReady": false,
+  "pedestrianPolicyVersion": 2,
+  "auditSamples": {
+    "Przełęcz Krowiarki": [
+      19.5796,
+      49.5904
+    ],
+    "Babia Góra": [
+      19.5293,
+      49.5731
+    ],
+    "Zawoja Markowa": [
+      19.507,
+      49.6
+    ],
+    "Korbielów": [
+      19.348,
+      49.574
+    ],
+    "Pilsko": [
+      19.3186,
+      49.5444
+    ],
+    "Hala Miziowa": [
+      19.3215,
+      49.5558
+    ]
+  },
+  "auditPairs": [
+    [
+      "Przełęcz Krowiarki",
+      "Babia Góra"
+    ],
+    [
+      "Zawoja Markowa",
+      "Babia Góra"
+    ],
+    [
+      "Korbielów",
+      "Pilsko"
+    ],
+    [
+      "Hala Miziowa",
+      "Pilsko"
+    ]
+  ],
+  "limitations": [
+    "Not a live closure database",
+    "Conditional access excluded conservatively",
+    "Bounding box includes surrounding lowlands; coverage needs review",
+    "No elevation or runtime package generated at this stage"
+  ]
+}

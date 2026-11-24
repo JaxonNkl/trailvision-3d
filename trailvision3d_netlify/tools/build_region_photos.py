@@ -1,8 +1,9 @@
 """Encode licensed originals from a local directory; never downloads at build time.
 
-Usage: python tools/build_region_photos.py /path/to/originals
+Usage: python tools/build_region_photos.py /path/to/originals [region ...]
 Pillow is required only when regenerating photos, not for npm builds.
-Originals must be named izery.jpg, tatry.jpg, bieszczady.jpg.
+Originals are named <region>.jpg (default: izery, tatry, bieszczady). Entries of
+other ranges in site/photo-assets.json are kept.
 See docs/ZDJECIA-PASM.md for provenance and licences.
 """
 import hashlib
@@ -13,8 +14,9 @@ from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
 source = Path(sys.argv[1])
-report = {}
-for region in ('izery', 'tatry', 'bieszczady'):
+manifest_path = root / 'site/photo-assets.json'
+report = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+for region in (sys.argv[2:] or ('izery', 'tatry', 'bieszczady')):
     original = source / (region + '.jpg')
     image = ImageOps.exif_transpose(Image.open(original)).convert('RGB')
     original_size = image.size
@@ -35,4 +37,4 @@ for region in ('izery', 'tatry', 'bieszczady'):
         content = destination.read_bytes()
         report[region]['files'][filename] = {'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest()}
     print(region, sum(item['bytes'] for item in report[region]['files'].values()), 'bytes (all variants)')
-(root / 'site/photo-assets.json').write_text(json.dumps(report, indent=2) + '\n')
+manifest_path.write_text(json.dumps(report, indent=2) + '\n')

@@ -1,0 +1,22 @@
+TRAILVISION — wysokości planowanych tras
+
+Źródło: Copernicus DEM GLO-30 Public, wydanie 2021, kafle N50 E016 i E017.
+Pobrano 2026-10-26 z https://registry.opendata.aws/copernicus-dem/
+Licencja COP-DEM-GLO-30-F Global 30m Full, Free & Open:
+https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+Organizacje odpowiedzialne za program Copernicus z mocy prawa lub na podstawie delegacji nie ponoszą odpowiedzialności za jakiekolwiek wykorzystanie Copernicus WorldDEM-30.
+Projekt TRAILVISION nie jest oficjalnie wspierany ani zatwierdzony przez te organizacje lub dostawcę danych. Dalsze rozpowszechnianie danych wymaga zachowania obowiązków wskazanej licencji, oznaczenia źródła i informacji o odpowiedzialności.
+
+Jest to DSM: model powierzchni wraz z roślinnością i zabudową, a nie pomiar gołego gruntu. Odstęp siatki wynosi około 30 m (w tym obszarze 1 sekunda szerokości / 1,5 sekundy długości). Wysokości EGM2008 (EPSG:3855), metry. Próbowanie dwuliniowe względem środków pikseli, zapis do 0,1 m nie oznacza dokładności 0,1 m. Brak aktualnych warunków terenowych, pokrywy śnieżnej i szczegółów ścieżki. Profil i przewyższenia są szacunkami.
+
+Do zapasowego ustawienia kamery stosujemy h = H + N; geoidę EGM2008 z us_nga_egm08_25.tif, NGA / GeographicLib / OSGeo PROJ-data, Public Domain:
+https://cdn.proj.org/us_nga_egm08_25.tif
+https://github.com/OSGeo/PROJ-data/blob/master/us_nga/us_nga_README.txt
+Profil oraz eksport GPX zachowują wysokość fizyczną H. Poprawka geoidy służy tylko położeniu kamery, nie statystykom podejścia.
+
+Sieć tras: © OpenStreetMap contributors, ODbL-1.0.
+https://www.openstreetmap.org/copyright
+Model wyświetlanego terenu i zdjęcia nadal dostarcza istniejący podkład Cesium; nie są zastępowane przez ten pakiet.

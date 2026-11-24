@@ -1,0 +1,10 @@
+{
+  "format": "region-candidate-v1",
+  "regionId": "beskid-slaski",
+  "runtimeReady": false,
+  "file": "sources.bin.gz",
+  "files": 43,
+  "bytes": 11186143,
+  "hash": "bf0169addd7da636dc5df7ded456381378bbba57927313a63c4395aa16622493",
+  "expandedBytes": 42474007
+}

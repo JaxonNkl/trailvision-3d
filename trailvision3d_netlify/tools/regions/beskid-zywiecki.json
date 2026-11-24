@@ -1,0 +1,61 @@
+{
+  "id": "beskid-zywiecki",
+  "name": "Beskid Żywiecki",
+  "bbox": [
+    19.15,
+    49.45,
+    19.7,
+    49.68
+  ],
+  "status": "preparation-only",
+  "routingVersion": "beskid-zywiecki-osm-2026-11-23-v1",
+  "sources": [
+    "https://download.geofabrik.de/europe/poland/slaskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/poland/malopolskie-latest.osm.pbf",
+    "https://download.geofabrik.de/europe/slovakia-latest.osm.pbf"
+  ],
+  "auditSamples": {
+    "Przełęcz Krowiarki": [
+      19.5796,
+      49.5904
+    ],
+    "Babia Góra": [
+      19.5293,
+      49.5731
+    ],
+    "Zawoja Markowa": [
+      19.507,
+      49.6
+    ],
+    "Korbielów": [
+      19.348,
+      49.574
+    ],
+    "Pilsko": [
+      19.3186,
+      49.5444
+    ],
+    "Hala Miziowa": [
+      19.3215,
+      49.5558
+    ]
+  },
+  "auditPairs": [
+    [
+      "Przełęcz Krowiarki",
+      "Babia Góra"
+    ],
+    [
+      "Zawoja Markowa",
+      "Babia Góra"
+    ],
+    [
+      "Korbielów",
+      "Pilsko"
+    ],
+    [
+      "Hala Miziowa",
+      "Pilsko"
+    ]
+  ]
+}

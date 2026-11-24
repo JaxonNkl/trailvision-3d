@@ -1,6 +1,6 @@
 // Administrative coverage, not mountain/route polygons. County identifiers:
 // https://www.gov.pl/attachment/cbf2fec2-9697-4c15-89ea-77b9cdbd081e
-export const IMGW_COUNTIES=Object.freeze({'0202':'dzierżoniowski','0208':'kłodzki','0219':'świdnicki','0221':'wałbrzyski','0224':'ząbkowicki','0206':'karkonoski','0207':'kamiennogórski','0210':'lubański','0212':'lwówecki','1217':'tatrzański','1801':'bieszczadzki','1817':'sanocki','1821':'leski'});
+export const IMGW_COUNTIES=Object.freeze({'0202':'dzierżoniowski','0208':'kłodzki','0219':'świdnicki','0221':'wałbrzyski','0224':'ząbkowicki','0206':'karkonoski','0207':'kamiennogórski','0210':'lubański','0212':'lwówecki','1217':'tatrzański','1801':'bieszczadzki','1817':'sanocki','1821':'leski','2402':'bielski','2403':'cieszyński','2461':'Bielsko-Biała','2417':'żywiecki','1215':'suski'});
 const areas=[
  {id:'gory-stolowe',region:'gory-stolowe',mountain:'gory-stolowe',counties:['0208']},
  {id:'masyw-snieznika',region:'masyw-snieznika',mountain:'masyw-snieznika',counties:['0208']},
@@ -9,6 +9,8 @@ const areas=[
  {id:'karkonosze',region:'karkonosze-izery',mountain:'karkonosze',counties:['0206','0207']},
  {id:'izery',region:'karkonosze-izery',mountain:'izery',counties:['0206','0210','0212']},
  {id:'tatry',region:'tatry',mountain:'tatry',counties:['1217']},
+ {id:'beskid-slaski',region:'beskid-slaski',mountain:'beskid-slaski',counties:['2402','2403','2461']},
+ {id:'beskid-zywiecki',region:'beskid-zywiecki',mountain:'beskid-zywiecki',counties:['2417','1215']},
  {id:'bieszczady',region:'bieszczady',mountain:'bieszczady',counties:['1801','1817','1821']},
 ].map(area=>Object.freeze({...area,counties:Object.freeze(area.counties)}));
 export function imgwCoverage(region,mountain){return areas.find(area=>area.region===region&&area.mountain===mountain);}

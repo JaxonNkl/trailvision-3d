@@ -1,0 +1,174 @@
+{
+  "regionId": "beskid-zywiecki",
+  "routableNodes": 165992,
+  "directedEdges": 339114,
+  "weakComponents": 423,
+  "largestComponentNodes": 161153,
+  "estimatedRuntimeArrayBytes": 9381116,
+  "memoryNote": "Typed arrays only; excludes grid, heap, temporary loading buffers, Cesium and UI. Not a browser RAM measurement.",
+  "encodedArrayBytes": {
+    "coordinatesEncoded": 1327936,
+    "offsetsEncoded": 331984,
+    "targets": 1356456,
+    "component": 663968,
+    "derivedLengths": 2712912
+  },
+  "arraysOverCurrentValidationLimit": [],
+  "fitsCurrentArraySizeLimits": true,
+  "zeroLengthDirectedEdges": 0,
+  "partitionPreview": {
+    "cellDegrees": 0.5,
+    "crossCellDirectedEdges": 144,
+    "tiles": [
+      {
+        "id": "0-0",
+        "bbox": [
+          19.15,
+          49.45,
+          19.65,
+          49.68
+        ],
+        "ownedNodes": 154830,
+        "boundaryTargetNodes": 72,
+        "directedEdges": 316480,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 1239216,
+          "offsetsEncoded": 309804,
+          "targets": 1265920,
+          "component": 619608,
+          "derivedLengths": 2531840
+        },
+        "originalOsmIdBytes": 1239216,
+        "arraysOverLimit": []
+      },
+      {
+        "id": "1-0",
+        "bbox": [
+          19.65,
+          49.45,
+          19.7,
+          49.68
+        ],
+        "ownedNodes": 11162,
+        "boundaryTargetNodes": 72,
+        "directedEdges": 22634,
+        "encodedArrayBytes": {
+          "coordinatesEncoded": 89872,
+          "offsetsEncoded": 22468,
+          "targets": 90536,
+          "component": 44936,
+          "derivedLengths": 181072
+        },
+        "originalOsmIdBytes": 89872,
+        "arraysOverLimit": []
+      }
+    ],
+    "stage": "Ownership and boundary-size audit only. No tile files or cross-tile runtime router yet."
+  },
+  "samples": {
+    "Przełęcz Krowiarki": {
+      "index": 77921,
+      "osmNodeId": 6456401534,
+      "point": [
+        19.5819241,
+        49.5904051
+      ],
+      "snapMetres": 167.53,
+      "mainComponent": true
+    },
+    "Babia Góra": {
+      "index": 3225,
+      "osmNodeId": 653931837,
+      "point": [
+        19.5294461,
+        49.5730867
+      ],
+      "snapMetres": 10.64,
+      "mainComponent": true
+    },
+    "Zawoja Markowa": {
+      "index": 1542,
+      "osmNodeId": 477894254,
+      "point": [
+        19.5091927,
+        49.5999826
+      ],
+      "snapMetres": 158.03,
+      "mainComponent": true
+    },
+    "Korbielów": {
+      "index": 112952,
+      "osmNodeId": 9855351129,
+      "point": [
+        19.347779,
+        49.5746649
+      ],
+      "snapMetres": 75.63,
+      "mainComponent": true
+    },
+    "Pilsko": {
+      "index": 9814,
+      "osmNodeId": 1835308243,
+      "point": [
+        19.3201033,
+        49.5449301
+      ],
+      "snapMetres": 123.44,
+      "mainComponent": true
+    },
+    "Hala Miziowa": {
+      "index": 103026,
+      "osmNodeId": 8942627490,
+      "point": [
+        19.3213014,
+        49.5559856
+      ],
+      "snapMetres": 25.12,
+      "mainComponent": true
+    }
+  },
+  "routes": [
+    {
+      "start": "Przełęcz Krowiarki",
+      "end": "Babia Góra",
+      "connected": true,
+      "auditSeconds": 0.034,
+      "distanceMetres": 4858.8,
+      "originalPoints": 225,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Zawoja Markowa",
+      "end": "Babia Góra",
+      "connected": true,
+      "auditSeconds": 0.032,
+      "distanceMetres": 4424.9,
+      "originalPoints": 393,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Korbielów",
+      "end": "Pilsko",
+      "connected": true,
+      "auditSeconds": 0.033,
+      "distanceMetres": 5817.9,
+      "originalPoints": 247,
+      "withinCurrent12000PointLimit": true
+    },
+    {
+      "start": "Hala Miziowa",
+      "end": "Pilsko",
+      "connected": true,
+      "auditSeconds": 0.035,
+      "distanceMetres": 1605.3,
+      "originalPoints": 62,
+      "withinCurrent12000PointLimit": true
+    }
+  ],
+  "seconds": 0.62,
+  "limitations": [
+    "Connectivity audit of mapped pedestrian network, not field verification or recommended hiking itineraries",
+    "Approximate test coordinates, no altitude audit at this stage",
+    "Dijkstra timing is offline SciPy, not browser Worker timing"
+  ]
+}

@@ -68,6 +68,8 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
   'masyw-snieznika':[['Śnieżnik','Najwyższy szczyt Masywu Śnieżnika'],['Czarna Góra','Szczyt nad Przełęczą Puchaczówka'],['Międzygórze','Miejscowość u stóp Śnieżnika']],
   'gory-sowie':[['Wielka Sowa','Najwyższy szczyt Gór Sowich'],['Kalenica','Szczyt na grzbiecie Gór Sowich'],['Przełęcz Jugowska','Punkt startowy na przełęczy']],
   tatry:[['Kasprowy Wierch','Na głównej grani Tatr'],['Morskie Oko','Jezioro w Dolinie Rybiego Potoku'],['Murowaniec','Schronisko na Hali Gąsienicowej']],
+  'beskid-slaski':[['Skrzyczne','Najwyższy szczyt Beskidu Śląskiego'],['Barania Góra','Źródła Wisły'],['Czantoria Wielka','Grzbiet graniczny nad Ustroniem']],
+  'beskid-zywiecki':[['Babia Góra','Najwyższy szczyt polskich Beskidów'],['Pilsko','Szczyt nad Halą Miziową'],['Hala Miziowa','Schronisko pod Pilskiem']],
   bieszczady:[['Tarnica','Najwyższy szczyt polskich Bieszczadów'],['Chatka Puchatka','Schron na Połoninie Wetlińskiej'],['Wielka Rawka','Panorama połonin']],
  };
  const suggested=document.createElement('div');suggested.className='suggested-places';suggested.innerHTML=`<span class="eyebrow">OD CZEGO ZACZNIEMY?</span>${(suggestions[ACTIVE_MOUNTAIN_ID]||suggestions[ACTIVE_REGION.id]).map(([name,description])=>`<button data-place="${name}"><span class="place-icon">${icon('mountain')}</span><span>${name}<small>${t(description)}</small></span>${icon('arrow')}</button>`).join('')}`;

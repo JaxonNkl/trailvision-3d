@@ -1,0 +1,39 @@
+{
+  "format": "osm-id-elevations-v1",
+  "regionId": "beskid-zywiecki",
+  "sourceManifestHash": "a30ccd56b552a1a7927f2092ce80293be516cc44b2a2f2fceaba7fe24702dd35",
+  "nodeIdsHash": "9277ea74d8af3605582e81c126972ae32738082712bdc4bd729dc473c12c0212",
+  "nodeCount": 165992,
+  "bytes": 663968,
+  "hash": "31bcccf7e83122bef6479568689831f57d76084d64897003e091e38ccc1496a4",
+  "encoding": "int16-dm-geoid-cm",
+  "verticalDatum": "EGM2008 (EPSG:3855)",
+  "source": "Copernicus GLO-30 Public (DSM), 2021 release",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N49_00_E019_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E019_00_DEM/Copernicus_DSM_COG_10_N49_00_E019_00_DEM.tif",
+      "sha256": "5447343ad28e0cbd87ebe60c4edcd560f0c1dec3b8496c090dbcf5bcc716c690",
+      "bytes": 42275885
+    },
+    {
+      "file": "geoid.tif",
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "bytes": 80585622
+    }
+  ],
+  "coverage": {
+    "valid": 165992,
+    "missing": 0,
+    "heightRange": [
+      347.55249134245344,
+      1720.7670555987647
+    ],
+    "geoidRange": [
+      41.19927088157191,
+      42.46366489908377
+    ]
+  },
+  "sampling": "Bilinear at pixel centres, degree-seam halo. No missing-cell fill. Rounding to 0.1 m is not measurement accuracy."
+}
