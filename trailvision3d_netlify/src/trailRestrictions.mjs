@@ -13,9 +13,11 @@ export const RESTRICTION_SOURCES={
 export function restrictionQuery(region){
  return new URLSearchParams(region==='karkonosze-izery'?{f:'json',where:'zamkniety=1',outFields:'objectid,nazwa,zamkniety,zamkniety_od,zamkniety_do,kraj',outSR:'4326',returnGeometry:'true',resultRecordCount:'2000'}:{f:'json',where:'1=1',outFields:'OBJECTID,ODCINEK,ZAMK_UTRUD,POWOD,OPIS,OD_KIEDY,DO_KIEDY,PON,WTO,SRO,CZW,PIA,SOB,NIE,OST_ZAMK,OD_KIEDY_Z,DO_KIEDY_Z,L_DNI_OTW_ZAMK',outSR:'4326',returnGeometry:'true',resultRecordCount:'2000'});
 }
+// Plausible area for restriction geometry per graph (its bbox with a margin); Sudety fall back to the shared box.
+const RESTRICTION_BOXES={tatry:[19.4,48.9,20.6,49.5],bieszczady:[22,49,23,49.7],'beskid-slaski':[18.6,49.4,19.3,49.9],'beskid-zywiecki':[19,49.3,19.9,49.8]};
 const clean=(text,limit=400)=>String(text??'').replace(/<[^>]*>/g,'').replace(/[\u0000-\u001f]/g,' ').slice(0,limit);
 function pathsValid(paths,region){
- const box=region==='tatry'?[19.4,48.9,20.6,49.5]:region==='bieszczady'?[22,49,23,49.7]:[14,49,17,52];
+ const box=RESTRICTION_BOXES[region]||[14,49,17,52];
  return Array.isArray(paths)&&paths.length>0&&paths.every(path=>Array.isArray(path)&&path.length>=2&&path.every(p=>Array.isArray(p)&&p.length>=2&&p.slice(0,2).every(Number.isFinite)&&p[0]>=box[0]&&p[0]<=box[2]&&p[1]>=box[1]&&p[1]<=box[3]));
 }
 export function normaliseRestrictions(body,region){

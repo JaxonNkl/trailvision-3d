@@ -40,3 +40,12 @@ test('forecast points, IMGW counties and photo credits cover the new ranges',()=
  const sources=JSON.parse(readFileSync(new URL('../tools/regions/photo-sources.json',import.meta.url)));
  assert.equal(sources['beskid-slaski'].license,'CC BY 4.0');assert.equal(sources['beskid-zywiecki'].license,'CC BY-SA 4.0');
 });
+
+test('dog restrictions from OSM are accepted inside each Beskid range and refused far outside it',async()=>{
+ const {validateRestrictionPayload}=await import('../src/trailRestrictions.mjs');
+ for(const [id,inner] of [['beskid-slaski',[[19.02,49.70],[19.03,49.68]]],['beskid-zywiecki',[[19.58,49.59],[19.53,49.57]]]]){
+  const record={id:'x',name:'Test',reason:'OSM: dog=no',kind:'closed',from:null,to:null,paths:[inner]};
+  assert.doesNotThrow(()=>validateRestrictionPayload({format:'osm-dog-v1',regionId:id,records:[record]},id));
+  assert.throws(()=>validateRestrictionPayload({format:'osm-dog-v1',regionId:id,records:[{...record,paths:[[[15.7,50.7],[15.8,50.8]]]}]},id),/Nieprawidłowe ograniczenie/);
+ }
+});
