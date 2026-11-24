@@ -35,6 +35,13 @@ __pycache__/
 # Recreated and hash-checked from regional-sources during prepare:data.
 /public/data/tatry/
 /public/data/bieszczady/
+# Unpacked at build time from verified prepared-regions/ packages (tools/activate_prepared_regions.mjs).
+/public/data/rudawy-janowickie/
+/public/data/gory-sowie/
+/public/data/gory-stolowe/
+/public/data/masyw-snieznika/
+/public/data/beskid-slaski/
+/public/data/beskid-zywiecki/
 /regional-sources/*.json.gz
 # Small search indexes are rebuilt from the versioned catalogues.
 public/data/**/planning-places.json
