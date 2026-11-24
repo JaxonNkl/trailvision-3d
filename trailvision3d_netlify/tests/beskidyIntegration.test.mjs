@@ -49,3 +49,8 @@ test('dog restrictions from OSM are accepted inside each Beskid range and refuse
   assert.throws(()=>validateRestrictionPayload({format:'osm-dog-v1',regionId:id,records:[{...record,paths:[[[15.7,50.7],[15.8,50.8]]]}]},id),/Nieprawidłowe ograniczenie/);
  }
 });
+
+test('IMGW keeps and names every county a range asks for, so warnings are not filtered out on the server',async()=>{
+ const {IMGW_COUNTIES,IMGW_ALL_COUNTIES,imgwCoverage}=await import('../src/imgwWarnings.mjs');
+ for(const id of ids){const area=imgwCoverage(id,id);assert.ok(area,id);for(const code of area.counties){assert.ok(IMGW_ALL_COUNTIES.includes(code),code);assert.ok(IMGW_COUNTIES[code],code);}}
+});
