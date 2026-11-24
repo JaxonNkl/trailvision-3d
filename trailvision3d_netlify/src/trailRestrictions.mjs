@@ -6,6 +6,8 @@ export const RESTRICTION_SOURCES={
  'rudawy-janowickie':{name:'OpenStreetMap',url:'https://www.openstreetmap.org/copyright',coverage:'Brak automatycznej warstwy zamknięć dla Rudaw. Dostępność szlaków pozostaje niepotwierdzona.'},
  'karkonosze-izery':{name:'Karkonoski Park Narodowy',url:KPN_STATUS_URL,layer:KPN_LAYER,coverage:'Warstwa KPN. Poza jej zakresem: pozostali zarządcy, całe Izery i czeskie komunikaty lokalne.'},
  tatry:{name:'Tatrzański Park Narodowy · Geoportal TATRY',url:'https://geoportaltatry.pl/',layer:'https://gis.tpn.pl/server/rest/services/INFORMACJA_TURYSTYCZNA/Zamkni%C4%99cia_i_utrudnienia__end2/MapServer/7/query',coverage:'Warstwa zamknięć i utrudnień TPN. Nie obejmuje słowackiego TANAP ani wszystkich ograniczeń sezonowych i nocnych.'},
+ 'beskid-slaski':{name:'OpenStreetMap',url:'https://www.openstreetmap.org/copyright',coverage:'Brak automatycznej warstwy zamknięć dla Beskidu Śląskiego. Dostępność szlaków pozostaje niepotwierdzona; ostrzeżenia IMGW obejmują powiaty bielski i cieszyński oraz Bielsko-Białą, bez strony czeskiej.'},
+ 'beskid-zywiecki':{name:'Babiogórski Park Narodowy',url:'https://www.bgpn.pl/',coverage:'Brak automatycznej warstwy zamknięć Babiogórskiego Parku Narodowego. Sprawdź komunikaty parku; ostrzeżenia IMGW obejmują powiaty żywiecki i suski, bez strony słowackiej.'},
  bieszczady:{name:'Bieszczadzki Park Narodowy',url:'https://bdpn.gov.pl/komunikat-turystyczny',coverage:'Brak automatycznej warstwy zamknięć BdPN. Dostępność niepotwierdzona.'}
 };
 export function restrictionQuery(region){
