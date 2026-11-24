@@ -9,7 +9,10 @@ on:
     branches: ['region/**']
     paths:
       - 'trailvision3d_netlify/tools/regions/*.json'
-      - '.github/workflows/prepare-region.yml'
+      - '!trailvision3d_netlify/tools/regions/photo-*.json'
+      - '!trailvision3d_netlify/tools/regions/*-sources-*.json'
+      - '!trailvision3d_netlify/tools/regions/*-audit-*.json'
+      - '!trailvision3d_netlify/tools/regions/*-elevations-*.json'
 
 permissions:
   contents: write
