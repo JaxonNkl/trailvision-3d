@@ -9,6 +9,8 @@ const areas=[
  {id:'karkonosze',region:'karkonosze-izery',mountain:'karkonosze',counties:['0206','0207']},
  {id:'izery',region:'karkonosze-izery',mountain:'izery',counties:['0206','0210','0212']},
  {id:'tatry',region:'tatry',mountain:'tatry',counties:['1217']},
+ {id:'beskid-slaski',region:'beskid-slaski',mountain:'beskid-slaski',counties:['2402','2403','2461']},
+ {id:'beskid-zywiecki',region:'beskid-zywiecki',mountain:'beskid-zywiecki',counties:['2417','1215']},
  {id:'bieszczady',region:'bieszczady',mountain:'bieszczady',counties:['1801','1817','1821']},
 ].map(area=>Object.freeze({...area,counties:Object.freeze(area.counties)}));
 export function imgwCoverage(region,mountain){return areas.find(area=>area.region===region&&area.mountain===mountain);}

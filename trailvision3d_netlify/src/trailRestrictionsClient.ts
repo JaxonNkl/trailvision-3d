@@ -2,7 +2,7 @@ import {freshRestrictions,validateRestrictionPayload} from './trailRestrictions.
 import {getRegion} from './regionCatalog.mjs';
 const cached=new Map<string,any>(),pending=new Map<string,Promise<any>>();
 export function loadTrailRestrictions(regionId:string,force=false):Promise<any>{
- if(['swiss-engadin','swiss-alps','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika'].includes(regionId))return Promise.resolve({regionId,state:'unavailable',records:[]});
+ if(['swiss-engadin','swiss-alps','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika','beskid-slaski','beskid-zywiecki'].includes(regionId))return Promise.resolve({regionId,state:'unavailable',records:[]});
  const value=cached.get(regionId);if(!force&&value&&Date.now()-value.readAt<120000&&freshRestrictions(value.data))return Promise.resolve(value.data);
  const previous=pending.get(regionId);if(previous)return previous;
  const task=(async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{

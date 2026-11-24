@@ -3,7 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const {default:sharp}=await import(process.env.TRAILVISION_SHARP_MODULE||'sharp');
-const ids=['karkonosze','izery','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika','tatry','bieszczady','swiss-alps'];
+const ids=['karkonosze','izery','rudawy-janowickie','gory-sowie','gory-stolowe','masyw-snieznika','tatry','beskid-slaski','beskid-zywiecki','bieszczady','swiss-alps'];
 const manifest={version:1,images:{}};
 for(const id of ids){
  const source=id==='karkonosze'?'kotly-valley-2560.webp':id+'-landscape-1920.webp';
