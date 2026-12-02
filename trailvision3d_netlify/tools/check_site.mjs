@@ -35,7 +35,7 @@ for(const [path,language] of [['/poradnik/mapy/','pl'],['/en/poradnik/mapy/','en
 }
 assert.ok(existsSync(root+'/visit-counter.js'),'Visit counter client missing');
 assert.ok(statSync(root+'/site.css').size<25000);assert.ok(statSync(root+'/site-entry.js').size<1500);
-assert.ok(statSync(root+'/route-discovery.js').size<4000,'Route discovery exceeds the public-site budget');
+assert.ok(statSync(root+'/route-discovery.js').size<5200,'Route discovery exceeds the public-site budget (filters, sorting and shortcuts)');
 assert.ok(statSync(root+'/journey.css').size<16000,'Scenic styles exceed the public-site budget');
 assert.ok(statSync(root+'/ux.css').size<3000,'Readability layer exceeds the public-site budget');
 assert.ok(statSync(root+'/site-transitions.css').size<4000,'Document transitions exceed the public-site budget');
