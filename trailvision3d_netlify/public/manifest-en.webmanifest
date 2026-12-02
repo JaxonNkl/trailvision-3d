@@ -2,7 +2,7 @@
   "id": "/",
   "name": "TRAILVISION — mountain atlas",
   "short_name": "TRAILVISION",
-  "description": "3D route planning for the Tatras, Bieszczady, Karkonosze and Izery Mountains. Internet required.",
+  "description": "3D route planning for the Sudetes, Beskids, Tatras, Bieszczady and Swiss Alps. Internet required.",
   "lang": "en",
   "start_url": "/mapa/?lang=en",
   "scope": "/",

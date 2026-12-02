@@ -2,7 +2,7 @@
   "id": "/",
   "name": "TRAILVISION — atlas górski",
   "short_name": "TRAILVISION",
-  "description": "Planowanie tras i atlas 3D Tatr, Bieszczadów, Karkonoszy i Gór Izerskich. Wymaga internetu.",
+  "description": "Planowanie tras i atlas 3D: Sudety, Beskidy, Tatry, Bieszczady i Alpy Szwajcarskie. Wymaga internetu.",
   "lang": "pl",
   "start_url": "/mapa/",
   "scope": "/",

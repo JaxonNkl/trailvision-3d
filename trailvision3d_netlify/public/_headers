@@ -22,3 +22,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
