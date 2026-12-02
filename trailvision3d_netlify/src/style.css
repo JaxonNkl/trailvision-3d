@@ -374,3 +374,15 @@ body:not([data-mode=plan]) .route-facts-floating{display:none}
 .panel.is-dragging{transition:none!important;user-select:none}
 @media(max-width:700px){.toast-host{top:calc(max(12px,env(safe-area-inset-top)) + 62px);bottom:auto}}
 @media(prefers-reduced-motion:reduce){.roll-char.is-rolling,.route-profile svg.is-drawing .profile-line,.route-profile svg.is-drawing .profile-area,.toast,.toast.is-leaving{animation:none}.toast svg path{animation:none;stroke-dashoffset:0}}
+/* "More" menu of the map toolbar: opening view, guide and install. */
+.map-more{position:relative}
+.map-more-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:6;display:grid;gap:6px;min-width:210px;padding:8px;border:1px solid #ffffff24;border-radius:12px;background:#1a2225f5;backdrop-filter:blur(12px);box-shadow:0 12px 36px #0006}
+.map-more-menu[hidden]{display:none}
+.map-more-menu .map-tool{width:100%!important;height:auto!important;min-height:42px;justify-content:flex-start;gap:10px;padding:8px 12px;box-shadow:none}
+.map-more-menu .map-tool span{display:inline!important}
+.map-more-menu .map-tool[hidden]{display:none}
+/* High contrast for bright sunlight: opaque black surfaces, white text, stronger lines. */
+body[data-contrast=high]{--surface:#000;--surface-raised:#111;--text:#fff;--muted:#e6eded;--line:#ffffff40;--line-strong:#ffffff80}
+body[data-contrast=high] .panel,body[data-contrast=high] .map-tool,body[data-contrast=high] .route-facts-floating,body[data-contrast=high] #map-settings,body[data-contrast=high] .map-more-menu,body[data-contrast=high] .atlas-header{background:#000!important;backdrop-filter:none;border-color:#ffffffa0!important;color:#fff}
+body[data-contrast=high] .panel small,body[data-contrast=high] .panel p,body[data-contrast=high] .eyebrow{color:#f2f6f6}
+body[data-contrast=high] .primary-button{background:#b8ffe8;color:#000}

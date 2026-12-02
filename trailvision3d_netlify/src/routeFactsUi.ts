@@ -21,6 +21,9 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
  const inline=document.createElement('section');inline.className='route-facts route-facts-inline';inline.setAttribute('aria-label','Na trasie');inline.hidden=true;
  parent.append(floating);inlineBefore.before(inline);
  let points:number[][]=[],cumulative:number[]=[],shownTotal='';
+ // The floating panel covers the map: open by default only on wide screens, then keep the visitor's choice.
+ let floatingOpen:boolean|null=null;
+ const wide=()=>typeof matchMedia!=='function'||matchMedia('(min-width:1500px)').matches;
  const onClick=(event:Event)=>{
   const row=(event.target as Element).closest<HTMLElement>('[data-km]');if(!row||!points.length)return;
   const at=Number(row.dataset.km)*1000,point=pointAtDistance(points,at,cumulative);if(point)select(point,at);
@@ -37,7 +40,7 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
   const total=formatKm(route.distance/1000,currentLocale());
   const climb=[Number.isFinite(route.up)?`↗ ${Math.round(route.up!)} m`:'',Number.isFinite(route.down)?`↘ ${Math.round(route.down!)} m`:''].filter(Boolean).join(' · ');
   for(const panel of [floating,inline]){
-   panel.innerHTML=`<details open><summary><span>${t('Na trasie')}</span><strong>${total}</strong></summary>${climb?`<p class="route-facts-climb">${climb}</p>`:''}<ol class="route-facts-list"></ol><p class="route-facts-hint">${t('Przeciągnij linię trasy na mapie, aby poprowadzić ją inną drogą.')}</p></details>`;
+   panel.innerHTML=`<details${panel===inline||(floatingOpen??wide())?' open':''}><summary><span>${t('Na trasie')}</span><strong>${total}</strong></summary>${climb?`<p class="route-facts-climb">${climb}</p>`:''}<ol class="route-facts-list"></ol><p class="route-facts-hint">${t('Przeciągnij linię trasy na mapie, aby poprowadzić ją inną drogą.')}</p></details>`;
    const totalEl=panel.querySelector<HTMLElement>('summary strong')!;totalEl.dataset.rollValue=shownTotal;rollText(totalEl,total);
    const list=panel.querySelector('ol')!;
    for(const row of rows){
@@ -49,6 +52,7 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
     button.setAttribute('aria-label',`${row.name||''} · ${formatKm(row.km,currentLocale())} · ${t('pokaż na mapie')}`);
     button.append(km,name,label);item.append(button);list.append(item);
    }
+   if(panel===floating)panel.querySelector('details')!.addEventListener('toggle',event=>{floatingOpen=(event.target as HTMLDetailsElement).open;});
    panel.hidden=false;
   }
   shownTotal=total;

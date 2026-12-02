@@ -23,7 +23,7 @@ test('all loading batches create nature entities hidden before yielding or regis
   viewer:{entities:{add(config){assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;}}},
   addCatalogEntity:config=>{assert.equal(config.show,false);assert.equal(config.label.show,false);added.push(config);return config;},
   ACTIVE_REGION:{id:"karkonosze-izery"},DEFAULT_REGION_ID:"karkonosze-izery",createNearbyNames,
-  orientationIds:new Set(),orientationEntities:[],extendedPoiEntities:[],registerObject(){}
+  orientationIds:new Set(),orientationEntities:[],extendedPoiEntities:[],extendedPoiSeen:new Set(),registerObject(){}
  });
  const fn=source.slice(source.indexOf('async function addExtendedPoi('),source.indexOf('async function loadExtendedPoi()'));
  vm.runInContext(ts.transpileModule(fn,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,c);
@@ -32,6 +32,11 @@ test('all loading batches create nature entities hidden before yielding or regis
  assert.equal(added.length,181);assert.equal(batches,3);assert.ok(added.every(e=>e.label.fillColor==='#d5ddd7'));
  c.ACTIVE_REGION={id:'tatry'};c.features=[{type:'node',id:999,lon:20,lat:49.2,tags:{name:'Szczyt',natural:'peak',ele:'2600'}}];
  await vm.runInContext('addExtendedPoi("nature",features)',c);assert.equal(c.extendedPoiEntities.at(-1).category,'peaks');assert.match(added.at(-1).label.text,/▲ Szczyt · 2600 m/);
+ // The same OSM node in two catalogs (Suszyca: a named stone in rocks and nature) gets one label.
+ const before=added.length;c.features=[{type:'node',id:3104986629,lon:15.70766,lat:50.7667255,tags:{name:'Suszyca',natural:'stone'}}];
+ await vm.runInContext('addExtendedPoi("rocks",features)',c);await vm.runInContext('addExtendedPoi("nature",features)',c);
+ assert.equal(added.length,before+1);assert.match(added.at(-1).label.text,/^◆ Suszyca/);
+ assert.match(source,/const extendedPoiSeen = new Set<string>\(\);\nasync function addExtendedPoi\(/);
 });
 
 test('hand-authored peak and hut points obey overview visibility, including non-smart mode',()=>{
