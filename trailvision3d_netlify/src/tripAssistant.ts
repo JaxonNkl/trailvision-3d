@@ -9,7 +9,8 @@ import {matchingClosures} from './trailStatus.mjs';
 import {withTimeout} from './terrainLoading.mjs';
 import {loadTripConditions} from './tripConditions';
 import {ROUTE_COPY} from '../pilot-szwajcaria/route-copy.mjs';
-import {currentLanguage} from './i18n/runtime.mjs';
+import {currentLanguage,currentLocale} from './i18n/runtime.mjs';
+import {formatKm} from './routeFacts.mjs';
 type Options={mount:HTMLElement;viewer:()=>Cesium.Viewer;terrain:()=>boolean;preview:(points:any[],category?:string)=>Promise<any>;open:(points:any[],schedule:any)=>Promise<boolean>};
 export function installTripAssistant(options:Options){
  const TRIP_BASES=getTripCatalog(ACTIVE_REGION.id).bases;
@@ -60,7 +61,7 @@ export function installTripAssistant(options:Options){
     const card=document.createElement('article');card.className='trip-choice';
     const badges=document.createElement('p');badges.className='trip-badges';badges.textContent=[trip.oneWay?'Trasa A → B':'Powrót do startu',...trip.badges].join(' · ');
     const title=document.createElement('h3');title.textContent=trip.title;
-    const metrics=document.createElement('p');metrics.className='trip-choice-metrics';metrics.textContent=`${(trip.distance/1000).toFixed(1)} km · ↑ ${Math.round(trip.up)} m · ok. ${formatDuration(trip.minutes)} z przerwami`;
+    const metrics=document.createElement('p');metrics.className='trip-choice-metrics';metrics.textContent=`${formatKm(trip.distance/1000,currentLocale())} · ↑ ${Math.round(trip.up)} m · ok. ${formatDuration(trip.minutes)} z przerwami`;
     const description=document.createElement('p');description.textContent=trip.description;
     const start=document.createElement('small');start.textContent=(trip.oneWay?'Trasa A → B · start: '+trip.points[0].name+' · meta: '+trip.points.at(-1).name+'. Transport powrotny nie jest wliczony.':'Start i powrót: '+trip.points[0].name+'. Dojazd nie jest wliczony.');
     const button=document.createElement('button');button.type='button';button.textContent='Otwórz w planerze';button.setAttribute('aria-label',`Otwórz w planerze: ${trip.title}`);

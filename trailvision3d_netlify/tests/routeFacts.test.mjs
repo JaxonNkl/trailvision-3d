@@ -67,3 +67,13 @@ test('a point at a given distance is interpolated, including its height when kno
  assert.deepEqual(pointAtDistance(line,1e9),line.at(-1));
  assert.equal(pointAtDistance([],10),undefined);
 });
+
+test('distances use one locale-aware formatter across the planner panels',async()=>{
+ assert.equal(formatKm(4.264,'pl-PL'),'4,3 km');assert.equal(formatKm(4.264,'en-GB'),'4.3 km');assert.equal(formatKm(4.264,'de-DE'),'4,3 km');
+ assert.equal(formatKm(4.264,'pl-PL',2),'4,26 km');
+ const {readFileSync}=await import('node:fs');
+ for(const file of ['planner.ts','routeProfileUi.ts','routeFactsUi.ts','tripBrief.ts','tripAssistant.ts','main.ts']){
+  const source=readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
+  assert.doesNotMatch(source,/toFixed\(\d\)\}? ?km/,file+' formats kilometres by hand (mixes 4.26 with 4,3)');
+ }
+});

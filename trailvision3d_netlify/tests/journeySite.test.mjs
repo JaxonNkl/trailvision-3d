@@ -165,3 +165,18 @@ test('native motion stylesheet and scroll script are versioned together on sceni
  const html=pages.get(prefix+path);assert.match(html,/href="\/mobile-parallax\.css\?v=[a-f0-9]{12}"/);assert.match(html,/src="\/mountain-scroll\.js\?v=[a-f0-9]{12}"/);
  }
 });
+
+test('readability pass: ranges listed once, orphan-free groups, planner benefits, hidden public counter',()=>{
+ const pages=sitePages();
+ for(const prefix of ['','/en','/de']){
+  const home=pages.get(prefix+'/');
+  assert.doesNotMatch(home,/class="hero-regions"/,'the plan panel must not repeat the list of ranges');
+  for(const count of home.matchAll(/class="region-grid journey-regions" data-count="(\d+)"/g))assert.ok(Number(count[1])>0);
+  assert.equal((home.match(/<ul class="journey-planner-features">(?:<li>[^<]+<\/li>){4}<\/ul>/g)||[]).length,1);
+  assert.match(home,/<link rel="stylesheet" href="\/ux\.css\?v=[0-9a-f]{12}">/);
+  assert.match(home,/class="visit-count" data-visit-count aria-live="polite" hidden>/,'the counter still counts, but is not shown');
+ }
+ const css=readFileSync(new URL('../public/ux.css',import.meta.url),'utf8');
+ assert.match(css,/\.eyebrow\{font-size:11px!important/);
+ assert.match(css,/data-count="4"\]>\.journey-region/);assert.match(css,/data-count="1"\]>\.journey-region\{grid-column:1\/-1/);
+});

@@ -5,7 +5,7 @@ import {MAP_LABEL_FONT,MAP_LABEL_SMALL_FONT} from './mapPresentation.mjs';
 import {insideSwissPilot,swissUx} from './swissUx.mjs';
 import {swissGpx} from '../pilot-szwajcaria/routing.mjs';
 import {ROUTE_COPY} from '../pilot-szwajcaria/route-copy.mjs';
-import {currentLanguage,t} from './i18n/runtime.mjs';
+import {currentLanguage,currentLocale,t} from './i18n/runtime.mjs';
 import {installRestrictions} from './restrictionsUi';
 import {loadTrailRestrictions,loadDogAccess} from './trailRestrictionsClient';
 import {validDay} from './trailRestrictions.mjs';
@@ -18,7 +18,7 @@ import { createPointQueue } from "./pointQueue.mjs";
 import { wirePlaceSelection } from "./placeSelection.mjs";
 import { installRouteProfile } from "./routeProfileUi";
 import { installRouteFacts, type FactsPlace } from "./routeFactsUi";
-import { kilometreMarks } from "./routeFacts.mjs";
+import { kilometreMarks, formatKm } from "./routeFacts.mjs";
 import { rollText } from "./motion.mjs";
 import { showToast } from "./toast";
 import { createRouteDrag, nearestSegment, legOfSegment, insertWaypointAt } from "./routeDrag.mjs";
@@ -507,7 +507,7 @@ export function createPlanner(options: Options) {
     refreshPreviewAction();
     (el("plan-export") as HTMLButtonElement).disabled = !result||Boolean(pointQueue.pending);
     // Totals roll like an odometer when the route changes (motion.mjs).
-    rollText(el("plan-distance"), result ? `${(result.distance / 1000).toFixed(2)} km` : "—");
+    rollText(el("plan-distance"), result ? formatKm(result.distance / 1000, currentLocale()) : "—");
     rollText(el("plan-up"), result?.up !== undefined ? `${Math.round(result.up)} m` : "—");
     rollText(el("plan-down"), result?.down !== undefined ? `${Math.round(result.down)} m` : "—");
     (el('plan-save') as HTMLButtonElement).disabled=!result||Boolean(pointQueue.pending);
@@ -740,7 +740,7 @@ export function createPlanner(options: Options) {
         point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#91e0ca'),outlineColor:Cesium.Color.WHITE,outlineWidth:3,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity},
         label:{text:'',font:MAP_LABEL_SMALL_FONT,showBackground:true,pixelOffset:new Cesium.Cartesian2(0,-26),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:Infinity}});
       profileMarker.position=position as any;
-      profileMarker.label!.text=`${(distance/1000).toFixed(2)} km${Number.isFinite(point[2])?` · ${Math.round(point[2])} m`:''}` as any;
+      profileMarker.label!.text=`${formatKm(distance/1000,currentLocale(),2)}${Number.isFinite(point[2])?` · ${Math.round(point[2])} m`:''}` as any;
       if(focus){options.pause();viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(point[0],point[1],point[2]+(point[3]||0)),50),{duration:.6,offset:new Cesium.HeadingPitchRange(0,options.pitch?options.pitch():Cesium.Math.toRadians(-55),1800)});}
   }
   function fit(){

@@ -14,7 +14,8 @@ import {PLAYBACK_BASE_SECONDS,PLAYBACK_DEFAULT_SPEED,PLAYBACK_SPEEDS,playbackRat
 import type { createTrailRenderer } from "./trailRenderer";
 import type { createSurfaceRenderer } from "./surfaceRenderer";
 import {ACTIVE_REGION,ACTIVE_MOUNTAIN_ID,regionUrl} from "./activeRegion.mjs";
-import {t} from './i18n/runtime.mjs';
+import {t,currentLocale} from './i18n/runtime.mjs';
+import {formatKm} from './routeFacts.mjs';
 import {weatherPlacesIfAvailable} from './weatherData.mjs';
 import {DEFAULT_REGION_ID} from "./regionCatalog.mjs";
 import {loadRegionAssets} from "./regionAssets";
@@ -362,7 +363,7 @@ function update() {
     : "—";
   el("pct").textContent = Math.round(fraction * 100) + "%";
   el("profilepoint").textContent =
-    `${((fraction * total) / 1000).toFixed(1)} km · ${routeElevationAvailable ? Math.round(p[2]) + " m" : "brak wysokości"}`;
+    `${formatKm((fraction * total) / 1000, currentLocale())} · ${routeElevationAvailable ? Math.round(p[2]) + " m" : "brak wysokości"}`;
   (el("seek") as HTMLInputElement).value = String(Math.round(fraction * 1000));
   profile();
   updateRemaining();
@@ -1550,7 +1551,7 @@ el("showslope").addEventListener("change", drawRoute);
     selectPlaybackRoute(next, importedGpx.elevation, "gpx", importedGpx.name, summary, false);
     update();
     el("message").textContent =
-      `Wczytano ${file.name}: ${next.length} punktów, ${(total / 1000).toFixed(1)} km.` +
+      `Wczytano ${file.name}: ${next.length} punktów, ${formatKm(total / 1000, currentLocale())}.` +
       (next.some(
         (p) => p[0] < REGION_BBOX[0] || p[0] > REGION_BBOX[2] || p[1] < REGION_BBOX[1] || p[1] > REGION_BBOX[3],
       )

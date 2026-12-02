@@ -9,8 +9,8 @@
  const WD=OMEGA*Math.sqrt(1-ZETA*ZETA),A=ZETA*OMEGA;
  const stepSpring=(s,target,dt)=>{const e0=s.x-target,B=(s.v+A*e0)/WD,d=Math.exp(-A*dt),c=Math.cos(WD*dt),n=Math.sin(WD*dt);s.x=target+d*(e0*c+B*n);s.v=d*(s.v*c-(A*B+e0*WD)*n);};
  const clamp=x=>Math.max(0,Math.min(1,x));
- // Slots left to right, centred: idle 58 px, active 58 + span px. Dot 29 px from the slot start.
- const layout=(ks,span,center)=>{const widths=ks.map(k=>IDLE+span*k),total=widths.reduce((a,b)=>a+b,0);let left=center-total/2;return widths.map((w,i)=>{const slot={left,width:w,x:left+DOT,k:ks[i]};left+=w;return slot;});};
+ // Slots left to right, centred: idle at least 58 px (wide enough for the name), active idle + span px. Dot 29 px from the slot start.
+ const layout=(ks,span,center,idle=ks.map(()=>IDLE))=>{const widths=ks.map((k,i)=>idle[i]+span*k),total=widths.reduce((a,b)=>a+b,0);let left=center-total/2;return widths.map((w,i)=>{const slot={left,width:w,x:left+DOT,k:ks[i]};left+=w;return slot;});};
  const api={stepSpring,layout,clamp};
  if(typeof window==='undefined'||!window.document){globalThis.__navSlider=api;return;}
  globalThis.__navSlider=api;
@@ -23,7 +23,7 @@
  // Which tab belongs to this page: route and guide pages by path, mountain pages to the first tab.
  const indexOfHash=hash=>items.findIndex(el=>(el.getAttribute('href')||'').endsWith(hash));
  const pageTab=()=>{const path=strip();if(/^\/(trasy|routes|touren)\//.test(path))return Math.max(0,indexOfHash('#trasy'));if(/^\/(poradnik|guide|ratgeber)\//.test(path))return Math.max(0,indexOfHash('#poradnik'));return 0;};
- let root,canvas,ctx,labels=[],springs,current=pageTab(),preview=null,frame=0,last=0,history=[],taps=[],span=90,observer;
+ let root,canvas,ctx,labels=[],idle=[],springs,current=pageTab(),preview=null,frame=0,last=0,history=[],taps=[],span=90,observer;
  const target=()=>preview??current;
  function wrap(){
   root=document.createElement('div');root.className='nav-slider';
@@ -39,14 +39,16 @@
   });
   // The active line is as long as the longest name (at least 90 px), so no name is cut.
   span=Math.max(90,...labels.map(l=>Math.ceil(l.text.scrollWidth)+4));
-  root.style.width=(IDLE*items.length+span+48)+'px';
+  // Inactive tabs keep their name visible (dimmed) instead of a bare dot, so every section is readable.
+  idle=labels.map(l=>Math.max(IDLE,Math.ceil(l.text.scrollWidth)+DOT+12));
+  root.style.width=(idle.reduce((a,b)=>a+b,0)+span+48)+'px';
   springs=items.map((_,i)=>({x:i===target()?1:0,v:0}));
   ctx=canvas.getContext('2d');resize();
   root.addEventListener('pointerover',event=>{const i=items.findIndex(el=>el.contains(event.target));if(i>=0&&i!==preview){preview=i;wake();}});
   root.addEventListener('pointerleave',()=>{preview=null;wake();});
   root.addEventListener('focusin',event=>{const i=items.findIndex(el=>el.contains(event.target));if(i>=0){preview=i;wake();}});
   root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget)){preview=null;wake();}});
-  root.addEventListener('click',event=>{const i=items.findIndex(el=>el.contains(event.target));if(i<0)return;const slot=layout(springs.map(s=>Math.max(0,s.x)),span,root.clientWidth/2)[i];taps.push({x:slot.x,start:performance.now()});current=i;preview=i;wake();});
+  root.addEventListener('click',event=>{const i=items.findIndex(el=>el.contains(event.target));if(i<0)return;const slot=layout(springs.map(s=>Math.max(0,s.x)),span,root.clientWidth/2,idle)[i];taps.push({x:slot.x,start:performance.now()});current=i;preview=i;wake();});
   watchSections();wake();
  }
  function unwrap(){
@@ -71,7 +73,7 @@
  function tick(now){
   frame=0;const dt=Math.min(0.05,(now-last)/1000);last=now;
   springs.forEach((s,i)=>{if(still.matches){s.x=i===target()?1:0;s.v=0;}else stepSpring(s,i===target()?1:0,dt);});
-  const slots=layout(springs.map(s=>Math.max(0,s.x)),span,root.clientWidth/2);
+  const slots=layout(springs.map(s=>Math.max(0,s.x)),span,root.clientWidth/2,idle);
   history.push({t:now,slots});while(history.length&&now-history[0].t>260)history.shift();
   taps=taps.filter(tap=>now-tap.start<400);
   draw(now,slots);place(slots);
@@ -103,7 +105,7 @@
   slots.forEach((slot,i)=>{
    const {item,clip,text}=labels[i],k=slot.k;
    item.style.transform=`translateX(${slot.left}px)`;item.style.width=slot.width+'px';
-   clip.style.width=Math.max(0,span*k+12)+'px';clip.style.opacity=String(clamp((k-0.3)/0.6));
+   clip.style.width=Math.max(idle[i]-DOT+8,span*k+12)+'px';clip.style.opacity=String(0.62+0.38*clamp((k-0.3)/0.6));
    text.style.transform=`translateX(${10*k-2}px)`;
    item.classList.toggle('is-active',i===current);
   });

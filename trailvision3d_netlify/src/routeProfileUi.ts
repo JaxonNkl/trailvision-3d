@@ -1,4 +1,6 @@
 import {WALKING_TIME_NOTE} from './walkingTime.mjs';
+import {formatKm} from './routeFacts.mjs';
+import {currentLocale} from './i18n/runtime.mjs';
 import {indexAtDistance,profilePlotIndices,formatDuration} from './routeProfile.mjs';
 export function installRouteProfile(options:{mount:HTMLElement;select:(point:number[],distance:number,focus:boolean)=>void;clear:()=>void;retry:()=>void;terrain:()=>boolean}){
  const shell=document.createElement('section');shell.className='route-profile';shell.setAttribute('aria-label','Profil i odcinki zaplanowanej trasy');
@@ -13,8 +15,8 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
  const height=(n:number|null)=>n===null?'—':`${Math.round(n)} m`;
  function select(index:number,focus=false){
   if(!route||!analysis?.elevated||index<0)return;selected=index;const point=route.points[index],distance=analysis.distances[index],total=analysis.distance;
-  seek.value=String(total?Math.round(distance/total*1000):0);seek.setAttribute('aria-valuetext',`${(distance/1000).toFixed(2)} km, ${Math.round(point[2])} m (model terenu)`);
-  find('[data-selection]').textContent=`${(distance/1000).toFixed(2)} km · ${Math.round(point[2])} m (model terenu)`;
+  seek.value=String(total?Math.round(distance/total*1000):0);seek.setAttribute('aria-valuetext',`${formatKm(distance/1000,currentLocale(),2)}, ${Math.round(point[2])} m (model terenu)`);
+  find('[data-selection]').textContent=`${formatKm(distance/1000,currentLocale(),2)} · ${Math.round(point[2])} m (model terenu)`;
   const x=38+(total?distance/total:0)*548,y=145-(point[2]-analysis.min)/Math.max(1,analysis.max-analysis.min)*120;
   svg.querySelector('[data-cursor]')?.setAttribute('x1',String(x));svg.querySelector('[data-cursor]')?.setAttribute('x2',String(x));
   svg.querySelector('[data-dot]')?.setAttribute('cx',String(x));svg.querySelector('[data-dot]')?.setAttribute('cy',String(y));
@@ -40,7 +42,7 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
   find('[data-elevation-status]').textContent=!route?'Wyznacz trasę, aby zobaczyć profil i odcinki.':stats?.elevated?(route.elevationDatum==='LN02'?'swissTLM3D · LN02 · profil przybliżony.':route.elevationSource?'Copernicus GLO-30 (DSM) · EGM2008 · profil przybliżony; obejmuje roślinność i zabudowę.':'Profil z modelu terenu · wartości przybliżone.'):route.elevationState==='loading'?'Pobieranie wysokości terenu…':options.terrain()?'Wysokości niedostępne. Dystanse odcinków są dostępne.':'Brak danych terenu 3D. Dystanse są dostępne; czas nie uwzględnia podejść.';
   if(stats?.elevated){
    const indices=profilePlotIndices(route.points),path=indices.map((i:number,j:number)=>`${j?'L':'M'}${(38+stats.distances[i]/Math.max(1,stats.distance)*548).toFixed(2)},${(145-(route.points[i][2]-stats.min)/Math.max(1,stats.max-stats.min)*120).toFixed(2)}`).join(' ');
-   svg.innerHTML=`<path class="profile-area" d="${path} L586,145 L38,145 Z" fill="#91e0ca16"/><path class="profile-line" pathLength="1" d="${path}" stroke="#91e0ca" stroke-width="2" fill="none"/><path d="M38 15V145H586" stroke="#ffffff25" fill="none"/><text x="0" y="24">${Math.round(stats.max)} m</text><text x="0" y="145">${Math.round(stats.min)} m</text><text x="38" y="172">0 km</text><text x="535" y="172">${(stats.distance/1000).toFixed(1)} km</text><line data-cursor x1="38" x2="38" y1="15" y2="145" stroke="#f3f0e8" stroke-dasharray="3 3" visibility="hidden"/><circle data-dot r="4" fill="#f3f0e8" visibility="hidden"/>`;
+   svg.innerHTML=`<path class="profile-area" d="${path} L586,145 L38,145 Z" fill="#91e0ca16"/><path class="profile-line" pathLength="1" d="${path}" stroke="#91e0ca" stroke-width="2" fill="none"/><path d="M38 15V145H586" stroke="#ffffff25" fill="none"/><text x="0" y="24">${Math.round(stats.max)} m</text><text x="0" y="145">${Math.round(stats.min)} m</text><text x="38" y="172">0 km</text><text x="535" y="172">${formatKm(stats.distance/1000,currentLocale())}</text><line data-cursor x1="38" x2="38" y1="15" y2="145" stroke="#f3f0e8" stroke-dasharray="3 3" visibility="hidden"/><circle data-dot r="4" fill="#f3f0e8" visibility="hidden"/>`;
    if(path!==drawnPath){drawnPath=path;svg.dataset.fresh='1';if(details.open)drawProfile();}
    find('[data-min]').textContent=height(stats.min);find('[data-max]').textContent=height(stats.max);
    if(selected!==undefined)select(Math.min(selected,route.points.length-1));
@@ -49,7 +51,7 @@ export function installRouteProfile(options:{mount:HTMLElement;select:(point:num
   for(const [i,leg] of (stats?.legs||[]).entries()){
    const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p');
    title.textContent=`${i+1}. ${names[i]||'Punkt'} → ${names[i+1]||'Punkt'}`;
-   detail.textContent=`${(leg.distance/1000).toFixed(2)} km · ↑ ${height(leg.up)} · ↓ ${height(leg.down)} · ok. ${formatDuration(leg.minutes)}${stats.elevated?'':' (bez podejść i zejść)'}`;
+   detail.textContent=`${formatKm(leg.distance/1000,currentLocale(),2)} · ↑ ${height(leg.up)} · ↓ ${height(leg.down)} · ok. ${formatDuration(leg.minutes)}${stats.elevated?'':' (bez podejść i zejść)'}`;
    row.append(title,detail);list.append(row);
   }
  }

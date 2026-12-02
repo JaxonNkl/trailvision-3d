@@ -38,3 +38,10 @@ test('the slider never observes DOM mutations and only animates while something 
  assert.match(source,/prefers-reduced-motion:reduce/);
  assert.match(source,/matchMedia\('\(min-width:781px\)'\)/,'phones keep the plain links');
 });
+
+test('inactive tabs keep a slot wide enough for their name, so no section is a bare dot',()=>{
+ const slots=layout([1,0,0],90,300,[58,120,140]);
+ assert.deepEqual(slots.map(s=>s.width),[148,120,140]);
+ assert.match(source,/idle=labels\.map\(l=>Math\.max\(IDLE,Math\.ceil\(l\.text\.scrollWidth\)\+DOT\+12\)\)/);
+ assert.match(source,/clip\.style\.opacity=String\(0\.62\+0\.38\*clamp/,'inactive names stay visible');
+});

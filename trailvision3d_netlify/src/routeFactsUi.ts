@@ -2,7 +2,7 @@
 // stops, huts, peaks and stations are along the planned line. On desktop it
 // floats at the right of the map; on phones the same list sits in the plan sheet.
 import {cumulativeDistances,placesAlongRoute,waypointKilometres,formatKm,pointAtDistance} from './routeFacts.mjs';
-import {t} from './i18n/runtime.mjs';
+import {t,currentLocale} from './i18n/runtime.mjs';
 import {rollText} from './motion.mjs';
 
 export type FactsPlace={name:string;lat:number;lon:number;category:string;mountainHut?:boolean};
@@ -34,7 +34,7 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
    .filter(place=>!stops.some(stop=>stop.name===place.name))
    .slice(0,MAX_PLACES).map(place=>({name:place.name,km:place.km,kind:'place',label:factKind(place.category)!}));
   const rows=[...stops,...along].sort((a,b)=>a.km-b.km||(a.kind==='end'?1:b.kind==='end'?-1:0));
-  const total=formatKm(route.distance/1000);
+  const total=formatKm(route.distance/1000,currentLocale());
   const climb=[Number.isFinite(route.up)?`↗ ${Math.round(route.up!)} m`:'',Number.isFinite(route.down)?`↘ ${Math.round(route.down!)} m`:''].filter(Boolean).join(' · ');
   for(const panel of [floating,inline]){
    panel.innerHTML=`<details open><summary><span>${t('Na trasie')}</span><strong>${total}</strong></summary>${climb?`<p class="route-facts-climb">${climb}</p>`:''}<ol class="route-facts-list"></ol><p class="route-facts-hint">${t('Przeciągnij linię trasy na mapie, aby poprowadzić ją inną drogą.')}</p></details>`;
@@ -43,10 +43,10 @@ export function installRouteFacts({parent,inlineBefore,select}:{parent:HTMLEleme
    for(const row of rows){
     const item=document.createElement('li');item.dataset.kind=row.kind;
     const button=document.createElement('button');button.type='button';button.dataset.km=String(row.km);
-    const km=document.createElement('span');km.className='route-facts-km';km.textContent=formatKm(row.km);
+    const km=document.createElement('span');km.className='route-facts-km';km.textContent=formatKm(row.km,currentLocale());
     const name=document.createElement('span');name.className='route-facts-name';name.textContent=row.name||'—';name.setAttribute('translate','no');
     const label=document.createElement('small');label.textContent=t(row.label);
-    button.setAttribute('aria-label',`${row.name||''} · ${formatKm(row.km)} · ${t('pokaż na mapie')}`);
+    button.setAttribute('aria-label',`${row.name||''} · ${formatKm(row.km,currentLocale())} · ${t('pokaż na mapie')}`);
     button.append(km,name,label);item.append(button);list.append(item);
    }
    panel.hidden=false;
