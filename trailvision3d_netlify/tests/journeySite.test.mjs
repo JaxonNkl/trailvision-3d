@@ -180,3 +180,16 @@ test('readability pass: ranges listed once, orphan-free groups, planner benefits
  assert.match(css,/\.eyebrow\{font-size:11px!important/);
  assert.match(css,/data-count="4"\]>\.journey-region/);assert.match(css,/data-count="1"\]>\.journey-region\{grid-column:1\/-1/);
 });
+
+test('cards show an effort level derived only from walking time and ascent',async()=>{
+ const {tripEffort,trimRetrace}=await import('../site/tripEffort.mjs');
+ assert.equal(tripEffort({walkingMinutes:150,up:450}),1);assert.equal(tripEffort({walkingMinutes:151,up:100}),2);
+ assert.equal(tripEffort({walkingMinutes:301,up:100}),3);assert.equal(tripEffort({walkingMinutes:120,up:951}),3);
+ assert.equal(tripEffort({walkingMinutes:null,up:300}),null,'missing heights are unknown, not light');
+ assert.deepEqual(trimRetrace(['a','b','c','x','y','c','b','a']),['a','b','c','x','y','c']);assert.deepEqual(trimRetrace(['a','b','c','d']),['a','b','c','d']);
+ const pages=sitePages();
+ for(const [prefix,word] of [['','Wysiłek: '],['/en','Effort: '],['/de','Anstrengung: ']]){
+  const html=pages.get(prefix+'/');assert.ok((html.match(/class="effort effort-[123]"/g)||[]).length>=40);assert.ok(html.includes(word),prefix);
+  assert.match(html,/data-minutes="\d+" data-up="\d+"/);
+ }
+});

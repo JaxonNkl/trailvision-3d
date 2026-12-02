@@ -23,3 +23,6 @@
 /* Photo credits: WCAG 2.2 target size (at least 24 px tall). */
 .photo-credit a,.journey-credits a,.site-footer nav a,.site-footer p a{display:inline-block;min-height:24px;padding-block:4px;line-height:16px}
 .visit-count[hidden]{display:none!important}
+.hero-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:13px;color:#d4e1d8}
+.hero-shortcuts a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #d5e6cd59;border-radius:999px;background:#0b191566;color:var(--text);text-decoration:none}
+.hero-shortcuts a:hover{border-color:var(--accent);color:var(--accent)}

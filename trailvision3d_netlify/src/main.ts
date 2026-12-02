@@ -796,8 +796,11 @@ function returnToOpeningView(){
   if(!viewer)return;playing=false;el("play").textContent="▶ Odtwórz";releaseCamera();viewer.camera.cancelFlight();
   showOpeningView();refreshPlaces();
 }
+// One OSM object can sit in two catalogs (a named stone in "rocks" and "nature"):
+// remember it across categories so the map shows one label, from the first catalog.
+const extendedPoiSeen = new Set<string>();
 async function addExtendedPoi(category: ExtendedPoiCategory, features: any[]) {
-  const seen = new Set<string>();
+  const seen = extendedPoiSeen;
   // Same name within ~200 m: one bucket lookup per feature, not a scan of all earlier ones.
   const namedLocations=createNearbyNames({latDelta:0.0018,lonDelta:0.0028,sameKind:isSwiss});
   let batch=0;

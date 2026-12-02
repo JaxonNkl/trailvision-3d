@@ -22,3 +22,17 @@ test('one-shot location stays above alpine terrain and uses a safe unknown-heigh
  for(const h of [0,1800,3500,4800])assert.ok(mobileLocationHeight(h,30)>=h+1500);
  assert.ok(mobileLocationHeight(undefined,30)>8849);assert.ok(Number.isFinite(mobileLocationHeight(NaN,NaN)));assert.ok(mobileLocationHeight(4000,10000000)<=104000);
 });
+
+test('desktop map bar keeps everyday tools and moves opening view, guide and install into "More"',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const atlas=readFileSync(new URL('../src/atlasUi.ts',import.meta.url),'utf8');
+ assert.match(atlas,/moreMenu\.append\(el\('map-region'\),helpLink,installButton\)/);
+ assert.match(atlas,/installPopoverDismiss\(moreMenu,moreButton,/,'Escape and outside clicks close the menu');
+ assert.match(atlas,/moreButton\.setAttribute\('aria-expanded','false'\)/);
+ const css=readFileSync(new URL('../src/style.css',import.meta.url),'utf8');
+ assert.match(css,/\.map-more-menu\[hidden\]\{display:none\}/);
+ assert.match(css,/body\[data-contrast=high\]\{--surface:#000/);
+ assert.match(atlas,/localStorage\.getItem\('trailvision-contrast'\)==='high'/,'contrast choice is remembered and storage may fail');
+ const facts=readFileSync(new URL('../src/routeFactsUi.ts',import.meta.url),'utf8');
+ assert.match(facts,/matchMedia\('\(min-width:1500px\)'\)/);assert.match(facts,/floatingOpen=\(event\.target as HTMLDetailsElement\)\.open/);
+});
