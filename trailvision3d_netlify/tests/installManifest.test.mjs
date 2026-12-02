@@ -19,3 +19,19 @@ test('PWA manifest resolves real PNG icons with installable sizes and opaque mas
  assert.match(html,/rel="manifest" href="\/manifest.webmanifest"/);
  assert.match(html,/rel="apple-touch-icon" href="\/icons\/apple-touch-icon.png"/);
 });
+
+test('PWA manifests and the map page describe every mountain family the atlas offers',()=>{
+ const base=new URL('../public/',import.meta.url);
+ const expected={
+  'manifest.webmanifest':['Sudety','Beskidy','Tatry','Bieszczady','Alpy Szwajcarskie'],
+  'manifest-en.webmanifest':['Sudetes','Beskids','Tatras','Bieszczady','Swiss Alps'],
+  'manifest-de.webmanifest':['Sudeten','Beskiden','Tatra','Bieszczady','Schweizer Alpen'],
+ };
+ for(const [file,names] of Object.entries(expected)){
+  const {description}=JSON.parse(readFileSync(new URL(file,base),'utf8'));
+  for(const name of names)assert.ok(description.includes(name),`${file} description misses ${name}`);
+ }
+ const html=readFileSync(new URL('../mapa/index.html',import.meta.url),'utf8');
+ const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1]||'';
+ for(const name of ['Sudetach','Beskidach','Tatrach','Bieszczadach','Alpach Szwajcarskich'])assert.ok(description.includes(name),'map page description misses '+name);
+});

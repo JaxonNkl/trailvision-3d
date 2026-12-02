@@ -19,6 +19,16 @@ test('Cloudflare keeps compression scoped and sets a minimal policy compatible w
  assert.match(headers,/Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'/);
 });
 
+test('every page forces HTTPS and only the location permission stays available to the site',()=>{
+ const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
+ const site=headers.slice(headers.indexOf('/*\n'));
+ assert.match(site,/Strict-Transport-Security: max-age=31536000\n/);
+ assert.doesNotMatch(site,/includeSubDomains|preload/,'subdomains are not covered until each one is confirmed on HTTPS');
+ const policy=site.match(/Permissions-Policy: (.+)/)?.[1]||'';
+ assert.match(policy,/geolocation=\(self\)/,'expedition mode reads the position');
+ for(const feature of ['camera','microphone','payment','usb'])assert.match(policy,new RegExp(feature+'=\\(\\)'));
+});
+
 test('Cesium workers and assets sit in a versioned folder cached for a year',()=>{
  const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
  assert.match(headers,/\/cesium-\*\n  Cache-Control: public, max-age=31536000, immutable/);

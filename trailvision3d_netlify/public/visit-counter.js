@@ -16,6 +16,8 @@
   request=(async()=>{
    let counted=false;
    try{counted=Boolean(sessionStorage.getItem(KEY));}catch{}
+   // Automated browsers (tests, crawlers) only read the total, never add to it.
+   try{if(navigator.webdriver)counted=true;}catch{}
    if(!counted){
     try{sessionStorage.setItem(KEY,'pending');}catch{}
     try{

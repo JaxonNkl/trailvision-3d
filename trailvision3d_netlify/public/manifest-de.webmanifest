@@ -2,7 +2,7 @@
   "id": "/",
   "name": "TRAILVISION — Bergatlas",
   "short_name": "TRAILVISION",
-  "description": "3D-Tourenplanung für Tatra, Bieszczady, Riesengebirge und Isergebirge. Internet erforderlich.",
+  "description": "3D-Tourenplanung für Sudeten, Beskiden, Tatra, Bieszczady und Schweizer Alpen. Internet erforderlich.",
   "lang": "de",
   "start_url": "/mapa/?lang=de",
   "scope": "/",
