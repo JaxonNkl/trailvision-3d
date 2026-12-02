@@ -1,0 +1,25 @@
+/* Readability layer (loaded last): legible small type, lighter photos, no orphan cards, touch-size links. */
+.eyebrow{font-size:11px!important;letter-spacing:1.6px!important}
+.route-card-facts dt,.route-card-note{font-size:12px;color:#bfccc4}
+.journey-region p:not(.eyebrow),.journey-region .region-description-short{font-size:14px}
+.journey-region .text-link{font-size:13px}
+/* Photos carry the page: full opacity, shade only behind the text at the bottom. */
+.journey-region>img,.journey-region>noscript>img{opacity:1}
+.journey-region::after{background:linear-gradient(0deg,#0b1915f2 0%,#0b1915b3 34%,#0b191526 68%,transparent)}
+/* Groups of 4 make a 2×2 block and a single range spans the row, so no card is left alone. */
+@media(min-width:781px){
+ .journey-regions[data-count="4"]>.journey-region,.journey-regions[data-count="2"]>.journey-region{grid-column:span 3!important}
+ .journey-regions[data-count="1"]>.journey-region{grid-column:1/-1!important;min-height:280px}
+ .journey-regions[data-count="4"]{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .journey-regions[data-count="1"]{grid-template-columns:1fr!important}
+ header.site-header .nav-slider a.nav-slider-item,header.site-header .nav-slider .mountain-menu>summary{color:rgba(242,239,230,.82)}
+}
+@media(max-width:780px){.journey-regions[data-count="1"]>.journey-region{grid-column:1/-1}}
+/* The plan panel lists what the planner gives instead of repeating the ranges. */
+.journey-planner-features{list-style:none;margin:0;padding:0;border-top:1px solid #d5e6cd33}
+.journey-planner-features li{padding:16px 0 16px 30px;border-bottom:1px solid #d5e6cd33;font-size:15px;color:#e4eae3;position:relative}
+.journey-planner-features li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+@media(max-width:780px){.journey-planner{grid-template-columns:1fr!important}}
+/* Photo credits: WCAG 2.2 target size (at least 24 px tall). */
+.photo-credit a,.journey-credits a,.site-footer nav a,.site-footer p a{display:inline-block;min-height:24px;padding-block:4px;line-height:16px}
+.visit-count[hidden]{display:none!important}

@@ -58,7 +58,8 @@ export function waypointKilometres(legs,cumulative,names){
  return stops;
 }
 
-export const formatKm=km=>(Math.round(km*10)/10).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' km';
+// One formatter for every distance shown in the planner, so panels never mix 4.26 and 4,3.
+export const formatKm=(km,locale='pl-PL',digits=1)=>{const scale=10**digits;return (Math.round(km*scale)/scale).toLocaleString(locale,{minimumFractionDigits:digits,maximumFractionDigits:digits})+' km';};
 
 // The route point at a distance from the start, with height when the route has it.
 export function pointAtDistance(points,at,cumulative=cumulativeDistances(points)){

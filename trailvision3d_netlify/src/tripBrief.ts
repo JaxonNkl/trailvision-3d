@@ -7,6 +7,7 @@ import {sunsetMinutes,clockLabel,daylightAdvice} from './tripChoices.mjs';
 import {matchingClosures,KPN_STATUS_URL} from './trailStatus.mjs';
 import {loadTripConditions,type Conditions} from './tripConditions';
 import {currentLocale} from './i18n/runtime.mjs';
+import {formatKm} from './routeFacts.mjs';
 export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
  const WEATHER_PLACES=weatherPlacesIfAvailable(ACTIVE_REGION.id,ACTIVE_MOUNTAIN_ID);
  const details=document.createElement('details');details.className='trip-brief';details.innerHTML='<summary>Odprawa przed wyjściem <span>Warunki, dostępność i powrót</span></summary><div data-brief-body></div><button type="button" data-refresh>Odśwież warunki</button><p data-status role="status"></p>';
@@ -19,7 +20,7 @@ export function installTripBrief(mount:HTMLElement,snapshot:()=>any){
   const {route,schedule,pending}=snapshot();mount.hidden=!route||pending;if(!route||pending)return;
   body.replaceChildren();const timing=tripTiming(route,schedule.departure,schedule.breakMinutes,schedule.pace),analysis=analyseRoute(route),point=route.points[Math.floor(route.points.length/2)];
   heading('Plan na dziś');paragraph(new Intl.DateTimeFormat(currentLocale(),{timeZone:'Europe/Warsaw',dateStyle:'full'}).format(new Date()));
-  paragraph(`${(route.distance/1000).toFixed(1)} km · podejścia ${Number.isFinite(route.up)?Math.round(route.up)+' m':'nieznane'} · czas z przerwami ok. ${formatDuration(timing?.total)}`);
+  paragraph(`${formatKm(route.distance/1000,currentLocale())} · podejścia ${Number.isFinite(route.up)?Math.round(route.up)+' m':'nieznane'} · czas z przerwami ok. ${formatDuration(timing?.total)}`);
   const nowClock=new Intl.DateTimeFormat(currentLocale(),{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   if(timing?.validDeparture&&schedule.departure<nowClock)paragraph('Podana godzina wyjścia na dziś już minęła. Ustaw właściwą godzinę przed oceną powrotu i zapasu światła.');
   paragraph(`Wyjście ${schedule.departure} · powrót około ${arrivalLabel(timing)}. Szacunek nie uwzględnia pogody, oblodzenia ani utrudnień.`);

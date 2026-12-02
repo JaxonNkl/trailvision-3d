@@ -22,7 +22,7 @@ test('the planner keeps the panel in step with the route and the place catalogue
 });
 
 test('the profile label does not print NaN before heights arrive',()=>{
- assert.match(read('planner.ts'),/km\$\{Number\.isFinite\(point\[2\]\)\?` · \$\{Math\.round\(point\[2\]\)\} m`:''\}/);
+ assert.match(read('planner.ts'),/currentLocale\(\),2\)\}\$\{Number\.isFinite\(point\[2\]\)\?` · \$\{Math\.round\(point\[2\]\)\} m`:''\}/);
 });
 
 test('desktop shows the panel at the right of the map in planning; phones show it in the plan sheet',()=>{
