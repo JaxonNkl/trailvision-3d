@@ -80,6 +80,12 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const basic=document.createElement('div');basic.className='basic-layers';
  basic.append(layerSection.querySelector('.layer-controls')!);
  for(const id of ['osm-towns','osm-trails','showpeaks','showhuts'])basic.append(el(id).closest('label')!);
+ // High contrast for reading the planner outdoors in bright light; remembered on this device.
+ const contrast=document.createElement('label');contrast.className='poi-toggle contrast-toggle';contrast.innerHTML='<input id="high-contrast" type="checkbox"/> ◐ Wysoki kontrast (w słońcu)';basic.append(contrast);
+ const contrastInput=contrast.querySelector<HTMLInputElement>('input')!;
+ const applyContrast=(on:boolean)=>{if(on)document.body.dataset.contrast='high';else delete document.body.dataset.contrast;contrastInput.checked=on;};
+ try{applyContrast(localStorage.getItem('trailvision-contrast')==='high');}catch{applyContrast(false);}
+ contrastInput.addEventListener('change',()=>{applyContrast(contrastInput.checked);try{localStorage.setItem('trailvision-contrast',contrastInput.checked?'high':'normal');}catch{}});
  const advanced=document.createElement('details');advanced.className='advanced-layers';
  const advancedTitle=document.createElement('summary');advancedTitle.textContent='Więcej warstw i ustawień';advanced.append(advancedTitle);
  advanced.append(el('terrain-connection-status').parentElement!,layerSection.querySelector('.terrain-controls')!,layerSection.querySelector('.poi-controls')!);
@@ -96,6 +102,14 @@ export function initAtlasUi(options:{region:()=>void;beforePlayback:()=>boolean;
  const mapTools=document.createElement('div');mapTools.className='map-tools';const helpLanguage=getMapHelpLanguage();mapTools.innerHTML=`<button id="map-layers" class="map-tool" aria-label="Warstwy mapy" aria-expanded="false" aria-controls="map-settings">${icon('layers')}<span>Warstwy</span></button><button id="map-fit" class="map-tool" aria-label="Pokaż całą trasę" aria-pressed="false">${icon('fit')}<span>Cała trasa</span></button><button id="map-region" class="map-tool" aria-label="Wróć do widoku startowego" aria-pressed="false">${icon('compass')}<span>Panorama</span></button><button id="map-tilt" class="map-tool map-tilt" aria-label="Widok 3D" aria-pressed="false"><b class="tilt-mark" aria-hidden="true">3D</b><span>Widok 3D</span></button><button id="map-region-change" class="map-tool" aria-label="Wybierz góry" aria-expanded="false" aria-controls="region-picker">${icon('mountain')}<span>Góry</span></button><a id="map-help" class="map-tool map-help" href="/poradnik/mapy/" aria-label="${mapHelpLabels[helpLanguage].aria}"><span class="help-mark" aria-hidden="true">?</span><span>${mapHelpLabels[helpLanguage].label}</span></a>`;document.querySelector('#app')!.append(mapTools);
  const helpLink=mapTools.querySelector<HTMLAnchorElement>('#map-help')!;helpLink.href=helpLanguage==='pl'?'/poradnik/mapy/':`/${helpLanguage}/poradnik/mapy/`;
  const installButton=document.createElement('button');installButton.type='button';installButton.className='map-tool';installButton.setAttribute('aria-label','Zainstaluj aplikację');installButton.innerHTML=icon('download')+'<span>Zainstaluj</span>';mapTools.append(installButton);initInstallUi(installButton);
+ // Rarely used tools (opening view, guide, install) live in one "More" menu, so the bar keeps the everyday actions.
+ const moreButton=document.createElement('button');moreButton.type='button';moreButton.id='map-more';moreButton.className='map-tool';moreButton.setAttribute('aria-expanded','false');moreButton.setAttribute('aria-controls','map-more-menu');moreButton.setAttribute('aria-label','Więcej narzędzi');moreButton.innerHTML=icon('menu')+'<span>Więcej</span>';
+ const moreMenu=document.createElement('div');moreMenu.id='map-more-menu';moreMenu.className='map-more-menu';moreMenu.hidden=true;moreMenu.append(el('map-region'),helpLink,installButton);
+ const moreWrap=document.createElement('div');moreWrap.className='map-more';moreWrap.append(moreButton,moreMenu);mapTools.append(moreWrap);
+ const showMore=(open:boolean)=>{moreMenu.hidden=!open;moreButton.setAttribute('aria-expanded',String(open));};
+ moreButton.onclick=()=>showMore(moreMenu.hidden);
+ moreMenu.addEventListener('click',event=>{if((event.target as Element).closest('button,a'))showMore(false);});
+ installPopoverDismiss(moreMenu,moreButton,restore=>{showMore(false);if(restore)moreButton.focus({preventScroll:true});});
  const regionPicker=document.createElement('aside');regionPicker.id='region-picker';regionPicker.hidden=true;regionPicker.setAttribute('aria-label','Wybierz góry');
  regionPicker.innerHTML=`<div class="popover-heading"><h2>Wybierz góry</h2><button id="region-close" class="icon-button" aria-label="Zamknij wybór gór">${icon('close')}</button></div><nav aria-label="Góry" translate="no"></nav><p>Zapisane trasy znajdziesz w „Moich trasach”.</p>`;
  const renderMountainChoices=()=>{const nav=regionPicker.querySelector('nav')!;nav.setAttribute('aria-label',t('Góry'));nav.innerHTML=mountainGroupLinks({search:'?lang='+currentLanguage(),activeId:ACTIVE_MOUNTAIN_ID,translate:t});};
