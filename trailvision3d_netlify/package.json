@@ -16,7 +16,7 @@
     "cesium": "^1.133.0",
     "qrcode-generator": "2.0.4",
     "typescript": "^5.8.0",
-    "vite": "^6.3.0"
+    "vite": "^6.4.6"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
