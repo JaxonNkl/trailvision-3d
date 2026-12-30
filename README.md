@@ -66,6 +66,6 @@ The folder is called `trailvision3d_netlify` for historical reasons; the app run
 
 ## Data and credits
 
-Trails: © OpenStreetMap contributors (ODbL) and © swisstopo. Glaciers: GLAMOS. Route elevations: Copernicus GLO-30. Maps and aerial photos: Mapy.com and swisstopo. 3D terrain: Cesium ion and swisstopo. Weather and warnings: IMGW. Photo authors and licences are listed in [the photo credits](trailvision3d_netlify/docs/ZDJECIA-PASM.md) (in Polish).
+Trails: © OpenStreetMap contributors (ODbL) and © swisstopo. Glaciers: GLAMOS. Route elevations: Copernicus GLO-30. Maps and aerial photos: Mapy.com and swisstopo. 3D terrain: Cesium ion and swisstopo. Weather: IMGW and MET Norway. Warnings: IMGW. Photo authors and licences are listed in [the photo credits](trailvision3d_netlify/docs/ZDJECIA-PASM.md) (in Polish).
 
 The code is public for reading; no open-source licence is granted. Third-party data and photos keep their own licences.
